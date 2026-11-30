@@ -56,6 +56,8 @@ général très positif (« bonne vision d'ensemble »).
 |---|---|---|---|---|
 | T9 | Le lien du questionnaire transmis à la directrice « ne fonctionne pas » | Le lien n'accepte des réponses que si l'audit est **enregistré dans la base**, donc si l'auditeur est **connecté à un compte**. Vérifié dans la base le 30/11/2026 : aucun audit ne porte ce code, l'audit n'a donc pas été enregistré. Or l'outil affiche le lien même sans compte, et l'usager ne découvre le problème qu'en envoyant ses réponses. | (1) Sans compte, ne pas afficher de lien : expliquer qu'il faut se connecter, ou proposer le questionnaire papier et l'import CSV ; (2) côté usager, vérifier le lien **dès l'ouverture** et afficher « ce lien n'est pas encore actif, prévenez la personne qui réalise l'audit » ; (3) avec un compte, enregistrer l'audit avant d'afficher le lien (déjà fait). | faible |
 
+**T9, fait le 30/11/2026 :** mode d'emploi en 4 étapes et modèle de message à l'étape « Questionnaires usagers » ; sans compte, plus de lien affiché (message « Connectez-vous pour obtenir le lien » et bouton vers l'écran de connexion) ; avec un compte, le lien n'apparaît qu'une fois l'audit enregistré. Reste à faire : la vérification du lien dès son ouverture côté répondant (piste 2).
+
 ### 2.3 Calendrier réel de la collectivité (référence pour T8)
 
 7 groupes scolaires et 1 crèche :

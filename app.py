@@ -1411,6 +1411,35 @@ def page_usager(code: str):
             st.rerun()
 
 
+TUTO_QUESTIONNAIRE = """
+1. **Connectez-vous** (écran de départ, « Se connecter pour enregistrer et retrouver vos audits »). Le lien ne
+   fonctionne que pour un audit enregistré. **Les personnes qui répondent n'ont aucun compte à créer.**
+2. **Copiez le lien** affiché ci-dessous et envoyez-le par courriel à la direction, aux enseignants et au personnel
+   (un modèle de message est proposé). Un seul lien pour tout l'établissement : chacun répond une fois, en
+   5 minutes, de façon anonyme, sur ordinateur ou sur téléphone.
+3. **Testez le lien vous-même** avant de l'envoyer. Une réponse de test se supprime ensuite dans la liste des
+   réponses.
+4. **Récupérez les réponses** : revenez à cette étape et cliquez sur « Récupérer les réponses en ligne », autant de
+   fois que nécessaire. Elles entrent dans la synthèse et le compte rendu.
+
+**Bon à savoir :** le lien reste ouvert 90 jours ; la synthèse demande au moins 3 réponses. Sans connexion
+internet sur place, faites remplir le questionnaire sur papier et saisissez-le dans l'onglet « Saisir un
+questionnaire papier ».
+"""
+
+MESSAGE_QUESTIONNAIRE = """Bonjour,
+
+Dans le cadre de l'audit de confort d'été de {etablissement}, nous vous remercions de répondre à un court
+questionnaire sur la chaleur ressentie dans les locaux (5 minutes, anonyme) :
+
+{lien}
+
+Il porte sur la période estivale (mai, juin et septembre) et sur le local que vous occupez principalement.
+Vos réponses aideront à choisir les solutions pour limiter la chaleur dans l'école.
+
+Merci pour votre participation."""
+
+
 def etape_questionnaires():
     st.header("Questionnaires usagers")
     st.markdown(f"Le questionnaire confort estival ({len(QU.QUESTIONS)} questions, 5 minutes) recueille le ressenti des occupants : "
@@ -1421,13 +1450,30 @@ def etape_questionnaires():
     code = code_audit()
     t1, t2, t3 = st.tabs(["Questionnaire en ligne", "Importer des réponses (CSV)", "Saisir un questionnaire papier"])
     with t1:
-        st.markdown("Lien à diffuser aux enseignants et au personnel :")
+        with st.expander("Comment envoyer le questionnaire ? (mode d'emploi)", expanded=not D["questionnaires"]):
+            st.markdown(TUTO_QUESTIONNAIRE)
         base = (getattr(st.context, "url", None) or "<adresse de l'application>").split("?")[0].rstrip("/")
-        st.code(f"{base}/?questionnaire={code}", language=None)
-        st.link_button("Ouvrir le questionnaire tel que le voient les usagers", f"?questionnaire={code}")
-        if connecte():
-            if ss.audit_id is None:
-                enregistrer(silencieux=True)  # le lien n'accepte des réponses que pour un audit enregistré
+        lien = f"{base}/?questionnaire={code}"
+        if SB_CONF and not connecte():
+            # Sans compte, l'audit n'est pas enregistré : un lien serait refusé à l'envoi des réponses.
+            st.warning("**Connectez-vous pour obtenir le lien du questionnaire.** Le lien ne fonctionne que pour un "
+                       "audit enregistré, donc saisi en étant connecté. Les personnes qui répondent, elles, n'ont "
+                       "aucun compte à créer.", icon="🔐")
+            if st.button("Aller à l'écran de connexion (la saisie est conservée)", key="vers_connexion"):
+                ss.mode = None
+                st.rerun()
+            st.caption("Sans compte : faites remplir le questionnaire sur papier puis saisissez-le (onglet « Saisir un "
+                       "questionnaire papier »), ou importez un fichier de réponses (onglet « Importer des réponses »).")
+        elif connecte() and ss.audit_id is None and not enregistrer(silencieux=True):
+            st.warning("Le lien sera disponible dès que l'audit sera enregistré : renseignez au moins le nom de "
+                       "l'établissement (étape Identification).", icon="ℹ️")
+        elif connecte():
+            st.markdown("**Lien à envoyer** aux enseignants et au personnel (le même lien pour tout l'établissement) :")
+            st.code(lien, language=None)
+            st.link_button("Tester le questionnaire tel que le voient les répondants", f"?questionnaire={code}")
+            with st.expander("Modèle de message à envoyer"):
+                st.code(MESSAGE_QUESTIONNAIRE.format(etablissement=D["audit"].get("etablissement") or "l'école",
+                                                     lien=lien), language=None)
             st.caption("Le lien accepte des réponses pendant 90 jours après la création de l'audit. Elles sont "
                        "enregistrées dans la base, anonymes, et conservées 12 mois ; une fois récupérées ici, elles "
                        "suivent la durée de l'audit.")
@@ -1441,10 +1487,10 @@ def etape_questionnaires():
                     st.rerun()
                 except SB.ErreurSupabase as e:
                     st.error(str(e))
-        elif SB_CONF:
-            st.caption("Connectez-vous (écran de départ) pour que ce lien enregistre les réponses et que vous les "
-                       "récupériez ici.")
         else:
+            st.markdown("Lien à diffuser aux enseignants et au personnel :")
+            st.code(lien, language=None)
+            st.link_button("Ouvrir le questionnaire tel que le voient les usagers", f"?questionnaire={code}")
             st.caption("Maquette : les réponses données par ce lien ne sont pas enregistrées sur un serveur. "
                        "Chaque usager peut télécharger sa réponse (CSV) et vous l'envoyer ; vous l'importez dans "
                        "l'onglet suivant.")

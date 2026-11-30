@@ -302,3 +302,30 @@ def test_pas_d_audit_vide_enregistre(serveur):
     next(b for b in at.button if b.label == "Commencer — résultats").click().run()
     next(b for b in at.button if b.label == "💾 Enregistrer").click().run()  # enregistrement demandé, rien de saisi
     assert not at.exception and serveur.audits == []
+
+
+def _vers_questionnaires(at):
+    next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
+    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if (b.key or "").startswith("nav:") and "Questionnaires" in b.label).click().run()
+    assert not at.exception, [e.value for e in at.exception]
+
+
+def test_questionnaire_sans_compte_pas_de_lien(serveur):
+    """Sans compte, l'audit n'est pas enregistré : pas de lien (il serait refusé), mais le mode d'emploi."""
+    at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=120)
+    at.secrets["supabase"] = {"url": URL, "cle_publique": CLE}
+    at.run()
+    _vers_questionnaires(at)
+    assert not any("?questionnaire=" in c.value for c in at.code)
+    assert any("Connectez-vous pour obtenir le lien" in w.value for w in at.warning)
+    assert any("Comment envoyer le questionnaire" in e.label for e in at.expander)
+
+
+def test_questionnaire_avec_compte_lien_actif(serveur):
+    at = app_connectee(serveur)
+    _vers_questionnaires(at)
+    assert len(serveur.audits) == 1  # audit enregistré : le lien acceptera les réponses
+    code = serveur.audits[0]["code"]
+    assert any(c.value.endswith(f"?questionnaire={code}") for c in at.code)
+    assert any(f"?questionnaire={code}" in c.value and "5 minutes" in c.value for c in at.code)  # modèle de message
