@@ -50,6 +50,12 @@ général très positif (« bonne vision d'ensemble »).
 | T7 | Besoin de **pièces de marché** pour les brasseurs d'air, les pergolas, les brise-soleil à l'étage, les fenêtres oscillo-battantes | Le passage en travaux fournit 13 CCTP pré-remplis, dont brasseurs et éclairage (CCTP 1), protections solaires extérieures mobiles (CCTP 2), voiles d'ombrage de la cour (CCTP 9). Rien pour les pergolas, les brise-soleil fixes, ni le remplacement ou la transformation des fenêtres. | Ajouter des CCTP : pergola ou structure d'ombrage adossée, brise-soleil fixes, menuiseries (fenêtres oscillo-battantes, ouvrants de ventilation nocturne) ; à faire relire par un juriste (voir H2 des points à trancher). Faire mieux connaître les CCTP existants (lien depuis le compte rendu). | moyen |
 | T8 | Le calendrier réel est plus long que celui que suggère l'outil : la passation des marchés (au-dessus des seuils de gré à gré) décale les travaux | L'ordre de mise en œuvre (étapes 1 à 3) ne donne pas de délais. | Ajouter au pré-programme un **calendrier type** avec les jalons ci-dessous et la règle « travaux pendant les vacances » ; prévenir que, au-dessus des seuils, il faut compter environ 9 mois entre la stratégie et les premiers travaux. | faible |
 
+### 2.3 Questionnaire en ligne : lien qui ne fonctionne pas (même collectivité, 30/11/2026)
+
+| # | Retour | Cause | Piste | Effort |
+|---|---|---|---|---|
+| T9 | Le lien du questionnaire transmis à la directrice « ne fonctionne pas » | Le lien n'accepte des réponses que si l'audit est **enregistré dans la base**, donc si l'auditeur est **connecté à un compte**. Vérifié dans la base le 30/11/2026 : aucun audit ne porte ce code, l'audit n'a donc pas été enregistré. Or l'outil affiche le lien même sans compte, et l'usager ne découvre le problème qu'en envoyant ses réponses. | (1) Sans compte, ne pas afficher de lien : expliquer qu'il faut se connecter, ou proposer le questionnaire papier et l'import CSV ; (2) côté usager, vérifier le lien **dès l'ouverture** et afficher « ce lien n'est pas encore actif, prévenez la personne qui réalise l'audit » ; (3) avec un compte, enregistrer l'audit avant d'afficher le lien (déjà fait). | faible |
+
 ### 2.3 Calendrier réel de la collectivité (référence pour T8)
 
 7 groupes scolaires et 1 crèche :
