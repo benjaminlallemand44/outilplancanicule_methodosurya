@@ -474,8 +474,8 @@ def ecran_depart():
     c1, c2 = st.columns(2, gap="large")
     with c1.container(border=True, height="stretch"):
         st.markdown("### Résultats de faisabilité")
-        st.markdown("L'équivalent de l'Excel de la méthode SURYA : vous saisissez le bâtiment, les façades, les locaux et "
-                    "les espaces extérieurs, et vous obtenez les statuts de chaque solution.")
+        st.markdown("L'équivalent de l'Excel de la méthode SURYA : vous saisissez le nom de l'école, le bâtiment, les "
+                    "façades, les locaux et les espaces extérieurs, et vous obtenez les statuts de chaque solution.")
         st.markdown("**À la fin :** tableau des statuts à l'écran, **PDF des résultats** (2 à 3 pages), export CSV.")
         st.markdown(f":gray[{len(MODES['resultats']['etapes'])} étapes : "
                     f"{' → '.join(MODES['resultats']['etapes'])}]")
@@ -910,6 +910,18 @@ def etape_batiment():
     with c2:
         selecteur_saisie("batiment")
     st.markdown("Données générales du bâtiment. Certaines questions n'apparaissent que si elles ont un objet.")
+    if ss.mode == "resultats":  # T1 : ce parcours n'a pas d'étape Identification ; le nom sert aussi à la liste d'audits
+        a_id = D["audit"]
+        with st.container(border=True):
+            st.markdown("**Établissement** :gray[(repris dans le PDF des résultats et dans « Vos audits enregistrés »)]")
+            cols = st.columns([1.2, 1.4, 1])
+            for col, (k, lib) in zip(cols, [("etablissement", "Nom de l'école ou du groupe scolaire"),
+                                            ("adresse", "Adresse"), ("commune", "Commune")]):
+                v = col.text_input(lib, value=a_id.get(k, ""), key=cle("audit_res", k)).strip()
+                if v:
+                    a_id[k] = v
+                else:
+                    a_id.pop(k, None)
     b = D["batiment"]
     etats = lambda: moteur.etats_batiment(b, D["facades"])  # noqa: E731
     secs = SECTIONS_BATIMENT
@@ -1157,10 +1169,16 @@ def editeur(cle_liste: str, i: int):
             elif n3.button(f"✓ Terminer {cfg['le']}", type="primary", width="stretch"):
                 fermer(cle_liste, i)
         else:
-            onglets = st.tabs([f"{k + 1}. {t[1]}" for k, t in enumerate(th)])
-            for onglet, t in zip(onglets, th):
+            # T3 : un bouton « Onglet suivant » en bas de chaque onglet (les onglets sont pilotés par leur clé)
+            noms = [f"{k + 1}. {t[1]}" for k, t in enumerate(th)]
+            cle_onglets = f"onglets:{pid}"
+            onglets = st.tabs(noms, key=cle_onglets, on_change="rerun")
+            for k, (onglet, t) in enumerate(zip(onglets, th)):
                 with onglet:
                     afficher_theme(cle_liste, x, pid, t)
+                    if k < len(th) - 1:
+                        st.button(f"Onglet suivant : {th[k + 1][1]} →", key=f"{cle_onglets}:suivant:{k}",
+                                  on_click=lambda c=cle_onglets, n=noms[k + 1]: ss.__setitem__(c, n))
             if st.button(f"✓ Terminer {cfg['le']}", type="primary"):
                 fermer(cle_liste, i)
     with droite:
