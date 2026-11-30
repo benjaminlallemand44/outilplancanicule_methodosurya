@@ -871,7 +871,8 @@ PHASES = {
     2: ("Étape 2 — Petits travaux", "Équipements légers, sans intervention sur la structure : consultation simple, "
         "réalisables pendant les vacances d'été."),
     3: ("Étape 3 — Travaux sur le bâtiment", "Interventions sur l'enveloppe, la toiture ou les structures : "
-        "à programmer, souvent avec une maîtrise d'œuvre."),
+        "à programmer, avec une maîtrise d'œuvre ou en interne si les services techniques peuvent concevoir et "
+        "suivre les travaux."),
 }
 COULEURS_PHASE = {1: "#5bba50", 2: "#0dcccc", 3: "#8dc8f8"}
 REMISE_EN_ETAT = ("Mise en place de brasseurs d'air plafonniers", "Protections verticales", "Protections horizontales",

@@ -2150,11 +2150,14 @@ def etape_accompagnement():
     else:
         st.info("Au vu des opérations retenues, une maîtrise d'œuvre n'est pas indispensable. Elle reste utile si la "
                 "collectivité veut confier la conception et le suivi à un professionnel.")
+    st.caption("Votre collectivité assure la conception et le suivi des travaux en interne ? Choisissez « Sans maîtrise "
+               "d'œuvre » ci-dessous et indiquez-le en motif : le pré-programme et le dossier proposeront alors les "
+               "cahiers des charges des entreprises, lot par lot.")
     with st.container(border=True):
         st.markdown("**⚠️ Faire sans maîtrise d'œuvre expose à des risques :**")
         st.markdown("\n".join(f"- {r}" for r in travaux.RISQUES_SANS_MOE))
     options = {"auto": "Suivre la proposition de l'outil", "oui": "Recommander une maîtrise d'œuvre",
-               "non": "Ne pas recommander de maîtrise d'œuvre"}
+               "non": "Sans maîtrise d'œuvre (suivi en interne ou travaux simples)"}
     m["choix"] = st.radio("Verdict retenu par l'auditeur", list(options), format_func=options.get,
                           index=list(options).index(m.get("choix", "auto")), key=cle("trav", "moe"), horizontal=True)
     if m["choix"] != "auto":

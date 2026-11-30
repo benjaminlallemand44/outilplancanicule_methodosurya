@@ -108,8 +108,9 @@ def _essentiel(d, e, S):
     el.append(Spacer(1, 3 * mm))
     if e["moe"]:
         el.append(_encadre("<b>Une maîtrise d'œuvre est recommandée.</b> Elle conçoit l'ensemble des travaux, "
-                           "vérifie leur faisabilité et suit le chantier. Les actions d'organisation peuvent "
-                           "commencer tout de suite, sans l'attendre.", S, "#ffd9c7"))
+                           "vérifie leur faisabilité et suit le chantier. Si les services techniques de la "
+                           "collectivité en ont les compétences et le temps, ils peuvent assurer eux-mêmes ce rôle. "
+                           "Les actions d'organisation peuvent commencer tout de suite, sans l'attendre.", S, "#ffd9c7"))
     else:
         el.append(_encadre("<b>Les travaux peuvent être commandés sans maîtrise d'œuvre</b>, avec les cahiers des "
                            "charges du kit et, si la collectivité n'a pas de service technique, l'appui d'une "
@@ -211,6 +212,10 @@ def _comment(e, S):
                             + (f" ({_t(', '.join(court(o) for o in e['ops_moa']))})" if e["ops_moa"] else "")
                             + ". Les opérations simples peuvent faire l'objet d'une première tranche avant l'été.",
                             S["base"]))
+        el.append(Paragraph("<b>Suivi en interne.</b> Une collectivité dotée d'un service technique bâtiment peut "
+                            "assurer elle-même la conception et le suivi des travaux. Elle consulte alors les "
+                            "entreprises lot par lot, avec les cahiers des charges (CCTP) du kit, et reste attentive "
+                            "aux risques ci-dessous.", S["base"]))
     else:
         el.append(Paragraph("<b>Une maîtrise d'œuvre n'est pas indispensable</b> au vu des opérations retenues. "
                             "Elle reste utile si la collectivité souhaite confier la conception et le suivi à un "
