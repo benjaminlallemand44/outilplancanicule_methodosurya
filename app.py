@@ -1383,6 +1383,17 @@ def page_usager(code: str):
         st.info("Maquette : vos réponses ne sont pas encore envoyées automatiquement. À la fin, téléchargez le fichier "
                 "de votre réponse et transmettez-le à la personne qui réalise l'audit.", icon="ℹ️")
     else:
+        # Vérification du lien dès l'ouverture : inutile de remplir un questionnaire qui serait refusé à l'envoi
+        if "lien_actif" not in ss:
+            try:
+                ss.lien_actif = SB.DepotReponsesSupabase(SB.Supabase(*SB_CONF)).questionnaire_actif(code)
+            except SB.ErreurSupabase:
+                ss.lien_actif = None  # base injoignable : on laisse répondre, l'envoi dira s'il échoue
+        if ss.lien_actif is False:
+            st.error("**Ce lien de questionnaire n'est pas actif.** Il a peut-être été créé avant l'enregistrement de "
+                     "l'audit, ou il a expiré (90 jours). Prévenez la personne qui réalise l'audit : elle vous "
+                     "enverra un nouveau lien.", icon="🔗")
+            return
         st.caption("Vos réponses sont enregistrées de façon anonyme pour l'audit de votre établissement.")
     if ss.get("usager_envoye"):
         st.success("Merci pour votre participation !")

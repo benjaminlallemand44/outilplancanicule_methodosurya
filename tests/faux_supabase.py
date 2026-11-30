@@ -46,6 +46,11 @@ class FauxSupabase:
             return self._auth(chemin, params, json, jeton)
         if chemin == "/rest/v1/audits":
             return self._audits(methode, params, json, uid)
+        if chemin == "/rest/v1/rpc/questionnaire_actif" and methode == "POST":  # anonyme autorisé
+            code = (json or {}).get("p_code", "")
+            return Reponse(200, any(a["code"] == code and a.get("questionnaire_ouvert", True)
+                                    and a["questionnaire_expire_le"] > dt.datetime.now(dt.timezone.utc)
+                                    for a in self.audits))
         if chemin == "/rest/v1/reponses_usagers":
             return self._reponses(methode, params, json, uid)
         if chemin.startswith("/storage/v1/object"):

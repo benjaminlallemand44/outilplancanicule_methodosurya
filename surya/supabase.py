@@ -188,6 +188,10 @@ class DepotReponsesSupabase:
             raise
         return r
 
+    def questionnaire_actif(self, code_audit: str) -> bool:
+        """Le lien accepte-t-il des réponses (audit enregistré, questionnaire ouvert, non expiré) ? Appel anonyme."""
+        return self.sb._requete("POST", "/rest/v1/rpc/questionnaire_actif", json={"p_code": code_audit}) is True
+
     def lister(self, code_audit: str) -> list[dict]:
         lignes = self.sb._requete("GET", "/rest/v1/reponses_usagers",
                                   params={"select": "id,reponses,recue_le", "audit_code": f"eq.{code_audit}",
