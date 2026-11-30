@@ -179,6 +179,7 @@ formule de l'Excel compte les murs sans comparer leurs orientations. Le moteur f
 
 - Persistance (Supabase) : comptes, liste des audits, enregistrement du dictionnaire de saisie.
 - Points de méthode à trancher : voir `docs/points_a_trancher.md`.
+- Retours des testeurs et modifications envisagées (non appliquées) : voir `docs/pistes_d_evolution.md`.
 - Rattachement au diagnostic confort d'été global.
 - Photos par question décisive, insérées dans le compte rendu.
 
