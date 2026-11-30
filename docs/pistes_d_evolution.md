@@ -1,6 +1,6 @@
 # Pistes d'évolution de l'outil (retours à prendre en compte)
 
-Liste des modifications envisagées à partir des retours reçus. **Rien n'est encore appliqué dans l'outil** :
+Liste des modifications envisagées à partir des retours reçus. Sauf mention « fait », rien n'est encore appliqué :
 chaque piste attend une décision (réunions « points à trancher ») ou une priorisation. Mise à jour du 30/11/2026.
 
 Légende de l'effort : **faible** (libellé, texte, réglage), **moyen** (nouvelle question ou nouvel écran),
@@ -82,3 +82,13 @@ obligatoire au-dessus des seuils de gré à gré, est celle qui a le plus allong
 regrette de ne pas pouvoir y déroger de manière exceptionnelle. À relier à H2 des points à trancher (rappel des
 seuils de procédure, à faire relire par un juriste) et à l'étape 1 « Dès maintenant » du compte rendu, qui
 regroupe ce qui peut se faire sans marché.
+
+## 3. Fait le 30/11/2026
+
+| # | Ce qui a été fait |
+|---|---|
+| T1 | Parcours « Résultats de faisabilité » : nom de l'école, adresse et commune en tête de l'étape Bâtiment (repris dans le PDF des résultats et dans la liste des audits) ; l'écran de départ l'annonce. |
+| T3 | Mode « Fiches à onglets » : bouton « Onglet suivant : … → » en bas de chaque onglet des locaux et des espaces (vérifié dans un navigateur). |
+| T6 | Compte rendu (étape 3), pré-programme et étape Accompagnement : le suivi en interne par les services techniques est présenté comme une option, à côté de la maîtrise d'œuvre ; le choix « Sans maîtrise d'œuvre (suivi en interne ou travaux simples) » est explicite. |
+| T8 | Calendrier type au pré-programme (écran et PDF) : date de départ et procédure d'achat (sur devis, ou marché avec publicité) ; étapes datées, des devis aux travaux pendant les vacances d'été, et semaines à gagner pour avancer d'un été. Durées tirées du calendrier réel de la collectivité testeuse et du planificateur de rénovation ACTEE (`surya/calendrier.py`). |
+| T9 | Mode d'emploi et modèle de message du questionnaire ; pas de lien sans compte ; lien vérifié dès son ouverture par le répondant (fonction `questionnaire_actif` de la base). |

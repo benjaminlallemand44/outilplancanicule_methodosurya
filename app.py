@@ -36,6 +36,7 @@ if "surya" in _sys.modules and getattr(_sys.modules["surya"], "_signature", None
 import surya as _surya  # noqa: E402
 
 _surya._signature = _SIGNATURE
+from surya import calendrier as CAL
 from surya import cctp as CC
 from surya import ingenierie as IG
 from surya import lecture_ia as IA
@@ -2048,6 +2049,33 @@ def etape_diagnostic_externe():
 
 
 # ------------------------------------------------------------------ étape : pré-programme
+def calendrier_type(T: dict):
+    """T8 : calendrier type de la décision aux travaux pendant les vacances d'été, selon la procédure d'achat."""
+    st.markdown("**Calendrier type, de la décision aux travaux**")
+    depart, procedure = CAL.lire(T)
+    c1, c2 = st.columns([1, 2])
+    depart = c1.date_input("Départ (décision de lancer le projet)", value=depart, format="DD/MM/YYYY",
+                           key=cle("cal", "depart"))
+    procedure = c2.radio("Procédure d'achat des travaux", list(CAL.PROCEDURES), format_func=CAL.PROCEDURES.get,
+                         index=list(CAL.PROCEDURES).index(procedure), key=cle("cal", "procedure"),
+                         help="Au-dessus des seuils (100 000 € HT de travaux pour l'ensemble de l'opération, à faire "
+                              "vérifier par votre service juridique), il faut un marché avec publicité, ce qui allonge "
+                              "nettement le calendrier.")
+    T["calendrier"] = {"depart": depart.isoformat(), "procedure": procedure}
+    cal = CAL.calendrier(depart, procedure)
+    st.dataframe([{"Étape": x["libelle"], "Début": x["debut"].strftime("%d/%m/%Y"), "Fin": x["fin"].strftime("%d/%m/%Y"),
+                   "Semaines": x["semaines"], "À savoir": x["commentaire"]} for x in cal["etapes"]],
+                 hide_index=True, width="stretch")
+    debut, fin = cal["travaux"]
+    st.markdown(f"Travaux possibles **pendant les vacances d'été {debut.year}** (du {debut.strftime('%d/%m')} au "
+                f"{fin.strftime('%d/%m')}) : tout est prêt vers **{CAL.mois(cal['pret_le'])}**.")
+    if cal["a_gagner"] and cal["a_gagner"] <= 20:
+        st.caption(f"Pour des travaux dès l'été {cal['ete_manque']}, il faudrait gagner environ {cal['a_gagner']} "
+                   "semaines (devis au lieu d'un marché pour les petits travaux, études lancées en parallèle…).")
+    st.caption("Ordres de grandeur, à ajuster : calendrier réel d'une collectivité testeuse et durées du planificateur "
+               "de rénovation ACTEE. Les actions « dès maintenant » (usages, réglages) n'attendent pas ce calendrier.")
+
+
 def etape_preprogramme():
     """Ce que l'on propose de faire, pourquoi, où, pour quel coût : relu par l'auditeur, téléchargeable en PDF."""
     st.header("Pré-programme")
@@ -2116,6 +2144,7 @@ def etape_preprogramme():
             st.markdown(_pastille(travaux.HORIZONS[h], COULEURS_HORIZON[h]) + " &nbsp; "
                         + html.escape(", ".join(rapport_preprogramme.court(o) for o in ops)), unsafe_allow_html=True)
     st.info(travaux.MESSAGE_COUTS)
+    calendrier_type(T)
 
     st.subheader("4. Le document à présenter")
     st.download_button("Télécharger le pré-programme (PDF)", _pdf_preprogramme(json.dumps(D, ensure_ascii=False,

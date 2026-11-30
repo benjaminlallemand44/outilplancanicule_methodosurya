@@ -699,6 +699,7 @@ def choix(donnees: dict) -> dict:
             "moe": {"choix": "auto", "motif": "", **(t.get("moe") or {})},
             "validation": {"auditeur": "", "date_revue": "", "visa": "", "date_visa": "", **(t.get("validation") or {})},
             "accompagnement": {"ingenierie": "", **(t.get("accompagnement") or {})},
+            "calendrier": dict(t.get("calendrier") or {}),
             "seuil_moe": _n(t.get("seuil_moe")) or SEUIL_MOE_DEFAUT}
 
 
@@ -845,6 +846,9 @@ def valider_saisie(t) -> tuple[dict, list[str]]:
         out["seuil_moe"] = seuil
     elif t.get("seuil_moe") not in (None, ""):
         notes.append(f"Seuil de maîtrise d'œuvre « {t['seuil_moe']} » illisible : valeur par défaut conservée.")
+    c = t.get("calendrier") if isinstance(t.get("calendrier"), dict) else {}
+    if c.get("procedure") in ("devis", "marche") or c.get("depart"):
+        out["calendrier"] = {k: str(c[k])[:10] for k in ("depart", "procedure") if c.get(k)}
     ev = nombre(t.get("etape_vue"))
     if ev is not None and 0 <= ev <= 4:
         out["etape_vue"] = int(ev)

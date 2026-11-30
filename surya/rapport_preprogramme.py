@@ -284,6 +284,19 @@ def _comment(e, S):
         if ops:
             el.append(Paragraph(f"<b>{_t(travaux.HORIZONS[h])}</b> : {_t(', '.join(court(o) for o in ops))}.",
                                 S["puce"], bulletText="n"))
+    from . import calendrier as CAL
+    depart, procedure = CAL.lire(e["choix"])
+    cal = CAL.calendrier(depart, procedure)
+    el.append(Paragraph(f"<b>Calendrier type</b> ({_t(CAL.PROCEDURES[procedure].lower())}), à partir du "
+                        f"{depart.strftime('%d/%m/%Y')} :", S["base"]))
+    lignes = [[Paragraph(f"<b>{h}</b>", S["entete"]) for h in ("Étape", "Période", "Semaines")]]
+    for x in cal["etapes"]:
+        lignes.append([Paragraph(_t(x["libelle"]), S["cellule"]),
+                       Paragraph(f"{x['debut'].strftime('%d/%m/%Y')} – {x['fin'].strftime('%d/%m/%Y')}", S["cellule"]),
+                       Paragraph(str(x["semaines"]), S["cellule"])])
+    el.append(_tableau(lignes, [100 * mm, 55 * mm, 25 * mm]))
+    el.append(Paragraph("Ordres de grandeur à ajuster (calendrier budgétaire, relecture juridique, fabrication). Les "
+                        "actions « dès maintenant » n'attendent pas ce calendrier.", S["petit"]))
     el.append(Paragraph("Rappels : travaux sous 100 000 € HT et études ou maîtrise d'œuvre sous 60 000 € HT "
                         "dispensés de procédure (décret n° 2025-1386) ; demander au moins trois devis reste la bonne "
                         "pratique. Le montant s'apprécie sur l'ensemble de l'opération.", S["petit"]))
