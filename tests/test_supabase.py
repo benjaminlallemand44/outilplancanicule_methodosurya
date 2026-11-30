@@ -209,10 +209,8 @@ def test_questionnaire_en_ligne_enregistre(serveur):
     intrus = AppTest.from_file(str(RACINE / "app.py"), default_timeout=120)
     intrus.secrets["supabase"] = {"url": URL, "cle_publique": CLE}
     intrus.query_params["questionnaire"] = "ffffffffffffffff"
-    intrus.run()
-    intrus.radio[0].set_value(intrus.radio[0].options[0]).run()
-    next(b for b in intrus.button if b.label == "Envoyer mes réponses").click().run()
-    assert any("pas valide" in e.value for e in intrus.error) and len(serveur.reponses) == 1
+    intrus.run()  # code inconnu : refusé dès l'ouverture, aucun formulaire à remplir
+    assert any("pas actif" in e.value for e in intrus.error) and not intrus.radio and len(serveur.reponses) == 1
 
 
 # ------------------------------------------------------------------ conservation des données
@@ -329,3 +327,14 @@ def test_questionnaire_avec_compte_lien_actif(serveur):
     code = serveur.audits[0]["code"]
     assert any(c.value.endswith(f"?questionnaire={code}") for c in at.code)
     assert any(f"?questionnaire={code}" in c.value and "5 minutes" in c.value for c in at.code)  # modèle de message
+
+
+def test_lien_inactif_signale_des_l_ouverture(serveur):
+    """Code inconnu (audit jamais enregistré) : le répondant est prévenu tout de suite, sans formulaire à remplir."""
+    usager = AppTest.from_file(str(RACINE / "app.py"), default_timeout=120)
+    usager.secrets["supabase"] = {"url": URL, "cle_publique": CLE}
+    usager.query_params["questionnaire"] = "3df2496bbb"
+    usager.run()
+    assert not usager.exception
+    assert any("pas actif" in e.value for e in usager.error)
+    assert not any(b.label == "Envoyer mes réponses" for b in usager.button)
