@@ -88,6 +88,7 @@ regroupe ce qui peut se faire sans marché.
 | # | Ce qui a été fait |
 |---|---|
 | T1 | Parcours « Résultats de faisabilité » : nom de l'école, adresse et commune en tête de l'étape Bâtiment (repris dans le PDF des résultats et dans la liste des audits) ; l'écran de départ l'annonce. |
+| T2 | Fiche d'un local : « Créer plusieurs locaux à partir de celui-ci » (fait le 01/12/2026). On part d'un local saisi, on indique un nombre et un nom de base ; un tableau permet de corriger pour chaque nouveau local le nom, le type, le niveau, la surface, l'effectif et l'orientation de chaque mur ; tout le reste est copié. Copies indépendantes ; photos et observations non copiées (`surya/locaux.py`). |
 | T3 | Mode « Fiches à onglets » : bouton « Onglet suivant : … → » en bas de chaque onglet des locaux et des espaces (vérifié dans un navigateur). |
 | T6 | Compte rendu (étape 3), pré-programme et étape Accompagnement : le suivi en interne par les services techniques est présenté comme une option, à côté de la maîtrise d'œuvre ; le choix « Sans maîtrise d'œuvre (suivi en interne ou travaux simples) » est explicite. |
 | T8 | Calendrier type au pré-programme (écran et PDF) : date de départ et procédure d'achat (sur devis, ou marché avec publicité) ; étapes datées, des devis aux travaux pendant les vacances d'été, et semaines à gagner pour avancer d'un été. Durées tirées du calendrier réel de la collectivité testeuse et du planificateur de rénovation ACTEE (`surya/calendrier.py`). |

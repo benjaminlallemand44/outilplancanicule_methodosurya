@@ -38,6 +38,7 @@ import surya as _surya  # noqa: E402
 _surya._signature = _SIGNATURE
 from surya import calendrier as CAL
 from surya import cctp as CC
+from surya import locaux as LOC
 from surya import ingenierie as IG
 from surya import lecture_ia as IA
 from surya import moteur, plan, rapport_preprogramme, rapport_travaux, travaux, version
@@ -1139,6 +1140,36 @@ def fermer(cle_liste: str, i: int):
     st.rerun()
 
 
+def creer_plusieurs(i: int):
+    """T2 : créer d'un coup des locaux semblables à celui-ci (copies indépendantes, corrigées dans un tableau)."""
+    modele = D["locaux"][i]
+    with st.expander("⧉ Créer plusieurs locaux à partir de celui-ci (classes sur la même façade…)"):
+        st.caption("Tout est copié de ce local (murs, baies, plafond, équipements). Corrigez dans le tableau ce qui "
+                   "change d'un local à l'autre. Les copies sont indépendantes : modifier ce local ensuite ne les "
+                   "change pas. Les photos et les observations ne sont pas copiées.")
+        c1, c2 = st.columns([1, 2])
+        n = c1.number_input("Nombre de locaux à créer", 1, LOC.MAX_LOCAUX, 3, key=cle("grp", modele["_id"], "n"))
+        base = c2.text_input("Nom de base (numéroté ensuite)", value=modele.get("L-02") or "Local",
+                             key=cle("grp", modele["_id"], "base"))
+        from surya.validation import QUESTIONS
+        q = QUESTIONS["locaux"]
+        orient = REFERENTIEL["orientations"]
+        config = {"Type": st.column_config.SelectboxColumn(options=q["L-02"]["options"]),
+                  "Niveau": st.column_config.SelectboxColumn(options=q["L-09"]["options"]),
+                  "Surface (m²)": st.column_config.NumberColumn(min_value=0.0, step=1.0),
+                  "Effectif": st.column_config.NumberColumn(min_value=0, step=1),
+                  **{c: st.column_config.SelectboxColumn(options=orient) for c in LOC.colonnes_murs(modele)}}
+        lignes = st.data_editor(LOC.lignes_par_defaut(modele, n, base), column_config=config, hide_index=True,
+                                width="stretch", key=cle("grp", modele["_id"], "tab", n, base))
+        if st.button(f"Créer les {len(lignes)} locaux", type="primary", key=cle("grp", modele["_id"], "ok")):
+            nouveaux = LOC.creer_semblables(modele, lignes)
+            D["locaux"][i + 1:i + 1] = nouveaux
+            ss.message = f"{len(nouveaux)} local(aux) créé(s) à partir de « {nom_entite(modele, i, 'locaux')} »."
+            ss.edition["locaux"] = None
+            ss.haut = True
+            st.rerun()
+
+
 def editeur(cle_liste: str, i: int):
     cfg, x = ENTITES[cle_liste], D[cle_liste][i]
     pid, nom_avant = f"{cle_liste}:{x['_id']}", x.get(cfg["code_nom"])
@@ -1182,6 +1213,8 @@ def editeur(cle_liste: str, i: int):
                                   on_click=lambda c=cle_onglets, n=noms[k + 1]: ss.__setitem__(c, n))
             if st.button(f"✓ Terminer {cfg['le']}", type="primary"):
                 fermer(cle_liste, i)
+        if cle_liste == "locaux":
+            creer_plusieurs(i)
     with droite:
         n = nb_manques(cle_liste, x)
         st.markdown("✅ Tout est renseigné" if n == 0 else f"⚠️ {n} élément(s) sans réponse")
