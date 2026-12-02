@@ -225,16 +225,35 @@ TEXTES = {
     "F10": ("Brasseurs existants : rapport diamètre ÷ (√surface ÷ nombre) pile sur 0,2 ou 0,4 (ex. 2 × 1,20 m dans 36 m² = 0,4) : conforme ?",
             "Inclure les bornes ; à confirmer par SURYA"),
 }
+AVIS2 = {  # second retour (02/12/2026), reporté à côté du premier sans les fusionner
+    "A1": "d’accord", "A2": "d’accord", "A3": "pas de sujet ; « Recommandé » sans VMC ? (SURYA)",
+    "A4": "arrondir 0,8 → 1 m² (SURYA)", "B1": "option 3, « Sous réserve »", "B2": "option 2", "B3, F3": "d’accord",
+    "B4": "+ date de pose de l’isolant (> 10 ans)", "B5": "option 2", "B6": "option 1", "B7": "impact ? (réexpliqué)",
+    "B8": "option 2, fixation à vérifier", "B9": "façades rez-de-jardin / sous-sol", "B10": "option 1 (obligatoire)",
+    "B11": "option 2 (rattacher)", "B12": "d’accord (recommandations)", "B13": "d’accord",
+}
+MINEURS_AVIS2 = {"C1": "« info » + usage au pré-programme (local frais pour X enfants)", "C2": "d’accord",
+                 "C3": "pourquoi pas", "C4": "d’accord", "C5": "d’accord",
+                 "C6": "pas de limite de locaux ; 4 murs à discuter (grands locaux)",
+                 "C7": "pas d’accord, champs factuels à renseigner"}
+
+
+def avis_complet(code: str) -> str:
+    a1, a2 = AVIS.get(code, "").removeprefix("Avis : "), AVIS2.get(code, "")
+    return " · ".join(x for x in (f"R1 : {a1}" if a1 else "", f"R2 : {a2}" if a2 else "") if x)
+
+
 MINEURS_AVIS = {"C1": "avis : s’en servir pour la question d’une pièce refuge (bâtiment ou commune)", "C2": "avis : d’accord",
                 "C3": "à réexpliquer : un seul des quatre intitulés existe, sans effet sur les résultats",
                 "C4": "avis : MEX-25-a et MEX-25-b", "C5": "avis : à demander à SURYA", "C6": "avis : garder 4 murs",
                 "C7": "avis : pas d’accord, F-02 à F-04 restent à renseigner"}
 for _genre, _d in SLIDES:
     if _genre == "tableau" and len(_d.get("entete", ENTETE)) == 4:
-        _d["lignes"] = [((l[0],) + TEXTES[l[0]] if l[0] in TEXTES else tuple(l[:3])) + (AVIS.get(l[0], ""),)
+        _d["lignes"] = [((l[0],) + TEXTES[l[0]] if l[0] in TEXTES else tuple(l[:3])) + (avis_complet(l[0]),)
                         for l in _d["lignes"]]
     if _genre == "colonne" and _d.get("sous") == "Points mineurs":
-        _d["paras"] = [(t + " → " + MINEURS_AVIS[t[:2]], n) if t[:2] in MINEURS_AVIS else (t, n) for t, n in _d["paras"]]
+        _d["paras"] = [(t + " → R1 : " + MINEURS_AVIS[t[:2]].removeprefix("avis : ") + " · R2 : " + MINEURS_AVIS2[t[:2]], n)
+                       if t[:2] in MINEURS_AVIS else (t, n) for t, n in _d["paras"]]
 
 def vider(prs):
     ids = prs.slides._sldIdLst

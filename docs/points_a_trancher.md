@@ -1,6 +1,6 @@
 # Points à trancher — outil méthode SURYA
 
-Version détaillée du 27/11/2026, avec les premiers retours sur les parties B, C, D et F (première version du 20/11/2026). Points relevés en portant dans l'outil :
+Version détaillée du 27/11/2026, avec les retours du 27/11 (B, C, D, F) et du 02/12 (A, B, C) (première version du 20/11/2026). Points relevés en portant dans l'outil :
 
 - toutes les formules de l'Excel `2611111_outil_aide_test_methode-1.xlsx` (règles « version du
   27/10/2026 ») ;
@@ -29,6 +29,25 @@ Chaque point a été revérifié sur l'outil et par deux campagnes de tests (`do
 
 Pour chaque point : **le contexte** (à quoi sert la règle), **le problème**, **un exemple**, **les options**
 avec leurs conséquences, **une recommandation**, et ce que fait **l'outil aujourd'hui**.
+
+### Deux retours reçus avant la réunion
+
+Les deux retours sont reportés tels quels, point par point (« Retour 1 », « Retour 2 »), sans les fusionner. Là où
+ils divergent, c'est à trancher en réunion :
+
+| Point | Retour 1 (27/11) | Retour 2 (02/12) |
+|---|---|---|
+| A3 | — | Suggestion à SURYA : « Recommandé » sans VMC, VMC simple flux ou débit trop bas |
+| A4 | — | Arrondir 0,8 m² d'ombre par enfant à 1 m² (décision de méthode) |
+| B1 | Option 1 (« Sous réserve ») | Option 3, statut « Sous réserve » |
+| B3 | Option 3 (toiture par local) | D'accord (sans option précisée) |
+| B4 | Rien à ajouter | Ajouter la date de pose de l'isolant (plus de 10 ans = insuffisant) |
+| B9 | À réexpliquer | Décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1 |
+| B10 | Option 2 (avertissement + texte explicatif) | **Option 1 (façades obligatoires)** |
+| B11 | Option 1 (suffisant) | **Option 2 (rattacher locaux et espaces)** |
+| B12 | Option 3 (garder) | D'accord avec les recommandations (options 1 et 2) |
+| C1 | Pièce refuge (bâtiment ou commune) | « Info » + préconisation d'usage au pré-programme (local frais pour X enfants) |
+| C6 | Garder 4 murs | Ne pas limiter les locaux ; s'interroger sur 4 murs pour les grands locaux |
 
 ### Rappels sur le fonctionnement des règles
 
@@ -77,6 +96,8 @@ les protections horizontales ressortent « Sous réserve » dans l'Excel, « Rec
 
 **Dans l'outil :** les quatre murs sont lus correctement.
 
+**Retour 2 (02/12/2026) :** d'accord.
+
 ### A2. La commande des fenêtres de toit est cassée (MEX-17)
 
 **Contexte.** La règle FT-7 met « Sous réserve » la protection solaire d'une fenêtre de toit **hors
@@ -97,6 +118,8 @@ commande est manuelle ; le type de protection est à choisir en conséquence.
 
 **Dans l'outil :** FT-7 appliquée ainsi.
 
+**Retour 2 (02/12/2026) :** d'accord.
+
 ### A3. Le débit de la ventilation mécanique n'a pas de question (BA-18)
 
 **Contexte.** La ventilation mécanique nocturne n'est efficace que si elle renouvelle l'air au moins
@@ -115,6 +138,10 @@ pour une surventilation nocturne. L'Excel ne peut pas le voir ; l'outil le déte
 « Sous réserve » quand le débit n'est pas renseigné.
 
 **Dans l'outil :** question ajoutée. Débit non renseigné : « Sous réserve » (la règle citée est VM-7, voir F1).
+
+**Retour 2 (02/12/2026) :** pas de vrai sujet : « Sous réserve » veut dire « à étudier par une maîtrise d'œuvre », « Recommandé » qu'il est intéressant de concevoir une ventilation nocturne. Suggestion à SURYA : mettre « Recommandé » quand il n'y a pas de VMC, ou une VMC simple flux, ou un débit trop bas, pour étudier son remplacement ou son installation.
+
+*Précision en réponse.* Le point A3 ne porte pas sur le sens des statuts mais sur une case manquante de l'Excel : sans question sur le débit (BA-18), les règles qui vérifient le débit étaient ignorées. La suggestion est, elle, un vrai changement de méthode : aujourd'hui, pas de ventilation mécanique donne « Non recommandé » (VM-1), une VMC simple flux sans possibilité d'augmenter le débit aussi (VM-2), un débit trop bas « Sous réserve » (VM-10).
 
 ### A4. Valeurs pile sur un seuil, et valeurs nulles
 
@@ -138,6 +165,10 @@ ressortait « Recommandé ».
 valeur nulle soit traitée comme une donnée invalide, donc « Sous réserve » avec un message à l'auditeur.
 
 **Dans l'outil :** les deux corrections sont faites.
+
+**Retour 2 (02/12/2026) :** d'accord sur le reste. Le seuil de 0,8 m² d'ombre par enfant n'a pas d'intérêt à ce niveau de précision : l'arrondir à 1 m². Attention : « Sous réserve » veut dire que des études complémentaires sont à mener (sans doute par une maîtrise d'œuvre), pas qu'il y a une erreur de calcul.
+
+*Précision en réponse.* A4 porte sur deux défauts techniques : (1) une valeur pile sur un seuil (exactement 2 vol/h, exactement 0,8 m² par enfant) tombait du mauvais côté à cause des arrondis de l'ordinateur ; (2) une surface ou un effectif saisi à 0 faisait conclure « Recommandé ». Le seuil de 0,8 m² est celui de la méthode SURYA (alerte EX-AL) : le passer à 1 m² est une décision de méthode, à demander à SURYA (il se règle aussi dans les Réglages de l'outil).
 
 ### Conséquence sur l'exemple de l'Excel
 
@@ -203,7 +234,9 @@ l'Excel (quatre murs, tous au sud) : « Recommandé » avec la formule, « Sous 
 
 **Dans l'outil :** comme la formule de l'Excel, en attendant la décision (modification d'une ligne).
 
-**Premiers retours (27/11/2026) :** d'accord pour garder « Sous réserve » pour deux ouvrants de même orientation (option 1), avec la formulation ci-dessus : la ventilation reste possible (brassage léger, effet de cheminée en étages), mais moins rapide.
+**Retour 1 (27/11/2026) :** d'accord pour garder « Sous réserve » pour deux ouvrants de même orientation (option 1), avec la formulation ci-dessus : la ventilation reste possible (brassage léger, effet de cheminée en étages), mais moins rapide.
+
+**Retour 2 (02/12/2026) :** option 3 : la ventilation nocturne ne sera peut-être pas optimale, mais c'est mieux que rien ; avec une VMC en plus, le travail devrait être bien fait. Statut « Sous réserve ».
 
 ### B2. Toiture : cas où aucun statut n'est possible
 
@@ -234,7 +267,9 @@ quoi conclure.
 **Dans l'outil :** « Sous réserve » avec le message « configuration non prévue par les règles », distinct
 d'une donnée manquante.
 
-**Premiers retours (27/11/2026) :** option 2 (« Sous réserve » assumé, configuration à examiner au cas par cas).
+**Retour 1 (27/11/2026) :** option 2 (« Sous réserve » assumé, configuration à examiner au cas par cas).
+
+**Retour 2 (02/12/2026) :** option 2.
 
 ### B3. Toiture : terrasse et combles à la fois
 
@@ -256,7 +291,9 @@ pas proposée.
 
 **Dans l'outil :** priorité à la terrasse, comme l'Excel.
 
-**Premiers retours (27/11/2026) :** option 3 (décrire la toiture par local).
+**Retour 1 (27/11/2026) :** option 3 (décrire la toiture par local).
+
+**Retour 2 (02/12/2026) :** d'accord.
 
 ### B4. Toiture : seuils d'isolant différents selon le type
 
@@ -281,7 +318,9 @@ grille.
 
 **Dans l'outil :** comme l'Excel.
 
-**Premiers retours (27/11/2026) :** rien à ajouter.
+**Retour 1 (27/11/2026) :** rien à ajouter.
+
+**Retour 2 (02/12/2026) :** d'accord. À savoir : il a été demandé récemment à SURYA d'intégrer la date de pose de l'isolant ; au-delà de 10 ans, le considérer comme insuffisant, donc « Recommandé » ou « Sous réserve ».
 
 ### B5. Fenêtres de toit et verrières partagent les mêmes réponses
 
@@ -298,7 +337,9 @@ pour la verrière.
 
 **Dans l'outil :** comme l'Excel.
 
-**Premiers retours (27/11/2026) :** option 2 (dédoubler les questions pour les fenêtres de toit et les verrières).
+**Retour 1 (27/11/2026) :** option 2 (dédoubler les questions pour les fenêtres de toit et les verrières).
+
+**Retour 2 (02/12/2026) :** option 2.
 
 ### B6. « Aucun » coché avec une autre réponse
 
@@ -318,7 +359,9 @@ un copieur et met « Sous réserve ». Pour E-20, « Aucune » et « Sud » coch
 
 **Dans l'outil :** comme l'Excel (priorité à l'option cochée).
 
-**Premiers retours (27/11/2026) :** option 1 (« Aucun » exclusif).
+**Retour 1 (27/11/2026) :** option 1 (« Aucun » exclusif).
+
+**Retour 2 (02/12/2026) :** option 1.
 
 ### B7. Une donnée manquante peut cacher une conclusion déjà certaine
 
@@ -352,7 +395,11 @@ signale déjà les réponses manquantes.
 
 **Dans l'outil :** option 1.
 
-**Premiers retours (27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
+**Retour 1 (27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
+
+**Retour 2 (02/12/2026) :** question : quel est l'impact ?
+
+*Précision en réponse.* L'impact ne joue que lorsque la saisie est incomplète : l'outil affiche « Sous réserve » là où il pourrait déjà afficher un statut plus précis (« À optimiser » dans l'exemple). Dès que la réponse manquante est saisie, le statut juste apparaît. Il n'y a jamais d'erreur sur une saisie complète.
 
 ### B8. Protections verticales : fenêtres à fleur de façade sous un balcon
 
@@ -387,7 +434,9 @@ vérifier ».
 
 **Dans l'outil :** comme l'Excel (PV-8, « Recommandé »).
 
-**Premiers retours (27/11/2026) :** situation difficile à visualiser : réécrite ci-dessus, avec le vocabulaire.
+**Retour 1 (27/11/2026) :** situation difficile à visualiser : réécrite ci-dessus, avec le vocabulaire.
+
+**Retour 2 (02/12/2026) :** option 2 ; il faut tout de même vérifier, selon le modèle choisi et le débord, qu'on peut le fixer.
 
 ### B9. Locaux en sous-sol
 
@@ -413,7 +462,9 @@ peut saisir « RDC » pour un rez-de-jardin).
 
 **Dans l'outil :** comme l'Excel.
 
-**Premiers retours (27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
+**Retour 1 (27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
+
+**Retour 2 (02/12/2026) :** cas particulier mais probablement fréquent. Proposition : pour un niveau -1 et en dessous, décrire combien de façades sont en rez-de-jardin et combien en sous-sol, et en tirer les préconisations.
 
 ### B10. Façades non décrites
 
@@ -432,7 +483,9 @@ bloquer » est décidé.
 **Dans l'outil :** l'étape Façades vient après les locaux et les espaces ; les façades qu'ils citent sont
 cochées d'office ; l'étape Vérification signale celles qui restent incomplètes.
 
-**Premiers retours (27/11/2026) :** option 2, en ajoutant dans l'outil un texte qui explique pourquoi il faut compléter les façades (sinon les règles qui en dépendent restent « Sous réserve »).
+**Retour 1 (27/11/2026) :** option 2, en ajoutant dans l'outil un texte qui explique pourquoi il faut compléter les façades (sinon les règles qui en dépendent restent « Sous réserve »).
+
+**Retour 2 (02/12/2026) :** option 1 (description des façades obligatoire).
 
 ### B11. Alerte « solution mutualisable » (OA-AL1)
 
@@ -450,7 +503,9 @@ l'alerte se déclenche quand même.
 
 **Recommandation :** option 1 pour l'instant ; option 2 si la saisie est enrichie plus tard.
 
-**Premiers retours (27/11/2026) :** option 1.
+**Retour 1 (27/11/2026) :** option 1.
+
+**Retour 2 (02/12/2026) :** option 2 (rattacher les locaux aux espaces qu'ils bordent).
 
 ### B12. Occupation : quels locaux et quel effectif
 
@@ -470,7 +525,9 @@ l'alerte se déclenche quand même.
 
 **Recommandation :** (1) au moins pour les dortoirs et la restauration ; (2) sans urgence (écart faible).
 
-**Premiers retours (27/11/2026) :** option 3 (garder) : les deux autres options compliquent trop l'outil.
+**Retour 1 (27/11/2026) :** option 3 (garder) : les deux autres options compliquent trop l'outil.
+
+**Retour 2 (02/12/2026) :** d'accord avec les recommandations.
 
 ### B13. Quelles alertes afficher, et quand
 
@@ -486,23 +543,25 @@ les brasseurs sont envisagés (Recommandé, À optimiser ou Sous réserve).
 
 **Dans l'outil :** toutes les alertes affichées et typées ; BR-AL affichée dans tous les cas.
 
+**Retour 2 (02/12/2026) :** d'accord avec la recommandation.
+
 ---
 
-**Premiers retours (27/11/2026) :** d'accord avec la recommandation.
+**Retour 1 (27/11/2026) :** d'accord avec la recommandation.
 
 ## C. Points mineurs
 
 À valider par écrit, sans débat en réunion. Proposition : envoyer ce tableau à SURYA après la réunion.
 
-| N° | Constat | Proposition | Premiers retours (27/11/2026) |
-|---|---|---|---|
-| C1 | **B-07** (le bâtiment a-t-il un local de repli plus frais ?) n'alimente aucune règle et n'est pas marquée « info ». | La marquer « info », ou l'utiliser dans une règle. | L'utiliser pour poser la question d'une **pièce refuge** : recommandation éventuelle d'une solution active pour le bâtiment, ou information sur l'enjeu d'un lieu refuge à l'échelle de la commune plutôt que du bâtiment. |
-| C2 | MEX-17 : les réponses annoncées (« Electrique / manuelle / Automatique ») ne sont pas écrites comme dans la liste (« Électrique », « Manuelle », « Automatique (sans action humaine) »). | Aligner le libellé sur la liste. | D'accord (détail). |
-| C3 | Libellé de la condition de CO-1 (voir ci-dessous). | Citer l'intitulé exact. | Point à réexpliquer : détaillé ci-dessous. |
-| C4 | Deux questions portent le code **MEX-25** (lignes 104 et 105 de `Saisie_Locaux`). | Renuméroter. | Pas bloquant ; d'accord pour MEX-25-a et MEX-25-b. |
-| C5 | Trous de numérotation (B-02, B-17, L-05 à L-08, MEX-02, MEX-03, MEX-09, MEX-11 à MEX-13, MEX-23, MEX-27, MEX-28, MEX-31, PL-04, BA-07, BA-08, BA-10, BA-16, BA-17, E-03, E-05, E-08, E-13, E-18). | Confirmer qu'aucune question du carnet de visite ne manque. | Pas d'avis : à demander à SURYA. |
-| C6 | L'Excel limite à 10 locaux, 5 espaces et 4 murs par local ; l'outil n'a pas de limite de locaux ni d'espaces mais garde 4 murs. | Confirmer 4 murs au maximum. | Garder 4 murs, pour ne pas compliquer l'outil. |
-| C7 | « Non évalué » proposé sur F-05 seulement, pas sur F-02, F-03 et F-04. | L'étendre à F-02, F-03 et F-04. | **Pas d'accord** : F-02 à F-04 servent ensuite aux calculs et aux préconisations ; ces champs doivent rester à renseigner (sans « Non évalué »). |
+| N° | Constat | Proposition | Retour 1 (27/11/2026) | Retour 2 (02/12/2026) |
+|---|---|---|---|---|
+| C1 | **B-07** (le bâtiment a-t-il un local de repli plus frais ?) n'alimente aucune règle et n'est pas marquée « info ». | La marquer « info », ou l'utiliser dans une règle. | L'utiliser pour poser la question d'une **pièce refuge** : recommandation éventuelle d'une solution active pour le bâtiment, ou information sur l'enjeu d'un lieu refuge à l'échelle de la commune plutôt que du bâtiment. | La marquer « info » et l'ajouter aux préconisations du pré-programme, dans une partie « usages » : local frais pouvant accueillir X enfants. |
+| C2 | MEX-17 : les réponses annoncées (« Electrique / manuelle / Automatique ») ne sont pas écrites comme dans la liste (« Électrique », « Manuelle », « Automatique (sans action humaine) »). | Aligner le libellé sur la liste. | D'accord (détail). | D'accord. |
+| C3 | Libellé de la condition de CO-1 (voir ci-dessous). | Citer l'intitulé exact. | Point à réexpliquer : détaillé ci-dessous. | Pourquoi pas ; est-ce vraiment important ? |
+| C4 | Deux questions portent le code **MEX-25** (lignes 104 et 105 de `Saisie_Locaux`). | Renuméroter. | Pas bloquant ; d'accord pour MEX-25-a et MEX-25-b. | D'accord. |
+| C5 | Trous de numérotation (B-02, B-17, L-05 à L-08, MEX-02, MEX-03, MEX-09, MEX-11 à MEX-13, MEX-23, MEX-27, MEX-28, MEX-31, PL-04, BA-07, BA-08, BA-10, BA-16, BA-17, E-03, E-05, E-08, E-13, E-18). | Confirmer qu'aucune question du carnet de visite ne manque. | Pas d'avis : à demander à SURYA. | D'accord. |
+| C6 | L'Excel limite à 10 locaux, 5 espaces et 4 murs par local ; l'outil n'a pas de limite de locaux ni d'espaces mais garde 4 murs. | Confirmer 4 murs au maximum. | Garder 4 murs, pour ne pas compliquer l'outil. | Ne pas limiter le nombre de locaux. 4 murs au maximum ? Quid des locaux particuliers avec de grandes façades traitées différemment (réfectoire d'un bâtiment biscornu) ? |
+| C7 | « Non évalué » proposé sur F-05 seulement, pas sur F-02, F-03 et F-04. | L'étendre à F-02, F-03 et F-04. | **Pas d'accord** : F-02 à F-04 servent ensuite aux calculs et aux préconisations ; ces champs doivent rester à renseigner (sans « Non évalué »). | Pas d'accord : F-02 à F-04 sont factuels et faciles à relever ; « Non évalué » serait un manque de professionnalisme. Il a de plus été demandé à SURYA de bloquer la grille s'il y a trop de « Non évalué ». |
 
 **C3 en détail.** La règle CO-1 vise les bureaux trop occupés. Dans l'Excel, sa condition est écrite :
 « L-02 = Bureaux, Bureau, « Bureau, salle des maîtres, salle de réunion » ou « Bureau, salle des professeurs,
@@ -556,7 +615,7 @@ réserve » mais ne déclenchent pas d'alerte. Faut-il leur ajouter une alerte A
 
 **Recommandation :** valider le classement et ajouter l'alerte patrimoine.
 
-**Premiers retours (27/11/2026) :** l'écart est normal : l'Excel sert à cadrer la visite, pas à finaliser le rapport ; le typage des alertes relève du compte rendu. À reconfirmer avec SURYA.
+**Retour 1 (27/11/2026) :** l'écart est normal : l'Excel sert à cadrer la visite, pas à finaliser le rapport ; le typage des alertes relève du compte rendu. À reconfirmer avec SURYA.
 
 ### D2. Photos « normées obligatoires »
 
@@ -573,7 +632,7 @@ rendre bloquante avant les documents ?
 
 **Recommandation :** valider la liste ; rester non bloquant pour la phase de test.
 
-**Premiers retours (27/11/2026) :** question intéressante. D'accord pour définir une liste exhaustive de photos obligatoires, mais cela demande un travail de LOWIT pour contrôler la qualité de l'audit et harmoniser les pratiques.
+**Retour 1 (27/11/2026) :** question intéressante. D'accord pour définir une liste exhaustive de photos obligatoires, mais cela demande un travail de LOWIT pour contrôler la qualité de l'audit et harmoniser les pratiques.
 
 ### D3. Occupation : « occupé en continu » n'est pas relevé (CO-1)
 
@@ -584,7 +643,7 @@ d'occupation : tout bureau de moins de 6 m² par occupant est concerné, même o
 
 **Recommandation :** option 2 (plus simple ; la surface par occupant suffit à repérer un bureau surchargé).
 
-**Premiers retours (27/11/2026) :** option 2 (retirer « en continu » du libellé).
+**Retour 1 (27/11/2026) :** option 2 (retirer « en continu » du libellé).
 
 ### D4. Équipements : les réfrigérateurs ne sont pas dans L-10 (CQ-1)
 
@@ -593,7 +652,7 @@ copieurs, baies informatiques, appareils de cuisson, aucun, autre.
 
 **Recommandation :** ajouter « Réfrigérateurs » à L-10 (fréquents en salle des maîtres et en office).
 
-**Premiers retours (27/11/2026) :** d'accord (détail).
+**Retour 1 (27/11/2026) :** d'accord (détail).
 
 ### D5. Règle du doute et option « Non évalué »
 
@@ -609,7 +668,7 @@ vide vaut « Non évalué » (c'est déjà l'effet dans l'outil) et l'écrire da
 
 **Recommandation :** option 1 pour la grille papier ; l'outil fonctionne déjà comme l'option 2.
 
-**Premiers retours (27/11/2026) :** option 2 (une question laissée vide vaut « Non évalué », à écrire dans la méthode).
+**Retour 1 (27/11/2026) :** option 2 (une question laissée vide vaut « Non évalué », à écrire dans la méthode).
 
 ---
 
@@ -714,7 +773,7 @@ au lieu de « débit maximal inconnu, à relever ».
 quel cas la ventilation mécanique nocturne doit-elle être « Recommandé » ? (par exemple : installation
 existante, programmable, mais mode nocturne jamais mis en place ?)
 
-**Premiers retours (27/11/2026) :** d'accord sur le principe, à tester ; avis de SURYA à demander.
+**Retour 1 (27/11/2026) :** d'accord sur le principe, à tester ; avis de SURYA à demander.
 
 ### F2. Règles « aucune baie » présentes dans l'Excel seulement
 
@@ -722,7 +781,7 @@ PV-0, PH-0 et FS-0 (« Non concerné » quand le local n'a aucune baie), ainsi q
 de VN-1, n'existent que dans l'Excel. Sans elles, un local aveugle (réserve, sanitaire) serait « Recommandé »
 pour des protections solaires. **À reporter dans le document de la méthode.**
 
-**Premiers retours (27/11/2026) :** d'accord.
+**Retour 1 (27/11/2026) :** d'accord.
 
 ### F3. Toiture : type non renseigné et combles décrits
 
@@ -730,7 +789,7 @@ Si B-18 (type de toiture) n'est pas renseigné mais que des combles perdus sont 
 perdus » s'applique avec un statut certain, alors qu'une toiture-terrasse, prioritaire (B3), n'est pas exclue.
 **À traiter avec B3** (proposition : « Sous réserve » tant que B-18 n'est pas renseigné).
 
-**Premiers retours (27/11/2026) :** d'accord avec la proposition.
+**Retour 1 (27/11/2026) :** d'accord avec la proposition.
 
 ### F4. Alertes de l'ombrage adossé quand le statut vient d'une donnée manquante
 
@@ -739,14 +798,14 @@ déclenchent pas quand ce « Sous réserve » vient d'une donnée manquante. **E
 voile n'est ni écartée ni confirmée, et rien ne signale la prise au vent ni le risque incendie.
 **Recommandation :** les déclencher aussi, par prudence.
 
-**Premiers retours (27/11/2026) :** d'accord avec la recommandation.
+**Retour 1 (27/11/2026) :** d'accord avec la recommandation.
 
 ### F5. Alerte d'ombre de la cour indéterminée (EX-AL)
 
 Quand l'effectif ou la surface d'ombre manque, EX-AL n'est ni déclenchée ni signalée « à vérifier ».
 **Recommandation :** la signaler « à vérifier », comme les autres données manquantes.
 
-**Premiers retours (27/11/2026) :** d'accord avec la recommandation.
+**Retour 1 (27/11/2026) :** d'accord avec la recommandation.
 
 ### F6. Vérandas et puits de lumière : vérifier la structure avant d'ajouter une protection (VV-AL)
 
@@ -767,7 +826,7 @@ la charge ajoutée est faible).
 
 **Recommandation :** option 1 pour les atriums ; option 2 acceptable pour les petits puits de lumière.
 
-**Premiers retours (27/11/2026) :** pas d'accord sur la première version, comprise comme concernant des brasseurs d'air ; le point est réécrit ci-dessus (il s'agit de la structure qui porte une protection solaire) : à réexaminer.
+**Retour 1 (27/11/2026) :** pas d'accord sur la première version, comprise comme concernant des brasseurs d'air ; le point est réécrit ci-dessus (il s'agit de la structure qui porte une protection solaire) : à réexaminer.
 
 ### F7. Matrice usagers : un audit presque vide paraît « cohérent »
 
@@ -787,7 +846,7 @@ plaignent de la chaleur : indicateur à 100 %, alors que rien n'a été vérifi�
 
 **À décider :** les garde-fous retenus et le seuil d'« audit trop incomplet ».
 
-**Premiers retours (27/11/2026) :** gros sujet ; la première réponse (exclure les « Sous réserve » faute de données) ne suffit pas. Proposition renforcée ci-dessus.
+**Retour 1 (27/11/2026) :** gros sujet ; la première réponse (exclure les « Sous réserve » faute de données) ne suffit pas. Proposition renforcée ci-dessus.
 
 ### F8. Matrice usagers : équipements déclarés par les usagers (M8)
 
@@ -804,7 +863,7 @@ n'est relevé : M8 est « À vérifier », et l'indicateur de cohérence baisse 
 **Recommandation :** appliquer aussi le seuil de 30 % à M8 ; citer les cas isolés dans le compte rendu à titre
 d'information, sans les compter comme une incohérence.
 
-**Premiers retours (27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
+**Retour 1 (27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
 
 ### F9. Combles perdus : la période de construction n'est pas utilisée (CP-6)
 
@@ -812,7 +871,7 @@ La colonne « Questions » de CP-6 cite B-01 (période de construction), que ni 
 la méthode parle de « suspicion d'amiante ». **Recommandation :** déduire la suspicion d'une construction
 d'avant 1997, comme PR-AL3 (voir F11).
 
-**Premiers retours (27/11/2026) :** logique de ne pas déduire la suspicion de la seule période de construction : l'isolation des combles est souvent posée bien après la construction. Nuance : la suspicion d'amiante dans des combles porte surtout sur des éléments d'origine (couverture en fibrociment, conduits, flocages), pas sur l'isolant ; à confirmer avec SURYA.
+**Retour 1 (27/11/2026) :** logique de ne pas déduire la suspicion de la seule période de construction : l'isolation des combles est souvent posée bien après la construction. Nuance : la suspicion d'amiante dans des combles porte surtout sur des éléments d'origine (couverture en fibrociment, conduits, flocages), pas sur l'isolant ; à confirmer avec SURYA.
 
 ### F10. Brasseurs existants : taille adaptée à la pièce, bornes incluses ou non ?
 
@@ -832,7 +891,7 @@ exactement. Avec l'Excel, « À optimiser » ; avec des bornes incluses, conform
 **Enjeu :** faible (cas rare, pile sur la borne). **Proposition :** inclure les bornes (un dimensionnement pile
 à la limite n'est pas un défaut), à confirmer par SURYA.
 
-**Premiers retours (27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
+**Retour 1 (27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
 
 ### F11. Repérage amiante quand la période de construction est inconnue (campagne n° 2)
 
@@ -842,7 +901,7 @@ obligatoire avant travaux pour un permis antérieur au 1ᵉʳ juillet 1997.
 **Dans l'outil (depuis le 27/11/2026) :** par prudence (règle du doute), le repérage est proposé dès que la
 période n'est pas « Après 1997 ». **À confirmer.**
 
-**Premiers retours (27/11/2026) :** d'accord.
+**Retour 1 (27/11/2026) :** d'accord.
 
 ---
 
