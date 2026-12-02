@@ -1,0 +1,19 @@
+# Propositions de mises à jour des dépendances (audit n° 2, 02/12/2026).
+# Une fois par mois, regroupées : une seule demande de fusion par écosystème, à valider après le passage de la CI.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      dependances-python:
+        patterns: ["*"]
+    open-pull-requests-limit: 3
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions-github:
+        patterns: ["*"]
