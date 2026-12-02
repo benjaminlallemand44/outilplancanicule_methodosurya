@@ -26,6 +26,7 @@ Premiers retours du 27/11/2026, détaillés dans `docs/points_a_trancher.md`.
 | F4, F5 | Déclencher les alertes OA-AL et EX-AL même quand le statut vient d'une donnée manquante | faible |
 | F7 | Garde-fous de la matrice usagers pour un audit incomplet | moyen |
 | F8 | Seuil de 30 % pour le croisement M8 | faible |
+| F12 | Films solaires en dernier recours : FS-3 « Recommandé » seulement si aucune protection extérieure n'est possible (retour de Claire du 02/12/2026, à écrire avec SURYA) | faible |
 
 ## 2. Retours d'un test sur le terrain (collectivité, 30/11/2026)
 

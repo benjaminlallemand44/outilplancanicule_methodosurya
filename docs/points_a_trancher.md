@@ -1,6 +1,6 @@
 # Points à trancher — outil méthode SURYA
 
-Version détaillée du 27/11/2026, avec les retours de Vincent (27/11), de Claire et d'Amaury (02/12) (première version du 20/11/2026). Points relevés en portant dans l'outil :
+Version détaillée du 27/11/2026, avec les retours de Vincent (27/11), de Claire (02/12, complété le même jour sur les films solaires) et d'Amaury (02/12) (première version du 20/11/2026). Points relevés en portant dans l'outil :
 
 - toutes les formules de l'Excel `2611111_outil_aide_test_methode-1.xlsx` (règles « version du
   27/10/2026 ») ;
@@ -64,6 +64,7 @@ ils divergent, c'est à trancher en réunion :
 | B8 | — | — | Exemple pas clair (réexpliqué) |
 | E7 | — | — | Anonymat dans les petites écoles ; accès des élus aux données ? |
 | F10 | — | — | Attention aux ratios brasseurs / m² |
+| F12 (films solaires) | — | **Erreur** : films en dernier recours seulement | — |
 | G3 | — | — | Risque de requalification en mission de maîtrise d'œuvre (réexpliqué) |
 
 ### Rappels sur le fonctionnement des règles
@@ -1019,6 +1020,42 @@ période n'est pas « Après 1997 ». **À confirmer.**
 **Vincent (retour du 27/11/2026) :** d'accord.
 
 **Claire (retour du 02/12/2026) :** d'accord.
+
+### F12. Films solaires : recommandés presque partout (FS-3)
+
+**Contexte.** Le bloc FS évalue les films solaires collés sur les vitrages. Ses règles, dans l'ordre : FS-0 « Non
+concerné » (aucune baie), FS-1 « À optimiser » (un film dégradé), FS-2 « En place » (films en bon état sur toutes les
+baies), et **FS-3 « Recommandé » par défaut**, dès qu'au moins une baie n'a pas de film.
+
+**Le problème.** FS-3 ne regarde ni les protections extérieures (PV, PH), ni l'orientation : presque chaque local
+avec des fenêtres ressort « Recommandé » pour les films, **au même niveau** qu'un store extérieur ou un brise-soleil.
+Or la fiche 4 de la méthode présente le film comme une solution **provisoire ou de repli** : il coupe moins bien la
+chaleur qu'une protection extérieure, il est permanent (moins de lumière naturelle et moins d'apports gratuits en
+hiver), et il est le moins cher, donc le plus tentant pour le maître d'ouvrage.
+
+**Exemple.** Une classe au sud, sans store, fenêtres accessibles depuis le sol : protections verticales
+« Recommandé », protections horizontales « Recommandé », films « Recommandé ». Le compte rendu liste les trois sans
+les hiérarchiser ; la collectivité peut ne retenir que les films.
+
+**Ce que fait l'outil aujourd'hui.** Le diagnostic, le compte rendu et le pré-programme reprennent FS-3 tel quel.
+Seul le passage en travaux corrige : quand chaque local concerné reçoit aussi une protection extérieure, les films
+sont proposés « non retenus » (« utile seulement en provisoire, fiche 4 »), et l'auditeur peut revenir dessus.
+
+**Options.**
+
+1. **Garder FS-3** (statu quo) : l'auditeur juge lui-même ; le repli n'est géré qu'au passage en travaux.
+2. **Films en dernier recours** : FS-3 « Recommandé » seulement quand aucune protection extérieure n'est possible
+   (PV et PH « Non recommandé », ou « Sous réserve » pour le patrimoine, l'accès ou l'isolation par l'extérieur) ;
+   sinon une nouvelle règle « Non recommandé : protection extérieure possible, à privilégier ; film seulement en
+   provisoire ». Conséquence : les films disparaissent de la plupart des comptes rendus.
+3. **Films « Sous réserve »** quand une protection extérieure est possible (solution provisoire à étudier),
+   « Recommandé » sinon. Les films restent visibles, mais au second plan.
+
+En complément, quelle que soit l'option : ne pas proposer de film sur les baies au nord (à confirmer par SURYA).
+
+**Recommandation :** option 2, conforme à la fiche 4 ; à valider avec SURYA, qui doit écrire la nouvelle règle.
+
+**Claire (retour du 02/12/2026) :** c'est une erreur : les films ne devraient être retenus qu'en dernier recours.
 
 ---
 

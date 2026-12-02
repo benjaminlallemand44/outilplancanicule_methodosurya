@@ -22,7 +22,7 @@ ALT = RGBColor(0xEE, 0xF0, 0xFB)
 ORANGE = RGBColor(0xFF, 0x53, 0x00)
 
 ENTETE = ["N°", "Question", "Proposition", "Décision"]
-LARGEURS = [0.75, 4.95, 4.95, 1.55]
+LARGEURS = [0.7, 4.05, 4.05, 3.4]
 
 SLIDES = [
     ("titre", {}),
@@ -33,8 +33,8 @@ SLIDES = [
                   "recommandons) et une colonne « Décision » à remplir en séance.",
                   "Trois réponses possibles : valider, modifier, ou reporter pour instruction par SURYA.",
                   "Les points mineurs sont validés par écrit après la réunion."],
-        "chiffres": [("49", "points relevés (A à G)"), ("4", "statuts changent"), ("3", "réponses possibles")],
-        "notes": "49 points relevés en portant l’Excel, la méthode SURYA et le questionnaire dans l’outil. 4 statuts de "
+        "chiffres": [("50", "points relevés (A à G)"), ("4", "statuts changent"), ("3", "réponses possibles")],
+        "notes": "50 points relevés en portant l’Excel, la méthode SURYA et le questionnaire dans l’outil. 4 statuts de "
                  "l’exemple de l’Excel changent avec les corrections : l’Excel réparé donne les résultats de l’outil."}),
     ("sommaire", {"lignes": ["Réunion 1 (après un temps de lecture du document)",
                              "A. Corrections de l’Excel · 5 min",
@@ -77,8 +77,10 @@ SLIDES = [
     ("tableau", {"titre": "Protections solaires et façades", "lignes": [
         ("B8", "Baies au nu extérieur avec débord : PV-8 donne « Recommandé », mais son libellé parle de tunnel", "À arbitrer par SURYA : règle dédiée, ou libellé corrigé"),
         ("B9", "Sous-sol traité comme un étage (PV-5, PH-6, PH-8)", "Assimiler le sous-sol au rez-de-chaussée pour ces règles"),
-        ("B10", "Façade non décrite : les règles PV, PH et OA qui la lisent restent indéterminées", "Garder un avertissement non bloquant, à l’étape Vérification"),
-        ("B11", "Alerte de mutualisation OA-AL1 : n’importe quel local du rez-de-chaussée la déclenche", "Suffisant pour l’instant ; rattacher locaux et espaces plus tard")]}),
+        ("B10", "Façade non décrite : les règles PV, PH et OA qui la lisent restent indéterminées", "Garder un avertissement non bloquant, à l’étape Vérification")]}),
+    ("tableau", {"titre": "Protections solaires et façades (suite)", "lignes": [
+        ("B11", "Alerte de mutualisation OA-AL1 : n’importe quel local du rez-de-chaussée la déclenche", "Suffisant pour l’instant ; rattacher locaux et espaces plus tard"),
+        ("F12", "Films solaires « Recommandé » presque partout (FS-3), au même rang qu’une protection extérieure", "Films en dernier recours : « Recommandé » seulement si aucune protection extérieure n’est possible")]}),
     ("tableau", {"titre": "Règles générales de calcul et de saisie", "lignes": [
         ("B7", "Une règle indéterminée masque les suivantes (PH-1 inconnue cache PH-2, pourtant certaine)", "Garder ce principe prudent, conforme à la méthode SURYA"),
         ("B6", "« Aucun » peut être coché avec d’autres options (8 questions, dont E-20)", "Rendre « Aucun » exclusif dans la saisie"),
@@ -183,6 +185,7 @@ DETAILS = {
     "Ventilation et brasseurs d’air": "B1 : une longue façade sud est souvent saisie en plusieurs « murs » S. La Classe CM1 (4 murs au sud) est « Recommandé » avec la formule, « Sous réserve » avec le libellé : deux fenêtres au sud ne font pas de courant d’air traversant. F10 : 2 brasseurs de 1,20 m dans 36 m² donnent exactement 0,4.",
     "Toiture": "B2 : cas typique, gymnase ou extension sous toiture à deux pentes sans combles ; l’outil affiche « configuration non prévue ». B4 : la différence de statut peut être voulue (isoler des combles perdus est simple, une terrasse ou des rampants demandent des travaux) : à confirmer et écrire dans la méthode.",
     "Protections solaires et façades": "B8 : fenêtres au nu extérieur sous un balcon : « Recommandé » par la règle par défaut PV-8, dont le libellé décrit une autre situation. B9 : salle en rez-de-jardin saisie « sous-sol » : « Sous réserve » faute d’accès nacelle, alors que les baies sont au sol. B10 : l’étape Façades coche d’office les façades citées.",
+    "Protections solaires et façades (suite)": "B11 : n’importe quel local du rez-de-chaussée déclenche l’alerte de mutualisation, même loin de la cour. F12 : classe au sud sans store : PV, PH et films tous « Recommandé » ; la fiche 4 fait du film une solution provisoire ou de repli ; le passage en travaux le décoche déjà quand une protection extérieure est retenue.",
     "Règles générales de calcul et de saisie": "B7 : débord inconnu sur un mur sud, débord faible sur l’autre : PH-1 indéterminée donne « Sous réserve » alors que PH-2 « À optimiser » est certaine ; garder ce principe est conforme à la règle du doute (§ I.f). B12 : un dortoir de 30 m² pour 25 enfants ressort « En place ».",
     "Alertes : quand les déclencher": "B13 : local à 2,30 m sous plafond, brasseurs « Non recommandé », et l’alerte « faire valider l’électricité des brasseurs » s’affiche quand même. F4 à F6 : éviter qu’une donnée manquante fasse disparaître une alerte.",
     "Autres écarts entre l’Excel et le document": "D3 : sans question sur la durée d’occupation, tout bureau de moins de 6 m² par occupant est visé, même occupé une heure par jour. D5 : dans l’outil, une question laissée vide vaut déjà « Non évalué ». F2 : sans ces règles, une réserve sans fenêtre serait « Recommandé » pour des protections solaires.",
@@ -243,7 +246,7 @@ AVIS2 = {  # Claire (02/12/2026), reporté à côté de l'avis de Vincent (27/11
     "E2": "d’accord", "E3": "niveaux -1, -2… sous-sol / rez-de-jardin ?", "E4": "d’accord",
     "E5": "choix multiple + liste", "E6": "adultes ; CM1-CM2 éventuellement", "F1": "d’accord", "F2": "d’accord",
     "F4": "d’accord", "F5": "d’accord", "F6": "objectif ? (réexpliqué)", "F7": "d’accord", "F8": "non compris (réexpliqué)",
-    "F9": "d’accord", "F10": "non compris (réexpliqué)", "F11": "d’accord", "G1": "pas d’accord : pas de planning",
+    "F9": "d’accord", "F10": "non compris (réexpliqué)", "F11": "d’accord", "F12": "erreur : films en dernier recours", "G1": "pas d’accord : pas de planning",
     "G2": "non compris (réexpliqué)", "G3": "d’accord + baies, VMC, protections", "G4": "option 1, sans phasage",
     "G5": "non compris (réexpliqué)", "H1": "pas d’avis", "H2": "d’accord",
 }
