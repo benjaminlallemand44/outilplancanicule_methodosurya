@@ -100,3 +100,13 @@ def test_conversion_en_saisie_et_etat():
     # et passe le contrôle d'import (export / réimport de la saisie)
     t, notes = travaux.valider_externe(saisie["diagnostic_externe"])
     assert not notes and t["operations"][0]["origine"] == "ia" and t["lecture_ia"]["fichier"] == "rapport.pdf"
+
+
+def test_accord_explicite_avant_l_envoi_du_pdf():
+    """Cadrage RGPD (docs/cadrage_rgpd_lecture_ia.md) : avertissement hors UE, consigne de minimisation, et bouton
+    d'envoi inactif tant que la case d'accord n'est pas cochée."""
+    from cas_base import RACINE
+    src = (RACINE / "app.py").read_text(encoding="utf-8")
+    bloc = src[src.index("def bloc_lecture_ia"):src.index("def etape_diagnostic_externe")]
+    assert "hors Union " in bloc and "Retirez du PDF" in bloc
+    assert bloc.index("st.checkbox(") < bloc.index("disabled=not accord")

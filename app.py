@@ -1941,11 +1941,18 @@ def bloc_lecture_ia(de: dict):
         st.info("Le module IA n'est pas encore configuré sur cette application : remplissez la saisie ci-dessous à la "
                 "main, ou ajoutez la clé d'accès dans les réglages de l'application (section « anthropic » des secrets).")
         return
+    # Cadrage RGPD (docs/cadrage_rgpd_lecture_ia.md) : information, minimisation et accord explicite avant l'envoi
+    st.warning("**Avant d'envoyer le rapport.** Le PDF est transmis au service d'IA d'Anthropic, **hors Union "
+               "européenne**, pour l'analyse ; l'outil ne le conserve pas. Retirez du PDF les noms, adresses "
+               "électroniques et numéros de téléphone qui ne sont pas nécessaires, ou ne déposez que les pages "
+               "techniques (préconisations, description du bâtiment).", icon="🔒")
     fichier = st.file_uploader("PDF du rapport de diagnostic", type=["pdf"], key=cle("ext", "pdf"))
     if fichier is None:
         return
+    accord = st.checkbox("J'ai vérifié que ce rapport ne contient pas de données personnelles inutiles, et j'accepte "
+                         "qu'il soit envoyé au service d'IA pour l'analyse.", key=cle("ext", "accord"))
     libelle = "Remplacer la saisie par la lecture de l'IA" if de.get("operations") else "Lire le rapport et pré-remplir"
-    if st.button(libelle, type="primary", key=cle("ext", "lire")):
+    if st.button(libelle, type="primary", key=cle("ext", "lire"), disabled=not accord):
         try:
             proposition = _lecture_ia(fichier.getvalue(), modele)
         except IA.LectureImpossible as err:
