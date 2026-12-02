@@ -1,6 +1,6 @@
 # Points à trancher — outil méthode SURYA
 
-Version détaillée du 27/11/2026, avec les retours de Vincent (27/11) et de Claire (02/12) (première version du 20/11/2026). Points relevés en portant dans l'outil :
+Version détaillée du 27/11/2026, avec les retours de Vincent (27/11), de Claire et d'Amaury (02/12) (première version du 20/11/2026). Points relevés en portant dans l'outil :
 
 - toutes les formules de l'Excel `2611111_outil_aide_test_methode-1.xlsx` (règles « version du
   27/10/2026 ») ;
@@ -32,33 +32,39 @@ avec leurs conséquences, **une recommandation**, et ce que fait **l'outil aujou
 
 ### Retours reçus avant la réunion
 
-Les deux retours (Vincent, Claire) sont reportés tels quels, point par point, sans les fusionner. Là où
+Les retours (Vincent, Claire, et Amaury en complément de Vincent) sont reportés tels quels, point par point, sans les fusionner. Là où
 ils divergent, c'est à trancher en réunion :
 
-| Point | Vincent (27/11) | Claire (02/12) |
-|---|---|---|
-| A3 | — | Suggestion à SURYA : « Recommandé » sans VMC, VMC simple flux ou débit trop bas |
-| A4 | — | Arrondir 0,8 m² d'ombre par enfant à 1 m² (décision de méthode) |
-| B1 | Option 1 (« Sous réserve ») | Option 3, statut « Sous réserve » |
-| B3 | Option 3 (toiture par local) | D'accord (sans option précisée) |
-| B4 | Rien à ajouter | Ajouter la date de pose de l'isolant (plus de 10 ans = insuffisant) |
-| B9 | À réexpliquer | Décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1 |
-| B10 | Option 2 (avertissement + texte explicatif) | **Option 1 (façades obligatoires)** |
-| B11 | Option 1 (suffisant) | **Option 2 (rattacher locaux et espaces)** |
-| B12 | Option 3 (garder) | D'accord avec les recommandations (options 1 et 2) |
-| C1 | Pièce refuge (bâtiment ou commune) | « Info » + préconisation d'usage au pré-programme (local frais pour X enfants) |
-| C6 | Garder 4 murs | Ne pas limiter les locaux ; s'interroger sur 4 murs pour les grands locaux |
-| A | Rien à signaler : transmettre la partie A en l'état à SURYA | A1, A2 d'accord ; A3 et A4 : questions et suggestions (seuil d'ombre à 1 m²) |
-| E1 | **Supprimer** le minimum de 3 réponses (petits établissements) | Question sur ce minimum ; ajouts M3 et M7 |
-| E3 | Q2 « 3e étage ou plus » ; garder 4 orientations sans « Je ne sais pas » ; supprimer Q3 ? | Niveaux -1, -2… sous-sol / rez-de-jardin ? |
-| E4 | Renommer Q12 à Q15 en Q11.a à Q11.d | D'accord |
-| E6 | Adultes uniquement | Adultes ; éventuellement le même questionnaire pour les CM1-CM2 |
-| D1 | Écart normal (l'Excel cadre la visite), à reconfirmer avec SURYA | Classement à voir avec SURYA ; alerte patrimoine d'accord |
-| D2 | Liste exhaustive de photos obligatoires, contrôlée par LOWIT | Sur chaque sujet ou seulement les sujets sensibles ? |
-| F6 | Pas d'accord (compris comme des brasseurs) | Question sur l'objectif (réexpliqué) |
-| G1 | — | **Pas d'accord** : pas de planning ni de phasage (le kit post-diagnostic analysera) ; garder le classement par catégories |
-| G4 | — | Option 1, mais sans phasage dans le compte rendu ni le pré-programme |
-| T8 (calendrier type, fait le 30/11) | — | À mettre en regard de G1 et G4 : Claire préfère ne pas proposer de planning au maître d'ouvrage |
+| Point | Vincent (27/11) | Claire (02/12) | Amaury (02/12, complément) |
+|---|---|---|---|
+| A3 | — | Suggestion à SURYA : « Recommandé » sans VMC, VMC simple flux ou débit trop bas | — |
+| A4 | — | Arrondir 0,8 m² d'ombre par enfant à 1 m² (décision de méthode) | — |
+| B1 | Option 1 (« Sous réserve ») | Option 3, statut « Sous réserve » | Mitigé sur le tirage entre étages : rester fidèle à l'intention physique |
+| B3 | Option 3 (toiture par local) | D'accord (sans option précisée) | — |
+| B4 | Rien à ajouter | Ajouter la date de pose de l'isolant (plus de 10 ans = insuffisant) | — |
+| B9 | À réexpliquer | Décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1 | — |
+| B10 | Option 2 (avertissement + texte explicatif) | **Option 1 (façades obligatoires)** | — |
+| B11 | Option 1 (suffisant) | **Option 2 (rattacher locaux et espaces)** | — |
+| B12 | Option 3 (garder) | D'accord avec les recommandations (options 1 et 2) | — |
+| C1 | Pièce refuge (bâtiment ou commune) | « Info » + préconisation d'usage au pré-programme (local frais pour X enfants) | Échelle intercommunale aussi (bâtiments proches des écoles) |
+| C6 | Garder 4 murs | Ne pas limiter les locaux ; s'interroger sur 4 murs pour les grands locaux | — |
+| A | Rien à signaler : transmettre la partie A en l'état à SURYA | A1, A2 d'accord ; A3 et A4 : questions et suggestions (seuil d'ombre à 1 m²) | — |
+| E1 | **Supprimer** le minimum de 3 réponses (petits établissements) | Question sur ce minimum ; ajouts M3 et M7 | — |
+| E3 | Q2 « 3e étage ou plus » ; garder 4 orientations sans « Je ne sais pas » ; supprimer Q3 ? | Niveaux -1, -2… sous-sol / rez-de-jardin ? | Mur arrondi : plusieurs orientations pour un mur (grille) |
+| E4 | Renommer Q12 à Q15 en Q11.a à Q11.d | D'accord | — |
+| E6 | Adultes uniquement | Adultes ; éventuellement le même questionnaire pour les CM1-CM2 | Adultes uniquement (insiste) |
+| D1 | Écart normal (l'Excel cadre la visite), à reconfirmer avec SURYA | Classement à voir avec SURYA ; alerte patrimoine d'accord | — |
+| D2 | Liste exhaustive de photos obligatoires, contrôlée par LOWIT | Sur chaque sujet ou seulement les sujets sensibles ? | — |
+| F6 | Pas d'accord (compris comme des brasseurs) | Question sur l'objectif (réexpliqué) | — |
+| G1 | — | **Pas d'accord** : pas de planning ni de phasage (le kit post-diagnostic analysera) ; garder le classement par catégories | Ne pas prendre position sur un ordre de priorité (« usages » n'est pas le plus rapide) |
+| G4 | — | Option 1, mais sans phasage dans le compte rendu ni le pré-programme | — |
+| T8 (calendrier type, fait le 30/11) | — | À mettre en regard de G1 et G4 : Claire préfère ne pas proposer de planning au maître d'ouvrage | — |
+| B5 | — | — | Option 2, dédoublement optionnel ? |
+| B7 | — | — | Garder |
+| B8 | — | — | Exemple pas clair (réexpliqué) |
+| E7 | — | — | Anonymat dans les petites écoles ; accès des élus aux données ? |
+| F10 | — | — | Attention aux ratios brasseurs / m² |
+| G3 | — | — | Risque de requalification en mission de maîtrise d'œuvre (réexpliqué) |
 
 ### Rappels sur le fonctionnement des règles
 
@@ -257,6 +263,8 @@ l'Excel (quatre murs, tous au sud) : « Recommandé » avec la formule, « Sous 
 
 **Claire (retour du 02/12/2026) :** option 3 : la ventilation nocturne ne sera peut-être pas optimale, mais c'est mieux que rien ; avec une VMC en plus, le travail devrait être bien fait. Statut « Sous réserve ».
 
+**Amaury (complément au retour de Vincent, 02/12/2026) :** plus mitigé sur la ventilation par plusieurs niveaux. Le tirage thermique est difficile à obtenir : il faut des circuits d'air très larges ou des cheminées solaires. Sur une même façade, les différents étages sont à peu près à la même pression, donc sans débit ; et les portes d'escalier sont souvent coupe-feu, donc à garder fermées. Plutôt rester fidèle à l'intention physique de la règle.
+
 ### B2. Toiture : cas où aucun statut n'est possible
 
 **Contexte.** Pour un local du dernier niveau, le statut « Toiture » vient d'un des trois blocs : toiture-
@@ -360,6 +368,8 @@ pour la verrière.
 
 **Claire (retour du 02/12/2026) :** option 2.
 
+**Amaury (complément au retour de Vincent, 02/12/2026) :** option 2 ; possible de prévoir une option pour dédoubler les questions seulement quand c'est utile ?
+
 ### B6. « Aucun » coché avec une autre réponse
 
 **Le problème.** Dans les questions à choix multiple, rien n'empêche de cocher « Aucun » avec une autre option
@@ -420,6 +430,8 @@ signale déjà les réponses manquantes.
 
 *Précision en réponse.* L'impact ne joue que lorsque la saisie est incomplète : l'outil affiche « Sous réserve » là où il pourrait déjà afficher un statut plus précis (« À optimiser » dans l'exemple). Dès que la réponse manquante est saisie, le statut juste apparaît. Il n'y a jamais d'erreur sur une saisie complète.
 
+**Amaury (complément au retour de Vincent, 02/12/2026) :** si j'ai bien compris, plutôt garder (option 1), pour éviter les cas particuliers.
+
 ### B8. Protections verticales : fenêtres à fleur de façade sous un balcon
 
 **Vocabulaire.** La position d'une fenêtre dans l'épaisseur du mur (question MEX-04) :
@@ -456,6 +468,10 @@ vérifier ».
 **Vincent (retour du 27/11/2026) :** situation difficile à visualiser : réécrite ci-dessus, avec le vocabulaire.
 
 **Claire (retour du 02/12/2026) :** option 2 ; il faut tout de même vérifier, selon le modèle choisi et le débord, qu'on peut le fixer.
+
+**Amaury (complément au retour de Vincent, 02/12/2026) :** l'exemple n'est pas clair.
+
+*Précision en réponse, autrement dit.* Une fenêtre « au nu extérieur » est posée au ras du mur côté rue : il n'y a pas de renfoncement pour y loger un store. Si, en plus, rien ne dépasse au-dessus (ni balcon, ni casquette), on ne sait pas où fixer un store extérieur : « Non recommandé ». Le cas en question est le même type de fenêtre **mais avec un balcon ou une casquette juste au-dessus** : on pourrait peut-être fixer le store dessous. Aucune règle ne prévoit ce cas, et l'outil répond « Recommandé » par défaut. La question est : faut-il plutôt « Sous réserve » (fixation à vérifier) ?
 
 ### B9. Locaux en sous-sol
 
@@ -581,6 +597,8 @@ les brasseurs sont envisagés (Recommandé, À optimiser ou Sous réserve).
 | C5 | Trous de numérotation (B-02, B-17, L-05 à L-08, MEX-02, MEX-03, MEX-09, MEX-11 à MEX-13, MEX-23, MEX-27, MEX-28, MEX-31, PL-04, BA-07, BA-08, BA-10, BA-16, BA-17, E-03, E-05, E-08, E-13, E-18). | Confirmer qu'aucune question du carnet de visite ne manque. | Pas d'avis : à demander à SURYA. | D'accord. |
 | C6 | L'Excel limite à 10 locaux, 5 espaces et 4 murs par local ; l'outil n'a pas de limite de locaux ni d'espaces mais garde 4 murs. | Confirmer 4 murs au maximum. | Garder 4 murs, pour ne pas compliquer l'outil. | Ne pas limiter le nombre de locaux. 4 murs au maximum ? Quid des locaux particuliers avec de grandes façades traitées différemment (réfectoire d'un bâtiment biscornu) ? |
 | C7 | « Non évalué » proposé sur F-05 seulement, pas sur F-02, F-03 et F-04. | L'étendre à F-02, F-03 et F-04. | **Pas d'accord** : F-02 à F-04 servent ensuite aux calculs et aux préconisations ; ces champs doivent rester à renseigner (sans « Non évalué »). | Pas d'accord : F-02 à F-04 sont factuels et faciles à relever ; « Non évalué » serait un manque de professionnalisme. Il a de plus été demandé à SURYA de bloquer la grille s'il y a trop de « Non évalué ». |
+
+**Amaury (complément au retour de Vincent, 02/12/2026), sur C1 :** à une échelle encore plus grande, les intercommunalités ont parfois des bâtiments proches des écoles : pousser la commune à creuser le sujet. Amaury travaille avec une communauté de communes qui essaie d'innover sur ce point.
 
 **C3 en détail.** La règle CO-1 vise les bureaux trop occupés. Dans l'Excel, sa condition est écrite :
 « L-02 = Bureaux, Bureau, « Bureau, salle des maîtres, salle de réunion » ou « Bureau, salle des professeurs,
@@ -772,6 +790,10 @@ aux locaux. **Recommandation :** garder, ajouter « Je ne sais pas » à Q3.
 
 **Claire (retour du 02/12/2026) :** d'accord ; ajouter les niveaux -1, -2, -3… en précisant « sous-sol » ou « rez-de-jardin » par façade ? Ou trop complexe ? (Rejoint son avis sur B9.)
 
+**Amaury (complément au retour de Vincent, 02/12/2026) :** comment peut-on ne pas connaître l'orientation d'une façade ? Pour une façade orientée de plusieurs côtés (mur arrondi), on pourrait indiquer plusieurs orientations pour un seul mur.
+
+*Précision en réponse.* E3 porte sur le **questionnaire des usagers** (Q3 : « orientation de votre local »), rempli par un enseignant qui ne connaît pas toujours les points cardinaux, d'où l'idée d'un « Je ne sais pas ». L'idée du mur arrondi concerne, elle, la **grille de visite** (MEX-01 : un mur = une orientation aujourd'hui) : à noter comme évolution de la grille.
+
 ### E4. Questions conditionnelles
 
 « Si vous en avez » (Q12, Q14, Q15) : posées seulement si Q11 cite au moins une protection. Q13 : seulement si
@@ -803,6 +825,8 @@ s'adresse-t-il seulement aux adultes (enseignants, personnel) ? Une version él�
 
 **Claire (retour du 02/12/2026) :** une version enfants serait trop complexe, surtout en maternelle. Pour aller vite : adultes seulement, et pourquoi pas le même questionnaire adulte proposé aux CM1-CM2 ; l'accord des parents reste un frein supplémentaire.
 
+**Amaury (complément au retour de Vincent, 02/12/2026) :** insiste : questionnaire pour les adultes uniquement ; interroger des enfants de primaire est une tout autre affaire.
+
 ### E7. Collecte en ligne : données personnelles
 
 La collecte en ligne fonctionne : réponses anonymes, questionnaire ouvert 90 jours, réponses brutes conservées
@@ -813,6 +837,8 @@ audit). Voir `docs/supabase.md`.
 **Vincent (retour du 27/11/2026) :** pas d'avis.
 
 **Claire (retour du 02/12/2026) :** d'accord.
+
+**Amaury (complément au retour de Vincent, 02/12/2026) :** attention : dans les petites écoles, on peut souvent savoir qui a répondu quoi. Peut-être pas un sujet RGPD, mais à voir si les élus ont accès à toutes les données des questionnaires.
 
 ---
 
@@ -980,6 +1006,8 @@ exactement. Avec l'Excel, « À optimiser » ; avec des bornes incluses, conform
 
 *Précision en réponse, en une phrase.* Pour des brasseurs déjà installés, l'outil vérifie que leur taille est adaptée à la pièce par un rapport qui doit être compris entre 0,2 et 0,4 ; la seule question est : un rapport **exactement** égal à 0,2 ou à 0,4 est-il acceptable ? (Enjeu très faible.)
 
+**Amaury (complément au retour de Vincent, 02/12/2026) :** pas trop compris non plus ; attention aux ratios « nombre de brasseurs par m² », c'est une mauvaise approche.
+
 ### F11. Repérage amiante quand la période de construction est inconnue (campagne n° 2)
 
 Quand B-01 n'est pas renseignée, le passage en travaux ne proposait pas le repérage amiante avant travaux
@@ -1029,6 +1057,8 @@ d'ordres de grandeur de coût et d'efficacité, qui permettraient une vraie prio
 
 **Claire (retour du 02/12/2026) :** **pas d'accord.** Un pré-programme est proposé dans le kit post-diagnostic, qui prendra la suite pour l'analyser. Des petits travaux pourraient être intégrés à un projet plus global, si le sujet est mis en avant, et réduire les coûts d'études, de fournisseurs et de main-d'œuvre. Faire un planning risque de mal orienter le maître d'ouvrage. Classer par catégories reste intéressant.
 
+**Amaury (complément au retour de Vincent, 02/12/2026) :** on arrive aux limites de l'étude : le plan d'action dépend un peu de la technique, mais de beaucoup d'autres déterminants qui ne sont pas relevés pendant la visite. Position actuelle : ne pas prendre position sur un ordre de priorité (elle peut évoluer). Exemple : « dès maintenant : usages, réglages… coût nul ou faible » ; or changer des usages est bien plus long et difficile que d'installer un brasseur d'air.
+
 ### G2. Solutions principales de la synthèse
 
 La page 1 retient les 7 couples « solution × étape » qui concernent le plus de personnes, rangés par étape,
@@ -1052,6 +1082,10 @@ d'un plan de l'établissement. **À valider** ; visible page 3 du compte rendu d
 **Vincent (retour du 27/11/2026) :** pas d'avis.
 
 **Claire (retour du 02/12/2026) :** d'accord, intéressant ; on pourrait même y faire figurer les baies ouvrantes ou non, la présence d'une bouche d'extraction de VMC dans le local, les protections solaires présentes et sur quelles baies, etc.
+
+**Amaury (complément au retour de Vincent, 02/12/2026) :** ne comprend pas bien : s'agit-il d'ajouter au compte rendu un schéma de principe, ou de modifier ce que propose la méthode ? Attention : un schéma de principe pourrait être qualifié après coup de mission de maîtrise d'œuvre.
+
+*Précision en réponse.* G3 décrit le « plan simplifié » que l'outil ajoute **déjà** au compte rendu (page 3) : des boîtes par niveau, sans plan réel ni dimensions, qui servent seulement à situer les locaux et leurs solutions. Il n'est pas dans la méthode SURYA. La remarque sur le risque de requalification en mission de maîtrise d'œuvre est un argument pour le retirer ou le présenter explicitement comme une simple aide de lecture.
 
 ### G4. Même étape dans le compte rendu et dans le pré-programme (campagne n° 2)
 

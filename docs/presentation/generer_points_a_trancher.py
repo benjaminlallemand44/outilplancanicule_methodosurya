@@ -247,6 +247,12 @@ AVIS2 = {  # Claire (02/12/2026), reporté à côté de l'avis de Vincent (27/11
     "G2": "non compris (réexpliqué)", "G3": "d’accord + baies, VMC, protections", "G4": "option 1, sans phasage",
     "G5": "non compris (réexpliqué)", "H1": "pas d’avis", "H2": "d’accord",
 }
+AVIS3 = {  # Amaury (02/12/2026), complément au retour de Vincent ; A = Amaury
+    "B1": "tirage entre étages difficile : intention physique", "B5": "dédoublement optionnel ?", "B7": "garder",
+    "B8": "exemple pas clair (réexpliqué)", "E3": "mur arrondi : plusieurs orientations", "E6": "adultes uniquement",
+    "E7": "anonymat petites écoles ; accès des élus ?", "F10": "attention aux ratios brasseurs / m²",
+    "G1": "pas d’ordre de priorité", "G3": "risque de requalification MOE",
+}
 MINEURS_AVIS2 = {"C1": "« info » + usage au pré-programme (local frais pour X enfants)", "C2": "d’accord",
                  "C3": "pourquoi pas", "C4": "d’accord", "C5": "d’accord",
                  "C6": "pas de limite de locaux ; 4 murs à discuter (grands locaux)",
@@ -255,7 +261,8 @@ MINEURS_AVIS2 = {"C1": "« info » + usage au pré-programme (local frais pour X
 
 def avis_complet(code: str) -> str:
     a1, a2 = AVIS.get(code, "").removeprefix("Avis : "), AVIS2.get(code, "")
-    return " · ".join(x for x in (f"V : {a1}" if a1 else "", f"C : {a2}" if a2 else "") if x)
+    a3 = AVIS3.get(code, "")
+    return " · ".join(x for x in (f"V : {a1}" if a1 else "", f"C : {a2}" if a2 else "", f"A : {a3}" if a3 else "") if x)
 
 
 MINEURS_AVIS = {"C1": "avis : s’en servir pour la question d’une pièce refuge (bâtiment ou commune)", "C2": "avis : d’accord",
@@ -267,7 +274,8 @@ for _genre, _d in SLIDES:
         _d["lignes"] = [((l[0],) + TEXTES[l[0]] if l[0] in TEXTES else tuple(l[:3])) + (avis_complet(l[0]),)
                         for l in _d["lignes"]]
     if _genre == "colonne" and _d.get("sous") == "Points mineurs":
-        _d["paras"] = [(t + " → V : " + MINEURS_AVIS[t[:2]].removeprefix("avis : ") + " · C : " + MINEURS_AVIS2[t[:2]], n)
+        _d["paras"] = [(t + " → V : " + MINEURS_AVIS[t[:2]].removeprefix("avis : ") + " · C : " + MINEURS_AVIS2[t[:2]]
+                        + (" · A : échelle intercommunale" if t[:2] == "C1" else ""), n)
                        if t[:2] in MINEURS_AVIS else (t, n) for t, n in _d["paras"]]
 
 def vider(prs):
