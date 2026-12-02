@@ -126,20 +126,25 @@ def charte():
     .actee-chapo { font-weight: 800; font-size: 1.05rem; }
     .actee-mode { color: #0a17a6; }
     [data-testid="stExpander"] details, [data-testid="stVerticalBlockBorderWrapper"] { border-radius: 0 !important; }
+    /* Accessibilité (campagne du 02/12/2026) : focus clavier bien visible, contour bleu de la charte */
+    :focus-visible { outline: 3px solid #0a17a6 !important; outline-offset: 2px !important; }
+    label:has(input:focus-visible) { outline: 3px solid #0a17a6; outline-offset: 2px; }
     </style>""")
 
 
 def logo(cee: bool = False):
     """Logo ACTEE + FNCCR officiel, en haut à gauche (jamais centré) ; ``cee`` : avec le logo CEE
     (« Programme financé par »), comme le demande la charte sur les supports de communication."""
+    # Accessibilité : images avec texte alternatif (st.image n'en pose pas) et sans bouton « plein écran »
+    actee = (f"<img src='{_img64(LOGO)}' alt='ACTEE, Action des collectivités territoriales pour l’efficacité "
+             f"énergétique, programme porté par la FNCCR' style='width:190px;height:auto;display:block'>")
     if not cee:
-        st.image(str(LOGO), width=190)
+        st.html(actee)
         return
-    c1, c2, _ = st.columns([1.15, 1.1, 4], vertical_alignment="center")
-    c1.image(str(LOGO), width=190)
-    with c2:
-        st.caption("Programme financé par")
-        st.image(str(LOGO_CEE), width=120)
+    st.html(f"<div style='display:flex;align-items:center;gap:36px;flex-wrap:wrap'>{actee}"
+            f"<div style='font-size:0.85rem;color:#000'>Programme financé par<br>"
+            f"<img src='{_img64(LOGO_CEE)}' alt='Les certificats d’économies d’énergie (CEE)' "
+            f"style='width:120px;height:auto;margin-top:6px'></div></div>")
 
 
 def _img64(chemin: Path) -> str:
@@ -465,14 +470,14 @@ def ecran_depart():
         st.info(f"Une saisie est en cours ({len(D['locaux'])} local(aux), {len(D['espaces'])} espace(s) extérieur(s)) : "
                 "elle sera conservée quel que soit votre choix.", icon="💾")
 
-    st.subheader("1. Comment voulez-vous remplir le questionnaire ?")
+    st.header("1. Comment voulez-vous remplir le questionnaire ?")
     choix = st.radio("Mode de saisie", list(SAISIES), index=list(SAISIES).index(ss.saisie),
                      format_func=lambda k: SAISIES[k][0], captions=[SAISIES[k][1] for k in SAISIES],
                      label_visibility="collapsed", key="choix_saisie")
     ss.saisie = choix
     st.caption("Vous pourrez changer de mode à tout moment depuis les étapes Bâtiment, Locaux et Espaces extérieurs.")
 
-    st.subheader("2. Que voulez-vous produire ?")
+    st.header("2. Que voulez-vous produire ?")
     c1, c2 = st.columns(2, gap="large")
     with c1.container(border=True, height="stretch"):
         st.markdown("### Résultats de faisabilité")
@@ -494,7 +499,7 @@ def ecran_depart():
         if st.button("Commencer — diagnostic complet", type="primary", width="stretch"):
             demarrer("complet")
 
-    st.subheader("3. Passer à l'action")
+    st.header("3. Passer à l'action")
     with st.container(border=True):
         st.markdown("### Passage en travaux")
         st.markdown("Une fois le diagnostic fait : **pré-programme** à présenter aux élus, **accompagnement** "
@@ -1407,7 +1412,7 @@ def formulaire_usager(r: dict, prefixe: str):
             continue
         if q["theme"] != theme:
             theme = q["theme"]
-            st.markdown(f"##### {QU.THEMES[theme]}")
+            st.markdown(f"## {QU.THEMES[theme]}")  # niveau 2 sous le titre (accessibilité : pas de niveau sauté)
         k = f"{prefixe}:{q['code']}"
         lib = f"**{q['code'].removeprefix('Q')}.** {q['libelle']}"
         if q["type"] == "texte":
@@ -1644,7 +1649,7 @@ def afficher_synthese_usagers(reponses):
 def _tableau(entites, defaut):
     """Tableau HTML solutions x entités."""
     noms = [html.escape(x["nom"] or f"{defaut} {i + 1}") for i, x in enumerate(entites)]
-    th = "".join(f"<th style='text-align:center;padding:6px 10px'>{n}</th>" for n in noms)
+    th = "".join(f"<th scope='col' style='text-align:center;padding:6px 10px'>{n}</th>" for n in noms)
     lignes, groupe_prec = "", None
     for j, s in enumerate(entites[0]["solutions"]):
         if s["groupe"] != groupe_prec:
@@ -1658,8 +1663,11 @@ def _tableau(entites, defaut):
             alerte = " <span title='Alerte(s)'>⚠️</span>" if sx["alertes"] else ""
             cellules += f"<td style='text-align:center;padding:5px 10px'>{pastille(sx['statut'])}{marque}{alerte}</td>"
         lignes += f"<tr><td style='padding:5px 16px 5px 12px'>{html.escape(s['solution'])}</td>{cellules}</tr>"
-    st.markdown(f"<div style='overflow-x:auto'><table style='border-collapse:collapse'>"
-                f"<tr><th></th>{th}</tr>{lignes}</table></div>", unsafe_allow_html=True)
+    # Accessibilité : zone défilante atteignable au clavier, en-tête de la première colonne nommé
+    st.markdown(f"<div style='overflow-x:auto' tabindex='0' role='region' aria-label='Statuts par {defaut.lower()} et par "
+                f"solution'><table style='border-collapse:collapse'>"
+                f"<tr><th scope='col' style='text-align:left;padding:6px 12px'>Solution</th>{th}</tr>{lignes}</table></div>",
+                unsafe_allow_html=True)
     st.caption("❓ statut « Sous réserve » dû à une donnée manquante · ⚠️ alerte associée")
 
 

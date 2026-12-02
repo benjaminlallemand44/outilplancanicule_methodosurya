@@ -23,6 +23,8 @@ dates sont celles de la mise à disposition sur `main`.
 - **Lecture des rapports par IA** : toujours désactivée (annoncée pour février 2027) ; note de cadrage RGPD et accord
   explicite avant tout envoi.
 - **Méthode SURYA** : libellés harmonisés, logo et licence Creative Commons BY-SA 4.0 prévue ; logo CEE.
+- **Accessibilité** : campagne sur 13 écrans (axe-core et clavier) ; logos avec texte alternatif, titres sans niveau
+  sauté, tableau des statuts lisible au clavier, focus clavier bien visible (`docs/rapport_accessibilite.md`).
 - **Maintenance** : robot de mises à jour des dépendances ; police TTF inutilisée retirée.
 - **Documents** : points à trancher détaillés avec les avis de l'équipe, slides de réunion, présentation de l'outil
   aux couleurs ACTEE.

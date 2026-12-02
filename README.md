@@ -181,6 +181,8 @@ formule de l'Excel compte les murs sans comparer leurs orientations. Le moteur f
 - Points de méthode à trancher : voir `docs/points_a_trancher.md`.
 - Retours des testeurs et modifications envisagées (non appliquées) : voir `docs/pistes_d_evolution.md`.
 - Lecture des rapports par IA, cadrage RGPD avant ouverture : voir `docs/cadrage_rgpd_lecture_ia.md`.
+- Accessibilité (campagne du 02/12/2026) : voir `docs/rapport_accessibilite.md`.
+- Journal des versions : voir `CHANGES.md`.
 - Rattachement au diagnostic confort d'été global.
 - Photos par question décisive, insérées dans le compte rendu.
 

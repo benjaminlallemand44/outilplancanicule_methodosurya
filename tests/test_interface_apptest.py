@@ -505,7 +505,7 @@ def _tableau_ecran(at):
     for m in at.markdown:
         if "<table" not in m.value:
             continue
-        noms = [h.unescape(n) for n in re.findall(r"<th style='text-align:center;padding:6px 10px'>(.*?)</th>", m.value)]
+        noms = [h.unescape(n) for n in re.findall(r"<th scope='col' style='text-align:center;padding:6px 10px'>(.*?)</th>", m.value)]
         for sol, cellules in re.findall(r"<tr><td style='padding:5px 16px 5px 12px'>(.*?)</td>(.*?)</tr>", m.value):
             for nom, c in zip(noms, re.findall(r"<td style='text-align:center;padding:5px 10px'>(.*?)</td>", cellules)):
                 statut = h.unescape(re.search(r">([^<>]+)</span>", c).group(1))
