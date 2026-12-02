@@ -225,12 +225,27 @@ TEXTES = {
     "F10": ("Brasseurs existants : rapport diamètre ÷ (√surface ÷ nombre) pile sur 0,2 ou 0,4 (ex. 2 × 1,20 m dans 36 m² = 0,4) : conforme ?",
             "Inclure les bornes ; à confirmer par SURYA"),
 }
-AVIS2 = {  # second retour (02/12/2026), reporté à côté du premier sans les fusionner
+AVIS.update({  # Vincent, compléments (A, E, G, H)
+    "A1": "RAS, transmettre à SURYA", "A2": "RAS, transmettre à SURYA", "A3": "RAS, transmettre à SURYA",
+    "A4": "RAS, transmettre à SURYA", "E1": "supprimer le minimum de 3", "E2": "d’accord",
+    "E3": "Q2 oui ; 4 orientations ; supprimer Q3 ?", "E4": "renommer Q11.a à d", "E5": "d’accord", "E6": "adultes seuls",
+    "G1": "pas d’avis", "G2": "pas d’avis", "G3": "pas d’avis", "G4": "pas d’avis", "G5": "pas d’avis",
+    "H1": "pas d’avis", "H2": "pas d’avis",
+})
+AVIS2 = {  # Claire (02/12/2026), reporté à côté de l'avis de Vincent (27/11) sans les fusionner ; V = Vincent, C = Claire
     "A1": "d’accord", "A2": "d’accord", "A3": "pas de sujet ; « Recommandé » sans VMC ? (SURYA)",
     "A4": "arrondir 0,8 → 1 m² (SURYA)", "B1": "option 3, « Sous réserve »", "B2": "option 2", "B3, F3": "d’accord",
     "B4": "+ date de pose de l’isolant (> 10 ans)", "B5": "option 2", "B6": "option 1", "B7": "impact ? (réexpliqué)",
     "B8": "option 2, fixation à vérifier", "B9": "façades rez-de-jardin / sous-sol", "B10": "option 1 (obligatoire)",
     "B11": "option 2 (rattacher)", "B12": "d’accord (recommandations)", "B13": "d’accord",
+    "D2": "chaque sujet ou sujets sensibles ?", "D3": "option 2", "D4": "intérêt pour un frigo ? (déplacer)",
+    "D5": "option 2, écrit dans la fiche", "E1": "+ M3 protections ; M7 avec « Sous réserve » ; seuil de 3 ?",
+    "E2": "d’accord", "E3": "niveaux -1, -2… sous-sol / rez-de-jardin ?", "E4": "d’accord",
+    "E5": "choix multiple + liste", "E6": "adultes ; CM1-CM2 éventuellement", "F1": "d’accord", "F2": "d’accord",
+    "F4": "d’accord", "F5": "d’accord", "F6": "objectif ? (réexpliqué)", "F7": "d’accord", "F8": "non compris (réexpliqué)",
+    "F9": "d’accord", "F10": "non compris (réexpliqué)", "F11": "d’accord", "G1": "pas d’accord : pas de planning",
+    "G2": "non compris (réexpliqué)", "G3": "d’accord + baies, VMC, protections", "G4": "option 1, sans phasage",
+    "G5": "non compris (réexpliqué)", "H1": "pas d’avis", "H2": "d’accord",
 }
 MINEURS_AVIS2 = {"C1": "« info » + usage au pré-programme (local frais pour X enfants)", "C2": "d’accord",
                  "C3": "pourquoi pas", "C4": "d’accord", "C5": "d’accord",
@@ -240,7 +255,7 @@ MINEURS_AVIS2 = {"C1": "« info » + usage au pré-programme (local frais pour X
 
 def avis_complet(code: str) -> str:
     a1, a2 = AVIS.get(code, "").removeprefix("Avis : "), AVIS2.get(code, "")
-    return " · ".join(x for x in (f"R1 : {a1}" if a1 else "", f"R2 : {a2}" if a2 else "") if x)
+    return " · ".join(x for x in (f"V : {a1}" if a1 else "", f"C : {a2}" if a2 else "") if x)
 
 
 MINEURS_AVIS = {"C1": "avis : s’en servir pour la question d’une pièce refuge (bâtiment ou commune)", "C2": "avis : d’accord",
@@ -252,7 +267,7 @@ for _genre, _d in SLIDES:
         _d["lignes"] = [((l[0],) + TEXTES[l[0]] if l[0] in TEXTES else tuple(l[:3])) + (avis_complet(l[0]),)
                         for l in _d["lignes"]]
     if _genre == "colonne" and _d.get("sous") == "Points mineurs":
-        _d["paras"] = [(t + " → R1 : " + MINEURS_AVIS[t[:2]].removeprefix("avis : ") + " · R2 : " + MINEURS_AVIS2[t[:2]], n)
+        _d["paras"] = [(t + " → V : " + MINEURS_AVIS[t[:2]].removeprefix("avis : ") + " · C : " + MINEURS_AVIS2[t[:2]], n)
                        if t[:2] in MINEURS_AVIS else (t, n) for t, n in _d["paras"]]
 
 def vider(prs):
