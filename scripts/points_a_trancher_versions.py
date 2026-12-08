@@ -252,7 +252,7 @@ tous d'accord** : {len(codes(OUVERT))} points à trancher et {len(codes(PARTIEL)
 d'accord »).
 
 Pour chaque point : le contexte, le problème, un exemple, les options et la recommandation de l'outil, puis les avis
-de chacun, reportés tels quels. L'encadré « Bilan des retours » en tête de chaque point dit ce qui reste ouvert ; pour
+de chacun, reportés tels quels. L'encadré « Bilan des retours », à la fin de chaque point, dit ce qui reste ouvert ; pour
 un accord partiel, il dit aussi ce qui est acquis.
 
 ## Les points ouverts en un coup d'œil
@@ -281,8 +281,9 @@ un accord partiel, il dit aussi ce qui est acquis.
             continue
         intro_courte = intro.split("\n\n")[0] if intro else ""
         out.append(f"## {titre}\n\n{intro_courte}\n")
-        for _, t in garde:
-            out.append(t + "\n")
+        for c, t in garde:  # bilan déplacé à la fin du point, après les avis
+            t = re.sub(r"\n\n\*\*Bilan des retours.*?(?=\n\n|$)", "", t, count=1, flags=re.S)
+            out.append(t.rstrip() + "\n\n" + ligne_bilan(c) + "\n")
         out.append("---\n")
     return "\n".join(out).rstrip() + "\n"
 

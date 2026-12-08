@@ -7,7 +7,7 @@ tous d'accord** : 29 points à trancher et 6 accords partiels. Les
 d'accord »).
 
 Pour chaque point : le contexte, le problème, un exemple, les options et la recommandation de l'outil, puis les avis
-de chacun, reportés tels quels. L'encadré « Bilan des retours » en tête de chaque point dit ce qui reste ouvert ; pour
+de chacun, reportés tels quels. L'encadré « Bilan des retours », à la fin de chaque point, dit ce qui reste ouvert ; pour
 un accord partiel, il dit aussi ce qui est acquis.
 
 ## Les points ouverts en un coup d'œil
@@ -82,8 +82,6 @@ pour que les deux donnent les mêmes résultats.
 
 ### A3. Le débit de la ventilation mécanique n'a pas de question (BA-18)
 
-**Bilan des retours : accord partiel.** Acquis : Ajouter la question BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. Reste à trancher : Suggestion de Claire, qui change la méthode : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas (aujourd'hui « Non recommandé » ou « Sous réserve »).
-
 **Contexte.** La ventilation mécanique nocturne n'est efficace que si elle renouvelle l'air au moins
 **2 fois par heure** (2 vol/h). Les règles VM-7 (« En place » si le débit est suffisant), VM-9 (« Sous
 réserve » si le débit maximal est inconnu) et VM-10 (« Sous réserve » si le débit est trop faible) ont besoin
@@ -107,9 +105,9 @@ pour une surventilation nocturne. L'Excel ne peut pas le voir ; l'outil le déte
 
 *Précision en réponse.* Le point A3 ne porte pas sur le sens des statuts mais sur une case manquante de l'Excel : sans question sur le débit (BA-18), les règles qui vérifient le débit étaient ignorées. La suggestion est, elle, un vrai changement de méthode : aujourd'hui, pas de ventilation mécanique donne « Non recommandé » (VM-1), une VMC simple flux sans possibilité d'augmenter le débit aussi (VM-2), un débit trop bas « Sous réserve » (VM-10).
 
-### A4. Valeurs pile sur un seuil, et valeurs nulles
+**Bilan des retours : accord partiel.** Acquis : Ajouter la question BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. Reste à trancher : Suggestion de Claire, qui change la méthode : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas (aujourd'hui « Non recommandé » ou « Sous réserve »).
 
-**Bilan des retours : accord partiel.** Acquis : Arrondir les rapports avant comparaison ; traiter une valeur nulle comme une donnée invalide (« Sous réserve » avec un message). Reste à trancher : Seuil d'ombre de la cour (EX-AL) : 0,8 m² par enfant, ou arrondi à 1 m² (Claire).
+### A4. Valeurs pile sur un seuil, et valeurs nulles
 
 **Contexte.** Plusieurs règles comparent un rapport à un seuil : 2 vol/h (ventilation mécanique), ratio
 0,15 (surface des baies), rapport 0,4 (brasseurs), 0,8 m² d'ombre par enfant (cour).
@@ -138,6 +136,8 @@ valeur nulle soit traitée comme une donnée invalide, donc « Sous réserve » 
 
 *Précision en réponse.* A4 porte sur deux défauts techniques : (1) une valeur pile sur un seuil (exactement 2 vol/h, exactement 0,8 m² par enfant) tombait du mauvais côté à cause des arrondis de l'ordinateur ; (2) une surface ou un effectif saisi à 0 faisait conclure « Recommandé ». Le seuil de 0,8 m² est celui de la méthode SURYA (alerte EX-AL) : le passer à 1 m² est une décision de méthode, à demander à SURYA (il se règle aussi dans les Réglages de l'outil).
 
+**Bilan des retours : accord partiel.** Acquis : Arrondir les rapports avant comparaison ; traiter une valeur nulle comme une donnée invalide (« Sous réserve » avec un message). Reste à trancher : Seuil d'ombre de la cour (EX-AL) : 0,8 m² par enfant, ou arrondi à 1 m² (Claire).
+
 ---
 
 ## B. Règles de la méthode SURYA à trancher
@@ -147,8 +147,6 @@ calculé) ne disent pas la même chose, ou un cas n'est pas prévu. **Ce sont le
 statuts.**
 
 ### B1. Ventilation nocturne : deux murs de même orientation (VN-7)
-
-**Bilan des retours : accord partiel.** Acquis : Local dont les ouvrants sont sur une seule orientation : « Sous réserve » (VN-10), comme le demande le libellé de VN-7 (option 1). Reste à trancher : Avertir à la saisie quand deux murs ont la même orientation (option 3, Claire) ; justification à revoir : Amaury doute de la ventilation par effet de cheminée entre étages (tirage difficile, portes coupe-feu).
 
 **Contexte.** La ventilation naturelle nocturne consiste à ouvrir les fenêtres la nuit pour évacuer la
 chaleur accumulée. Elle est la plus efficace quand l'air **traverse** le local : il entre par une façade et
@@ -196,9 +194,9 @@ l'Excel (quatre murs, tous au sud) : « Recommandé » avec la formule, « Sous 
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** plus mitigé sur la ventilation par plusieurs niveaux. Le tirage thermique est difficile à obtenir : il faut des circuits d'air très larges ou des cheminées solaires. Sur une même façade, les différents étages sont à peu près à la même pression, donc sans débit ; et les portes d'escalier sont souvent coupe-feu, donc à garder fermées. Plutôt rester fidèle à l'intention physique de la règle.
 
-### B3. Toiture : terrasse et combles à la fois
+**Bilan des retours : accord partiel.** Acquis : Local dont les ouvrants sont sur une seule orientation : « Sous réserve » (VN-10), comme le demande le libellé de VN-7 (option 1). Reste à trancher : Avertir à la saisie quand deux murs ont la même orientation (option 3, Claire) ; justification à revoir : Amaury doute de la ventilation par effet de cheminée entre étages (tirage difficile, portes coupe-feu).
 
-**Bilan des retours : à trancher.** Vincent choisit l'option 3 (décrire la toiture par local) ; Claire est « d'accord » sans préciser l'option.
+### B3. Toiture : terrasse et combles à la fois
 
 **Contexte.** Un bâtiment peut avoir une partie en toiture-terrasse et une partie en combles (extension,
 préau intégré).
@@ -222,9 +220,9 @@ pas proposée.
 
 **Claire (retour du 02/12/2026) :** d'accord.
 
-### B4. Toiture : seuils d'isolant différents selon le type
+**Bilan des retours : à trancher.** Vincent choisit l'option 3 (décrire la toiture par local) ; Claire est « d'accord » sans préciser l'option.
 
-**Bilan des retours : accord partiel.** Acquis : Poser à SURYA les trois questions : différence de statut voulue ou non, règle par défaut pour TT et CA, usage de B-23, B-25 et B-27. Reste à trancher : Intégrer la date de pose de l'isolant (plus de 10 ans = insuffisant), demande de Claire déjà faite à SURYA.
+### B4. Toiture : seuils d'isolant différents selon le type
 
 **Le problème, en trois parties.**
 
@@ -251,9 +249,9 @@ grille.
 
 **Claire (retour du 02/12/2026) :** d'accord. À savoir : il a été demandé récemment à SURYA d'intégrer la date de pose de l'isolant ; au-delà de 10 ans, le considérer comme insuffisant, donc « Recommandé » ou « Sous réserve ».
 
-### B7. Une donnée manquante peut cacher une conclusion déjà certaine
+**Bilan des retours : accord partiel.** Acquis : Poser à SURYA les trois questions : différence de statut voulue ou non, règle par défaut pour TT et CA, usage de B-23, B-25 et B-27. Reste à trancher : Intégrer la date de pose de l'isolant (plus de 10 ans = insuffisant), demande de Claire déjà faite à SURYA.
 
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire demande l'impact ; Amaury : garder (option 1).
+### B7. Une donnée manquante peut cacher une conclusion déjà certaine
 
 **Contexte.** Pour chaque solution, l'outil parcourt les règles **dans l'ordre**, comme une liste de
 contrôle, et s'arrête à la première qui s'applique. Quand une question nécessaire à une règle n'a pas de
@@ -293,9 +291,9 @@ signale déjà les réponses manquantes.
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** si j'ai bien compris, plutôt garder (option 1), pour éviter les cas particuliers.
 
-### B8. Protections verticales : fenêtres à fleur de façade sous un balcon
+**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire demande l'impact ; Amaury : garder (option 1).
 
-**Bilan des retours : à trancher.** Exemple jugé peu clair par Vincent et Amaury (réécrit) ; Claire : option 2, fixation à vérifier.
+### B8. Protections verticales : fenêtres à fleur de façade sous un balcon
 
 **Vocabulaire.** La position d'une fenêtre dans l'épaisseur du mur (question MEX-04) :
 
@@ -336,9 +334,9 @@ vérifier ».
 
 *Précision en réponse, autrement dit.* Une fenêtre « au nu extérieur » est posée au ras du mur côté rue : il n'y a pas de renfoncement pour y loger un store. Si, en plus, rien ne dépasse au-dessus (ni balcon, ni casquette), on ne sait pas où fixer un store extérieur : « Non recommandé ». Le cas en question est le même type de fenêtre **mais avec un balcon ou une casquette juste au-dessus** : on pourrait peut-être fixer le store dessous. Aucune règle ne prévoit ce cas, et l'outil répond « Recommandé » par défaut. La question est : faut-il plutôt « Sous réserve » (fixation à vérifier) ?
 
-### B9. Locaux en sous-sol
+**Bilan des retours : à trancher.** Exemple jugé peu clair par Vincent et Amaury (réécrit) ; Claire : option 2, fixation à vérifier.
 
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire propose de décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1.
+### B9. Locaux en sous-sol
 
 **Contexte.** Poser une protection extérieure sur une fenêtre en étage demande d'y accéder depuis
 l'extérieur, avec une nacelle ou un échafaudage. Les règles PV-5 et PH-8 (« local hors RDC, façade sans accès
@@ -366,9 +364,9 @@ peut saisir « RDC » pour un rez-de-jardin).
 
 **Claire (retour du 02/12/2026) :** cas particulier mais probablement fréquent. Proposition : pour un niveau -1 et en dessous, décrire combien de façades sont en rez-de-jardin et combien en sous-sol, et en tirer les préconisations.
 
-### B10. Façades non décrites
+**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire propose de décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1.
 
-**Bilan des retours : à trancher.** Vincent : option 2 (avertissement et texte explicatif) ; Claire : option 1 (façades obligatoires).
+### B10. Façades non décrites
 
 **Contexte.** Plusieurs règles (PV-5 à PV-7, PH-4, PH-6, PH-8 à PH-10, OA-4) lisent la description de la
 façade du bâtiment qui a la même orientation que le mur du local (accès d'une nacelle, alignement sur la
@@ -389,9 +387,9 @@ cochées d'office ; l'étape Vérification signale celles qui restent incomplèt
 
 **Claire (retour du 02/12/2026) :** option 1 (description des façades obligatoire).
 
-### B11. Alerte « solution mutualisable » (OA-AL1)
+**Bilan des retours : à trancher.** Vincent : option 2 (avertissement et texte explicatif) ; Claire : option 1 (façades obligatoires).
 
-**Bilan des retours : à trancher.** Vincent : option 1 (suffisant) ; Claire : option 2 (rattacher les locaux aux espaces).
+### B11. Alerte « solution mutualisable » (OA-AL1)
 
 **Contexte.** OA-AL1 signale qu'une même structure d'ombrage (voile, pergola) peut protéger à la fois les
 baies d'un local du rez-de-chaussée et l'espace extérieur devant.
@@ -411,9 +409,9 @@ l'alerte se déclenche quand même.
 
 **Claire (retour du 02/12/2026) :** option 2 (rattacher les locaux aux espaces qu'ils bordent).
 
-### B12. Occupation : quels locaux et quel effectif
+**Bilan des retours : à trancher.** Vincent : option 1 (suffisant) ; Claire : option 2 (rattacher les locaux aux espaces).
 
-**Bilan des retours : à trancher.** Vincent : option 3 (garder) ; Claire : d'accord avec les recommandations (options 1 et 2).
+### B12. Occupation : quels locaux et quel effectif
 
 **Le problème, en deux parties.**
 
@@ -434,6 +432,8 @@ l'alerte se déclenche quand même.
 **Vincent (retour du 27/11/2026) :** option 3 (garder) : les deux autres options compliquent trop l'outil.
 
 **Claire (retour du 02/12/2026) :** d'accord avec les recommandations.
+
+**Bilan des retours : à trancher.** Vincent : option 3 (garder) ; Claire : d'accord avec les recommandations (options 1 et 2).
 
 ---
 
@@ -475,8 +475,6 @@ sur le cadre de l'audit.
 
 ### D1. Type des alertes : maîtrise d'œuvre (AL) ou validation ponctuelle (VA)
 
-**Bilan des retours : à trancher.** Classement des alertes à reconfirmer avec SURYA (Vincent et Claire) ; alerte « patrimoine » : Claire d'accord, Vincent sans avis.
-
 **Contexte.** La méthode (§ I.e) distingue l'**alerte maîtrise d'œuvre (AL)**, qui exige une étude avant de
 consulter des entreprises, et le **point de validation ponctuelle (VA)**, qu'un professionnel peut lever
 (électricien, couvreur). La différence est concrète pour la collectivité : une AL veut dire un marché d'études
@@ -516,9 +514,9 @@ réserve » mais ne déclenchent pas d'alerte. Faut-il leur ajouter une alerte A
 
 **Claire (retour du 02/12/2026) :** option 1 (valider le classement) à voir avec SURYA ; option 2 (alerte AL patrimoine) d'accord.
 
-### D2. Photos « normées obligatoires »
+**Bilan des retours : à trancher.** Classement des alertes à reconfirmer avec SURYA (Vincent et Claire) ; alerte « patrimoine » : Claire d'accord, Vincent sans avis.
 
-**Bilan des retours : à trancher.** Vincent : liste exhaustive de photos obligatoires (contrôle par LOWIT) ; Claire : sur chaque sujet, ou seulement les sujets sensibles ?
+### D2. Photos « normées obligatoires »
 
 **Contexte.** Principe de traçabilité (§ I.c) : « photos normées obligatoires sur les questions décisives ».
 L'Excel n'en prévoit pas.
@@ -537,9 +535,9 @@ rendre bloquante avant les documents ?
 
 **Claire (retour du 02/12/2026) :** d'accord ; photos obligatoires sur chaque sujet, ou seulement sur les sujets sensibles ?
 
-### D4. Équipements : les réfrigérateurs ne sont pas dans L-10 (CQ-1)
+**Bilan des retours : à trancher.** Vincent : liste exhaustive de photos obligatoires (contrôle par LOWIT) ; Claire : sur chaque sujet, ou seulement les sujets sensibles ?
 
-**Bilan des retours : à trancher.** Vincent : d'accord ; Claire doute de l'intérêt pour un réfrigérateur, qu'on n'éteint pas en canicule.
+### D4. Équipements : les réfrigérateurs ne sont pas dans L-10 (CQ-1)
 
 **Le problème.** CQ-1 cite les réfrigérateurs parmi les équipements à forte dissipation ; L-10 ne propose que
 copieurs, baies informatiques, appareils de cuisson, aucun, autre.
@@ -552,6 +550,8 @@ copieurs, baies informatiques, appareils de cuisson, aucun, autre.
 
 *Précision en réponse.* CQ-1 met « Sous réserve » un local occupé qui contient un équipement qui chauffe ; la piste n'est pas seulement de l'éteindre mais aussi de le **déplacer** hors du local occupé (un réfrigérateur dans un office plutôt qu'en salle des maîtres). Le compte rendu peut le formuler ainsi pour les réfrigérateurs.
 
+**Bilan des retours : à trancher.** Vincent : d'accord ; Claire doute de l'intérêt pour un réfrigérateur, qu'on n'éteint pas en canicule.
+
 ---
 
 ## E. Questionnaire usagers
@@ -559,8 +559,6 @@ copieurs, baies informatiques, appareils de cuisson, aucun, autre.
 
 
 ### E1. Matrice de correspondance et indicateur de cohérence (proposition)
-
-**Bilan des retours : à trancher.** Vincent : supprimer le minimum de 3 réponses ; Claire : ajouts M3 et M7, question sur ce minimum.
 
 **Contexte.** Le questionnaire (§ I.a, 4e objectif) doit permettre de « vérifier l'adéquation entre
 préconisations et ressenti grâce à une matrice de correspondance item / préconisation et à un indicateur de
@@ -607,9 +605,9 @@ de l'indicateur et le sens de « Non corroboré ». Voir aussi F7 et F8.
 
 *Précision en réponse.* Le seuil de 3 réponses protège deux choses : (1) la règle des 30 % n'a pas de sens sur une ou deux réponses (une seule réponse donne 0 % ou 100 %) ; (2) l'anonymat : avec une ou deux réponses, on reconnaît facilement qui a répondu. On peut le baisser si l'on accepte une synthèse indicative sur très peu de réponses.
 
-### E3. Étage et orientation moins détaillés que la grille
+**Bilan des retours : à trancher.** Vincent : supprimer le minimum de 3 réponses ; Claire : ajouts M3 et M7, question sur ce minimum.
 
-**Bilan des retours : à trancher.** Vincent : Q2 « 3e étage ou plus », 4 orientations sans « Je ne sais pas », Q3 utile ? ; Claire : niveaux de sous-sol ; Amaury : plusieurs orientations pour un mur arrondi.
+### E3. Étage et orientation moins détaillés que la grille
 
 Q2 propose « RDC / 1er étage / 2ème étage / etc. » ; l'outil propose RDC, 1er, 2e, 3e étage ou plus. Q3 ne
 propose que 4 orientations (contre 8 dans la grille d'audit) et pas de « Je ne sais pas ». **Sans incidence
@@ -624,9 +622,9 @@ aux locaux. **Recommandation :** garder, ajouter « Je ne sais pas » à Q3.
 
 *Précision en réponse.* E3 porte sur le **questionnaire des usagers** (Q3 : « orientation de votre local »), rempli par un enseignant qui ne connaît pas toujours les points cardinaux, d'où l'idée d'un « Je ne sais pas ». L'idée du mur arrondi concerne, elle, la **grille de visite** (MEX-01 : un mur = une orientation aujourd'hui) : à noter comme évolution de la grille.
 
-### E6. Public visé
+**Bilan des retours : à trancher.** Vincent : Q2 « 3e étage ou plus », 4 orientations sans « Je ne sais pas », Q3 utile ? ; Claire : niveaux de sous-sol ; Amaury : plusieurs orientations pour un mur arrondi.
 
-**Bilan des retours : accord partiel.** Acquis : Questionnaire pour les adultes ; pas de version élèves. Reste à trancher : Proposer le même questionnaire aux CM1-CM2 (Claire : « pourquoi pas ») ou adultes uniquement (Vincent, Amaury).
+### E6. Public visé
 
 La méthode indique « échelle à 7 points (ISO 7730 / ISO 10551) pour les adultes ». Le questionnaire
 s'adresse-t-il seulement aux adultes (enseignants, personnel) ? Une version élèves est-elle prévue ?
@@ -639,9 +637,9 @@ s'adresse-t-il seulement aux adultes (enseignants, personnel) ? Une version él�
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** insiste : questionnaire pour les adultes uniquement ; interroger des enfants de primaire est une tout autre affaire.
 
-### E7. Collecte en ligne : données personnelles
+**Bilan des retours : accord partiel.** Acquis : Questionnaire pour les adultes ; pas de version élèves. Reste à trancher : Proposer le même questionnaire aux CM1-CM2 (Claire : « pourquoi pas ») ou adultes uniquement (Vincent, Amaury).
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord ; Amaury : anonymat dans les petites écoles, accès des élus aux réponses.
+### E7. Collecte en ligne : données personnelles
 
 La collecte en ligne fonctionne : réponses anonymes, questionnaire ouvert 90 jours, réponses brutes conservées
 12 mois (décision du 26/11/2026). **Reste à décider avant un usage réel :** registre de traitement et mention
@@ -654,6 +652,8 @@ audit). Voir `docs/supabase.md`.
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** attention : dans les petites écoles, on peut souvent savoir qui a répondu quoi. Peut-être pas un sujet RGPD, mais à voir si les élus ont accès à toutes les données des questionnaires.
 
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord ; Amaury : anonymat dans les petites écoles, accès des élus aux réponses.
+
 ---
 
 ## F. Questions sur la méthode SURYA issues des campagnes de tests
@@ -661,8 +661,6 @@ audit). Voir `docs/supabase.md`.
 L'outil se comporte comme l'Excel sur ces points (sauf F11) ; ils demandent une décision sur la méthode.
 
 ### F6. Vérandas et puits de lumière : vérifier la structure avant d'ajouter une protection (VV-AL)
-
-**Bilan des retours : à trancher.** Point réécrit après le retour de Vincent (compris comme des brasseurs) ; Claire demande l'objectif.
 
 **Contexte.** Le bloc VV traite la protection solaire des **toitures vitrées** : vérandas, verrières, atriums,
 puits de lumière. On y ajoute le plus souvent une protection extérieure (store, toile, film). L'alerte VV-AL
@@ -687,9 +685,9 @@ la charge ajoutée est faible).
 
 *Précision en réponse.* Ce n'est pas le puits de lumière lui-même qui pose question, mais la **protection qu'on y ajoute** (store extérieur, toile tendue) : elle pèse et elle prend le vent, et une structure vitrée légère n'est pas toujours faite pour cela. Pour un petit puits de lumière, l'enjeu est faible ; pour un grand atrium vitré, il est réel.
 
-### F7. Matrice usagers : un audit presque vide paraît « cohérent »
+**Bilan des retours : à trancher.** Point réécrit après le retour de Vincent (compris comme des brasseurs) ; Claire demande l'objectif.
 
-**Bilan des retours : accord partiel.** Acquis : Les trois garde-fous de la proposition renforcée (« Sous réserve » faute de données exclus, « Non évaluable » si l'audit est trop incomplet, nombre de croisements évalués toujours affiché). Reste à trancher : Le seuil d'« audit trop incomplet » reste à fixer.
+### F7. Matrice usagers : un audit presque vide paraît « cohérent »
 
 **Le problème.** Quand l'audit est très incomplet, la plupart des solutions sont « Sous réserve » faute de
 données. La matrice compte ces « Sous réserve » comme des préconisations : dès que les usagers signalent un
@@ -711,9 +709,9 @@ plaignent de la chaleur : indicateur à 100 %, alors que rien n'a été vérifi�
 
 **Claire (retour du 02/12/2026) :** d'accord.
 
-### F8. Matrice usagers : équipements déclarés par les usagers (M8)
+**Bilan des retours : accord partiel.** Acquis : Les trois garde-fous de la proposition renforcée (« Sous réserve » faute de données exclus, « Non évaluable » si l'audit est trop incomplet, nombre de croisements évalués toujours affiché). Reste à trancher : Le seuil d'« audit trop incomplet » reste à fixer.
 
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : point non compris.
+### F8. Matrice usagers : équipements déclarés par les usagers (M8)
 
 **Contexte.** Le croisement M8 compare les équipements de rafraîchissement que les usagers disent avoir (Q20 :
 ventilateur, climatiseur mobile…) avec ceux que l'auditeur a relevés dans les locaux (BA-01 à BA-05). Un
@@ -734,9 +732,9 @@ d'information, sans les compter comme une incohérence.
 
 *Précision en réponse, en une phrase.* Si **un seul** enseignant sur 20 dit qu'il a apporté son ventilateur, l'outil signale aujourd'hui une incohérence avec la visite ; la proposition est de ne la signaler que si au moins 30 % des répondants le disent, comme pour les autres questions.
 
-### F9. Combles perdus : la période de construction n'est pas utilisée (CP-6)
+**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : point non compris.
 
-**Bilan des retours : à trancher.** Vincent : ne pas déduire la suspicion d'amiante de la seule période de construction ; Claire : d'accord avec la recommandation (la déduire).
+### F9. Combles perdus : la période de construction n'est pas utilisée (CP-6)
 
 La colonne « Questions » de CP-6 cite B-01 (période de construction), que ni l'Excel ni l'outil n'utilisent ;
 la méthode parle de « suspicion d'amiante ». **Recommandation :** déduire la suspicion d'une construction
@@ -746,9 +744,9 @@ d'avant 1997, comme PR-AL3 (voir F11).
 
 **Claire (retour du 02/12/2026) :** d'accord.
 
-### F10. Brasseurs existants : taille adaptée à la pièce, bornes incluses ou non ?
+**Bilan des retours : à trancher.** Vincent : ne pas déduire la suspicion d'amiante de la seule période de construction ; Claire : d'accord avec la recommandation (la déduire).
 
-**Bilan des retours : à trancher.** Point non compris par Claire et Amaury, malgré la réécriture ; Amaury met en garde contre les ratios « brasseurs par m² ».
+### F10. Brasseurs existants : taille adaptée à la pièce, bornes incluses ou non ?
 
 **Contexte.** Quand des brasseurs d'air sont déjà installés, la règle BP-4 vérifie qu'ils sont bien
 dimensionnés pour la pièce (« équation 1 » de la méthode, § III.a.i-4) : le diamètre des pales doit être
@@ -774,9 +772,9 @@ exactement. Avec l'Excel, « À optimiser » ; avec des bornes incluses, conform
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** pas trop compris non plus ; attention aux ratios « nombre de brasseurs par m² », c'est une mauvaise approche.
 
-### F12. Films solaires : recommandés presque partout (FS-3)
+**Bilan des retours : à trancher.** Point non compris par Claire et Amaury, malgré la réécriture ; Amaury met en garde contre les ratios « brasseurs par m² ».
 
-**Bilan des retours : à trancher.** Seul avis reçu, celui de Claire : films en dernier recours seulement.
+### F12. Films solaires : recommandés presque partout (FS-3)
 
 **Contexte.** Le bloc FS évalue les films solaires collés sur les vitrages. Ses règles, dans l'ordre : FS-0 « Non
 concerné » (aucune baie), FS-1 « À optimiser » (un film dégradé), FS-2 « En place » (films en bon état sur toutes les
@@ -812,6 +810,8 @@ En complément, quelle que soit l'option : ne pas proposer de film sur les baies
 
 **Claire (retour du 02/12/2026) :** c'est une erreur : les films ne devraient être retenus qu'en dernier recours.
 
+**Bilan des retours : à trancher.** Seul avis reçu, celui de Claire : films en dernier recours seulement.
+
 ---
 
 ## G. Compte rendu orienté décision (propositions de l'outil)
@@ -822,8 +822,6 @@ reste à lever avant de consulter. Le détail (statuts, plan d'action par local,
 annexes. Les choix ci-dessous sont des propositions de l'outil, absentes de la méthode.
 
 ### G1. Ordre de mise en œuvre en trois étapes
-
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : pas d'accord (pas de planning) ; Amaury : pas d'ordre de priorité.
 
 **Contexte.** La méthode classe des solutions par lieu ; elle ne dit pas par quoi commencer. Les élus
 demandent un ordre.
@@ -853,9 +851,9 @@ d'ordres de grandeur de coût et d'efficacité, qui permettraient une vraie prio
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** on arrive aux limites de l'étude : le plan d'action dépend un peu de la technique, mais de beaucoup d'autres déterminants qui ne sont pas relevés pendant la visite. Position actuelle : ne pas prendre position sur un ordre de priorité (elle peut évoluer). Exemple : « dès maintenant : usages, réglages… coût nul ou faible » ; or changer des usages est bien plus long et difficile que d'installer un brasseur d'air.
 
-### G2. Solutions principales de la synthèse
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : pas d'accord (pas de planning) ; Amaury : pas d'ordre de priorité.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris.
+### G2. Solutions principales de la synthèse
 
 La page 1 retient les 7 couples « solution × étape » qui concernent le plus de personnes, rangés par étape,
 puis 3 solutions à valider, en citant pour chacune les 3 lieux les plus fréquentés. **À valider** (on peut
@@ -867,9 +865,9 @@ aussi choisir 5 ou 10).
 
 *Précision en réponse, en une phrase.* La première page du compte rendu ne cite pas toutes les solutions : elle en retient 7 (celles qui concernent le plus d'élèves et d'adultes) et 3 « à valider », avec pour chacune les 3 locaux les plus fréquentés ; la question est de savoir si ce choix (7 et 3) convient.
 
-### G3. Plan simplifié
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord, avec des ajouts ; Amaury : risque de requalification en mission de maîtrise d'œuvre.
+### G3. Plan simplifié
 
 Schéma de principe, sans géométrie réelle : une ligne par niveau, une boîte par local de largeur
 proportionnelle à la surface, couleur selon le nombre de solutions à engager, trait orange sur les côtés qui
@@ -885,9 +883,9 @@ d'un plan de l'établissement. **À valider** ; visible page 3 du compte rendu d
 
 *Précision en réponse.* G3 décrit le « plan simplifié » que l'outil ajoute **déjà** au compte rendu (page 3) : des boîtes par niveau, sans plan réel ni dimensions, qui servent seulement à situer les locaux et leurs solutions. Il n'est pas dans la méthode SURYA. La remarque sur le risque de requalification en mission de maîtrise d'œuvre est un argument pour le retirer ou le présenter explicitement comme une simple aide de lecture.
 
-### G4. Même étape dans le compte rendu et dans le pré-programme (campagne n° 2)
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord, avec des ajouts ; Amaury : risque de requalification en mission de maîtrise d'œuvre.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : option 1, sans phasage.
+### G4. Même étape dans le compte rendu et dans le pré-programme (campagne n° 2)
 
 **Le problème.** Une même action était placée à l'étape 1 « Dès maintenant » dans le compte rendu et à
 l'horizon 2 ou 3 dans le pré-programme du passage en travaux (60 saisies aléatoires sur 150). Les deux
@@ -909,9 +907,9 @@ dans le pré-programme.
 
 **Claire (retour du 02/12/2026) :** option 1 ; mais le compte rendu donne les informations sans aucun phasage, et le pré-programme non plus si possible.
 
-### G5. Chiffres de la synthèse (campagne n° 2)
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : option 1, sans phasage.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris.
+### G5. Chiffres de la synthèse (campagne n° 2)
 
 **Le problème.** Sur l'école type du Sud, la synthèse annonçait « 7 solutions à engager » et « 8 solutions à
 valider », mais trois solutions sont dans les deux (à engager dans un local, à valider dans un autre). Un
@@ -928,6 +926,8 @@ grands nombres, mais additionnables).
 
 *Précision en réponse, en une phrase.* La synthèse affichait « 7 solutions à engager » et « 8 à valider », ce qui laisse croire à 15 solutions alors qu'il n'y en a que 12 (certaines sont à engager dans un local et à valider dans un autre) ; la proposition est d'écrire « dans au moins un lieu » pour éviter l'addition.
 
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris.
+
 ---
 
 ## H. Passage en travaux (campagne n° 2)
@@ -935,8 +935,6 @@ grands nombres, mais additionnables).
 
 
 ### H1. Visa du pré-programme
-
-**Bilan des retours : à trancher.** Ni Vincent ni Claire n'ont d'avis.
 
 **Le problème.** Le pré-programme passe au statut « validé » dès que quatre champs texte sont remplis
 (auditeur, date de revue, visa, date du visa). Rien n'empêche l'auditeur de viser son propre travail, ni de
@@ -951,9 +949,9 @@ comptes de l'outil, le visa pourrait être rattaché au compte de la personne qu
 
 **Claire (retour du 02/12/2026) :** d'accord, pas d'avis.
 
-### H2. Rappel réglementaire des seuils de procédure
+**Bilan des retours : à trancher.** Ni Vincent ni Claire n'ont d'avis.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord.
+### H2. Rappel réglementaire des seuils de procédure
 
 Le pré-programme et le plan d'action rappellent que les travaux de moins de 100 000 € HT et les études ou la
 maîtrise d'œuvre de moins de 60 000 € HT sont dispensés de procédure de publicité et de mise en concurrence
@@ -963,5 +961,7 @@ avant toute diffusion.
 **Vincent (retour du 27/11/2026) :** pas d'avis.
 
 **Claire (retour du 02/12/2026) :** d'accord.
+
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord.
 
 ---
