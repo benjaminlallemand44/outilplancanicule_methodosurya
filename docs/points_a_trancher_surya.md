@@ -9,38 +9,7 @@ de vous être soumis.
 
 Pour chaque point : le contexte, le problème, un exemple, les options et la recommandation de l'outil, puis les avis
 de chacun, reportés tels quels. L'encadré « Bilan des retours », à la fin de chaque point, dit ce qui reste ouvert ; pour
-un accord partiel, il dit aussi ce qui est acquis.
-
-## Les points ouverts en un coup d'œil
-
-| Point | Sujet | Bilan | Ce qui reste à trancher | Qui tranche |
-|---|-------|----|----------------|-----|
-| A3 | Le débit de la ventilation mécanique n'a pas de question (BA-18) | accord partiel | Suggestion de Claire, qui change la méthode : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas (aujourd'hui « Non recommandé » ou « Sous réserve »). | SURYA (décision de méthode) |
-| A4 | Valeurs pile sur un seuil, et valeurs nulles | accord partiel | Seuil d'ombre de la cour (EX-AL) : 0,8 m² par enfant, ou arrondi à 1 m² (Claire). | SURYA (décision de méthode) |
-| B1 | Ventilation nocturne : deux murs de même orientation (VN-7) | accord partiel | Avertir à la saisie quand deux murs ont la même orientation (option 3, Claire) ; justification à revoir : Amaury doute de la ventilation par effet de cheminée entre étages (tirage difficile, portes coupe-feu). | ACTEE avec SURYA |
-| B3 | Toiture : terrasse et combles à la fois | à trancher | Vincent choisit l'option 3 (décrire la toiture par local) ; Claire est « d'accord » sans préciser l'option. | ACTEE avec SURYA |
-| B4 | Toiture : seuils d'isolant différents selon le type | accord partiel | Intégrer la date de pose de l'isolant (plus de 10 ans = insuffisant), demande de Claire déjà faite à SURYA. | ACTEE avec SURYA |
-| B10 | Façades non décrites | à trancher | Vincent : option 2 (avertissement et texte explicatif) ; Claire : option 1 (façades obligatoires). | ACTEE avec SURYA |
-| B11 | Alerte « solution mutualisable » (OA-AL1) | à trancher | Vincent : option 1 (suffisant) ; Claire : option 2 (rattacher les locaux aux espaces). | ACTEE avec SURYA |
-| B12 | Occupation : quels locaux et quel effectif | à trancher | Vincent : option 3 (garder) ; Claire : d'accord avec les recommandations (options 1 et 2). | ACTEE avec SURYA |
-| C1 | B-07 (local de repli plus frais) n'alimente aucune règle | à trancher | Trois propositions différentes : pièce refuge (Vincent), « info » et usage au pré-programme (Claire), échelle intercommunale (Amaury). | SURYA |
-| C5 | Trous de numérotation | à trancher | Vincent : pas d'avis, à demander à SURYA ; Claire : d'accord. | SURYA |
-| C6 | Nombre maximal de locaux, d'espaces et de murs par local | à trancher | Vincent : garder 4 murs ; Claire s'interroge sur les grands locaux aux façades traitées différemment. | SURYA |
-| D1 | Type des alertes : maîtrise d'œuvre (AL) ou validation ponctuelle (VA) | à trancher | Classement des alertes à reconfirmer avec SURYA (Vincent et Claire) ; alerte « patrimoine » : Claire d'accord, Vincent sans avis. | ACTEE avec SURYA |
-| D2 | Photos « normées obligatoires » | à trancher | Vincent : liste exhaustive de photos obligatoires (contrôle par LOWIT) ; Claire : sur chaque sujet, ou seulement les sujets sensibles ? | ACTEE avec SURYA |
-| D4 | Équipements : les réfrigérateurs ne sont pas dans L-10 (CQ-1) | à trancher | Vincent : d'accord ; Claire doute de l'intérêt pour un réfrigérateur, qu'on n'éteint pas en canicule. | ACTEE avec SURYA |
-| E1 | Matrice de correspondance et indicateur de cohérence (proposition) | à trancher | Vincent : supprimer le minimum de 3 réponses ; Claire : ajouts M3 et M7, question sur ce minimum. | ACTEE |
-| E3 | Étage et orientation moins détaillés que la grille | à trancher | Vincent : Q2 « 3e étage ou plus », 4 orientations sans « Je ne sais pas », Q3 utile ? ; Claire : niveaux de sous-sol ; Amaury : plusieurs orientations pour un mur arrondi. | ACTEE |
-| E6 | Public visé | accord partiel | Proposer le même questionnaire aux CM1-CM2 (Claire : « pourquoi pas ») ou adultes uniquement (Vincent, Amaury). | ACTEE |
-| E7 | Collecte en ligne : données personnelles | à trancher | Vincent : pas d'avis ; Claire : d'accord ; Amaury : anonymat dans les petites écoles, accès des élus aux réponses. | ACTEE |
-| F7 | Matrice usagers : un audit presque vide paraît « cohérent » | accord partiel | Le seuil d'« audit trop incomplet » reste à fixer. | ACTEE avec SURYA |
-| F9 | Combles perdus : la période de construction n'est pas utilisée (CP-6) | à trancher | Vincent : ne pas déduire la suspicion d'amiante de la seule période de construction ; Claire : d'accord avec la recommandation (la déduire). | ACTEE avec SURYA |
-| F12 | Films solaires : recommandés presque partout (FS-3) | à trancher | Seul avis reçu, celui de Claire : films en dernier recours seulement. | ACTEE avec SURYA |
-| G1 | Ordre de mise en œuvre en trois étapes | à trancher | Vincent : pas d'avis ; Claire : pas d'accord (pas de planning) ; Amaury : pas d'ordre de priorité. | ACTEE |
-| G3 | Plan simplifié | à trancher | Vincent : pas d'avis ; Claire : d'accord, avec des ajouts ; Amaury : risque de requalification en mission de maîtrise d'œuvre. | ACTEE |
-| G4 | Même étape dans le compte rendu et dans le pré-programme (campagne n° 2) | à trancher | Vincent : pas d'avis ; Claire : option 1, sans phasage. | ACTEE |
-| H1 | Visa du pré-programme | à trancher | Ni Vincent ni Claire n'ont d'avis. | ACTEE |
-| H2 | Rappel réglementaire des seuils de procédure | à trancher | Vincent : pas d'avis ; Claire : d'accord. | ACTEE |
+un accord partiel, il dit aussi ce qui est acquis, et il précise qui tranche.
 
 ## Rappels
 
@@ -97,7 +66,7 @@ pour une surventilation nocturne. L'Excel ne peut pas le voir ; l'outil le déte
 
 *Précision en réponse.* Le point A3 ne porte pas sur le sens des statuts mais sur une case manquante de l'Excel : sans question sur le débit (BA-18), les règles qui vérifient le débit étaient ignorées. La suggestion est, elle, un vrai changement de méthode : aujourd'hui, pas de ventilation mécanique donne « Non recommandé » (VM-1), une VMC simple flux sans possibilité d'augmenter le débit aussi (VM-2), un débit trop bas « Sous réserve » (VM-10).
 
-**Bilan des retours : accord partiel.** Acquis : Ajouter la question BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. Reste à trancher : Suggestion de Claire, qui change la méthode : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas (aujourd'hui « Non recommandé » ou « Sous réserve »).
+**Bilan des retours : accord partiel.** Acquis : Ajouter la question BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. Reste à trancher : Suggestion de Claire, qui change la méthode : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas (aujourd'hui « Non recommandé » ou « Sous réserve »). Qui tranche : SURYA (décision de méthode).
 
 ### A4. Valeurs pile sur un seuil, et valeurs nulles
 
@@ -128,7 +97,7 @@ valeur nulle soit traitée comme une donnée invalide, donc « Sous réserve » 
 
 *Précision en réponse.* A4 porte sur deux défauts techniques : (1) une valeur pile sur un seuil (exactement 2 vol/h, exactement 0,8 m² par enfant) tombait du mauvais côté à cause des arrondis de l'ordinateur ; (2) une surface ou un effectif saisi à 0 faisait conclure « Recommandé ». Le seuil de 0,8 m² est celui de la méthode SURYA (alerte EX-AL) : le passer à 1 m² est une décision de méthode, à demander à SURYA (il se règle aussi dans les Réglages de l'outil).
 
-**Bilan des retours : accord partiel.** Acquis : Arrondir les rapports avant comparaison ; traiter une valeur nulle comme une donnée invalide (« Sous réserve » avec un message). Reste à trancher : Seuil d'ombre de la cour (EX-AL) : 0,8 m² par enfant, ou arrondi à 1 m² (Claire).
+**Bilan des retours : accord partiel.** Acquis : Arrondir les rapports avant comparaison ; traiter une valeur nulle comme une donnée invalide (« Sous réserve » avec un message). Reste à trancher : Seuil d'ombre de la cour (EX-AL) : 0,8 m² par enfant, ou arrondi à 1 m² (Claire). Qui tranche : SURYA (décision de méthode).
 
 ---
 
@@ -186,7 +155,7 @@ l'Excel (quatre murs, tous au sud) : « Recommandé » avec la formule, « Sous 
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** plus mitigé sur la ventilation par plusieurs niveaux. Le tirage thermique est difficile à obtenir : il faut des circuits d'air très larges ou des cheminées solaires. Sur une même façade, les différents étages sont à peu près à la même pression, donc sans débit ; et les portes d'escalier sont souvent coupe-feu, donc à garder fermées. Plutôt rester fidèle à l'intention physique de la règle.
 
-**Bilan des retours : accord partiel.** Acquis : Local dont les ouvrants sont sur une seule orientation : « Sous réserve » (VN-10), comme le demande le libellé de VN-7 (option 1). Reste à trancher : Avertir à la saisie quand deux murs ont la même orientation (option 3, Claire) ; justification à revoir : Amaury doute de la ventilation par effet de cheminée entre étages (tirage difficile, portes coupe-feu).
+**Bilan des retours : accord partiel.** Acquis : Local dont les ouvrants sont sur une seule orientation : « Sous réserve » (VN-10), comme le demande le libellé de VN-7 (option 1). Reste à trancher : Avertir à la saisie quand deux murs ont la même orientation (option 3, Claire) ; justification à revoir : Amaury doute de la ventilation par effet de cheminée entre étages (tirage difficile, portes coupe-feu). Qui tranche : ACTEE avec SURYA.
 
 ### B3. Toiture : terrasse et combles à la fois
 
@@ -212,7 +181,7 @@ pas proposée.
 
 **Claire (retour du 02/12/2026) :** d'accord.
 
-**Bilan des retours : à trancher.** Vincent choisit l'option 3 (décrire la toiture par local) ; Claire est « d'accord » sans préciser l'option.
+**Bilan des retours : à trancher.** Vincent choisit l'option 3 (décrire la toiture par local) ; Claire est « d'accord » sans préciser l'option. Qui tranche : ACTEE avec SURYA.
 
 ### B4. Toiture : seuils d'isolant différents selon le type
 
@@ -241,7 +210,7 @@ grille.
 
 **Claire (retour du 02/12/2026) :** d'accord. À savoir : il a été demandé récemment à SURYA d'intégrer la date de pose de l'isolant ; au-delà de 10 ans, le considérer comme insuffisant, donc « Recommandé » ou « Sous réserve ».
 
-**Bilan des retours : accord partiel.** Acquis : Poser à SURYA les trois questions : différence de statut voulue ou non, règle par défaut pour TT et CA, usage de B-23, B-25 et B-27. Reste à trancher : Intégrer la date de pose de l'isolant (plus de 10 ans = insuffisant), demande de Claire déjà faite à SURYA.
+**Bilan des retours : accord partiel.** Acquis : Poser à SURYA les trois questions : différence de statut voulue ou non, règle par défaut pour TT et CA, usage de B-23, B-25 et B-27. Reste à trancher : Intégrer la date de pose de l'isolant (plus de 10 ans = insuffisant), demande de Claire déjà faite à SURYA. Qui tranche : ACTEE avec SURYA.
 
 ### B10. Façades non décrites
 
@@ -264,7 +233,7 @@ cochées d'office ; l'étape Vérification signale celles qui restent incomplèt
 
 **Claire (retour du 02/12/2026) :** option 1 (description des façades obligatoire).
 
-**Bilan des retours : à trancher.** Vincent : option 2 (avertissement et texte explicatif) ; Claire : option 1 (façades obligatoires).
+**Bilan des retours : à trancher.** Vincent : option 2 (avertissement et texte explicatif) ; Claire : option 1 (façades obligatoires). Qui tranche : ACTEE avec SURYA.
 
 ### B11. Alerte « solution mutualisable » (OA-AL1)
 
@@ -286,7 +255,7 @@ l'alerte se déclenche quand même.
 
 **Claire (retour du 02/12/2026) :** option 2 (rattacher les locaux aux espaces qu'ils bordent).
 
-**Bilan des retours : à trancher.** Vincent : option 1 (suffisant) ; Claire : option 2 (rattacher les locaux aux espaces).
+**Bilan des retours : à trancher.** Vincent : option 1 (suffisant) ; Claire : option 2 (rattacher les locaux aux espaces). Qui tranche : ACTEE avec SURYA.
 
 ### B12. Occupation : quels locaux et quel effectif
 
@@ -310,7 +279,7 @@ l'alerte se déclenche quand même.
 
 **Claire (retour du 02/12/2026) :** d'accord avec les recommandations.
 
-**Bilan des retours : à trancher.** Vincent : option 3 (garder) ; Claire : d'accord avec les recommandations (options 1 et 2).
+**Bilan des retours : à trancher.** Vincent : option 3 (garder) ; Claire : d'accord avec les recommandations (options 1 et 2). Qui tranche : ACTEE avec SURYA.
 
 ---
 
@@ -326,11 +295,11 @@ Points mineurs restés ouverts, à valider par écrit.
 
 **Amaury (complément au retour de Vincent, 02/12/2026), sur C1 :** à une échelle encore plus grande, les intercommunalités ont parfois des bâtiments proches des écoles : pousser la commune à creuser le sujet. Amaury travaille avec une communauté de communes qui essaie d'innover sur ce point.
 
-**Bilan des retours, C1 : à trancher.** Trois propositions différentes : pièce refuge (Vincent), « info » et usage au pré-programme (Claire), échelle intercommunale (Amaury).
+**Bilan des retours, C1 : à trancher.** Trois propositions différentes : pièce refuge (Vincent), « info » et usage au pré-programme (Claire), échelle intercommunale (Amaury). Qui tranche : SURYA.
 
-**Bilan des retours, C5 : à trancher.** Vincent : pas d'avis, à demander à SURYA ; Claire : d'accord.
+**Bilan des retours, C5 : à trancher.** Vincent : pas d'avis, à demander à SURYA ; Claire : d'accord. Qui tranche : SURYA.
 
-**Bilan des retours, C6 : à trancher.** Vincent : garder 4 murs ; Claire s'interroge sur les grands locaux aux façades traitées différemment.
+**Bilan des retours, C6 : à trancher.** Vincent : garder 4 murs ; Claire s'interroge sur les grands locaux aux façades traitées différemment. Qui tranche : SURYA.
 
 ---
 
@@ -381,7 +350,7 @@ réserve » mais ne déclenchent pas d'alerte. Faut-il leur ajouter une alerte A
 
 **Claire (retour du 02/12/2026) :** option 1 (valider le classement) à voir avec SURYA ; option 2 (alerte AL patrimoine) d'accord.
 
-**Bilan des retours : à trancher.** Classement des alertes à reconfirmer avec SURYA (Vincent et Claire) ; alerte « patrimoine » : Claire d'accord, Vincent sans avis.
+**Bilan des retours : à trancher.** Classement des alertes à reconfirmer avec SURYA (Vincent et Claire) ; alerte « patrimoine » : Claire d'accord, Vincent sans avis. Qui tranche : ACTEE avec SURYA.
 
 ### D2. Photos « normées obligatoires »
 
@@ -402,7 +371,7 @@ rendre bloquante avant les documents ?
 
 **Claire (retour du 02/12/2026) :** d'accord ; photos obligatoires sur chaque sujet, ou seulement sur les sujets sensibles ?
 
-**Bilan des retours : à trancher.** Vincent : liste exhaustive de photos obligatoires (contrôle par LOWIT) ; Claire : sur chaque sujet, ou seulement les sujets sensibles ?
+**Bilan des retours : à trancher.** Vincent : liste exhaustive de photos obligatoires (contrôle par LOWIT) ; Claire : sur chaque sujet, ou seulement les sujets sensibles ? Qui tranche : ACTEE avec SURYA.
 
 ### D4. Équipements : les réfrigérateurs ne sont pas dans L-10 (CQ-1)
 
@@ -417,7 +386,7 @@ copieurs, baies informatiques, appareils de cuisson, aucun, autre.
 
 *Précision en réponse.* CQ-1 met « Sous réserve » un local occupé qui contient un équipement qui chauffe ; la piste n'est pas seulement de l'éteindre mais aussi de le **déplacer** hors du local occupé (un réfrigérateur dans un office plutôt qu'en salle des maîtres). Le compte rendu peut le formuler ainsi pour les réfrigérateurs.
 
-**Bilan des retours : à trancher.** Vincent : d'accord ; Claire doute de l'intérêt pour un réfrigérateur, qu'on n'éteint pas en canicule.
+**Bilan des retours : à trancher.** Vincent : d'accord ; Claire doute de l'intérêt pour un réfrigérateur, qu'on n'éteint pas en canicule. Qui tranche : ACTEE avec SURYA.
 
 ---
 
@@ -472,7 +441,7 @@ de l'indicateur et le sens de « Non corroboré ». Voir aussi F7 et F8.
 
 *Précision en réponse.* Le seuil de 3 réponses protège deux choses : (1) la règle des 30 % n'a pas de sens sur une ou deux réponses (une seule réponse donne 0 % ou 100 %) ; (2) l'anonymat : avec une ou deux réponses, on reconnaît facilement qui a répondu. On peut le baisser si l'on accepte une synthèse indicative sur très peu de réponses.
 
-**Bilan des retours : à trancher.** Vincent : supprimer le minimum de 3 réponses ; Claire : ajouts M3 et M7, question sur ce minimum.
+**Bilan des retours : à trancher.** Vincent : supprimer le minimum de 3 réponses ; Claire : ajouts M3 et M7, question sur ce minimum. Qui tranche : ACTEE.
 
 ### E3. Étage et orientation moins détaillés que la grille
 
@@ -489,7 +458,7 @@ aux locaux. **Recommandation :** garder, ajouter « Je ne sais pas » à Q3.
 
 *Précision en réponse.* E3 porte sur le **questionnaire des usagers** (Q3 : « orientation de votre local »), rempli par un enseignant qui ne connaît pas toujours les points cardinaux, d'où l'idée d'un « Je ne sais pas ». L'idée du mur arrondi concerne, elle, la **grille de visite** (MEX-01 : un mur = une orientation aujourd'hui) : à noter comme évolution de la grille.
 
-**Bilan des retours : à trancher.** Vincent : Q2 « 3e étage ou plus », 4 orientations sans « Je ne sais pas », Q3 utile ? ; Claire : niveaux de sous-sol ; Amaury : plusieurs orientations pour un mur arrondi.
+**Bilan des retours : à trancher.** Vincent : Q2 « 3e étage ou plus », 4 orientations sans « Je ne sais pas », Q3 utile ? ; Claire : niveaux de sous-sol ; Amaury : plusieurs orientations pour un mur arrondi. Qui tranche : ACTEE.
 
 ### E6. Public visé
 
@@ -504,7 +473,7 @@ s'adresse-t-il seulement aux adultes (enseignants, personnel) ? Une version él�
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** insiste : questionnaire pour les adultes uniquement ; interroger des enfants de primaire est une tout autre affaire.
 
-**Bilan des retours : accord partiel.** Acquis : Questionnaire pour les adultes ; pas de version élèves. Reste à trancher : Proposer le même questionnaire aux CM1-CM2 (Claire : « pourquoi pas ») ou adultes uniquement (Vincent, Amaury).
+**Bilan des retours : accord partiel.** Acquis : Questionnaire pour les adultes ; pas de version élèves. Reste à trancher : Proposer le même questionnaire aux CM1-CM2 (Claire : « pourquoi pas ») ou adultes uniquement (Vincent, Amaury). Qui tranche : ACTEE.
 
 ### E7. Collecte en ligne : données personnelles
 
@@ -519,7 +488,7 @@ audit). Voir `docs/supabase.md`.
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** attention : dans les petites écoles, on peut souvent savoir qui a répondu quoi. Peut-être pas un sujet RGPD, mais à voir si les élus ont accès à toutes les données des questionnaires.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord ; Amaury : anonymat dans les petites écoles, accès des élus aux réponses.
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord ; Amaury : anonymat dans les petites écoles, accès des élus aux réponses. Qui tranche : ACTEE.
 
 ---
 
@@ -549,7 +518,7 @@ plaignent de la chaleur : indicateur à 100 %, alors que rien n'a été vérifi�
 
 **Claire (retour du 02/12/2026) :** d'accord.
 
-**Bilan des retours : accord partiel.** Acquis : Les trois garde-fous de la proposition renforcée (« Sous réserve » faute de données exclus, « Non évaluable » si l'audit est trop incomplet, nombre de croisements évalués toujours affiché). Reste à trancher : Le seuil d'« audit trop incomplet » reste à fixer.
+**Bilan des retours : accord partiel.** Acquis : Les trois garde-fous de la proposition renforcée (« Sous réserve » faute de données exclus, « Non évaluable » si l'audit est trop incomplet, nombre de croisements évalués toujours affiché). Reste à trancher : Le seuil d'« audit trop incomplet » reste à fixer. Qui tranche : ACTEE avec SURYA.
 
 ### F9. Combles perdus : la période de construction n'est pas utilisée (CP-6)
 
@@ -561,7 +530,7 @@ d'avant 1997, comme PR-AL3 (voir F11).
 
 **Claire (retour du 02/12/2026) :** d'accord.
 
-**Bilan des retours : à trancher.** Vincent : ne pas déduire la suspicion d'amiante de la seule période de construction ; Claire : d'accord avec la recommandation (la déduire).
+**Bilan des retours : à trancher.** Vincent : ne pas déduire la suspicion d'amiante de la seule période de construction ; Claire : d'accord avec la recommandation (la déduire). Qui tranche : ACTEE avec SURYA.
 
 ### F12. Films solaires : recommandés presque partout (FS-3)
 
@@ -599,7 +568,7 @@ En complément, quelle que soit l'option : ne pas proposer de film sur les baies
 
 **Claire (retour du 02/12/2026) :** c'est une erreur : les films ne devraient être retenus qu'en dernier recours.
 
-**Bilan des retours : à trancher.** Seul avis reçu, celui de Claire : films en dernier recours seulement.
+**Bilan des retours : à trancher.** Seul avis reçu, celui de Claire : films en dernier recours seulement. Qui tranche : ACTEE avec SURYA.
 
 ---
 
@@ -640,7 +609,7 @@ d'ordres de grandeur de coût et d'efficacité, qui permettraient une vraie prio
 
 **Amaury (complément au retour de Vincent, 02/12/2026) :** on arrive aux limites de l'étude : le plan d'action dépend un peu de la technique, mais de beaucoup d'autres déterminants qui ne sont pas relevés pendant la visite. Position actuelle : ne pas prendre position sur un ordre de priorité (elle peut évoluer). Exemple : « dès maintenant : usages, réglages… coût nul ou faible » ; or changer des usages est bien plus long et difficile que d'installer un brasseur d'air.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : pas d'accord (pas de planning) ; Amaury : pas d'ordre de priorité.
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : pas d'accord (pas de planning) ; Amaury : pas d'ordre de priorité. Qui tranche : ACTEE.
 
 ### G3. Plan simplifié
 
@@ -658,7 +627,7 @@ d'un plan de l'établissement. **À valider** ; visible page 3 du compte rendu d
 
 *Précision en réponse.* G3 décrit le « plan simplifié » que l'outil ajoute **déjà** au compte rendu (page 3) : des boîtes par niveau, sans plan réel ni dimensions, qui servent seulement à situer les locaux et leurs solutions. Il n'est pas dans la méthode SURYA. La remarque sur le risque de requalification en mission de maîtrise d'œuvre est un argument pour le retirer ou le présenter explicitement comme une simple aide de lecture.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord, avec des ajouts ; Amaury : risque de requalification en mission de maîtrise d'œuvre.
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord, avec des ajouts ; Amaury : risque de requalification en mission de maîtrise d'œuvre. Qui tranche : ACTEE.
 
 ### G4. Même étape dans le compte rendu et dans le pré-programme (campagne n° 2)
 
@@ -682,7 +651,7 @@ dans le pré-programme.
 
 **Claire (retour du 02/12/2026) :** option 1 ; mais le compte rendu donne les informations sans aucun phasage, et le pré-programme non plus si possible.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : option 1, sans phasage.
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : option 1, sans phasage. Qui tranche : ACTEE.
 
 ---
 
@@ -705,7 +674,7 @@ comptes de l'outil, le visa pourrait être rattaché au compte de la personne qu
 
 **Claire (retour du 02/12/2026) :** d'accord, pas d'avis.
 
-**Bilan des retours : à trancher.** Ni Vincent ni Claire n'ont d'avis.
+**Bilan des retours : à trancher.** Ni Vincent ni Claire n'ont d'avis. Qui tranche : ACTEE.
 
 ### H2. Rappel réglementaire des seuils de procédure
 
@@ -718,6 +687,6 @@ avant toute diffusion.
 
 **Claire (retour du 02/12/2026) :** d'accord.
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord.
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord. Qui tranche : ACTEE.
 
 ---

@@ -166,6 +166,14 @@ INCOMPRIS = {"B7": "Vincent", "B8": "Vincent", "B9": "Vincent", "C3": "Vincent",
              "F8": "Vincent et Claire", "F10": "Vincent et Claire", "G2": "Claire", "G5": "Claire"}
 
 
+def bilan_surya(c: str, prefixe: bool = False) -> str:
+    """Bilan de la version SURYA : statut, ce qui reste ouvert (et acquis), et qui tranche."""
+    b = ligne_bilan(c).rstrip()
+    if prefixe:
+        b = b.replace(MARQUE, f"{MARQUE}, {c}", 1)
+    return f"{b} Qui tranche : {QUI_POINT.get(c, QUI[c[0]])}."
+
+
 def pour_surya(c: str) -> bool:
     return BILAN[c][0] != ACCORD and c not in INCOMPRIS
 TITRES_C = {"C1": "B-07 (local de repli plus frais) n'alimente aucune règle", "C2": "Libellé des réponses de MEX-17",
@@ -265,15 +273,7 @@ de vous être soumis.
 
 Pour chaque point : le contexte, le problème, un exemple, les options et la recommandation de l'outil, puis les avis
 de chacun, reportés tels quels. L'encadré « Bilan des retours », à la fin de chaque point, dit ce qui reste ouvert ; pour
-un accord partiel, il dit aussi ce qui est acquis.
-
-## Les points ouverts en un coup d'œil
-
-| Point | Sujet | Bilan | Ce qui reste à trancher | Qui tranche |
-|---|-------|----|----------------|-----|"""]
-    for c in ouverts:
-        statut, _, ouvert, _ = BILAN[c]
-        out.append(f"| {c} | {titres.get(c, '')} | {statut} | {ouvert} | {QUI_POINT.get(c, QUI[c[0]])} |")
+un accord partiel, il dit aussi ce qui est acquis, et il précise qui tranche."""]
     out.append("\n## Rappels\n\n" + rappels.replace("### Rappels", "### Rappels", 1))
     out.append("\n---\n")
     for titre, intro, points in sections(texte):
@@ -284,7 +284,7 @@ un accord partiel, il dit aussi ce qui est acquis.
             lignes = tab[:2] + [l for l in tab[2:] if l.split("|")[1].strip() in BILAN and pour_surya(l.split("|")[1].strip())]
             detail = intro.split("**C3 en détail.**", 1)[1] if "**C3 en détail.**" in intro else ""
             amaury = re.search(r"^\*\*Amaury.*$", intro, re.M)
-            bilans = "\n\n".join(ligne_bilan(c).replace(MARQUE, f"{MARQUE}, {c}") for c in codes(OUVERT, "C") + codes(PARTIEL, "C") if pour_surya(c))
+            bilans = "\n\n".join(bilan_surya(c, True) for c in codes(OUVERT, "C") + codes(PARTIEL, "C") if pour_surya(c))
             out.append(f"## {titre}\n\nPoints mineurs restés ouverts, à valider par écrit.\n\n" + "\n".join(lignes)
                        + ("\n\n" + amaury.group(0) if amaury else "") + "\n\n" + bilans
                        + ("\n\n**C3 en détail.**" + detail.rstrip() if "C3" in BILAN and pour_surya("C3") and detail else "") + "\n\n---\n")
@@ -295,7 +295,7 @@ un accord partiel, il dit aussi ce qui est acquis.
         out.append(f"## {titre}\n\n{intro_courte}\n")
         for c, t in garde:  # bilan déplacé à la fin du point, après les avis
             t = re.sub(r"\n\n\*\*Bilan des retours.*?(?=\n\n|$)", "", t, count=1, flags=re.S)
-            out.append(t.rstrip() + "\n\n" + ligne_bilan(c) + "\n")
+            out.append(t.rstrip() + "\n\n" + bilan_surya(c) + "\n")
         out.append("---\n")
     return "\n".join(out).rstrip() + "\n"
 
