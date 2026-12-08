@@ -189,7 +189,7 @@ pour une surventilation nocturne. L'Excel ne peut pas le voir ; l'outil le déte
 
 **Vincent (retour du 27/11/2026) :** rien à signaler ; à transmettre en l'état à SURYA.
 
-**Claire (retour du 02/12/2026) :** pas de vrai sujet : « Sous réserve » veut dire « à étudier par une maîtrise d'œuvre », « Recommandé » qu'il est intéressant de concevoir une ventilation nocturne. Suggestion à SURYA : mettre « Recommandé » quand il n'y a pas de VMC, ou une VMC simple flux, ou un débit trop bas, pour étudier son remplacement ou son installation.
+**Claire (retour du 02/12/2026) :** pas tant de sujet, « à part si je n'ai pas bien compris le problème remonté » : « Sous réserve » veut dire « à étudier par une maîtrise d'œuvre », « Recommandé » qu'il est intéressant de concevoir une ventilation nocturne. Suggestion à SURYA : mettre « Recommandé » quand il n'y a pas de VMC, ou une VMC simple flux, ou un débit trop bas, pour étudier son remplacement ou son installation.
 
 *Précision en réponse.* Le point A3 ne porte pas sur le sens des statuts mais sur une case manquante de l'Excel : sans question sur le débit (BA-18), les règles qui vérifient le débit étaient ignorées. La suggestion est, elle, un vrai changement de méthode : aujourd'hui, pas de ventilation mécanique donne « Non recommandé » (VM-1), une VMC simple flux sans possibilité d'augmenter le débit aussi (VM-2), un débit trop bas « Sous réserve » (VM-10).
 
@@ -220,7 +220,7 @@ valeur nulle soit traitée comme une donnée invalide, donc « Sous réserve » 
 
 **Vincent (retour du 27/11/2026) :** rien à signaler ; à transmettre en l'état à SURYA.
 
-**Claire (retour du 02/12/2026) :** d'accord sur le reste. Le seuil de 0,8 m² d'ombre par enfant n'a pas d'intérêt à ce niveau de précision : l'arrondir à 1 m². Attention : « Sous réserve » veut dire que des études complémentaires sont à mener (sans doute par une maîtrise d'œuvre), pas qu'il y a une erreur de calcul.
+**Claire (retour du 02/12/2026) :** « On parle de quoi ? » D'accord, et d'accord avec le reste. Le seuil de 0,8 m² d'ombre par enfant n'a pas d'intérêt à ce niveau de précision : l'arrondir à 1 m². Attention : « Sous réserve » veut dire que des études complémentaires sont à mener (sans doute par une maîtrise d'œuvre), pas qu'il y a une erreur de calcul.
 
 *Précision en réponse.* A4 porte sur deux défauts techniques : (1) une valeur pile sur un seuil (exactement 2 vol/h, exactement 0,8 m² par enfant) tombait du mauvais côté à cause des arrondis de l'ordinateur ; (2) une surface ou un effectif saisi à 0 faisait conclure « Recommandé ». Le seuil de 0,8 m² est celui de la méthode SURYA (alerte EX-AL) : le passer à 1 m² est une décision de méthode, à demander à SURYA (il se règle aussi dans les Réglages de l'outil).
 
@@ -435,7 +435,7 @@ un copieur et met « Sous réserve ». Pour E-20, « Aucune » et « Sud » coch
 
 ### B7. Une donnée manquante peut cacher une conclusion déjà certaine
 
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire demande l'impact ; Amaury : garder (option 1). Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
+**Bilan des retours : à trancher.** Vincent n'a pas compris (point réécrit) ; Claire ne comprend pas non plus (« quel est l'impact ? ») ; Amaury : « si j'ai bien compris », garder (option 1). Non envoyé à SURYA : point non compris par Vincent et Claire, à réexpliquer en interne d'abord.
 
 **Contexte.** Pour chaque solution, l'outil parcourt les règles **dans l'ordre**, comme une liste de
 contrôle, et s'arrête à la première qui s'applique. Quand une question nécessaire à une règle n'a pas de
@@ -469,7 +469,7 @@ signale déjà les réponses manquantes.
 
 **Vincent (retour du 27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
 
-**Claire (retour du 02/12/2026) :** question : quel est l'impact ?
+**Claire (retour du 02/12/2026) :** ne comprend pas : quel est l'impact ?
 
 *Précision en réponse.* L'impact ne joue que lorsque la saisie est incomplète : l'outil affiche « Sous réserve » là où il pourrait déjà afficher un statut plus précis (« À optimiser » dans l'exemple). Dès que la réponse manquante est saisie, le statut juste apparaît. Il n'y a jamais d'erreur sur une saisie complète.
 
@@ -1009,7 +1009,7 @@ Quand l'effectif ou la surface d'ombre manque, EX-AL n'est ni déclenchée ni si
 
 ### F6. Vérandas et puits de lumière : vérifier la structure avant d'ajouter une protection (VV-AL)
 
-**Bilan des retours : à trancher.** Point réécrit après le retour de Vincent (compris comme des brasseurs) ; Claire demande l'objectif. Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
+**Bilan des retours : à trancher.** Vincent : pas d'accord, propose de ne pas retenir le point (lu comme portant sur des brasseurs ; point réécrit) ; Claire demande l'objectif. Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
 **Contexte.** Le bloc VV traite la protection solaire des **toitures vitrées** : vérandas, verrières, atriums,
 puits de lumière. On y ajoute le plus souvent une protection extérieure (store, toile, film). L'alerte VV-AL
@@ -1028,7 +1028,9 @@ la charge ajoutée est faible).
 
 **Recommandation :** option 1 pour les atriums ; option 2 acceptable pour les petits puits de lumière.
 
-**Vincent (retour du 27/11/2026) :** pas d'accord sur la première version, comprise comme concernant des brasseurs d'air ; le point est réécrit ci-dessus (il s'agit de la structure qui porte une protection solaire) : à réexaminer.
+**Vincent (retour du 27/11/2026) :** pas d'accord : « je ne vois pas un brasseur d'air être installé sur un puits de lumière », propose de ne pas retenir ce point.
+
+*Précision en réponse à Vincent.* Le point ne porte pas sur des brasseurs d'air : il a été réécrit ci-dessus (il s'agit de la structure qui porte une protection solaire) ; à réexaminer.
 
 **Claire (retour du 02/12/2026) :** question : quel est l'objectif de vérifier la structure là où il y a un puits de lumière ?
 
@@ -1089,7 +1091,9 @@ La colonne « Questions » de CP-6 cite B-01 (période de construction), que ni 
 la méthode parle de « suspicion d'amiante ». **Recommandation :** déduire la suspicion d'une construction
 d'avant 1997, comme PR-AL3 (voir F11).
 
-**Vincent (retour du 27/11/2026) :** logique de ne pas déduire la suspicion de la seule période de construction : l'isolation des combles est souvent posée bien après la construction. Nuance : la suspicion d'amiante dans des combles porte surtout sur des éléments d'origine (couverture en fibrociment, conduits, flocages), pas sur l'isolant ; à confirmer avec SURYA.
+**Vincent (retour du 27/11/2026) :** logique de ne pas déduire la suspicion de la seule période de construction : l'isolation des combles est souvent posée bien après la construction.
+
+*Précision en réponse.* La suspicion d'amiante dans des combles porte surtout sur des éléments d'origine (couverture en fibrociment, conduits, flocages), pas sur l'isolant ; à confirmer avec SURYA.
 
 **Claire (retour du 02/12/2026) :** d'accord.
 

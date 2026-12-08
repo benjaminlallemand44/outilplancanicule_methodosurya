@@ -64,8 +64,9 @@ BILAN = {
            "V : option 2 · C : option 2 · A : option 2"),
     "B6": (ACCORD, "Option 1 : « Aucun » exclusif dans les questions à choix multiples.", "",
            "V : option 1 · C : option 1"),
-    "B7": (OUVERT, "", "Vincent demandait une nouvelle explication (faite) ; Claire demande l'impact ; Amaury : garder "
-                       "(option 1).", "V : à réexpliquer · C : impact ? · A : garder"),
+    "B7": (OUVERT, "", "Vincent n'a pas compris (point réécrit) ; Claire ne comprend pas non plus (« quel est "
+                       "l'impact ? ») ; Amaury : « si j'ai bien compris », garder (option 1).",
+           "V : pas compris · C : pas compris, impact ? · A : garder"),
     "B8": (OUVERT, "", "Exemple jugé peu clair par Vincent et Amaury (réécrit) ; Claire : option 2, fixation à vérifier.",
            "V : à réexpliquer · C : option 2 · A : exemple pas clair"),
     "B9": (OUVERT, "", "Vincent demandait une nouvelle explication (faite) ; Claire propose de décrire les façades en "
@@ -130,8 +131,9 @@ BILAN = {
                    "manquante.", "", "V : d'accord · C : d'accord"),
     "F5": (ACCORD, "Signaler EX-AL « à vérifier » quand l'effectif ou la surface d'ombre manque.", "",
            "V : d'accord · C : d'accord"),
-    "F6": (OUVERT, "", "Point réécrit après le retour de Vincent (compris comme des brasseurs) ; Claire demande "
-                       "l'objectif.", "V : à réexaminer · C : objectif ?"),
+    "F6": (OUVERT, "", "Vincent : pas d'accord, propose de ne pas retenir le point (lu comme portant sur des "
+                       "brasseurs ; point réécrit) ; Claire demande l'objectif.",
+           "V : ne pas retenir (lu comme des brasseurs) · C : objectif ?"),
     "F7": (PARTIEL, "Les trois garde-fous de la proposition renforcée (« Sous réserve » faute de données exclus, "
                     "« Non évaluable » si l'audit est trop incomplet, nombre de croisements évalués toujours affiché).",
            "Le seuil d'« audit trop incomplet » reste à fixer.", "V : proposition renforcée · C : d'accord"),
@@ -162,7 +164,7 @@ QUI = {"A": "ACTEE, puis SURYA corrige l'Excel", "B": "ACTEE avec SURYA", "C": "
 MARQUE = "**Bilan des retours"
 # Points que Vincent ou Claire n'ont pas compris (ou ont demandé de réexpliquer) : sortis de la version SURYA,
 # à réexpliquer en interne d'abord.
-INCOMPRIS = {"B7": "Vincent", "B8": "Vincent", "B9": "Vincent", "C3": "Vincent", "F6": "Vincent",
+INCOMPRIS = {"B7": "Vincent et Claire", "B8": "Vincent", "B9": "Vincent", "C3": "Vincent", "F6": "Vincent",
              "F8": "Vincent et Claire", "F10": "Vincent et Claire", "G2": "Claire", "G5": "Claire"}
 
 

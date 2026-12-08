@@ -62,7 +62,7 @@ pour une surventilation nocturne. L'Excel ne peut pas le voir ; l'outil le déte
 
 **Vincent (retour du 27/11/2026) :** rien à signaler ; à transmettre en l'état à SURYA.
 
-**Claire (retour du 02/12/2026) :** pas de vrai sujet : « Sous réserve » veut dire « à étudier par une maîtrise d'œuvre », « Recommandé » qu'il est intéressant de concevoir une ventilation nocturne. Suggestion à SURYA : mettre « Recommandé » quand il n'y a pas de VMC, ou une VMC simple flux, ou un débit trop bas, pour étudier son remplacement ou son installation.
+**Claire (retour du 02/12/2026) :** pas tant de sujet, « à part si je n'ai pas bien compris le problème remonté » : « Sous réserve » veut dire « à étudier par une maîtrise d'œuvre », « Recommandé » qu'il est intéressant de concevoir une ventilation nocturne. Suggestion à SURYA : mettre « Recommandé » quand il n'y a pas de VMC, ou une VMC simple flux, ou un débit trop bas, pour étudier son remplacement ou son installation.
 
 *Précision en réponse.* Le point A3 ne porte pas sur le sens des statuts mais sur une case manquante de l'Excel : sans question sur le débit (BA-18), les règles qui vérifient le débit étaient ignorées. La suggestion est, elle, un vrai changement de méthode : aujourd'hui, pas de ventilation mécanique donne « Non recommandé » (VM-1), une VMC simple flux sans possibilité d'augmenter le débit aussi (VM-2), un débit trop bas « Sous réserve » (VM-10).
 
@@ -93,7 +93,7 @@ valeur nulle soit traitée comme une donnée invalide, donc « Sous réserve » 
 
 **Vincent (retour du 27/11/2026) :** rien à signaler ; à transmettre en l'état à SURYA.
 
-**Claire (retour du 02/12/2026) :** d'accord sur le reste. Le seuil de 0,8 m² d'ombre par enfant n'a pas d'intérêt à ce niveau de précision : l'arrondir à 1 m². Attention : « Sous réserve » veut dire que des études complémentaires sont à mener (sans doute par une maîtrise d'œuvre), pas qu'il y a une erreur de calcul.
+**Claire (retour du 02/12/2026) :** « On parle de quoi ? » D'accord, et d'accord avec le reste. Le seuil de 0,8 m² d'ombre par enfant n'a pas d'intérêt à ce niveau de précision : l'arrondir à 1 m². Attention : « Sous réserve » veut dire que des études complémentaires sont à mener (sans doute par une maîtrise d'œuvre), pas qu'il y a une erreur de calcul.
 
 *Précision en réponse.* A4 porte sur deux défauts techniques : (1) une valeur pile sur un seuil (exactement 2 vol/h, exactement 0,8 m² par enfant) tombait du mauvais côté à cause des arrondis de l'ordinateur ; (2) une surface ou un effectif saisi à 0 faisait conclure « Recommandé ». Le seuil de 0,8 m² est celui de la méthode SURYA (alerte EX-AL) : le passer à 1 m² est une décision de méthode, à demander à SURYA (il se règle aussi dans les Réglages de l'outil).
 
@@ -526,7 +526,9 @@ La colonne « Questions » de CP-6 cite B-01 (période de construction), que ni 
 la méthode parle de « suspicion d'amiante ». **Recommandation :** déduire la suspicion d'une construction
 d'avant 1997, comme PR-AL3 (voir F11).
 
-**Vincent (retour du 27/11/2026) :** logique de ne pas déduire la suspicion de la seule période de construction : l'isolation des combles est souvent posée bien après la construction. Nuance : la suspicion d'amiante dans des combles porte surtout sur des éléments d'origine (couverture en fibrociment, conduits, flocages), pas sur l'isolant ; à confirmer avec SURYA.
+**Vincent (retour du 27/11/2026) :** logique de ne pas déduire la suspicion de la seule période de construction : l'isolation des combles est souvent posée bien après la construction.
+
+*Précision en réponse.* La suspicion d'amiante dans des combles porte surtout sur des éléments d'origine (couverture en fibrociment, conduits, flocages), pas sur l'isolant ; à confirmer avec SURYA.
 
 **Claire (retour du 02/12/2026) :** d'accord.
 

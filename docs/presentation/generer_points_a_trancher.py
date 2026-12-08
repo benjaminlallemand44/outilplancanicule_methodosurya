@@ -201,13 +201,13 @@ for _genre, _d in SLIDES:
 AVIS = {
     "B1": "Avis : « Sous réserve » (option 1)", "B2": "Avis : option 2", "B3, F3": "Avis : option 3 (toiture par local)",
     "B4": "Avis : rien à ajouter", "B5": "Avis : dédoubler", "B6": "Avis : « Aucun » exclusif",
-    "B7": "À réexpliquer (exemple en note)", "B8": "À réexpliquer (exemple en note)", "B9": "À réexpliquer (exemple en note)",
+    "B7": "Pas compris (exemple en note)", "B8": "À réexpliquer (exemple en note)", "B9": "À réexpliquer (exemple en note)",
     "B10": "Avis : avertissement + texte explicatif", "B11": "Avis : suffisant", "B12": "Avis : garder (option 3)",
     "B13": "Avis : d’accord",
     "D2": "Avis : liste à définir (contrôle qualité par LOWIT)", "D3": "Avis : option 2", "D4": "Avis : d’accord",
     "D5": "Avis : option 2", "F1": "Avis : d’accord, à tester ; avis SURYA", "F2": "Avis : d’accord",
-    "F4": "Avis : d’accord", "F5": "Avis : d’accord", "F6": "À réexaminer (réexpliqué)", "F7": "Avis : réponse insuffisante",
-    "F8": "À réexpliquer (exemple en note)", "F9": "Avis : ne pas déduire de la période ; avis SURYA",
+    "F4": "Avis : d’accord", "F5": "Avis : d’accord", "F6": "Ne pas retenir (lu comme des brasseurs ; réexpliqué)", "F7": "Avis : réponse insuffisante",
+    "F8": "À réexpliquer (exemple en note)", "F9": "Avis : ne pas déduire de la période",
     "F10": "À réexpliquer (exemple en note)", "F11": "Avis : d’accord",
 }
 TEXTES = {
@@ -238,7 +238,7 @@ AVIS.update({  # Vincent, compléments (A, E, G, H)
 AVIS2 = {  # Claire (02/12/2026), reporté à côté de l'avis de Vincent (27/11) sans les fusionner ; V = Vincent, C = Claire
     "A1": "d’accord", "A2": "d’accord", "A3": "pas de sujet ; « Recommandé » sans VMC ? (SURYA)",
     "A4": "arrondir 0,8 → 1 m² (SURYA)", "B1": "option 3, « Sous réserve »", "B2": "option 2", "B3, F3": "d’accord",
-    "B4": "+ date de pose de l’isolant (> 10 ans)", "B5": "option 2", "B6": "option 1", "B7": "impact ? (réexpliqué)",
+    "B4": "+ date de pose de l’isolant (> 10 ans)", "B5": "option 2", "B6": "option 1", "B7": "pas compris, impact ? (réexpliqué)",
     "B8": "option 2, fixation à vérifier", "B9": "façades rez-de-jardin / sous-sol", "B10": "option 1 (obligatoire)",
     "B11": "option 2 (rattacher)", "B12": "d’accord (recommandations)", "B13": "d’accord",
     "D2": "chaque sujet ou sujets sensibles ?", "D3": "option 2", "D4": "intérêt pour un frigo ? (déplacer)",
