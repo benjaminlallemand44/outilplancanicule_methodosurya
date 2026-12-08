@@ -167,11 +167,11 @@ INCOMPRIS = {"B7": "Vincent", "B8": "Vincent", "B9": "Vincent", "C3": "Vincent",
 
 
 def bilan_surya(c: str, prefixe: bool = False) -> str:
-    """Bilan de la version SURYA : statut, ce qui reste ouvert (et acquis), et qui tranche."""
+    """Bilan de la version SURYA : statut, ce qui reste ouvert (et acquis)."""
     b = ligne_bilan(c).rstrip()
     if prefixe:
         b = b.replace(MARQUE, f"{MARQUE}, {c}", 1)
-    return f"{b} Qui tranche : {QUI_POINT.get(c, QUI[c[0]])}."
+    return b
 
 
 def pour_surya(c: str) -> bool:
@@ -273,7 +273,7 @@ de vous être soumis.
 
 Pour chaque point : le contexte, le problème, un exemple, les options et la recommandation de l'outil, puis les avis
 de chacun, reportés tels quels. L'encadré « Bilan des retours », à la fin de chaque point, dit ce qui reste ouvert ; pour
-un accord partiel, il dit aussi ce qui est acquis, et il précise qui tranche."""]
+un accord partiel, il dit aussi ce qui est acquis."""]
     out.append("\n## Rappels\n\n" + rappels.replace("### Rappels", "### Rappels", 1))
     out.append("\n---\n")
     for titre, intro, points in sections(texte):
