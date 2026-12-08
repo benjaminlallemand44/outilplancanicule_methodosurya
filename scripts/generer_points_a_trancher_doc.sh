@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Génère docs/points_a_trancher.docx et .pdf (charte ACTEE) à partir de docs/points_a_trancher.md.
+# Génère le .docx et le .pdf (charte ACTEE) d'un document Markdown, par défaut docs/points_a_trancher.md.
+# Usage : scripts/generer_points_a_trancher_doc.sh [docs/fichier.md]  (sorties : docs/fichier.docx et .pdf)
 # Prérequis : pandoc, python-docx, LibreOffice (soffice). À lancer depuis la racine du dépôt.
 set -e
+SRC=${1:-docs/points_a_trancher.md}
+OUT=${SRC%.md}
 S=$(mktemp -d)
 pandoc -o $S/ref.docx --print-default-data-file reference.docx
 python - <<PY
@@ -28,7 +31,7 @@ if "Hyperlink" in st: st["Hyperlink"].font.color.rgb=RGBColor(0x0a,0x17,0xa6)
 for s in d.sections: s.left_margin=s.right_margin=Mm(20)
 d.save(S+"/ref.docx")
 PY
-pandoc docs/points_a_trancher.md -o $S/pat.docx --reference-doc=$S/ref.docx
+pandoc "$SRC" -o $S/pat.docx --reference-doc=$S/ref.docx
 python - <<PY
 from docx import Document
 from docx.shared import Mm, RGBColor
@@ -44,6 +47,15 @@ for p in d.paragraphs:
         pPr=p._p.get_or_add_pPr(); b=OxmlElement('w:pBdr'); bt=OxmlElement('w:bottom')
         for k,v in (('val','single'),('sz','24'),('space','4'),('color','000000')): bt.set(qn('w:'+k),v)
         b.append(bt); pPr.append(b)
+COULEURS={"accord.":"B5DEE1","accord partiel.":"FFC300","à trancher.":"D1BFFC"}
+for p in d.paragraphs:
+    t=p.text
+    if t.startswith("Bilan des retours") and ":" in t:
+        statut=t.split(":",1)[1].strip()
+        fill=next((v for k,v in sorted(COULEURS.items(), key=lambda kv: -len(kv[0])) if statut.startswith(k)),"E0E6DE")
+        pPr=p._p.get_or_add_pPr(); sh=OxmlElement('w:shd')
+        for k,v in (('val','clear'),('color','auto'),('fill',fill)): sh.set(qn('w:'+k),v)
+        pPr.append(sh)
 for t in d.tables:
     tblPr=t._tbl.tblPr; bd=OxmlElement('w:tblBorders')
     for e in ('top','left','bottom','right','insideH','insideV'):
@@ -57,7 +69,7 @@ for t in d.tables:
         tcPr.append(sh)
         for p in c.paragraphs:
             for r in p.runs: r.font.bold=True; r.font.color.rgb=RGBColor(255,255,255)
-d.save("docs/points_a_trancher.docx")
+d.save("$OUT.docx")
 PY
-timeout 150 soffice --headless --convert-to pdf --outdir docs docs/points_a_trancher.docx >/dev/null 2>&1
-pdfinfo docs/points_a_trancher.pdf | grep Pages
+timeout 150 soffice --headless --convert-to pdf --outdir "$(dirname "$OUT")" "$OUT.docx" >/dev/null 2>&1
+pdfinfo "$OUT.pdf" | grep Pages
