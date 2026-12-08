@@ -2,9 +2,10 @@
 
 Version pour SURYA du 08/12/2026. Ce document reprend, du document complet « Points à trancher » (relu par Vincent,
 Claire et Amaury, d'ACTEE), **seulement les points sur lesquels les relecteurs n'ont pas tranché ou ne sont pas
-tous d'accord** : 29 points à trancher et 6 accords partiels. Les
+tous d'accord** : 20 points à trancher et 6 accords partiels. Les
 20 points sur lesquels ils sont d'accord font l'objet d'un document séparé (« Décisions : points
-d'accord »).
+d'accord ») ; les 9 points que les relecteurs n'ont pas compris seront réexpliqués en interne avant
+de vous être soumis.
 
 Pour chaque point : le contexte, le problème, un exemple, les options et la recommandation de l'outil, puis les avis
 de chacun, reportés tels quels. L'encadré « Bilan des retours », à la fin de chaque point, dit ce qui reste ouvert ; pour
@@ -19,14 +20,10 @@ un accord partiel, il dit aussi ce qui est acquis.
 | B1 | Ventilation nocturne : deux murs de même orientation (VN-7) | accord partiel | Avertir à la saisie quand deux murs ont la même orientation (option 3, Claire) ; justification à revoir : Amaury doute de la ventilation par effet de cheminée entre étages (tirage difficile, portes coupe-feu). | ACTEE avec SURYA |
 | B3 | Toiture : terrasse et combles à la fois | à trancher | Vincent choisit l'option 3 (décrire la toiture par local) ; Claire est « d'accord » sans préciser l'option. | ACTEE avec SURYA |
 | B4 | Toiture : seuils d'isolant différents selon le type | accord partiel | Intégrer la date de pose de l'isolant (plus de 10 ans = insuffisant), demande de Claire déjà faite à SURYA. | ACTEE avec SURYA |
-| B7 | Une donnée manquante peut cacher une conclusion déjà certaine | à trancher | Vincent demandait une nouvelle explication (faite) ; Claire demande l'impact ; Amaury : garder (option 1). | ACTEE avec SURYA |
-| B8 | Protections verticales : fenêtres à fleur de façade sous un balcon | à trancher | Exemple jugé peu clair par Vincent et Amaury (réécrit) ; Claire : option 2, fixation à vérifier. | ACTEE avec SURYA |
-| B9 | Locaux en sous-sol | à trancher | Vincent demandait une nouvelle explication (faite) ; Claire propose de décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1. | ACTEE avec SURYA |
 | B10 | Façades non décrites | à trancher | Vincent : option 2 (avertissement et texte explicatif) ; Claire : option 1 (façades obligatoires). | ACTEE avec SURYA |
 | B11 | Alerte « solution mutualisable » (OA-AL1) | à trancher | Vincent : option 1 (suffisant) ; Claire : option 2 (rattacher les locaux aux espaces). | ACTEE avec SURYA |
 | B12 | Occupation : quels locaux et quel effectif | à trancher | Vincent : option 3 (garder) ; Claire : d'accord avec les recommandations (options 1 et 2). | ACTEE avec SURYA |
 | C1 | B-07 (local de repli plus frais) n'alimente aucune règle | à trancher | Trois propositions différentes : pièce refuge (Vincent), « info » et usage au pré-programme (Claire), échelle intercommunale (Amaury). | SURYA |
-| C3 | Libellé de la condition de CO-1 | à trancher | Vincent demandait une nouvelle explication (faite) ; Claire : « pourquoi pas, est-ce important ? ». | SURYA |
 | C5 | Trous de numérotation | à trancher | Vincent : pas d'avis, à demander à SURYA ; Claire : d'accord. | SURYA |
 | C6 | Nombre maximal de locaux, d'espaces et de murs par local | à trancher | Vincent : garder 4 murs ; Claire s'interroge sur les grands locaux aux façades traitées différemment. | SURYA |
 | D1 | Type des alertes : maîtrise d'œuvre (AL) ou validation ponctuelle (VA) | à trancher | Classement des alertes à reconfirmer avec SURYA (Vincent et Claire) ; alerte « patrimoine » : Claire d'accord, Vincent sans avis. | ACTEE avec SURYA |
@@ -36,17 +33,12 @@ un accord partiel, il dit aussi ce qui est acquis.
 | E3 | Étage et orientation moins détaillés que la grille | à trancher | Vincent : Q2 « 3e étage ou plus », 4 orientations sans « Je ne sais pas », Q3 utile ? ; Claire : niveaux de sous-sol ; Amaury : plusieurs orientations pour un mur arrondi. | ACTEE |
 | E6 | Public visé | accord partiel | Proposer le même questionnaire aux CM1-CM2 (Claire : « pourquoi pas ») ou adultes uniquement (Vincent, Amaury). | ACTEE |
 | E7 | Collecte en ligne : données personnelles | à trancher | Vincent : pas d'avis ; Claire : d'accord ; Amaury : anonymat dans les petites écoles, accès des élus aux réponses. | ACTEE |
-| F6 | Vérandas et puits de lumière : vérifier la structure avant d'ajouter une protection (VV-AL) | à trancher | Point réécrit après le retour de Vincent (compris comme des brasseurs) ; Claire demande l'objectif. | ACTEE avec SURYA |
 | F7 | Matrice usagers : un audit presque vide paraît « cohérent » | accord partiel | Le seuil d'« audit trop incomplet » reste à fixer. | ACTEE avec SURYA |
-| F8 | Matrice usagers : équipements déclarés par les usagers (M8) | à trancher | Vincent demandait une nouvelle explication (faite) ; Claire : point non compris. | ACTEE avec SURYA |
 | F9 | Combles perdus : la période de construction n'est pas utilisée (CP-6) | à trancher | Vincent : ne pas déduire la suspicion d'amiante de la seule période de construction ; Claire : d'accord avec la recommandation (la déduire). | ACTEE avec SURYA |
-| F10 | Brasseurs existants : taille adaptée à la pièce, bornes incluses ou non ? | à trancher | Point non compris par Claire et Amaury, malgré la réécriture ; Amaury met en garde contre les ratios « brasseurs par m² ». | ACTEE avec SURYA |
 | F12 | Films solaires : recommandés presque partout (FS-3) | à trancher | Seul avis reçu, celui de Claire : films en dernier recours seulement. | ACTEE avec SURYA |
 | G1 | Ordre de mise en œuvre en trois étapes | à trancher | Vincent : pas d'avis ; Claire : pas d'accord (pas de planning) ; Amaury : pas d'ordre de priorité. | ACTEE |
-| G2 | Solutions principales de la synthèse | à trancher | Vincent : pas d'avis ; Claire : point non compris. | ACTEE |
 | G3 | Plan simplifié | à trancher | Vincent : pas d'avis ; Claire : d'accord, avec des ajouts ; Amaury : risque de requalification en mission de maîtrise d'œuvre. | ACTEE |
 | G4 | Même étape dans le compte rendu et dans le pré-programme (campagne n° 2) | à trancher | Vincent : pas d'avis ; Claire : option 1, sans phasage. | ACTEE |
-| G5 | Chiffres de la synthèse (campagne n° 2) | à trancher | Vincent : pas d'avis ; Claire : point non compris. | ACTEE |
 | H1 | Visa du pré-programme | à trancher | Ni Vincent ni Claire n'ont d'avis. | ACTEE |
 | H2 | Rappel réglementaire des seuils de procédure | à trancher | Vincent : pas d'avis ; Claire : d'accord. | ACTEE |
 
@@ -251,121 +243,6 @@ grille.
 
 **Bilan des retours : accord partiel.** Acquis : Poser à SURYA les trois questions : différence de statut voulue ou non, règle par défaut pour TT et CA, usage de B-23, B-25 et B-27. Reste à trancher : Intégrer la date de pose de l'isolant (plus de 10 ans = insuffisant), demande de Claire déjà faite à SURYA.
 
-### B7. Une donnée manquante peut cacher une conclusion déjà certaine
-
-**Contexte.** Pour chaque solution, l'outil parcourt les règles **dans l'ordre**, comme une liste de
-contrôle, et s'arrête à la première qui s'applique. Quand une question nécessaire à une règle n'a pas de
-réponse, l'outil ne sait pas si cette règle s'applique : il s'arrête là et met « Sous réserve », sans regarder
-les règles suivantes, même si l'une d'elles permettrait déjà de conclure.
-
-**Exemple, pas à pas.** Protections horizontales (casquettes, avancées) d'une classe qui a deux murs au sud.
-Sur le premier mur, l'auditeur n'a pas renseigné le débord ; sur le second, il a noté un débord « faible ».
-
-1. Règle PH-1 : « débord **important** au-dessus des baies sud → En place ». Le débord du premier mur est
-   inconnu : impossible de dire si PH-1 s'applique. L'outil s'arrête : **« Sous réserve »**, compléter le
-   débord du premier mur.
-2. La règle suivante, PH-2 : « débord **faible** au-dessus des baies sud → À optimiser », s'applique
-   pourtant à coup sûr au second mur. Elle n'est pas lue.
-
-**La question.** Faut-il afficher « Sous réserve » (on ne conclut pas tant qu'il manque une réponse), ou
-« À optimiser » avec la mention « débord du premier mur à compléter » ?
-
-**Options.**
-
-1. **Garder** : on ne conclut jamais sur une hypothèse ; le compte rendu dit quoi compléter. C'est la règle
-   du doute de la méthode (§ I.f).
-2. **Sauter les règles incertaines** et retenir la première règle certaine, en signalant la donnée
-   manquante : plus informatif, mais le statut peut changer quand la réponse arrive (ici, si le débord du
-   premier mur est important, le statut devient « En place »).
-
-**Recommandation :** option 1. Le cas ne se produit que si la saisie est incomplète, et l'étape Vérification
-signale déjà les réponses manquantes.
-
-**Dans l'outil :** option 1.
-
-**Vincent (retour du 27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
-
-**Claire (retour du 02/12/2026) :** question : quel est l'impact ?
-
-*Précision en réponse.* L'impact ne joue que lorsque la saisie est incomplète : l'outil affiche « Sous réserve » là où il pourrait déjà afficher un statut plus précis (« À optimiser » dans l'exemple). Dès que la réponse manquante est saisie, le statut juste apparaît. Il n'y a jamais d'erreur sur une saisie complète.
-
-**Amaury (complément au retour de Vincent, 02/12/2026) :** si j'ai bien compris, plutôt garder (option 1), pour éviter les cas particuliers.
-
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire demande l'impact ; Amaury : garder (option 1).
-
-### B8. Protections verticales : fenêtres à fleur de façade sous un balcon
-
-**Vocabulaire.** La position d'une fenêtre dans l'épaisseur du mur (question MEX-04) :
-
-- **en tunnel** ou **au nu intérieur** : la fenêtre est en retrait de la façade ; côté extérieur, il reste
-  une embrasure (un « tableau ») dont la profondeur est relevée en MEX-05 ;
-- **au nu extérieur** : la fenêtre est **à fleur de la façade**, sans embrasure côté extérieur. C'est
-  fréquent sur les bâtiments récents, les façades isolées par l'extérieur et les murs-rideaux.
-
-Le **débord** (MEX-07) est ce qui avance au-dessus de la fenêtre : balcon, coursive, casquette, débord de
-toiture.
-
-**Contexte.** Une protection verticale (store extérieur, brise-soleil orientable) se loge le plus souvent dans
-l'embrasure, devant le vitrage : il faut au moins 16 cm de profondeur (PV-2). Une fenêtre à fleur de façade
-n'a pas d'embrasure : sans débord au-dessus, rien ne permet de fixer ni d'abriter le store, d'où PV-1, « Non
-recommandé ».
-
-**Le problème.** Une fenêtre à fleur de façade **avec** un débord au-dessus n'est visée par aucune règle et
-tombe sur la règle par défaut PV-8, « Recommandé », dont le libellé parle pourtant de « tunnel ou nu
-intérieur, distance ≥ 16 cm », une autre situation.
-
-**Exemple.** Une classe d'un bâtiment des années 2000 : fenêtres à fleur de façade, sous la coursive de
-l'étage. Le store peut se fixer sous la coursive : la pose est plausible, mais elle n'est pas celle que décrit
-la règle retenue.
-
-**Options.** (1) Considérer que le débord permet de fixer le store : garder « Recommandé » et corriger le
-libellé de PV-8 ; (2) écrire une règle dédiée, par exemple « Sous réserve : fixation sous le débord à
-vérifier ».
-
-**Recommandation :** option 2 (prudente), à confirmer par SURYA, qui connaît la mise en œuvre.
-
-**Dans l'outil :** comme l'Excel (PV-8, « Recommandé »).
-
-**Vincent (retour du 27/11/2026) :** situation difficile à visualiser : réécrite ci-dessus, avec le vocabulaire.
-
-**Claire (retour du 02/12/2026) :** option 2 ; il faut tout de même vérifier, selon le modèle choisi et le débord, qu'on peut le fixer.
-
-**Amaury (complément au retour de Vincent, 02/12/2026) :** l'exemple n'est pas clair.
-
-*Précision en réponse, autrement dit.* Une fenêtre « au nu extérieur » est posée au ras du mur côté rue : il n'y a pas de renfoncement pour y loger un store. Si, en plus, rien ne dépasse au-dessus (ni balcon, ni casquette), on ne sait pas où fixer un store extérieur : « Non recommandé ». Le cas en question est le même type de fenêtre **mais avec un balcon ou une casquette juste au-dessus** : on pourrait peut-être fixer le store dessous. Aucune règle ne prévoit ce cas, et l'outil répond « Recommandé » par défaut. La question est : faut-il plutôt « Sous réserve » (fixation à vérifier) ?
-
-**Bilan des retours : à trancher.** Exemple jugé peu clair par Vincent et Amaury (réécrit) ; Claire : option 2, fixation à vérifier.
-
-### B9. Locaux en sous-sol
-
-**Contexte.** Poser une protection extérieure sur une fenêtre en étage demande d'y accéder depuis
-l'extérieur, avec une nacelle ou un échafaudage. Les règles PV-5 et PH-8 (« local hors RDC, façade sans accès
-pour un moyen d'élévation ») et PH-6 (« local hors RDC, façade à l'alignement de la rue ») mettent donc
-« Sous réserve » les locaux **hors rez-de-chaussée**.
-
-**Le problème.** Le niveau du local (L-09) propose : Sous-sol, RDC, Étage intermédiaire, Dernier niveau, RDC
-et dernier niveau. Pour ces trois règles, tout ce qui n'est pas « RDC » est traité comme un étage, **y compris
-le sous-sol**. Or les fenêtres d'un local en sous-sol sont au niveau du sol, ou en dessous : on y accède sans
-nacelle.
-
-**Exemple.** École construite sur un terrain en pente : la salle de motricité, côté jardin, est au niveau
-inférieur et saisie « Sous-sol ». Ses fenêtres donnent de plain-pied sur le jardin. Pourtant, si la façade
-jardin est notée « sans accès pour une nacelle », ses protections solaires ressortent « Sous réserve » pour
-un problème d'accès en hauteur qui n'existe pas.
-
-**Options.** (1) Traiter le sous-sol comme le rez-de-chaussée pour ces trois règles ; (2) garder (l'auditeur
-peut saisir « RDC » pour un rez-de-jardin).
-
-**Recommandation :** option 1.
-
-**Dans l'outil :** comme l'Excel.
-
-**Vincent (retour du 27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
-
-**Claire (retour du 02/12/2026) :** cas particulier mais probablement fréquent. Proposition : pour un niveau -1 et en dessous, décrire combien de façades sont en rez-de-jardin et combien en sous-sol, et en tirer les préconisations.
-
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire propose de décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1.
-
 ### B10. Façades non décrites
 
 **Contexte.** Plusieurs règles (PV-5 à PV-7, PH-4, PH-6, PH-8 à PH-10, OA-4) lisent la description de la
@@ -444,7 +321,6 @@ Points mineurs restés ouverts, à valider par écrit.
 | N° | Constat | Proposition | Vincent (27/11/2026) | Claire (02/12/2026) |
 |---|---|---|---|---|
 | C1 | **B-07** (le bâtiment a-t-il un local de repli plus frais ?) n'alimente aucune règle et n'est pas marquée « info ». | La marquer « info », ou l'utiliser dans une règle. | L'utiliser pour poser la question d'une **pièce refuge** : recommandation éventuelle d'une solution active pour le bâtiment, ou information sur l'enjeu d'un lieu refuge à l'échelle de la commune plutôt que du bâtiment. | La marquer « info » et l'ajouter aux préconisations du pré-programme, dans une partie « usages » : local frais pouvant accueillir X enfants. |
-| C3 | Libellé de la condition de CO-1 (voir ci-dessous). | Citer l'intitulé exact. | Point à réexpliquer : détaillé ci-dessous. | Pourquoi pas ; est-ce vraiment important ? |
 | C5 | Trous de numérotation (B-02, B-17, L-05 à L-08, MEX-02, MEX-03, MEX-09, MEX-11 à MEX-13, MEX-23, MEX-27, MEX-28, MEX-31, PL-04, BA-07, BA-08, BA-10, BA-16, BA-17, E-03, E-05, E-08, E-13, E-18). | Confirmer qu'aucune question du carnet de visite ne manque. | Pas d'avis : à demander à SURYA. | D'accord. |
 | C6 | L'Excel limite à 10 locaux, 5 espaces et 4 murs par local ; l'outil n'a pas de limite de locaux ni d'espaces mais garde 4 murs. | Confirmer 4 murs au maximum. | Garder 4 murs, pour ne pas compliquer l'outil. | Ne pas limiter le nombre de locaux. 4 murs au maximum ? Quid des locaux particuliers avec de grandes façades traitées différemment (réfectoire d'un bâtiment biscornu) ? |
 
@@ -452,18 +328,9 @@ Points mineurs restés ouverts, à valider par écrit.
 
 **Bilan des retours, C1 : à trancher.** Trois propositions différentes : pièce refuge (Vincent), « info » et usage au pré-programme (Claire), échelle intercommunale (Amaury).
 
-**Bilan des retours, C3 : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : « pourquoi pas, est-ce important ? ».
-
 **Bilan des retours, C5 : à trancher.** Vincent : pas d'avis, à demander à SURYA ; Claire : d'accord.
 
 **Bilan des retours, C6 : à trancher.** Vincent : garder 4 murs ; Claire s'interroge sur les grands locaux aux façades traitées différemment.
-
-**C3 en détail.** La règle CO-1 vise les bureaux trop occupés. Dans l'Excel, sa condition est écrite :
-« L-02 = Bureaux, Bureau, « Bureau, salle des maîtres, salle de réunion » ou « Bureau, salle des professeurs,
-salle de réunion » ». Or la liste des types de local (L-02) ne propose qu'un seul de ces quatre intitulés :
-« Bureau, salle des maîtres, salle de réunion ». Les trois autres sont des restes d'anciennes versions de la
-liste. **Effet : aucun sur les résultats** (l'outil, comme l'Excel, reconnaît l'intitulé qui existe), mais la
-condition est trompeuse pour qui relit la méthode. **Proposition :** ne citer que l'intitulé de la liste.
 
 ---
 
@@ -660,33 +527,6 @@ audit). Voir `docs/supabase.md`.
 
 L'outil se comporte comme l'Excel sur ces points (sauf F11) ; ils demandent une décision sur la méthode.
 
-### F6. Vérandas et puits de lumière : vérifier la structure avant d'ajouter une protection (VV-AL)
-
-**Contexte.** Le bloc VV traite la protection solaire des **toitures vitrées** : vérandas, verrières, atriums,
-puits de lumière. On y ajoute le plus souvent une protection extérieure (store, toile, film). L'alerte VV-AL
-(« la tenue structurelle de la véranda ou de la verrière doit être étudiée ») rappelle qu'une structure vitrée
-légère n'est pas forcément faite pour porter un store ou une toile, ni pour résister au vent qui s'y exerce.
-**Il ne s'agit pas de brasseurs d'air.**
-
-**Le problème.** VV-AL ne vise que les vérandas et verrières. Un atrium ou un puits de lumière, traités par le
-même bloc VV, peuvent recevoir la même protection extérieure sans que l'alerte apparaisse.
-
-**Exemple.** Atrium vitré au centre d'une école, très exposé l'été : la solution « store extérieur sur la
-verrière de l'atrium » est proposée sans rappeler de vérifier que la structure peut le porter.
-
-**Options.** (1) Étendre VV-AL aux atriums et puits de lumière ; (2) garder (les puits de lumière sont petits,
-la charge ajoutée est faible).
-
-**Recommandation :** option 1 pour les atriums ; option 2 acceptable pour les petits puits de lumière.
-
-**Vincent (retour du 27/11/2026) :** pas d'accord sur la première version, comprise comme concernant des brasseurs d'air ; le point est réécrit ci-dessus (il s'agit de la structure qui porte une protection solaire) : à réexaminer.
-
-**Claire (retour du 02/12/2026) :** question : quel est l'objectif de vérifier la structure là où il y a un puits de lumière ?
-
-*Précision en réponse.* Ce n'est pas le puits de lumière lui-même qui pose question, mais la **protection qu'on y ajoute** (store extérieur, toile tendue) : elle pèse et elle prend le vent, et une structure vitrée légère n'est pas toujours faite pour cela. Pour un petit puits de lumière, l'enjeu est faible ; pour un grand atrium vitré, il est réel.
-
-**Bilan des retours : à trancher.** Point réécrit après le retour de Vincent (compris comme des brasseurs) ; Claire demande l'objectif.
-
 ### F7. Matrice usagers : un audit presque vide paraît « cohérent »
 
 **Le problème.** Quand l'audit est très incomplet, la plupart des solutions sont « Sous réserve » faute de
@@ -711,29 +551,6 @@ plaignent de la chaleur : indicateur à 100 %, alors que rien n'a été vérifi�
 
 **Bilan des retours : accord partiel.** Acquis : Les trois garde-fous de la proposition renforcée (« Sous réserve » faute de données exclus, « Non évaluable » si l'audit est trop incomplet, nombre de croisements évalués toujours affiché). Reste à trancher : Le seuil d'« audit trop incomplet » reste à fixer.
 
-### F8. Matrice usagers : équipements déclarés par les usagers (M8)
-
-**Contexte.** Le croisement M8 compare les équipements de rafraîchissement que les usagers disent avoir (Q20 :
-ventilateur, climatiseur mobile…) avec ceux que l'auditeur a relevés dans les locaux (BA-01 à BA-05). Un
-écart peut signaler un équipement oublié à la visite, ou un équipement personnel apporté par un enseignant.
-
-**Le problème.** Les autres croisements ne retiennent un ressenti que s'il est déclaré par au moins **30 %** des
-répondants. M8, lui, conclut « À vérifier » dès **un seul** usager.
-
-**Exemple.** 20 réponses ; un enseignant indique avoir apporté son ventilateur de bureau ; aucun ventilateur
-n'est relevé : M8 est « À vérifier », et l'indicateur de cohérence baisse pour un cas isolé.
-
-**Recommandation :** appliquer aussi le seuil de 30 % à M8 ; citer les cas isolés dans le compte rendu à titre
-d'information, sans les compter comme une incohérence.
-
-**Vincent (retour du 27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
-
-**Claire (retour du 02/12/2026) :** point non compris.
-
-*Précision en réponse, en une phrase.* Si **un seul** enseignant sur 20 dit qu'il a apporté son ventilateur, l'outil signale aujourd'hui une incohérence avec la visite ; la proposition est de ne la signaler que si au moins 30 % des répondants le disent, comme pour les autres questions.
-
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : point non compris.
-
 ### F9. Combles perdus : la période de construction n'est pas utilisée (CP-6)
 
 La colonne « Questions » de CP-6 cite B-01 (période de construction), que ni l'Excel ni l'outil n'utilisent ;
@@ -745,34 +562,6 @@ d'avant 1997, comme PR-AL3 (voir F11).
 **Claire (retour du 02/12/2026) :** d'accord.
 
 **Bilan des retours : à trancher.** Vincent : ne pas déduire la suspicion d'amiante de la seule période de construction ; Claire : d'accord avec la recommandation (la déduire).
-
-### F10. Brasseurs existants : taille adaptée à la pièce, bornes incluses ou non ?
-
-**Contexte.** Quand des brasseurs d'air sont déjà installés, la règle BP-4 vérifie qu'ils sont bien
-dimensionnés pour la pièce (« équation 1 » de la méthode, § III.a.i-4) : le diamètre des pales doit être
-proportionné à la surface que chaque brasseur doit couvrir. Le calcul : diamètre ÷ (√surface ÷ nombre de
-brasseurs), qui doit être **entre 0,2 et 0,4**. Hors de cet intervalle, les brasseurs sont « À optimiser »
-(trop petits ou trop nombreux pour la pièce).
-
-**Le problème.** Que faire quand le résultat tombe **pile** sur 0,2 ou 0,4 ? L'Excel exclut les bornes (pile sur
-la borne = non conforme) ; l'image de l'équation dans le document de méthode ne permet pas de savoir si elles
-sont incluses.
-
-**Exemple.** 2 brasseurs de 1,20 m dans une classe de 36 m² : √36 = 6 ; 6 ÷ 2 = 3 ; 1,20 ÷ 3 = **0,4**
-exactement. Avec l'Excel, « À optimiser » ; avec des bornes incluses, conforme.
-
-**Enjeu :** faible (cas rare, pile sur la borne). **Proposition :** inclure les bornes (un dimensionnement pile
-à la limite n'est pas un défaut), à confirmer par SURYA.
-
-**Vincent (retour du 27/11/2026) :** point à réexpliquer : réécrit ci-dessus.
-
-**Claire (retour du 02/12/2026) :** point non compris.
-
-*Précision en réponse, en une phrase.* Pour des brasseurs déjà installés, l'outil vérifie que leur taille est adaptée à la pièce par un rapport qui doit être compris entre 0,2 et 0,4 ; la seule question est : un rapport **exactement** égal à 0,2 ou à 0,4 est-il acceptable ? (Enjeu très faible.)
-
-**Amaury (complément au retour de Vincent, 02/12/2026) :** pas trop compris non plus ; attention aux ratios « nombre de brasseurs par m² », c'est une mauvaise approche.
-
-**Bilan des retours : à trancher.** Point non compris par Claire et Amaury, malgré la réécriture ; Amaury met en garde contre les ratios « brasseurs par m² ».
 
 ### F12. Films solaires : recommandés presque partout (FS-3)
 
@@ -853,20 +642,6 @@ d'ordres de grandeur de coût et d'efficacité, qui permettraient une vraie prio
 
 **Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : pas d'accord (pas de planning) ; Amaury : pas d'ordre de priorité.
 
-### G2. Solutions principales de la synthèse
-
-La page 1 retient les 7 couples « solution × étape » qui concernent le plus de personnes, rangés par étape,
-puis 3 solutions à valider, en citant pour chacune les 3 lieux les plus fréquentés. **À valider** (on peut
-aussi choisir 5 ou 10).
-
-**Vincent (retour du 27/11/2026) :** pas d'avis.
-
-**Claire (retour du 02/12/2026) :** point non compris.
-
-*Précision en réponse, en une phrase.* La première page du compte rendu ne cite pas toutes les solutions : elle en retient 7 (celles qui concernent le plus d'élèves et d'adultes) et 3 « à valider », avec pour chacune les 3 locaux les plus fréquentés ; la question est de savoir si ce choix (7 et 3) convient.
-
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris.
-
 ### G3. Plan simplifié
 
 Schéma de principe, sans géométrie réelle : une ligne par niveau, une boîte par local de largeur
@@ -908,25 +683,6 @@ dans le pré-programme.
 **Claire (retour du 02/12/2026) :** option 1 ; mais le compte rendu donne les informations sans aucun phasage, et le pré-programme non plus si possible.
 
 **Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : option 1, sans phasage.
-
-### G5. Chiffres de la synthèse (campagne n° 2)
-
-**Le problème.** Sur l'école type du Sud, la synthèse annonçait « 7 solutions à engager » et « 8 solutions à
-valider », mais trois solutions sont dans les deux (à engager dans un local, à valider dans un autre). Un
-lecteur peut additionner 15, alors que 12 solutions existent.
-
-**Options.** (1) Préciser « dans au moins un lieu » ; (2) compter des couples « solution × lieu » (plus
-grands nombres, mais additionnables).
-
-**Dans l'outil (depuis le 27/11/2026, proposition) :** option 1.
-
-**Vincent (retour du 27/11/2026) :** pas d'avis.
-
-**Claire (retour du 02/12/2026) :** point non compris.
-
-*Précision en réponse, en une phrase.* La synthèse affichait « 7 solutions à engager » et « 8 à valider », ce qui laisse croire à 15 solutions alors qu'il n'y en a que 12 (certaines sont à engager dans un local et à valider dans un autre) ; la proposition est d'écrire « dans au moins un lieu » pour éviter l'addition.
-
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris.
 
 ---
 

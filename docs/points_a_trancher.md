@@ -435,7 +435,7 @@ un copieur et met « Sous réserve ». Pour E-20, « Aucune » et « Sud » coch
 
 ### B7. Une donnée manquante peut cacher une conclusion déjà certaine
 
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire demande l'impact ; Amaury : garder (option 1).
+**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire demande l'impact ; Amaury : garder (option 1). Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
 **Contexte.** Pour chaque solution, l'outil parcourt les règles **dans l'ordre**, comme une liste de
 contrôle, et s'arrête à la première qui s'applique. Quand une question nécessaire à une règle n'a pas de
@@ -477,7 +477,7 @@ signale déjà les réponses manquantes.
 
 ### B8. Protections verticales : fenêtres à fleur de façade sous un balcon
 
-**Bilan des retours : à trancher.** Exemple jugé peu clair par Vincent et Amaury (réécrit) ; Claire : option 2, fixation à vérifier.
+**Bilan des retours : à trancher.** Exemple jugé peu clair par Vincent et Amaury (réécrit) ; Claire : option 2, fixation à vérifier. Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
 **Vocabulaire.** La position d'une fenêtre dans l'épaisseur du mur (question MEX-04) :
 
@@ -520,7 +520,7 @@ vérifier ».
 
 ### B9. Locaux en sous-sol
 
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire propose de décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1.
+**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire propose de décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1. Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
 **Contexte.** Poser une protection extérieure sur une fenêtre en étage demande d'y accéder depuis
 l'extérieur, avec une nacelle ou un échafaudage. Les règles PV-5 et PH-8 (« local hors RDC, façade sans accès
@@ -659,7 +659,7 @@ les brasseurs sont envisagés (Recommandé, À optimiser ou Sous réserve).
 
 **Bilan des retours, C2 : accord.** Aligner le libellé de MEX-17 sur la liste.
 
-**Bilan des retours, C3 : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : « pourquoi pas, est-ce important ? ».
+**Bilan des retours, C3 : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : « pourquoi pas, est-ce important ? ». Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
 **Bilan des retours, C4 : accord.** Renuméroter en MEX-25-a et MEX-25-b.
 
@@ -1009,7 +1009,7 @@ Quand l'effectif ou la surface d'ombre manque, EX-AL n'est ni déclenchée ni si
 
 ### F6. Vérandas et puits de lumière : vérifier la structure avant d'ajouter une protection (VV-AL)
 
-**Bilan des retours : à trancher.** Point réécrit après le retour de Vincent (compris comme des brasseurs) ; Claire demande l'objectif.
+**Bilan des retours : à trancher.** Point réécrit après le retour de Vincent (compris comme des brasseurs) ; Claire demande l'objectif. Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
 **Contexte.** Le bloc VV traite la protection solaire des **toitures vitrées** : vérandas, verrières, atriums,
 puits de lumière. On y ajoute le plus souvent une protection extérieure (store, toile, film). L'alerte VV-AL
@@ -1060,7 +1060,7 @@ plaignent de la chaleur : indicateur à 100 %, alors que rien n'a été vérifi�
 
 ### F8. Matrice usagers : équipements déclarés par les usagers (M8)
 
-**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : point non compris.
+**Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : point non compris. Non envoyé à SURYA : point non compris par Vincent et Claire, à réexpliquer en interne d'abord.
 
 **Contexte.** Le croisement M8 compare les équipements de rafraîchissement que les usagers disent avoir (Q20 :
 ventilateur, climatiseur mobile…) avec ceux que l'auditeur a relevés dans les locaux (BA-01 à BA-05). Un
@@ -1095,7 +1095,7 @@ d'avant 1997, comme PR-AL3 (voir F11).
 
 ### F10. Brasseurs existants : taille adaptée à la pièce, bornes incluses ou non ?
 
-**Bilan des retours : à trancher.** Point non compris par Claire et Amaury, malgré la réécriture ; Amaury met en garde contre les ratios « brasseurs par m² ».
+**Bilan des retours : à trancher.** Point non compris par Claire et Amaury, malgré la réécriture ; Amaury met en garde contre les ratios « brasseurs par m² ». Non envoyé à SURYA : point non compris par Vincent et Claire, à réexpliquer en interne d'abord.
 
 **Contexte.** Quand des brasseurs d'air sont déjà installés, la règle BP-4 vérifie qu'ils sont bien
 dimensionnés pour la pièce (« équation 1 » de la méthode, § III.a.i-4) : le diamètre des pales doit être
@@ -1216,7 +1216,7 @@ d'ordres de grandeur de coût et d'efficacité, qui permettraient une vraie prio
 
 ### G2. Solutions principales de la synthèse
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris.
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris. Non envoyé à SURYA : point non compris par Claire, à réexpliquer en interne d'abord.
 
 La page 1 retient les 7 couples « solution × étape » qui concernent le plus de personnes, rangés par étape,
 puis 3 solutions à valider, en citant pour chacune les 3 lieux les plus fréquentés. **À valider** (on peut
@@ -1272,7 +1272,7 @@ dans le pré-programme.
 
 ### G5. Chiffres de la synthèse (campagne n° 2)
 
-**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris.
+**Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris. Non envoyé à SURYA : point non compris par Claire, à réexpliquer en interne d'abord.
 
 **Le problème.** Sur l'école type du Sud, la synthèse annonçait « 7 solutions à engager » et « 8 solutions à
 valider », mais trois solutions sont dans les deux (à engager dans un local, à valider dans un autre). Un

@@ -160,6 +160,14 @@ BILAN = {
 QUI = {"A": "ACTEE, puis SURYA corrige l'Excel", "B": "ACTEE avec SURYA", "C": "SURYA", "D": "ACTEE avec SURYA",
        "E": "ACTEE", "F": "ACTEE avec SURYA", "G": "ACTEE", "H": "ACTEE"}
 MARQUE = "**Bilan des retours"
+# Points que Vincent ou Claire n'ont pas compris (ou ont demandé de réexpliquer) : sortis de la version SURYA,
+# à réexpliquer en interne d'abord.
+INCOMPRIS = {"B7": "Vincent", "B8": "Vincent", "B9": "Vincent", "C3": "Vincent", "F6": "Vincent",
+             "F8": "Vincent et Claire", "F10": "Vincent et Claire", "G2": "Claire", "G5": "Claire"}
+
+
+def pour_surya(c: str) -> bool:
+    return BILAN[c][0] != ACCORD and c not in INCOMPRIS
 TITRES_C = {"C1": "B-07 (local de repli plus frais) n'alimente aucune règle", "C2": "Libellé des réponses de MEX-17",
             "C3": "Libellé de la condition de CO-1", "C4": "Deux questions portent le code MEX-25",
             "C5": "Trous de numérotation", "C6": "Nombre maximal de locaux, d'espaces et de murs par local",
@@ -173,7 +181,9 @@ def ligne_bilan(code: str) -> str:
         return f"{MARQUE} : accord.** {acquis}"
     if statut == PARTIEL:
         return f"{MARQUE} : accord partiel.** Acquis : {acquis} Reste à trancher : {ouvert}"
-    return f"{MARQUE} : à trancher.** {ouvert}"
+    reexp = (f" Non envoyé à SURYA : point non compris par {INCOMPRIS[code]}, à réexpliquer en interne d'abord."
+             if code in INCOMPRIS else "")
+    return f"{MARQUE} : à trancher.** {ouvert}{reexp}"
 
 
 def codes(statut: str, prefixe: str = "") -> list[str]:
@@ -241,15 +251,17 @@ def sections(texte: str) -> list[tuple[str, str, list[tuple[str, str]]]]:
 
 def version_surya(texte: str) -> str:
     titres = titre_points(texte)
-    ouverts = [c for c in BILAN if BILAN[c][0] != ACCORD]
+    ouverts = [c for c in BILAN if pour_surya(c)]
+    n_ouv = len([c for c in ouverts if BILAN[c][0] == OUVERT])
     rappels = re.search(r"### Rappels sur le fonctionnement des règles\n.*?(?=\n---)", texte, re.S).group(0)
     out = [f"""# Points à trancher — outil méthode SURYA : points ouverts
 
 Version pour SURYA du {DATE}. Ce document reprend, du document complet « Points à trancher » (relu par Vincent,
 Claire et Amaury, d'ACTEE), **seulement les points sur lesquels les relecteurs n'ont pas tranché ou ne sont pas
-tous d'accord** : {len(codes(OUVERT))} points à trancher et {len(codes(PARTIEL))} accords partiels. Les
+tous d'accord** : {n_ouv} points à trancher et {len(codes(PARTIEL))} accords partiels. Les
 {len(codes(ACCORD))} points sur lesquels ils sont d'accord font l'objet d'un document séparé (« Décisions : points
-d'accord »).
+d'accord ») ; les {len(INCOMPRIS)} points que les relecteurs n'ont pas compris seront réexpliqués en interne avant
+de vous être soumis.
 
 Pour chaque point : le contexte, le problème, un exemple, les options et la recommandation de l'outil, puis les avis
 de chacun, reportés tels quels. L'encadré « Bilan des retours », à la fin de chaque point, dit ce qui reste ouvert ; pour
@@ -266,16 +278,16 @@ un accord partiel, il dit aussi ce qui est acquis.
     out.append("\n---\n")
     for titre, intro, points in sections(texte):
         cat = titre[0]
-        garde = [(c, t) for c, t in points if c in BILAN and BILAN[c][0] != ACCORD]
+        garde = [(c, t) for c, t in points if c in BILAN and pour_surya(c)]
         if cat == "C":
             tab = [l for l in intro.splitlines() if l.startswith("|")]
-            lignes = tab[:2] + [l for l in tab[2:] if BILAN.get(l.split("|")[1].strip(), (ACCORD,))[0] != ACCORD]
+            lignes = tab[:2] + [l for l in tab[2:] if l.split("|")[1].strip() in BILAN and pour_surya(l.split("|")[1].strip())]
             detail = intro.split("**C3 en détail.**", 1)[1] if "**C3 en détail.**" in intro else ""
             amaury = re.search(r"^\*\*Amaury.*$", intro, re.M)
-            bilans = "\n\n".join(ligne_bilan(c).replace(MARQUE, f"{MARQUE}, {c}") for c in codes(OUVERT, "C") + codes(PARTIEL, "C"))
+            bilans = "\n\n".join(ligne_bilan(c).replace(MARQUE, f"{MARQUE}, {c}") for c in codes(OUVERT, "C") + codes(PARTIEL, "C") if pour_surya(c))
             out.append(f"## {titre}\n\nPoints mineurs restés ouverts, à valider par écrit.\n\n" + "\n".join(lignes)
                        + ("\n\n" + amaury.group(0) if amaury else "") + "\n\n" + bilans
-                       + ("\n\n**C3 en détail.**" + detail.rstrip() if "C3" in codes(OUVERT) and detail else "") + "\n\n---\n")
+                       + ("\n\n**C3 en détail.**" + detail.rstrip() if "C3" in BILAN and pour_surya("C3") and detail else "") + "\n\n---\n")
             continue
         if not garde:
             continue
@@ -317,8 +329,10 @@ Légende des avis : V = Vincent (27/11/2026), C = Claire (02/12/2026), A = Amaur
     for c in codes(PARTIEL):
         _, acquis, ouvert, avis = BILAN[c]
         out.append(f"| {c} | {titres.get(c, '')} | {acquis} | {ouvert} | {avis} |")
-    out.append("\n## 3. Ce qui reste ouvert\n\n" + ", ".join(codes(OUVERT))
-               + " : voir « Points à trancher : points ouverts ».\n")
+    envoyes = [c for c in codes(OUVERT) if c not in INCOMPRIS]
+    out.append("\n## 3. Ce qui reste ouvert\n\n- **Envoyés à SURYA** (« Points à trancher : points ouverts ») : "
+               + ", ".join(envoyes) + ", et la partie ouverte des accords partiels.\n- **À réexpliquer en interne "
+               "d'abord** (point non compris) : " + ", ".join(f"{c} ({v})" for c, v in INCOMPRIS.items()) + ".\n")
     return "\n".join(out)
 
 
