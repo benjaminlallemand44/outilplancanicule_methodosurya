@@ -1,7 +1,7 @@
 # Pistes d'évolution de l'outil (retours à prendre en compte)
 
 Liste des modifications envisagées à partir des retours reçus. Sauf mention « fait », rien n'est encore appliqué :
-chaque piste attend une décision (réunions « points à trancher ») ou une priorisation. Mise à jour du 30/11/2026.
+chaque piste attend une décision (réunions « points à trancher ») ou une priorisation. Mise à jour du 10/12/2026.
 
 Légende de l'effort : **faible** (libellé, texte, réglage), **moyen** (nouvelle question ou nouvel écran),
 **fort** (changement de modèle de saisie ou de la méthode).
@@ -83,6 +83,32 @@ obligatoire au-dessus des seuils de gré à gré, est celle qui a le plus allong
 regrette de ne pas pouvoir y déroger de manière exceptionnelle. À relier à H2 des points à trancher (rappel des
 seuils de procédure, à faire relire par un juriste) et à l'étape 1 « Dès maintenant » du compte rendu, qui
 regroupe ce qui peut se faire sans marché.
+
+## 2 bis. Retours d'un second test sur le terrain (commune, reçu le 10/12/2026)
+
+Test fait par un agent d'une commune sur une école élémentaire qu'il connaît bien (1 500 m², 5 classes, surchauffes
+importantes) : environ une heure de saisie complète. Retour général : outil « complet et assez efficient »,
+nombre raisonnable de données d'entrée, rendu exhaustif ; approche par local « exhaustive mais fastidieuse ».
+Rien n'est encore appliqué.
+
+### Compréhension (réponses possibles tout de suite, libellés à préciser)
+
+| # | Question | Réponse avec l'outil actuel | Piste | Effort |
+|---|---|---|---|---|
+| T10 | Quel type de local pour un préau couvert ? | Un préau n'est pas un local : il se décrit dans les **espaces extérieurs**, type « Préau » (E-02), avec sa couverture (E-26 à E-30). | Le dire dans l'aide de L-02 (type de local) et de l'étape Locaux. | faible |
+| T11 | « Porte extérieure » : porte extérieure vitrée ? | Option « Porte extérieure » du type de baie (MEX-08). | Préciser le libellé, par exemple « Porte extérieure vitrée ou ouvrante » ; à confirmer par SURYA (une porte pleine compte-t-elle pour la ventilation ?). | faible |
+| T12 | Nature du sol de la cour : que mettre pour de l'enrobé ? | E-32 ne porte pas sur le revêtement mais sur le **support** (peut-on fonder ou planter ?) : de l'enrobé posé sur terre = « Pleine terre ou sol fondable ». | Renommer en « Support du sol de la cour (fondations, plantations possibles ?) » ; le revêtement (enrobé, sol perméable) rejoint T4 (cour oasis). | faible |
+
+### Idées d'amélioration
+
+| # | Retour | Ce que fait l'outil aujourd'hui | Piste | Effort |
+|---|---|---|---|---|
+| T13 | Approche par local fastidieuse : proposer une approche simplifiée sur tout le bâtiment | Saisie local par local (méthode SURYA) ; depuis le 01/12, « Créer plusieurs locaux à partir de celui-ci » (T2). | Mieux faire connaître la création en série ; à plus long terme, un mode « bâtiment » (locaux types représentatifs) : changement de méthode, à voir avec SURYA. | faible / fort (méthode) |
+| T14 | Photos : il faut rouvrir « photos à rattacher » après chaque rattachement | Chaque rattachement recharge l'écran et referme le bloc. | Garder le bloc ouvert tant qu'il reste des photos, et rattacher plusieurs photos d'un coup (choix pour chacune, puis « Valider »). | faible |
+| T15 | Périmètre de protection des monuments historiques évalué automatiquement d'après l'adresse | B-05 et B-06 saisies à la main. | Géocoder l'adresse (Base adresse nationale), interroger les servitudes d'utilité publique du Géoportail de l'urbanisme (abords de monuments historiques, sites patrimoniaux remarquables) et **proposer** la réponse à B-06, que l'auditeur confirme. Accès réseau à prévoir. | moyen |
+| T16 | Intégrer visuellement les plans de niveau quand ils existent | Plan simplifié généré par l'outil (G3), sans import de plan. | Importer le plan (image ou PDF) en fond et y placer les locaux ; prudence sur la requalification en mission de maîtrise d'œuvre (remarque d'Amaury sur G3). | fort |
+| T17 | Vue aérienne du site avec l'orientation (plans masse souvent disponibles) | Orientation des murs saisie à la main. | Afficher la vue aérienne (orthophotos IGN) à partir de l'adresse, avec le nord, pour aider à saisir les orientations ; ou importer le plan masse. | moyen |
+| T18 | Pré-dimensionner un système de rafraîchissement pour un local refuge | B-07 (local de repli plus frais) relevé mais sans effet (PàT C1). | À rattacher à C1 (pièce refuge) : ordre de grandeur de puissance selon surface et occupants ; hors de la méthode actuelle, à voir avec SURYA. | fort (méthode) |
 
 ## 3. Fait le 30/11/2026
 
