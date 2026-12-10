@@ -33,8 +33,8 @@ SLIDES = [
                   "recommandons) et une colonne « Décision » à remplir en séance.",
                   "Trois réponses possibles : valider, modifier, ou reporter pour instruction par SURYA.",
                   "Les points mineurs sont validés par écrit après la réunion."],
-        "chiffres": [("50", "points relevés (A à G)"), ("4", "statuts changent"), ("3", "réponses possibles")],
-        "notes": "50 points relevés en portant l’Excel, la méthode SURYA et le questionnaire dans l’outil. 4 statuts de "
+        "chiffres": [("51", "points relevés (A à G)"), ("4", "statuts changent"), ("3", "réponses possibles")],
+        "notes": "51 points relevés en portant l’Excel, la méthode SURYA et le questionnaire dans l’outil. 4 statuts de "
                  "l’exemple de l’Excel changent avec les corrections : l’Excel réparé donne les résultats de l’outil."}),
     ("sommaire", {"lignes": ["Réunion 1 (après un temps de lecture du document)",
                              "A. Corrections de l’Excel · 5 min",
@@ -80,7 +80,8 @@ SLIDES = [
         ("B10", "Façade non décrite : les règles PV, PH et OA qui la lisent restent indéterminées", "Garder un avertissement non bloquant, à l’étape Vérification")]}),
     ("tableau", {"titre": "Protections solaires et façades (suite)", "lignes": [
         ("B11", "Alerte de mutualisation OA-AL1 : n’importe quel local du rez-de-chaussée la déclenche", "Suffisant pour l’instant ; rattacher locaux et espaces plus tard"),
-        ("F12", "Films solaires « Recommandé » presque partout (FS-3), au même rang qu’une protection extérieure", "Films en dernier recours : « Recommandé » seulement si aucune protection extérieure n’est possible")]}),
+        ("F12", "Films solaires « Recommandé » presque partout (FS-3), au même rang qu’une protection extérieure", "Films en dernier recours : « Recommandé » seulement si aucune protection extérieure n’est possible"),
+        ("F13", "Stores ou volets extérieurs déjà posés : PV et PH ne les lisent jamais (MEX-29), « Recommandé » quand même", "Règles « En place » et « À optimiser » en tête des blocs PV et PH, à écrire par SURYA")]}),
     ("tableau", {"titre": "Règles générales de calcul et de saisie", "lignes": [
         ("B7", "Une règle indéterminée masque les suivantes (PH-1 inconnue cache PH-2, pourtant certaine)", "Garder ce principe prudent, conforme à la méthode SURYA"),
         ("B6", "« Aucun » peut être coché avec d’autres options (8 questions, dont E-20)", "Rendre « Aucun » exclusif dans la saisie"),
@@ -265,7 +266,8 @@ MINEURS_AVIS2 = {"C1": "« info » + usage au pré-programme (local frais pour X
 def avis_complet(code: str) -> str:
     a1, a2 = AVIS.get(code, "").removeprefix("Avis : "), AVIS2.get(code, "")
     a3 = AVIS3.get(code, "")
-    return " · ".join(x for x in (f"V : {a1}" if a1 else "", f"C : {a2}" if a2 else "", f"A : {a3}" if a3 else "") if x)
+    return " · ".join(x for x in (f"V : {a1}" if a1 else "", f"C : {a2}" if a2 else "", f"A : {a3}" if a3 else "") if x) \
+        or "Pas encore d’avis"
 
 
 MINEURS_AVIS = {"C1": "avis : s’en servir pour la question d’une pièce refuge (bâtiment ou commune)", "C2": "avis : d’accord",

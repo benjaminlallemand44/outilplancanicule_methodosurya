@@ -87,5 +87,5 @@ La partie encore ouverte de ces points est envoyée à SURYA avec les points à 
 
 ## 3. Ce qui reste ouvert
 
-- **Envoyés à SURYA** (« Points à trancher : points ouverts ») : B3, B10, B11, B12, C1, C5, C6, D1, D2, D4, E1, E3, E7, F9, F12, G1, G3, G4, H1, H2, et la partie ouverte des accords partiels.
+- **Envoyés à SURYA** (« Points à trancher : points ouverts ») : B3, B10, B11, B12, C1, C5, C6, D1, D2, D4, E1, E3, E7, F9, F12, F13, G1, G3, G4, H1, H2, et la partie ouverte des accords partiels.
 - **À réexpliquer en interne d'abord** (point non compris) : B7 (Vincent et Claire), B8 (Vincent), B9 (Vincent), C3 (Vincent), F6 (Vincent), F8 (Vincent et Claire), F10 (Vincent et Claire), G2 (Claire), G5 (Claire).

@@ -110,6 +110,20 @@ Rien n'est encore appliqué.
 | T17 | Vue aérienne du site avec l'orientation (plans masse souvent disponibles) | Orientation des murs saisie à la main. | Afficher la vue aérienne (orthophotos IGN) à partir de l'adresse, avec le nord, pour aider à saisir les orientations ; ou importer le plan masse. | moyen |
 | T18 | Pré-dimensionner un système de rafraîchissement pour un local refuge | B-07 (local de repli plus frais) relevé mais sans effet (PàT C1). | À rattacher à C1 (pièce refuge) : ordre de grandeur de puissance selon surface et occupants ; hors de la méthode actuelle, à voir avec SURYA. | fort (méthode) |
 
+## 2 ter. Retour complémentaire sur la saisie et le rapport (même commune, reçu le 10/12/2026)
+
+Remarques question par question, faites pendant le même test. Rien n'est encore appliqué.
+
+| # | Question | Retour | Ce que fait l'outil aujourd'hui | Piste | Effort |
+|---|---|---|---|---|---|
+| T19 | Bâtiment, identification | Ajouter la surface totale du bâtiment. | Aucune question sur la surface totale ; seules les surfaces des locaux sont saisies. | Ajouter un champ « Surface totale du bâtiment (m²) », pour information (non utilisé par les règles). | faible |
+| T20 | L-02 Type de local | Quand le type est « Autre », pouvoir le préciser à la main. | Option « Autre » sans champ « préciser » ; le nom libre du local (L-01) existe déjà. | Afficher un champ « Préciser le type » quand « Autre » est choisi. | faible |
+| T21 | MEX-06 État des menuiseries | Ajouter le type de vitrage et l'état des joints. | MEX-06 = état général seulement. | Deux questions d'information (vitrage simple, double, triple ; joints bons, dégradés, absents). Si elles doivent déclencher des actions (remplacement, joints), c'est une évolution de méthode, à voir avec SURYA. | faible / moyen (méthode) |
+| T22 | MEX-08 Type de baie | Ajouter des types, notamment porte-fenêtre et porte vitrée. | « Porte extérieure » existe, pas de porte-fenêtre. | Ajouter « Porte-fenêtre » ; rejoint T11 (libellé « Porte extérieure vitrée ou ouvrante »). À confirmer par SURYA : effet sur la ventilation (VN) identique à une fenêtre ? | faible |
+| T23 | MEX-34 | Question pas comprise : la baie extérieure ouvrante est-elle considérée comme ouverte la nuit pour le déchargement nocturne ? | MEX-34 sert à la règle VN-9 : un local sans baie ouvrante sur l'extérieur peut-il être ventilé **à travers un local voisin** qui en a une ? Ce n'est pas une question d'ouverture la nuit. | Reformuler, par exemple « Ce local donne-t-il sur un local voisin qui a une fenêtre ouvrable sur l'extérieur (ventilation traversante possible par ce local) ? », avec une aide. | faible |
+| T24 | BA-18 Débit | Le débit est obligatoire alors qu'il n'est pas toujours connu ; 0 vaut-il « inconnu » ? | Le champ n'est pas obligatoire : on peut le laisser vide, ce qui donne « Sous réserve ». Un 0 est traité comme une valeur invalide (point A4) : même résultat « Sous réserve », avec un message. | Ajouter l'aide « Laisser vide si le débit n'est pas connu » ; éventuellement une case « Débit inconnu ». | faible |
+| T25 | Rapport : protections verticales | Salle 2 R+1 : stores extérieurs notés, mais la protection verticale est quand même recommandée. Dans l'Excel, les stores (MEX-29, MEX-30) ne servent qu'à la décharge nocturne en ventilation naturelle. | Constat exact : les blocs PV et PH ne lisent jamais MEX-29, comme l'Excel de SURYA. | Point à trancher **F13** (règles « En place » / « À optimiser » en tête des blocs PV et PH, à écrire par SURYA). | moyen (méthode) |
+
 ## 3. Fait le 30/11/2026
 
 | # | Ce qui a été fait |

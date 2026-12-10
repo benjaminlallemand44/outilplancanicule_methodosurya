@@ -147,6 +147,8 @@ BILAN = {
                     "dans l'outil).", "", "V : d'accord · C : d'accord"),
     "F12": (OUVERT, "", "Seul avis reçu, celui de Claire : films en dernier recours seulement.",
             "C : erreur, films en dernier recours"),
+    "F13": (OUVERT, "", "Point nouveau (retour de test du 10/12/2026) : pas encore d'avis de Vincent, Claire ni Amaury.",
+            "pas encore d'avis"),
     # G. Compte rendu orienté décision
     "G1": (OUVERT, "", "Vincent : pas d'avis ; Claire : pas d'accord (pas de planning) ; Amaury : pas d'ordre de priorité.",
            "V : pas d'avis · C : pas d'accord · A : pas d'ordre"),

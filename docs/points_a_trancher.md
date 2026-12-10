@@ -82,10 +82,10 @@ d'avis, point non compris, ou un seul avis). Deux versions en sont tirées : `do
 | C | C2, C4, C7 | — | C1, C3, C5, C6 |
 | D | D3, D5 | — | D1, D2, D4 |
 | E | E2, E4, E5 | E6 | E1, E3, E7 |
-| F | F1, F2, F3, F4, F5, F11 | F7 | F6, F8, F9, F10, F12 |
+| F | F1, F2, F3, F4, F5, F11 | F7 | F6, F8, F9, F10, F12, F13 |
 | G | — | — | G1, G2, G3, G4, G5 |
 | H | — | — | H1, H2 |
-| **Total** | **20** | **6** | **29** |
+| **Total** | **20** | **6** | **30** |
 
 ### Rappels sur le fonctionnement des règles
 
@@ -1176,6 +1176,39 @@ En complément, quelle que soit l'option : ne pas proposer de film sur les baies
 **Recommandation :** option 2, conforme à la fiche 4 ; à valider avec SURYA, qui doit écrire la nouvelle règle.
 
 **Claire (retour du 02/12/2026) :** c'est une erreur : les films ne devraient être retenus qu'en dernier recours.
+
+### F13. Protections extérieures déjà en place : jamais prises en compte (PV, PH)
+
+**Bilan des retours : à trancher.** Point nouveau (retour de test du 10/12/2026) : pas encore d'avis de Vincent, Claire ni Amaury.
+
+**Contexte.** La grille relève, pour chaque local, les protections extérieures déjà posées sur les baies (MEX-29 :
+volets roulants, stores, persiennes, volets battants, stores bannes, casquette…). Pour les films solaires (FS-1,
+FS-2) et les fenêtres de toit (FT-2 à FT-4), la méthode distingue « En place » et « À optimiser » selon ce qui
+existe et son état.
+
+**Le problème.** Les règles des protections verticales (PV-0 à PV-8) et horizontales (PH-0 à PH-11) ne lisent
+**jamais** MEX-29 : ni dans l'Excel, ni dans l'outil, qui le reprend fidèlement. MEX-29 ne sert qu'à la ventilation
+nocturne (VN-3, via MEX-30 : stores pleins ou ajourés). Un local déjà équipé de stores extérieurs ressort donc
+« Recommandé » pour des protections verticales, comme un local sans rien.
+
+**Exemple.** Retour de test du 10/12/2026 : « salle 2, R+1 », stores extérieurs présents, et pourtant protections
+verticales « Recommandé ».
+
+**Options.**
+
+1. Ajouter en tête des blocs PV et PH une règle « En place » quand MEX-29 cite une protection du bon type
+   (stores, volets roulants, persiennes, volets battants pour PV ; stores bannes, casquette, débord, balcon pour PH),
+   et une règle « À optimiser » quand elle est hors service ou dégradée (question d'état à ajouter, comme MEX-19
+   pour les fenêtres de toit).
+2. Relever les protections existantes par mur (et non pour tout le local), pour traiter un local dont une seule
+   façade est équipée.
+3. Garder les règles et afficher une simple remarque (« protection extérieure déjà présente : vérifier son
+   état ») : le statut reste « Recommandé ».
+
+**Recommandation :** option 1, complétée par l'option 2 si les visites montrent souvent des locaux à moitié
+équipés ; à écrire par SURYA. Lien avec F12 : une protection extérieure en place rend aussi les films inutiles.
+
+**Dans l'outil :** comme l'Excel (MEX-29 sans effet sur PV et PH).
 
 ---
 
