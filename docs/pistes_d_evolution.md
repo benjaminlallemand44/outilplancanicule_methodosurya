@@ -1,7 +1,7 @@
 # Pistes d'évolution de l'outil (retours à prendre en compte)
 
 Liste des modifications envisagées à partir des retours reçus. Sauf mention « fait », rien n'est encore appliqué :
-chaque piste attend une décision (réunions « points à trancher ») ou une priorisation. Mise à jour du 10/12/2026.
+chaque piste attend une décision (réunions « points à trancher ») ou une priorisation. Mise à jour du 11/12/2026.
 
 Légende de l'effort : **faible** (libellé, texte, réglage), **moyen** (nouvelle question ou nouvel écran),
 **fort** (changement de modèle de saisie ou de la méthode).
@@ -123,6 +123,35 @@ Remarques question par question, faites pendant le même test. Rien n'est encore
 | T23 | MEX-34 | Question pas comprise : la baie extérieure ouvrante est-elle considérée comme ouverte la nuit pour le déchargement nocturne ? | MEX-34 sert à la règle VN-9 : un local sans baie ouvrante sur l'extérieur peut-il être ventilé **à travers un local voisin** qui en a une ? Ce n'est pas une question d'ouverture la nuit. | Reformuler, par exemple « Ce local donne-t-il sur un local voisin qui a une fenêtre ouvrable sur l'extérieur (ventilation traversante possible par ce local) ? », avec une aide. | faible |
 | T24 | BA-18 Débit | Le débit est obligatoire alors qu'il n'est pas toujours connu ; 0 vaut-il « inconnu » ? | Le champ n'est pas obligatoire : on peut le laisser vide, ce qui donne « Sous réserve ». Un 0 est traité comme une valeur invalide (point A4) : même résultat « Sous réserve », avec un message. | Ajouter l'aide « Laisser vide si le débit n'est pas connu » ; éventuellement une case « Débit inconnu ». | faible |
 | T25 | Rapport : protections verticales | Salle 2 R+1 : stores extérieurs notés, mais la protection verticale est quand même recommandée. Dans l'Excel, les stores (MEX-29, MEX-30) ne servent qu'à la décharge nocturne en ventilation naturelle. | Constat exact : les blocs PV et PH ne lisent jamais MEX-29, comme l'Excel de SURYA. | Point à trancher **F13** (règles « En place » / « À optimiser » en tête des blocs PV et PH, à écrire par SURYA). | moyen (méthode) |
+
+## 2 quater. Compte rendu d'un diagnostic complet (même commune, édité le 04/12/2026, lu le 11/12/2026)
+
+Diagnostic complet d'une école élémentaire : 16 locaux (899 m², 364 personnes au plus) et une cour. Le moteur n'a pas
+changé depuis l'édition du rapport : les constats valent pour la version actuelle. Rien n'est encore appliqué.
+
+### Ce que le rapport confirme (points déjà ouverts)
+
+| Point | Constat dans le rapport |
+|---|---|
+| F13 | Salle avec stores extérieurs (MEX-29) : protection verticale quand même « Recommandé » (PV-8). |
+| F12 | Films solaires « à engager » dans 12 locaux sur 16, en tête des solutions principales de la synthèse. |
+| B6 (accord, non appliqué) | Réfectoire et office : BA-19 = « Gaines de ventilation, Aucun ». « Aucun » coché avec une autre réponse. |
+| B13 (accord, non appliqué) | Alerte BR-AL (brasseurs) listée pour les 16 locaux, y compris ceux où les brasseurs sont « Sous réserve ». |
+| D3 (accord, non appliqué) | Salle des professeurs et bureau du directeur (15 m², 5 personnes) : CO-1 « bureau occupé en continu ». |
+| T12 | Cour : E-32 = « Dalle sur ouvrage ou parking souterrain » (sans doute de l'enrobé, à confirmer avec l'auteur). D'où OC-4 : « aucune structure ne peut être fondée ni plantation possible », et l'ombrage de la cour passe « À valider ». Le libellé actuel induit en erreur, avec un effet direct sur le résultat. |
+| T11, T22 | Voir T26 : les portes extérieures comptent comme des ouvrants pour la ventilation nocturne. |
+
+### Constats nouveaux
+
+| # | Constat | Cause dans l'outil | Piste | Effort |
+|---|---|---|---|---|
+| T26 | Salle 1 RDC, réfectoire, salle des professeurs, bureau du directeur : ventilation naturelle nocturne « Recommandé » alors que leurs seuls ouvrants sont des **portes extérieures** (le reste est en vitrage fixe), dont certaines sont des issues de secours (MEX-25). | Toute baie autre que « Vitrage fixe » ou « mur-rideau » compte comme ouvrant de façade (moteur, règles VN). | À trancher avec SURYA : une porte extérieure ou une issue de secours compte-t-elle comme ouvrant pour ventiler la nuit (sécurité, intrusion) ? Si non, l'exclure du calcul des ouvrants. À joindre à T11 et T22. | faible (une fois tranché) |
+| T27 | Salle 2 RDC (classe) : « copieurs, baies informatiques, serveurs » (L-10), comme la salle informatique ; la salle informatique est typée « BCD ». Les deux locaux ont aussi des relevés identiques. | Sans doute des locaux créés en série (T2) : les réponses copiées ne sont pas revues. Pas de type « Salle informatique » (voir T20). | Après une création en série, signaler les réponses copiées à relire (L-02, L-10) ; à confirmer avec l'auteur. | faible |
+| T28 | Cour : 0 % d'ombre en milieu de journée (E-09) alors qu'un préau de 120 m² est déclaré (E-10, E-14). | Aucun contrôle de cohérence entre ces questions. | Ajouter un avertissement à la saisie (validation). | faible |
+| T29 | Préau en bac acier non isolé, 3,5 m de haut, teinte claire : « En place » (PR-6). | Conforme à l'Excel : PR-5 ne joue que sous 3 m (P_PREAU_H). | Question à SURYA : un bac acier non isolé peut-il être « En place » parce qu'il est clair ? | faible (méthode) |
+| T30 | Rapport : deux alertes presque identiques sur la cour (EX-AL et PR-AL4, préau insuffisant au regard des effectifs). | Deux règles de l'Excel. | Regrouper ces deux alertes en une seule ligne dans le rapport. | faible |
+| T31 | Rapport : le plan simplifié n'affiche pas la surface de la salle 1 RDC (52,55 m², libellé trop long) ; dans la partie 3, la contrainte de la cour est coupée (« faible… »). | Libellé raccourci quand il dépasse la boîte ; texte tronqué. | Arrondir la surface dans le plan (53 m²) ; ne pas tronquer les justifications. | faible |
+| T32 | 27 statuts « Sous réserve » faute d'information, dont 12 dus à L-11 (postes éteints hors occupation) et 9 à PL-05 (structure porteuse). | Données souvent inconnues le jour de la visite. | Poser L-11 dans le questionnaire de l'établissement ; pour PL-05, aide « soulever une dalle du faux plafond ». | faible |
 
 ## 3. Fait le 30/11/2026
 
