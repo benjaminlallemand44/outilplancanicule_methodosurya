@@ -1,0 +1,4 @@
+# Dépendances du notebook d'analyse (en plus de requirements.txt)
+jupyterlab
+matplotlib
+nbstripout

@@ -3,3 +3,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 .streamlit/secrets.toml
+
+# Notebook d'analyse : clés et données hors du dépôt
+notebooks/.env
+notebooks/sorties/
+.ipynb_checkpoints/

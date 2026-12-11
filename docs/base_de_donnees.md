@@ -235,6 +235,18 @@ alertes) et `reponses_usagers.csv`, en UTF-8 avec « ; » (ouverture directe dan
 de visualisation). L'auditeur y est un numéro (`auditeur_1`…), jamais une adresse e-mail. Les statuts sont
 ceux des règles en vigueur au moment de l'export, pour tous les audits.
 
+### 5.4 Notebook Jupyter : `notebooks/analyse.ipynb`
+
+Même lecture que le script (clé de service, statuts recalculés), avec des graphiques prêts à l'emploi :
+- activité ;
+- statuts par solution ;
+- solutions à engager par type de local ;
+- causes des « Sous réserve » ;
+- alertes ;
+- questionnaire en ligne.
+
+Le notebook tourne **sur le poste de l'administrateur**. La clé est dans `notebooks/.env`, et les graphiques et CSV dans `notebooks/sorties/` : les deux sont ignorés par git. Les sorties du notebook sont retirées à chaque commit (`nbstripout`), et un test refuse un notebook commité avec des sorties. Rien n'est publié. Installation et règles de confidentialité : `notebooks/README.md`.
+
 ## 6. Audit de la collecte et de la récupération des données (27/11/2026)
 
 **En résumé : la collecte et le cloisonnement sont bons, la récupération pour analyse est désormais outillée.

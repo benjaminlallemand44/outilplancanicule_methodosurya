@@ -1,0 +1,2 @@
+# Retire les sorties (données) des notebooks à chaque commit, une fois « nbstripout --install » lancé
+notebooks/*.ipynb filter=nbstripout diff=ipynb
