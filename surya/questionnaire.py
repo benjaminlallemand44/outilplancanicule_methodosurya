@@ -106,10 +106,10 @@ QUESTIONS = [
     {"code": "Q19", "theme": "d", "type": "choix",
      "libelle": "Comment jugez-vous l'efficacité de l'ouverture des fenêtres et portes pour diminuer la chaleur dans "
                 "le local ?", "options": EFFICACITE},
-    {"code": "Q20", "theme": "d", "type": "choix",
-     "libelle": "Utilisez-vous un équipement de rafraîchissement dans le local ?",
-     "options": ["Non", "Oui, un ventilateur fixe (plafond, mural)", "Oui, un ventilateur d'appoint mobile",
-                 "Oui, un climatiseur mobile", "Oui, un climatiseur fixe"]},
+    {"code": "Q20", "theme": "d", "type": "multi",
+     "libelle": "Quels équipements de rafraîchissement utilisez-vous dans le local ?",
+     "options": ["Aucun", "Ventilateur fixe (plafond, mural)", "Ventilateur d'appoint mobile", "Climatiseur mobile",
+                 "Climatiseur fixe", "Autre équipement"]},
     {"code": "Q21", "theme": "e", "type": "choix",
      "libelle": "Dans le local principalement occupé, en période estivale, à quelle fréquence avez-vous trop chaud ?",
      "options": JAMAIS_SOUVENT, "echelle": [0, 1, 2, 3, 4]},
@@ -125,6 +125,48 @@ QUESTIONS = [
 ]
 PAR_CODE = {q["code"]: q for q in QUESTIONS}
 COLONNES = [q["code"] for q in QUESTIONS]
+
+# E4 (appliqué le 15/12/2026) : Q12 à Q15 dépendent de Q11 et s'affichent Q11.a à Q11.d. Les clés enregistrées
+# (base, CSV, JSON) restent Q12 à Q15 : les réponses déjà collectées n'ont pas à être migrées.
+CODES_AFFICHES = {"Q12": "Q11.a", "Q13": "Q11.b", "Q14": "Q11.c", "Q15": "Q11.d"}
+CODES_INTERNES = {v: k for k, v in CODES_AFFICHES.items()}
+
+
+def code_affiche(code: str) -> str:
+    """Code montré à l'usager et dans les documents (« Q11.a » pour Q12)."""
+    return CODES_AFFICHES.get(code, code)
+
+
+def numero(code: str) -> str:
+    """Numéro de question affiché (« 4 », « 11.a »)."""
+    return code_affiche(code).removeprefix("Q")
+
+
+# E5 (appliqué le 15/12/2026) : Q20 passe d'un choix unique à un choix multiple. Les anciennes réponses
+# (texte « Oui, un climatiseur mobile »…) sont converties à la lecture.
+ANCIENNES_Q20 = {"Non": "Aucun", "Oui, un ventilateur fixe (plafond, mural)": "Ventilateur fixe (plafond, mural)",
+                 "Oui, un ventilateur d'appoint mobile": "Ventilateur d'appoint mobile",
+                 "Oui, un climatiseur mobile": "Climatiseur mobile", "Oui, un climatiseur fixe": "Climatiseur fixe"}
+AUCUN = {"Q11": "Aucune", "Q20": "Aucun"}  # réponse exclusive des autres (« Je ne sais pas » reste combinable)
+
+
+def normaliser(r: dict) -> dict:
+    """Réponse ramenée au format courant : Q20 en liste (anciennes réponses), « Aucun » seul s'il est coché
+    avec d'autres réponses (celles-ci l'emportent)."""
+    r = dict(r)
+    v = r.get("Q20")
+    if isinstance(v, str):
+        v = [x for x in re.split(r"\s*;\s*", v) if x]
+    if isinstance(v, list):
+        v = [ANCIENNES_Q20.get(x, x) for x in v]
+        r["Q20"] = [o for o in PAR_CODE["Q20"]["options"] if o in v] or None
+        if r["Q20"] is None:
+            r.pop("Q20")
+    for code, aucun in AUCUN.items():
+        v = r.get(code)
+        if isinstance(v, list) and aucun in v and len(set(v) - {aucun, "Je ne sais pas"}) > 0:
+            r[code] = [o for o in v if o != aucun]
+    return r
 
 
 def visible(code: str, r: dict) -> bool:
@@ -145,7 +187,7 @@ def vers_csv(reponses: list[dict]) -> str:
     """Réponses -> CSV (séparateur « ; », UTF-8). Une ligne par répondant."""
     out = io.StringIO()
     w = csv.writer(out, delimiter=";")
-    w.writerow(["horodatage"] + COLONNES)
+    w.writerow(["horodatage"] + [code_affiche(c) for c in COLONNES])
     for r in reponses:
         ligne = [r.get("horodatage", "")]
         for c in COLONNES:
@@ -191,9 +233,11 @@ def lire_csv(contenu: bytes | str) -> tuple[list[dict], list[str]]:
     entete, avert = lignes[0], []
     index, inconnues = {}, []
     for k, h in enumerate(entete):
-        m = re.match(r"^\s*Q\s*(\d+)\b", h or "", re.I)
-        if m and f"Q{int(m.group(1))}" in PAR_CODE:
-            index[f"Q{int(m.group(1))}"] = k
+        m = re.match(r"^\s*Q\s*(\d+)(?:\s*[.\-_ ]?\s*([a-d])(?![a-zà-ÿ]))?", h or "", re.I)
+        code = m and (CODES_INTERNES.get(f"Q{int(m.group(1))}.{m.group(2).lower()}") if m.group(2)
+                      else f"Q{int(m.group(1))}")
+        if code and code in PAR_CODE:
+            index[code] = k
         elif (h or "").strip().lower() in ("horodatage", "timestamp", "date"):
             index["horodatage"] = k
         elif (h or "").strip():
@@ -226,12 +270,13 @@ def lire_csv(contenu: bytes | str) -> tuple[list[dict], list[str]]:
             else:
                 vals, inconnus = [], []
                 for morceau in re.split(r"\s*;\s*", brut):
-                    v = _normaliser(morceau, q["options"])
+                    v = _normaliser(ANCIENNES_Q20.get(morceau, morceau) if code == "Q20" else morceau, q["options"])
                     (vals if v else inconnus).append(v or morceau)
                 if vals:
                     r[code] = [o for o in q["options"] if o in vals]
                 if inconnus:
                     avert.append(f"Ligne {n}, {code} : « {' ; '.join(inconnus)} » hors liste, ignoré.")
+        r = normaliser(r)
         for k in [k for k in r if k in PAR_CODE and not visible(k, r)]:
             del r[k]
             avert.append(f"Ligne {n}, {k} : sans objet d'après les réponses précédentes, ignorée.")
@@ -262,6 +307,7 @@ def _part(n, total):
 def synthese(reponses: list[dict]) -> dict:
     """Synthèse globale : répartitions par question et indicateurs de ressenti.
     Les réponses à des questions sans objet (conditions non remplies) ne sont pas comptées."""
+    reponses = [normaliser(r) for r in reponses]
     reponses = [{k: v for k, v in r.items() if k not in PAR_CODE or visible(k, r)} for r in reponses]
     n = len(reponses)
     repartition = {}
@@ -321,8 +367,8 @@ LIBELLES_INDICATEURS = {
     "trop_chaud_souvent": "Trop chaud souvent ou très souvent (Q21)",
     "soleil_gene": "Soleil direct souvent ou très souvent, et au moins assez gênant (Q8, Q9)",
     "air_lourd": "Air lourd ou stagnant souvent ou très souvent (Q10)",
-    "protections_peu_utilisees": "Protections solaires utilisées jamais ou rarement (Q12)",
-    "protections_peu_efficaces": "Protections solaires jugées pas du tout ou peu efficaces (Q15)",
+    "protections_peu_utilisees": "Protections solaires utilisées jamais ou rarement (Q11.a)",
+    "protections_peu_efficaces": "Protections solaires jugées pas du tout ou peu efficaces (Q11.d)",
     "fenetres_fermees_nuit": "Fenêtres ne pouvant pas rester ouvertes la nuit ou le week-end (Q18)",
     "ouverture_peu_efficace": "Ouverture des fenêtres jugée pas du tout ou peu efficace (Q19)",
     "chaleur_matin": "Chaleur gênante dès l'arrivée le matin ou toute la journée (Q22)",
@@ -357,13 +403,35 @@ MATRICE = [
 ]
 
 
-def _statuts(res: dict, solutions) -> list[str]:
+# F7 (appliqué le 15/12/2026) : garde-fous contre un audit presque vide jugé « cohérent ».
+# Seuil PROVISOIRE (à fixer avec SURYA) : au-delà d'un tiers des solutions concernées « Sous réserve » faute de
+# données, la matrice n'est pas calculée (« Non évaluable : audit incomplet »).
+SEUIL_AUDIT_INCOMPLET = 1 / 3
+
+
+def faute_de_donnees(x: dict, s: dict) -> bool:
+    """« Sous réserve » qui vient d'une donnée manquante (et non d'une condition de la méthode)."""
+    return s["statut"] == moteur.SOUS_RESERVE and (
+        s.get("cas_inconnu") or any(((x.get("blocs") or {}).get(b) or {}).get("manquante") for b in s.get("blocs") or ()))
+
+
+def _statuts(res: dict, solutions, avec_manquantes=False) -> list[str]:
+    """Statuts des solutions des locaux ; les « Sous réserve » faute de données sont écartés (F7, garde-fou 1)."""
     out = []
     for x in res["locaux"]:
         for s in x["solutions"]:
-            if solutions is None or s["solution"] in solutions:
+            if (solutions is None or s["solution"] in solutions) and (avec_manquantes or not faute_de_donnees(x, s)):
                 out.append(s["statut"])
     return out
+
+
+def completude(res: dict) -> dict:
+    """Part des solutions concernées « Sous réserve » faute de données, dans les locaux (F7, garde-fou 2)."""
+    concernees = [(x, s) for x in res["locaux"] for s in x["solutions"] if s["statut"] != moteur.NON_CONCERNE]
+    manquantes = sum(faute_de_donnees(x, s) for x, s in concernees)
+    part = manquantes / len(concernees) if concernees else None
+    return {"manquantes": manquantes, "concernees": len(concernees), "part": part,
+            "incomplet": part is not None and part > SEUIL_AUDIT_INCOMPLET}
 
 
 def matrice(reponses: list[dict], res: dict, seuil: float = SEUIL_SIGNAL, minimum: int = MIN_REPONDANTS) -> dict:
@@ -382,6 +450,7 @@ def matrice(reponses: list[dict], res: dict, seuil: float = SEUIL_SIGNAL, minimu
     syn = synthese(reponses)
     ind = syn["indicateurs"]
     lignes = []
+    comp = completude(res)
 
     def ajouter(ident, ressenti, signal_txt, audit_txt, resultat, commentaire):
         lignes.append({"id": ident, "ressenti": ressenti, "usagers": signal_txt, "audit": audit_txt,
@@ -395,7 +464,10 @@ def matrice(reponses: list[dict], res: dict, seuil: float = SEUIL_SIGNAL, minimu
         statuts = _statuts(res, solutions)
         concernes = [s for s in statuts if s != moteur.NON_CONCERNE]
         nb_leviers = sum(s in LEVIERS for s in concernes)
+        ecartees = len([s for s in _statuts(res, solutions, avec_manquantes=True) if s != moteur.NON_CONCERNE]) - len(concernes)
         audit_txt = (f"{nb_leviers} préconisation(s) sur {len(concernes)}" if concernes else "aucun local concerné")
+        if ecartees:
+            audit_txt += f" ({ecartees} « Sous réserve » faute de données, non comptée(s))"
         if i["sur"] < minimum or not concernes:
             ajouter(ident, ressenti, fmt(i), audit_txt, NON_EVALUABLE,
                     "Moins de %d réponses." % minimum if i["sur"] < minimum else "Aucun local concerné dans l'audit.")
@@ -448,25 +520,44 @@ def matrice(reponses: list[dict], res: dict, seuil: float = SEUIL_SIGNAL, minimu
                 COHERENT, "Pas de contradiction entre l'usage déclaré des fenêtres et la ventilation naturelle préconisée.")
 
     # M8 : équipements de rafraîchissement déclarés et relevé de visite (BA-01 à BA-05)
-    declares = Counter(r.get("Q20") for r in reponses if r.get("Q20") and r.get("Q20") != "Non")
+    reponses_n = [normaliser(r) for r in reponses]
+    declares = Counter(o for r in reponses_n for o in (r.get("Q20") or []) if o != "Aucun")
     releve = {k: any(x["etats"].get(k) in moteur.PRESENT for x in res["locaux"]) for k in ("BA-01", "BA-02", "BA-04", "BA-05")}
-    correspondance = {"Oui, un ventilateur fixe (plafond, mural)": ("BA-05", "brasseur d'air plafonnier"),
-                      "Oui, un ventilateur d'appoint mobile": ("BA-01", "ventilateur sur pied"),
-                      "Oui, un climatiseur mobile": ("BA-02", "climatisation mobile"),
-                      "Oui, un climatiseur fixe": ("BA-04", "climatisation fixe")}
-    if len([r for r in reponses if r.get("Q20")]) < minimum or not res["locaux"]:
+    correspondance = {"Ventilateur fixe (plafond, mural)": ("BA-05", "brasseur d'air plafonnier"),
+                      "Ventilateur d'appoint mobile": ("BA-01", "ventilateur sur pied"),
+                      "Climatiseur mobile": ("BA-02", "climatisation mobile"),
+                      "Climatiseur fixe": ("BA-04", "climatisation fixe")}
+    if len([r for r in reponses_n if r.get("Q20")]) < minimum or not res["locaux"]:
         ajouter("M8", "Équipements de rafraîchissement", "—", "relevé BA-01 à BA-05", NON_EVALUABLE,
                 "Moins de %d réponses." % minimum if res["locaux"] else "Aucun local dans l'audit.")
     else:
-        manquants = [f"{lib} ({n} usager(s))" for eq, n in declares.items() for code, lib in [correspondance[eq]]
-                     if not releve[code]]
-        ajouter("M8", "Équipements de rafraîchissement", ", ".join(f"{k.removeprefix('Oui, ')} : {v}" for k, v in declares.items()) or "aucun",
+        manquants = [f"{lib} ({n} usager(s))" for eq, n in declares.items() if eq in correspondance
+                     for code, lib in [correspondance[eq]] if not releve[code]]
+        ajouter("M8", "Équipements de rafraîchissement", ", ".join(f"{k} : {v}" for k, v in declares.items()) or "aucun",
                 "relevé BA-01 à BA-05", A_VERIFIER if manquants else COHERENT,
                 ("Équipement déclaré par les usagers mais relevé dans aucun local : " + ", ".join(manquants) + ".")
                 if manquants else "Équipements déclarés cohérents avec le relevé de visite.")
 
+    if comp["incomplet"]:  # garde-fou 2 : rien n'est calculé sur un audit trop incomplet
+        motif = (f"Audit incomplet : {comp['manquantes']} solution(s) sur {comp['concernees']} « Sous réserve » faute "
+                 f"de données (seuil provisoire : un tiers).")
+        for l in lignes:
+            l["resultat"], l["commentaire"] = NON_EVALUABLE, motif
     evalues = [l for l in lignes if l["resultat"] != NON_EVALUABLE]
     a_verifier = [l for l in evalues if l["resultat"] == A_VERIFIER]
     indicateur = (len(evalues) - len(a_verifier)) / len(evalues) if evalues else None
     return {"lignes": lignes, "indicateur": indicateur, "evalues": len(evalues), "a_verifier": len(a_verifier),
+            "total": len(lignes), "audit_incomplet": comp["incomplet"], "completude": comp,
             "seuil": seuil, "minimum": minimum, "synthese": syn}
+
+
+def texte_indicateur(m: dict) -> str:
+    """Indicateur toujours accompagné du nombre de croisements évalués (F7, garde-fou 3)."""
+    if m["audit_incomplet"]:
+        c = m["completude"]
+        return (f"Indicateur de cohérence : non évaluable, audit incomplet ({c['manquantes']} solution(s) sur "
+                f"{c['concernees']} « Sous réserve » faute de données ; seuil provisoire : un tiers).")
+    if m["indicateur"] is None:
+        return f"Indicateur de cohérence : non évaluable (0 croisement évalué sur {m['total']})."
+    return (f"Indicateur de cohérence : {m['indicateur']:.0%}, soit {m['evalues'] - m['a_verifier']} croisement(s) "
+            f"sans incohérence sur {m['evalues']} évalué(s) ({m['evalues']} évalué(s) sur {m['total']}).")

@@ -196,7 +196,8 @@ class DepotReponsesSupabase:
         lignes = self.sb._requete("GET", "/rest/v1/reponses_usagers",
                                   params={"select": "id,reponses,recue_le", "audit_code": f"eq.{code_audit}",
                                           "order": "recue_le.asc"}) or []
-        return [dict(l["reponses"], _id=l["id"], source=l["reponses"].get("source", "en ligne"),
+        from . import questionnaire as QU  # anciennes réponses à Q20 converties (E5)
+        return [dict(QU.normaliser(l["reponses"]), _id=l["id"], source=l["reponses"].get("source", "en ligne"),
                      horodatage=(l.get("recue_le") or "")[:16].replace("T", " ")) for l in lignes]
 
     def supprimer(self, code_audit: str, id_reponse: str) -> None:

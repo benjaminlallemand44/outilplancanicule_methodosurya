@@ -274,15 +274,15 @@ def test_vm11_inatteignable_avec_des_donnees_valides():
         bat = {k: (SUPPR if v is None else v) for k, v in zip(choix, valeurs)}
         for debit in (100, 500, SUPPR):
             vues.add(evaluer(donnees(bat=bat, local={"BA-18": debit}), "VM")[0])
-    assert "VM-11" not in vues and "VM-9" not in vues
-    assert {"VM-1", "VM-2", "VM-3", "VM-4", "VM-5", "VM-6", "VM-7", "VM-8", "VM-10"} <= vues
+    assert "VM-11" not in vues
+    assert {"VM-1", "VM-2", "VM-3", "VM-4", "VM-5", "VM-6", "VM-7", "VM-8", "VM-9", "VM-10"} <= vues
 
 
-def test_vm9_debit_inconnu_donne_sous_reserve_par_vm7():
-    """Méthode VM-9 : débit inconnu → « Sous réserve ». Le statut est bon, mais la règle retenue est
-    VM-7 (indéterminée), pas VM-9 (QM-01)."""
+def test_vm9_debit_inconnu_donne_sous_reserve_par_vm9():
+    """Méthode VM-9 : débit inconnu → « Sous réserve ». VM-9 est placée avant VM-7 (PàT F1, appliqué le
+    15/12/2026) : la règle citée est « débit inconnu », comptée comme donnée manquante."""
     regle, statut, manquante, _ = evaluer(donnees(local={"BA-18": SUPPR}), "VM")
-    assert (regle, statut, manquante) == ("VM-7", SR, True)
+    assert (regle, statut, manquante) == ("VM-9", SR, True)
 
 
 # ------------------------------------------------------------------ alertes
@@ -292,8 +292,8 @@ def alertes(d, quoi="locaux", i=0):
 
 
 @pytest.mark.parametrize("ident,attendu,kw", [
-    ("BR-AL toujours", {"BR-AL"}, {}),
-    ("BR-AL même si non recommandé", {"BR-AL"}, {"local": {"PL-03": 2.2}}),
+    ("BR-AL si brasseurs envisagés", {"BR-AL"}, {}),
+    ("BR-AL absente si non recommandé (PàT B13)", set(), {"local": {"PL-03": 2.2}}),
     ("VN-AL1 sans grilles", {"BR-AL", "VN-AL1"}, {"local": {"MEX-36": ["Moustiquaire"]}}),
     ("VN-AL1 aucun", {"BR-AL", "VN-AL1"}, {"local": {"MEX-36": ["Aucun"]}}),
     ("VN-AL1 pas si VN non recommandé", {"BR-AL"}, {"local": {"MEX-36": ["Aucun"], "aucune_baie": True}}),

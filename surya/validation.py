@@ -15,7 +15,8 @@ import re
 import unicodedata
 
 from . import questionnaire as QU
-from .moteur import NB_MURS_MAX, ORIENTATIONS, REFERENTIEL, parametres
+from .moteur import NB_MURS_MAX, ORIENTATIONS, QUESTIONS_VERRIERE, REFERENTIEL, parametres
+from .questions import option_aucun
 
 BORNES = {"E-30": (0, 4)}  # bornes particulières ; tous les autres nombres doivent être positifs ou nuls
 
@@ -53,7 +54,8 @@ def _questions(sections):
 QUESTIONS = {
     "batiment": _questions(REFERENTIEL["batiment"]),
     "locaux": {**_questions(REFERENTIEL["locaux"]),
-               "BA-18": {"code": "BA-18", "type": "nombre", "libelle": "Débit maximal de ventilation mécanique"}},
+               "BA-18": {"code": "BA-18", "type": "nombre", "libelle": "Débit maximal de ventilation mécanique"},
+               **{q["code"]: q for q in QUESTIONS_VERRIERE}},
     "espaces": _questions(REFERENTIEL["espaces"]),
 }
 MUR = {q["code"]: q for q in REFERENTIEL["mur"]}
@@ -80,6 +82,10 @@ def _valeur(q: dict, v, ou: str, notes: list[str]):
                 notes.append(f"{ou} : option « {x} » hors liste pour {code}, retirée.")
             elif o not in bons:
                 bons.append(o)
+        aucun = option_aucun(q["options"])
+        if aucun in bons and set(bons) - {aucun, "Je ne sais pas"}:  # « Aucun » exclusif (B6) : les réponses précises l'emportent
+            notes.append(f"{ou} : « {aucun} » retiré pour {code}, incompatible avec les autres réponses cochées.")
+            bons.remove(aucun)
         return [o for o in q["options"] if o in bons] or None
     if typ == "nombre":
         if code == "B-24" and isinstance(v, str) and _cle(v) == "inconnu":
@@ -202,7 +208,7 @@ def valider(donnees: dict) -> tuple[dict, list[str]]:
     reps = []
     for i, r in enumerate(d.get("questionnaires") or [], start=1):
         r2 = {k: v for k, v in r.items() if k in ("_id", "source", "horodatage")}
-        for k, v in r.items():
+        for k, v in QU.normaliser(r).items():  # anciennes réponses à Q20 (E5)
             if k in QU.PAR_CODE:
                 v2 = _valeur(QU.PAR_CODE[k], v, f"Questionnaire {i}", notes)
                 if v2 is not None:

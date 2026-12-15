@@ -399,9 +399,11 @@ def test_aucune_baie_cochee_avec_murs_remplis():
 
 
 def test_deux_murs_meme_orientation():
-    """B1 (documenté) : deux murs « S » suffisent pour VN-7 « Recommandé » (le libellé dit
-    « orientations différentes »). L'outil fait comme la formule de l'Excel."""
+    """B1 (décidé le 08/12/2026) : deux murs « S » ne font pas un local traversant ; VN-7 compte les
+    orientations distinctes, le local mono-orienté passe « Sous réserve » (VN-10)."""
     regle, statut, _, _ = evaluer(donnees(local={"murs": [mur(), mur()]}), "VN")
+    assert (regle, statut) == ("VN-10", SR)
+    regle, statut, _, _ = evaluer(donnees(local={"murs": [mur(), mur(orientation="N")]}), "VN")
     assert (regle, statut) == ("VN-7", R)
 
 

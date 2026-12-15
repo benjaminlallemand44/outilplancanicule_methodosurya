@@ -10,6 +10,9 @@ Légende de l'effort : **faible** (libellé, texte, réglage), **moyen** (nouvel
 
 Premiers retours du 27/11/2026, détaillés dans `docs/points_a_trancher.md`.
 
+**Appliqué en version 0.4.0 (15/12/2026)** : B1, B5, B6, B13, C4, D3, F1, F3, F4, F5, E4, E5 et F7 (seuil
+provisoire). Voir `CHANGES.md`. Restent ouverts : B3, B10, C1, C2, C3, D4, F8, F12.
+
 | Point | Modification envisagée | Effort |
 |---|---|---|
 | B1 | VN-7 : compter les orientations distinctes ; un local mono-orienté passe en « Sous réserve » (VN-10) | faible |
@@ -127,7 +130,7 @@ Remarques question par question, faites pendant le même test. Rien n'est encore
 ## 2 quater. Compte rendu d'un diagnostic complet (même commune, édité le 04/12/2026, lu le 11/12/2026)
 
 Diagnostic complet d'une école élémentaire : 16 locaux (899 m², 364 personnes au plus) et une cour. Le moteur n'a pas
-changé depuis l'édition du rapport : les constats valent pour la version actuelle. Rien n'est encore appliqué.
+changé entre l'édition du rapport et la version 0.3.0. B6, B13 et D3 sont appliqués en 0.4.0 ; les autres pistes ne le sont pas.
 
 ### Ce que le rapport confirme (points déjà ouverts)
 
@@ -135,9 +138,9 @@ changé depuis l'édition du rapport : les constats valent pour la version actue
 |---|---|
 | F13 | Salle avec stores extérieurs (MEX-29) : protection verticale quand même « Recommandé » (PV-8). |
 | F12 | Films solaires « à engager » dans 12 locaux sur 16, en tête des solutions principales de la synthèse. |
-| B6 (accord, non appliqué) | Réfectoire et office : BA-19 = « Gaines de ventilation, Aucun ». « Aucun » coché avec une autre réponse. |
-| B13 (accord, non appliqué) | Alerte BR-AL (brasseurs) listée pour les 16 locaux, y compris ceux où les brasseurs sont « Sous réserve ». |
-| D3 (accord, non appliqué) | Salle des professeurs et bureau du directeur (15 m², 5 personnes) : CO-1 « bureau occupé en continu ». |
+| B6 (appliqué en 0.4.0) | Réfectoire et office : BA-19 = « Gaines de ventilation, Aucun ». « Aucun » coché avec une autre réponse. |
+| B13 (appliqué en 0.4.0 ; BR-AL reste affichée quand les brasseurs sont « Sous réserve », considérés comme envisagés) | Alerte BR-AL (brasseurs) listée pour les 16 locaux, y compris ceux où les brasseurs sont « Sous réserve ». |
+| D3 (appliqué en 0.4.0) | Salle des professeurs et bureau du directeur (15 m², 5 personnes) : CO-1 « bureau occupé en continu ». |
 | T12 | Cour : E-32 = « Dalle sur ouvrage ou parking souterrain » (sans doute de l'enrobé, à confirmer avec l'auteur). D'où OC-4 : « aucune structure ne peut être fondée ni plantation possible », et l'ombrage de la cour passe « À valider ». Le libellé actuel induit en erreur, avec un effet direct sur le résultat. |
 | T11, T22 | Voir T26 : les portes extérieures comptent comme des ouvrants pour la ventilation nocturne. |
 

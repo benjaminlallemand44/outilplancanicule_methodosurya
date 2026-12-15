@@ -289,7 +289,7 @@ def _statuts_blocs(ws):
 
 
 def comparer(wb, d) -> list[str]:
-    res = moteur.calculer(d)
+    res = moteur.calculer(d, decisions=frozenset())  # Excel corrigé (A1, A2), sans les décisions des points à trancher
     ecarts = []
 
     def verif(ou, attendu, obtenu):

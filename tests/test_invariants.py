@@ -146,6 +146,7 @@ def test_repondre_leve_le_marqueur_donnee_manquante():
                     if not (r and bl["manquante"]):
                         continue
                     qs = re.findall(r"[A-Z]{1,3}-\d+", moteur.REGLES[r]["questions"])
+                    qs += [q + "-V" for q in qs if q in ("MEX-16", "MEX-18", "MEX-19")]  # série verrières (B5)
                     if any(q in MUR or q.startswith("F-") for q in qs):
                         continue
                     d2 = copy.deepcopy(d)

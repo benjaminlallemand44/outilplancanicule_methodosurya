@@ -250,6 +250,8 @@ statuts.**
 
 **Bilan des retours : accord partiel.** Acquis : Local dont les ouvrants sont sur une seule orientation : « Sous réserve » (VN-10), comme le demande le libellé de VN-7 (option 1). Reste à trancher : Avertir à la saisie quand deux murs ont la même orientation (option 3, Claire) ; justification à revoir : Amaury doute de la ventilation par effet de cheminée entre étages (tirage difficile, portes coupe-feu).
 
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** orientations distinctes : un local dont tous les ouvrants donnent sur une même orientation est « Sous réserve » (VN-10).
+
 **Contexte.** La ventilation naturelle nocturne consiste à ouvrir les fenêtres la nuit pour évacuer la
 chaleur accumulée. Elle est la plus efficace quand l'air **traverse** le local : il entre par une façade et
 sort par une autre, et le renouvellement est rapide. Les règles, dans l'ordre :
@@ -390,6 +392,8 @@ grille.
 
 **Bilan des retours : accord.** Option 2 : dédoubler MEX-16, MEX-18 et MEX-19 (une série pour les fenêtres de toit, une pour les verrières). Amaury suggère de ne dédoubler que si le local a les deux.
 
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** série MEX-16-V, MEX-18-V, MEX-19-V pour les verrières, posée quand le local a aussi des fenêtres de toit ; libellés précisés.
+
 **Le problème.** Les questions « ouvrantes » (MEX-16), « protection existante » (MEX-18) et « état » (MEX-19)
 sont posées une seule fois pour toutes les baies en plafond. Si un local a à la fois une fenêtre de toit et
 une verrière, les blocs FT et VV lisent les mêmes réponses.
@@ -412,6 +416,8 @@ pour la verrière.
 ### B6. « Aucun » coché avec une autre réponse
 
 **Bilan des retours : accord.** Option 1 : « Aucun » exclusif dans les questions à choix multiples.
+
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** « Aucun » décoche les autres réponses (et inversement) à la saisie ; à l'import, les réponses précises l'emportent.
 
 **Le problème.** Dans les questions à choix multiple, rien n'empêche de cocher « Aucun » avec une autre option
 (L-10, MEX-18, MEX-29, MEX-36, BA-19, E-10, E-20, B-28). Les règles donnent alors la priorité à l'option
@@ -621,6 +627,8 @@ l'alerte se déclenche quand même.
 
 **Bilan des retours : accord.** Afficher toutes les alertes dans la restitution, typées (D1) ; n'afficher BR-AL que si les brasseurs sont envisagés (Recommandé, À optimiser ou Sous réserve).
 
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** BR-AL seulement si les brasseurs sont envisagés (Recommandé, À optimiser ou Sous réserve).
+
 **Le problème.** L'Excel calcule 14 alertes mais ne les affiche que dans les onglets de règles, pas dans
 l'onglet `Résultats`. BR-AL (« faire valider l'électricité et la tenue de la structure ») est « toujours
 vraie », même quand les brasseurs sont non recommandés.
@@ -662,6 +670,8 @@ les brasseurs sont envisagés (Recommandé, À optimiser ou Sous réserve).
 **Bilan des retours, C3 : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : « pourquoi pas, est-ce important ? ». Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
 **Bilan des retours, C4 : accord.** Renuméroter en MEX-25-a et MEX-25-b.
+
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** codes affichés MEX-25-a et MEX-25-b (code interne inchangé, fichiers existants compatibles).
 
 **Bilan des retours, C5 : à trancher.** Vincent : pas d'avis, à demander à SURYA ; Claire : d'accord.
 
@@ -751,6 +761,8 @@ rendre bloquante avant les documents ?
 ### D3. Occupation : « occupé en continu » n'est pas relevé (CO-1)
 
 **Bilan des retours : accord.** Option 2 : retirer « en continu » du libellé de CO-1.
+
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** libellé de CO-1 sans « en continu ».
 
 **Le problème.** CO-1 vise un bureau « occupé en continu », mais aucune question ne relève la durée
 d'occupation : tout bureau de moins de 6 m² par occupant est concerné, même occupé une heure par jour.
@@ -883,6 +895,8 @@ aux locaux. **Recommandation :** garder, ajouter « Je ne sais pas » à Q3.
 
 **Bilan des retours : accord.** Questions conditionnelles confirmées, en renommant Q12 à Q15 en Q11.a à Q11.d.
 
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** Q12 à Q15 affichées Q11.a à Q11.d (clés enregistrées inchangées ; anciens CSV lus).
+
 « Si vous en avez » (Q12, Q14, Q15) : posées seulement si Q11 cite au moins une protection. Q13 : seulement si
 Q12 = Jamais ou Rarement. Q17 « si vous ouvrez peu ou pas » : interprété comme Q16 = Jamais ou un seul moment
 d'ouverture. Cela raccourcit le questionnaire pour ceux qui n'ont pas de protection. **À confirmer.**
@@ -894,6 +908,8 @@ d'ouverture. Cela raccourcit le questionnaire pour ceux qui n'ont pas de protect
 ### E5. Q20 : une seule réponse possible
 
 **Bilan des retours : accord.** Q20 en choix multiple, en précisant l'équipement (ventilateur, climatiseur, autre).
+
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** Q20 en choix multiple (aucun, ventilateurs, climatiseurs, autre) ; anciennes réponses converties.
 
 Q20 n'admet qu'un équipement de rafraîchissement, alors qu'un local peut avoir un ventilateur et un
 climatiseur mobile. **Recommandation :** passer en choix multiple (le croisement M8 en tire alors une
@@ -943,6 +959,8 @@ L'outil se comporte comme l'Excel sur ces points (sauf F11) ; ils demandent une 
 
 **Bilan des retours : accord.** Placer VM-9 avant VM-7 (à tester) ; SURYA précise quand la ventilation mécanique est « Recommandé » (VM-11).
 
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** VM-9 placée avant VM-7 : débit inconnu, « Sous réserve » par VM-9.
+
 **Le problème.** (1) Débit inconnu : c'est VM-7 (« En place si débit ≥ 2 vol/h », indéterminée) qui donne
 « Sous réserve », avant VM-9 (« débit maximal inconnu »). Le statut est juste, mais la règle citée dans le
 compte rendu ne l'est pas. (2) VM-11 « Recommandé » (« aucun cas précédent ») n'est atteinte par aucune saisie
@@ -975,6 +993,8 @@ pour des protections solaires. **À reporter dans le document de la méthode.**
 
 **Bilan des retours : accord.** « Sous réserve » tant que le type de toiture (B-18) n'est pas renseigné (à traiter avec B3).
 
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** toiture « Sous réserve » tant que B-18 n'est pas renseigné.
+
 Si B-18 (type de toiture) n'est pas renseigné mais que des combles perdus sont décrits, le bloc « combles
 perdus » s'applique avec un statut certain, alors qu'une toiture-terrasse, prioritaire (B3), n'est pas exclue.
 **À traiter avec B3** (proposition : « Sous réserve » tant que B-18 n'est pas renseigné).
@@ -986,6 +1006,8 @@ perdus » s'applique avec un statut certain, alors qu'une toiture-terrasse, prio
 ### F4. Alertes de l'ombrage adossé quand le statut vient d'une donnée manquante
 
 **Bilan des retours : accord.** Déclencher aussi les alertes de l'ombrage adossé quand le « Sous réserve » vient d'une donnée manquante.
+
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** alertes OA-AL2 et OA-AL3 aussi quand le « Sous réserve » vient d'une donnée manquante.
 
 OA-AL1, OA-AL2 et OA-AL3 sont prévues pour un ombrage adossé « Recommandé ou Sous réserve ». Elles ne se
 déclenchent pas quand ce « Sous réserve » vient d'une donnée manquante. **Exemple :** façade non décrite, la
@@ -999,6 +1021,8 @@ voile n'est ni écartée ni confirmée, et rien ne signale la prise au vent ni l
 ### F5. Alerte d'ombre de la cour indéterminée (EX-AL)
 
 **Bilan des retours : accord.** Signaler EX-AL « à vérifier » quand l'effectif ou la surface d'ombre manque.
+
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** EX-AL « à vérifier » affiché dans l'application et les fiches détaillées.
 
 Quand l'effectif ou la surface d'ombre manque, EX-AL n'est ni déclenchée ni signalée « à vérifier ».
 **Recommandation :** la signaler « à vérifier », comme les autres données manquantes.
@@ -1039,6 +1063,8 @@ la charge ajoutée est faible).
 ### F7. Matrice usagers : un audit presque vide paraît « cohérent »
 
 **Bilan des retours : accord partiel.** Acquis : Les trois garde-fous de la proposition renforcée (« Sous réserve » faute de données exclus, « Non évaluable » si l'audit est trop incomplet, nombre de croisements évalués toujours affiché). Reste à trancher : Le seuil d'« audit trop incomplet » reste à fixer.
+
+**Appliqué dans l'outil (version 0.4.0, 15/12/2026) :** les trois garde-fous ; seuil provisoire d'audit incomplet : plus d'un tiers des solutions « Sous réserve » faute de données (à fixer).
 
 **Le problème.** Quand l'audit est très incomplet, la plupart des solutions sont « Sous réserve » faute de
 données. La matrice compte ces « Sous réserve » comme des préconisations : dès que les usagers signalent un

@@ -49,7 +49,8 @@ from surya.import_excel import ImportImpossible, importer
 from surya.stockage import DepotMemoire
 from surya.moteur import NB_MURS_MAX, ORIENTATIONS, REFERENTIEL, REGLES
 from surya.questions import (QUESTIONS_FACADE, QUESTIONS_MUR, SECTIONS_BATIMENT, SECTIONS_ESPACE, SECTIONS_LOCAL,
-                             visible)
+                             code_affiche, option_aucun, visible)
+from surya.questions import libelle as libelle_question
 from surya.rapport import CHAMPS_AUDIT, QUESTIONS_DU_CAS, generer_pdf
 from surya.rapport import donnee_manquante as _manquante
 
@@ -321,12 +322,13 @@ def nom_entite(x: dict, i: int, cle_liste: str) -> str:
 # ------------------------------------------------------------------ champs de saisie
 def _etiquette(q) -> str:
     unite = f" ({q['unite']})" if q.get("unite") else ""
-    code = "MEX-01" if q["code"] == "orientation" else q["code"].removesuffix("b")
+    code = "MEX-01" if q["code"] == "orientation" else code_affiche(q["code"])
     return f"{q['libelle']}{unite} · {code}"
 
 
 def champ(q: dict, d: dict, prefixe: str):
     """Affiche le champ d'une question et range la réponse dans ``d``."""
+    q = dict(q, libelle=libelle_question(q, d))  # libellé précisé quand la série est dédoublée (B5)
     code, typ, k = q["code"], q["type"], cle(prefixe, q["code"])
     aide = AIDES.get(code) or ("Question informative : elle n'entre pas dans le calcul des statuts." if q.get("info") else None)
     actuel = d.get(code)
@@ -345,8 +347,21 @@ def champ(q: dict, d: dict, prefixe: str):
             v = hors_liste
     elif typ == "multi":
         st.markdown(f":small[{_etiquette(q)} :gray[— plusieurs réponses possibles]]", help=aide)
+        cles = [f"{k}:{n}" for n in range(len(q["options"]))]
+        aucun = option_aucun(q["options"])
+        i_aucun = q["options"].index(aucun) if aucun else None
+
+        def _exclusif(n, cles=cles, i_aucun=i_aucun):  # « Aucun » exclusif des autres réponses (B6)
+            if i_aucun is None or not st.session_state.get(cles[n]):
+                return
+            for m, cle in enumerate(cles):
+                if (m != n) and (n == i_aucun or m == i_aucun):
+                    st.session_state[cle] = False
+        sel = actuel or []
+        if aucun in sel and len(sel) > 1:
+            sel = [o for o in sel if o != aucun]
         v = [o for n, o in enumerate(q["options"])
-             if st.checkbox(o, value=o in (actuel or []), key=f"{k}:{n}")] or None
+             if st.checkbox(o, value=o in sel, key=cles[n], on_change=_exclusif, args=(n,))] or None
     elif typ == "nombre":
         v = _champ_nombre(q, d, k, aide)
     else:
@@ -425,7 +440,7 @@ def murs_incomplets(l: dict) -> list[str]:
 
 def avertir(questions: list[dict], autres: list[str] = ()):
     """Signale ce qui reste à renseigner, sans bloquer."""
-    items = [f"{q['libelle']} ({q['code'].removesuffix('b')})" for q in questions] + list(autres)
+    items = [f"{q['libelle']} ({code_affiche(q['code'])})" for q in questions] + list(autres)
     if not items:
         st.caption("✅ Tout est renseigné ici.")
         return
@@ -1414,7 +1429,7 @@ def formulaire_usager(r: dict, prefixe: str):
             theme = q["theme"]
             st.markdown(f"## {QU.THEMES[theme]}")  # niveau 2 sous le titre (accessibilité : pas de niveau sauté)
         k = f"{prefixe}:{q['code']}"
-        lib = f"**{q['code'].removeprefix('Q')}.** {q['libelle']}"
+        lib = f"**{QU.numero(q['code'])}.** {q['libelle']}"
         if q["type"] == "texte":
             v = (st.text_area if q["code"] == "Q24" else st.text_input)(lib, value=r.get(q["code"], ""), key=k).strip()
         elif q["type"] == "choix":
@@ -1422,7 +1437,18 @@ def formulaire_usager(r: dict, prefixe: str):
                          key=k)
         else:
             st.markdown(lib + " :gray[(plusieurs réponses possibles)]")
-            v = [o for n, o in enumerate(q["options"]) if st.checkbox(o, value=o in (r.get(q["code"]) or []), key=f"{k}:{n}")]
+            cles = [f"{k}:{n}" for n in range(len(q["options"]))]
+            aucun = QU.AUCUN.get(q["code"])
+            i_aucun = q["options"].index(aucun) if aucun else None
+
+            def _exclusif(n, cles=cles, i_aucun=i_aucun, opts=q["options"]):  # « Aucun » exclusif (B6)
+                if i_aucun is None or not st.session_state.get(cles[n]):
+                    return
+                for m_, cle in enumerate(cles):
+                    if m_ != n and (n == i_aucun or m_ == i_aucun) and "Je ne sais pas" not in (opts[m_], opts[n]):
+                        st.session_state[cle] = False
+            v = [o for n, o in enumerate(q["options"])
+                 if st.checkbox(o, value=o in (r.get(q["code"]) or []), key=cles[n], on_change=_exclusif, args=(n,))]
         if v:
             r[q["code"]] = v
         else:
@@ -1640,9 +1666,7 @@ def afficher_synthese_usagers(reponses):
     st.dataframe([{"Croisement": f"{l['id']} — {l['ressenti']}", "Usagers": l["usagers"], "Audit": l["audit"],
                    "Résultat": l["resultat"], "Commentaire": l["commentaire"]} for l in m["lignes"]],
                  hide_index=True, width="stretch")
-    if m["indicateur"] is not None:
-        st.markdown(f"**Indicateur de cohérence : {m['indicateur']:.0%}** "
-                    f"({m['evalues'] - m['a_verifier']} croisement(s) sans incohérence sur {m['evalues']} évalué(s))")
+    (st.warning if m["audit_incomplet"] else st.markdown)(f"**{QU.texte_indicateur(m)}**")
 
 
 # --- résultats / documents -------------------------------------------------------------------
@@ -1692,6 +1716,8 @@ def _detail(x, s):
                     f"Questions à compléter : {r['questions'] or '—'}.", icon="❓")
     for code in s["alertes"]:
         st.warning(f"**{code}** — {REGLES[code]['regle']}", icon="⚠️")
+    for code in s.get("alertes_a_verifier") or []:
+        st.info(f"**{code}** à vérifier (donnée manquante) — {REGLES[code]['regle']}", icon="❓")
     for b in s["blocs"]:
         with st.popover(f"Toutes les règles du bloc {b}"):
             symbole = {1: "✅ vraie", 0: "— fausse", 0.5: "❓ indéterminée"}

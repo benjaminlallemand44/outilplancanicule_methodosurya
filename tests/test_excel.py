@@ -52,7 +52,7 @@ def test_import_de_l_excel_de_reference_vs_onglet_resultats():
     écart, voir test suivant). points_a_trancher.md n'en annonce qu'une (VN de la Classe CM1) : ANO-28."""
     warnings.simplefilter("ignore")
     d = lire_classeur(REF)
-    res = moteur.calculer(d)
+    res = moteur.calculer(d, decisions=frozenset())
     wr = openpyxl.load_workbook(REF, data_only=True)["Résultats"]
     ecarts = []
     for cle, lignes in (("locaux", range(6, 18)), ("espaces", range(22, 25))):

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import copy
 
-from .moteur import FAUX_PLAFONDS, PRESENT, REFERENTIEL, a
+from .moteur import FAUX_PLAFONDS, PRESENT, QUESTIONS_VERRIERE, REFERENTIEL, a, deux_familles_plafond
 
 SECTIONS_BATIMENT = REFERENTIEL["batiment"]
 SECTIONS_ESPACE = REFERENTIEL["espaces"]
@@ -24,6 +24,40 @@ for _s in SECTIONS_LOCAL:
                 "code": "BA-18", "type": "nombre", "unite": "m³/h", "info": False,
                 "libelle": "Débit maximal de ventilation mécanique du local"})
             break
+
+# B5 : seconde série de questions pour les verrières, quand le local a aussi des fenêtres de toit
+for _s in SECTIONS_LOCAL:
+    for _q in QUESTIONS_VERRIERE:
+        codes = [q["code"] for q in _s["questions"]]
+        if _q["apres"] in codes:
+            _s["questions"].insert(codes.index(_q["apres"]) + 1, {k: v for k, v in _q.items() if k != "apres"})
+
+# C4 : deux questions portaient le code MEX-25 dans l'Excel ; affichées MEX-25-a et MEX-25-b (le code interne,
+# celui des fichiers enregistrés, ne change pas)
+AUCUN = ("Aucun", "Aucune")
+
+
+def option_aucun(options) -> str | None:
+    """Option « Aucun » / « Aucune » d'une question à choix multiple, exclusive des autres (B6)."""
+    return next((o for o in options if o in AUCUN), None)
+
+
+CODES_AFFICHES = {"MEX-25": "MEX-25-a", "MEX-25b": "MEX-25-b"}
+
+
+def code_affiche(code: str) -> str:
+    return CODES_AFFICHES.get(code, code)
+
+
+# Libellé précisé quand la série est dédoublée (B5) : MEX-16, MEX-18 et MEX-19 portent alors sur les fenêtres de toit
+PRECISION_FENETRES_DE_TOIT = " (fenêtres de toit, lanterneaux, voûtes)"
+
+
+def libelle(q: dict, d: dict) -> str:
+    if q["code"] in ("MEX-16", "MEX-18", "MEX-19") and deux_familles_plafond(d.get("MEX-15")):
+        return q["libelle"] + PRECISION_FENETRES_DE_TOIT
+    return q["libelle"]
+
 
 # code -> fonction(c, d, cb) : c = états calculés de l'entité, d = réponses saisies,
 # cb = états du bâtiment. Une question absente du dictionnaire est toujours affichée.
@@ -51,6 +85,10 @@ VISIBLE = {
     "MEX-17": lambda c, d, cb: c["MEX-16"] == "Oui",
     "MEX-18": lambda c, d, cb: c["MEX-14"] == "Oui",
     "MEX-19": lambda c, d, cb: c["MEX-18"] == "ok" and a(d.get("MEX-18"), "Volet extérieur", "Store extérieur", "Store intérieur"),
+    "MEX-16-V": lambda c, d, cb: c["MEX-14"] == "Oui" and deux_familles_plafond(d.get("MEX-15")),
+    "MEX-18-V": lambda c, d, cb: c["MEX-14"] == "Oui" and deux_familles_plafond(d.get("MEX-15")),
+    "MEX-19-V": lambda c, d, cb: (c["MEX-14"] == "Oui" and deux_familles_plafond(d.get("MEX-15"))
+                                  and a(d.get("MEX-18-V"), "Volet extérieur", "Store extérieur", "Store intérieur")),
     "MEX-20": lambda c, d, cb: c["MEX-15"] == "ok" and a(d.get("MEX-15"), "Fenêtre de toit (type Velux)"),
     "MEX-21": lambda c, d, cb: c["MEX-15"] == "ok" and a(d.get("MEX-15"), "Fenêtre de toit (type Velux)"),
     "MEX-22": lambda c, d, cb: c["MEX-15"] == "ok" and a(d.get("MEX-15"), "Verrière", "Véranda"),

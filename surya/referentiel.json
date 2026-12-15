@@ -2131,7 +2131,7 @@
   "CO-1": {
    "statut": "Sous réserve",
    "alerte": false,
-   "regle": "Bureau occupé en continu, surface inférieure à 6 m² par occupant",
+   "regle": "Bureau avec une surface inférieure à 6 m² par occupant",
    "condition": "L-02 = Bureaux, Bureau, « Bureau, salle des maîtres, salle de réunion » ou « Bureau, salle des professeurs, salle de réunion » et L-03 / L-04 < 6",
    "questions": "L-02, L-03, L-04"
   },

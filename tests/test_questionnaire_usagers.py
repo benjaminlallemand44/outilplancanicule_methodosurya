@@ -90,7 +90,7 @@ def test_accents_apostrophes_casse():
 
 def test_reponses_hors_liste_signalees():
     r, av = QU.lire_csv("Q4;Q11;Q20\nBrûlante;\"Rideaux ; Parasol\";Oui, un ventilateur d'appoint mobile\n")
-    assert r == [{"Q11": ["Rideaux"], "Q20": "Oui, un ventilateur d'appoint mobile"}]
+    assert r == [{"Q11": ["Rideaux"], "Q20": ["Ventilateur d'appoint mobile"]}]  # ancienne réponse convertie (E5)
     assert len(av) == 2 and "Brûlante" in av[0] and "Parasol" in av[1]
 
 
@@ -151,7 +151,8 @@ def test_aller_retour_usager_csv_import():
     for i in range(7):
         r = dict(_reponse_complete(i), horodatage="2026-06-0%d 10:00" % (i + 1))
         lu, av = QU.lire_csv(QU.vers_csv([r]).encode("utf-8-sig"))
-        attendu = {k: (v.strip() if isinstance(v, str) else [o for o in OPT[k] if o in v]) for k, v in r.items()}
+        attendu = {k: (v.strip() if isinstance(v, str) else [o for o in OPT[k] if o in v])
+                   for k, v in QU.normaliser(r).items()}
         assert lu == [attendu] and av == []
 
 
@@ -400,14 +401,43 @@ def test_exemple_documente_e1():
     assert [l["id"] for l in m["lignes"] if l["resultat"] == QU.A_VERIFIER] == ["M7"]
 
 
-def test_audit_vide_tout_sous_reserve_juge_coherent():
-    """QM-07 : un audit sans aucune donnée (tout « Sous réserve ») rend M1 à M5 « Cohérent » dès que le
-    ressenti est signalé — « Sous réserve » compte comme une préconisation."""
+def test_f7_audit_vide_non_evaluable():
+    """F7 (appliqué le 15/12/2026, ancien QM-07) : un audit sans donnée n'est plus jugé « Cohérent » à 100 %."""
     res = moteur.calculer({"locaux": [{}]})
     reps = _reps(10, 0, {**SOLEIL[0], **AIR[0], **INCONF[0], "Q22": ["Toute la journée"]}, {})
     m = QU.matrice(reps, res)
-    assert {l["id"]: l["resultat"] for l in m["lignes"]}["M1"] == QU.COHERENT
-    assert m["indicateur"] == 1
+    assert m["audit_incomplet"] and m["indicateur"] is None
+    assert all(l["resultat"] == QU.NON_EVALUABLE for l in m["lignes"])
+    assert "audit incomplet" in QU.texte_indicateur(m) and "seuil provisoire" in QU.texte_indicateur(m)
+
+
+def test_f7_sous_reserve_faute_de_donnees_non_comptes_et_x_sur_y():
+    m = QU.matrice(QU.lire_csv(MODELE)[0], moteur.calculer(EXEMPLE))
+    assert not m["audit_incomplet"]
+    assert f"évalué(s) sur {m['total']}" in QU.texte_indicateur(m) and m["total"] == len(m["lignes"])
+    for x in moteur.calculer(EXEMPLE)["locaux"]:
+        for s in x["solutions"]:
+            if QU.faute_de_donnees(x, s):
+                assert s["statut"] == moteur.SOUS_RESERVE
+
+
+def test_e4_codes_affiches_q11a_a_q11d_et_csv_compatible():
+    assert [QU.code_affiche(c) for c in ("Q11", "Q12", "Q13", "Q14", "Q15", "Q16")] == \
+        ["Q11", "Q11.a", "Q11.b", "Q11.c", "Q11.d", "Q16"]
+    entete = QU.modele_csv().splitlines()[0]
+    assert "Q11.a" in entete and ";Q12;" not in entete
+    nouveau = QU.lire_csv("Q11;Q11.a;Q11.d\nRideaux;Jamais;Peu efficaces\n")[0]
+    ancien = QU.lire_csv("Q11;Q12;Q15\nRideaux;Jamais;Peu efficaces\n")[0]
+    assert nouveau == ancien == [{"Q11": ["Rideaux"], "Q12": "Jamais", "Q15": "Peu efficaces"}]
+
+
+def test_e5_q20_choix_multiple_et_anciennes_reponses():
+    assert QU.PAR_CODE["Q20"]["type"] == "multi"
+    assert QU.normaliser({"Q20": "Oui, un climatiseur mobile"})["Q20"] == ["Climatiseur mobile"]
+    assert QU.normaliser({"Q20": "Non"})["Q20"] == ["Aucun"]
+    assert QU.normaliser({"Q20": ["Aucun", "Climatiseur fixe"]})["Q20"] == ["Climatiseur fixe"]
+    syn = QU.synthese([{"Q20": "Oui, un climatiseur mobile"}, {"Q20": ["Climatiseur mobile", "Ventilateur d'appoint mobile"]}])
+    assert syn["repartition"]["Q20"]["comptes"]["Climatiseur mobile"] == 2
 
 
 def test_libelle_seuil_coherent_avec_le_calcul():

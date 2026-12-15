@@ -3,6 +3,33 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.4.0 — 15 décembre 2026
+
+**Décisions de l'équipe appliquées (points où Vincent, Claire et Amaury sont d'accord).**
+
+La version précédente est archivée : **0.3.0 = commit `588ac88`** (étiquette `v0.3.0`). Pour la consulter ou la
+redéployer : `git checkout v0.3.0` (ou `git checkout 588ac88`), ou, sur Streamlit Community Cloud, une seconde
+application pointant sur cette étiquette. Le moteur sait aussi recalculer à l'identique de la 0.3.0 :
+`moteur.calculer(donnees, decisions=frozenset())` (c'est ce que fait le banc d'essai Excel).
+
+- **Moteur** (liste `moteur.DECISIONS`) :
+  - B1 : ouvrants comptés par orientation distincte (deux murs au même azimut ne font pas une ventilation traversante) ;
+  - B5 : fenêtres de toit et verrières évaluées chacune avec leurs propres réponses quand le local a les deux ;
+  - B13 : alerte BR-AL seulement si les brasseurs d'air sont envisagés ;
+  - F1 : VM-9 avant VM-7 (débit de ventilation inconnu) ;
+  - F3 : toiture « Sous réserve » tant que le type de toiture n'est pas renseigné ;
+  - F4 : alertes de l'ombrage adossé aussi quand le « Sous réserve » vient d'une donnée manquante.
+- **Libellés** : CO-1 sans « en continu » (D3) ; codes MEX-25-a et MEX-25-b (C4) ; libellés de MEX-16, MEX-18 et
+  MEX-19 précisés quand le local a des fenêtres de toit et des verrières (B5).
+- **Saisie** : « Aucun » exclusif dans les questions à choix multiples, à l'écran et à l'import (B6).
+- **Restitution** : alerte EX-AL « à vérifier » (donnée manquante) affichée dans l'application et les fiches (F5).
+- **Questionnaire usagers** : Q12 à Q15 deviennent Q11.a à Q11.d (E4) ; Q20 en choix multiple (E5). Les réponses
+  déjà collectées restent lisibles (mêmes clés, anciennes réponses à Q20 converties).
+- **Matrice usagers** (F7) : les « Sous réserve » faute de données ne comptent plus comme préconisations ;
+  « Non évaluable : audit incomplet » au-delà d'un tiers de solutions « Sous réserve » faute de données (**seuil
+  provisoire**, à fixer avec SURYA) ; indicateur toujours accompagné du nombre de croisements évalués.
+- **Données** : notebook d'analyse privé (`notebooks/`), sans données ni clés dans le dépôt.
+
 ## 0.3.0 — 2 décembre 2026
 
 **Passage en travaux, données et retours du terrain.**

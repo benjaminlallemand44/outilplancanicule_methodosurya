@@ -354,6 +354,7 @@ def _fiches(pdf, res):
 
 @pytest.mark.parametrize("jeu", ["exemple Excel", "complet", "tirage 1", "tirage 2"])
 def test_fiches_reprennent_les_reponses_sans_question_masquee(sortie, jeu):
+    from surya.questions import code_affiche
     from surya.rapport import _reponse
     d, res, _, pdf = sortie(jeu)
     fiches = _fiches(pdf, res)
@@ -366,7 +367,7 @@ def test_fiches_reprennent_les_reponses_sans_question_masquee(sortie, jeu):
                 if q["type"] == "case":
                     continue
                 if visible(q["code"], c, ent, cb):
-                    out.append((q["code"].removesuffix("b"), _reponse(ent.get(q["code"]))))
+                    out.append((code_affiche(q["code"]), _reponse(ent.get(q["code"]))))
         return out
     assert [(c, v) for c, v in fiches["Bâtiment"]] == [(c, " ".join(v.split())) for c, v in
                                                         attendu(SECTIONS_BATIMENT, d.get("batiment") or {}, cb)]

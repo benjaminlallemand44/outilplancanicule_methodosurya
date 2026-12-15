@@ -591,11 +591,12 @@ def _reponse(v):
 
 
 def _questions_renseignees(sections, d, c, cb):
-    from .questions import visible  # import tardif : questions.py dépend du moteur
+    from .questions import code_affiche, libelle, visible  # import tardif : questions.py dépend du moteur
 
     data = []
     for s in sections:
-        lignes = [(q["code"], q["libelle"] + (f" ({q['unite']})" if q.get("unite") else ""), d.get(q["code"]))
+        lignes = [(code_affiche(q["code"]), libelle(q, d) + (f" ({q['unite']})" if q.get("unite") else ""),
+                   d.get(q["code"]))
                   for q in s["questions"] if visible(q["code"], c, d, cb) and q["type"] != "case"]
         if lignes:
             data.append(("section", s["titre"], None))
@@ -611,7 +612,7 @@ def _table_reponses(lignes, S):
             style += [("SPAN", (0, len(data) - 1), (1, len(data) - 1)),
                       ("BACKGROUND", (0, len(data) - 1), (1, len(data) - 1), GRIS)]
         else:
-            data.append([Paragraph(f"{_t(lib)} <font color='#888888'>· {_t(code.removesuffix('b'))}</font>", S["cellule"]),
+            data.append([Paragraph(f"{_t(lib)} <font color='#888888'>· {_t(code)}</font>", S["cellule"]),
                          Paragraph(_t(_reponse(v)), S["cellule"])])
     return _tableau(data, [110 * mm, 70 * mm], style, entete=False) if data else Spacer(1, 1)
 
@@ -668,10 +669,7 @@ def _usagers(d, res, S, num):
                      Paragraph(_t(l["commentaire"]), S["cellule"])])
         style.append(("BACKGROUND", (3, len(data) - 1), (3, len(data) - 1), colors.HexColor(couleurs[l["resultat"]])))
     el.append(_tableau(data, [34 * mm, 30 * mm, 28 * mm, 22 * mm, 66 * mm], style))
-    if m["indicateur"] is not None:
-        el.append(Paragraph(f"<b>Indicateur de cohérence : {m['indicateur']:.0%}</b> "
-                            f"({m['evalues'] - m['a_verifier']} croisement(s) sans incohérence sur {m['evalues']} évalué(s)).",
-                            S["base"]))
+    el.append(Paragraph(f"<b>{_t(QU.texte_indicateur(m))}</b>", S["base"]))
     if syn["remarques"]:
         el.append(Paragraph("Remarques libres (extraits)", S["h2"]))
         freq = Counter(" ".join(t.split()) for t in syn["remarques"])
@@ -697,7 +695,7 @@ def _usagers_detail(d, S, titre):
             continue
         lignes = [[Paragraph(_t(o), S["cellule"]), Paragraph(str(n), S["cellule"]),
                    Paragraph(f"{n / rep_q['repondants']:.0%}", S["cellule"])] for o, n in rep_q["comptes"].items()]
-        bloc = [Paragraph(f"{code}. {_t(q['libelle'])} <font color='#555555'>({rep_q['repondants']} répondant(s)"
+        bloc = [Paragraph(f"{QU.code_affiche(code)}. {_t(q['libelle'])} <font color='#555555'>({rep_q['repondants']} répondant(s)"
                           f"{', plusieurs réponses possibles' if q['type'] == 'multi' else ''})</font>", S["h3"]),
                 _tableau(lignes, [110 * mm, 20 * mm, 20 * mm], entete=False)]
         el.append(KeepTogether(bloc))
@@ -741,6 +739,9 @@ def _fiches(res, d, S, num="G", titre=None):
                 code, texte = justification(x, s)
                 alertes = "".join(f"<br/><b>{a} ({TYPES_ALERTE.get(a, 'INFO')})</b> : {_t(REGLES[a]['regle'])}"
                                   for a in s["alertes"])
+                # alerte indéterminée faute de donnée : signalée « à vérifier » (PàT F5)
+                alertes += "".join(f"<br/><b>{a} (à vérifier, donnée manquante)</b> : {_t(REGLES[a]['regle'])}"
+                                   for a in s.get("alertes_a_verifier") or [])
                 data.append([Paragraph(_t(s["solution"]), S["cellule"]), _p_statut(s["statut"], S),
                              Paragraph(_t(texte) + (f" <font color='#888888'>[{code}]</font>" if code else "") + alertes,
                                        S["cellule"])])

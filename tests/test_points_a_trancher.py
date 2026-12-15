@@ -14,7 +14,9 @@ def test_a3_debit_non_renseigne_sous_reserve():
 
 
 def test_b1_deux_murs_meme_orientation():
-    assert evaluer(donnees(local={"murs": [mur(), mur()]}), "VN")[:2] == ("VN-7", R)
+    """Appliqué le 15/12/2026 : orientations distinctes (option 1)."""
+    assert evaluer(donnees(local={"murs": [mur(), mur()]}), "VN")[:2] == ("VN-10", SR)
+    assert evaluer(donnees(local={"murs": [mur(), mur(orientation="N")]}), "VN")[:2] == ("VN-7", R)
 
 
 def test_b2_toiture_sans_bloc():
@@ -75,9 +77,14 @@ def test_b12_occupation_et_effectif_adultes():
     assert moteur.calculer(donnees(espace={"E-14": 60, "E-06": 80}))["espaces"][0]["EX-AL"] == 1
 
 
-def test_b13_br_al_toujours_et_d1_types():
+def test_b13_br_al_si_brasseurs_envisages_et_d1_types():
+    """Appliqué le 15/12/2026 : BR-AL seulement si les brasseurs sont envisagés."""
     x = moteur.calculer(donnees(local={"PL-03": 2.0}))["locaux"][0]
-    assert solution(x, "Mise en place de brasseurs d'air plafonniers")["alertes"] == ["BR-AL"]
+    s = solution(x, "Mise en place de brasseurs d'air plafonniers")
+    assert s["statut"] == NR and s["alertes"] == []
+    x = moteur.calculer(donnees())["locaux"][0]
+    s = solution(x, "Mise en place de brasseurs d'air plafonniers")
+    assert s["statut"] in (R, SR, AO) and s["alertes"] == ["BR-AL"]
     assert TYPES_ALERTE == {"BR-AL": "VA", "VN-AL1": "VA", "VN-AL2": "INFO", "FT-AL": "INFO", "VV-AL": "AL",
                             "EX-AL": "INFO", "OA-AL1": "INFO", "OA-AL2": "AL", "OA-AL3": "AL", "PR-AL1": "AL",
                             "PR-AL2": "AL", "PR-AL3": "AL", "PR-AL4": "INFO"}
@@ -90,3 +97,64 @@ def test_c4_c6_c7():
     f = {q["code"]: q["options"] for q in moteur.REFERENTIEL["facades"]}
     assert "Non évalué" in f["F-05"] and all("Non évalué" not in f[k] for k in ("F-02", "F-03", "F-04"))
     assert moteur.NB_MURS_MAX == 4
+
+
+# ------------------------------------------------------------------ décisions appliquées le 15/12/2026
+def test_decisions_appliquees_et_mode_excel():
+    """Le moteur applique les décisions par défaut ; ``decisions=frozenset()`` redonne l'Excel corrigé (0.3.0)."""
+    assert moteur.DECISIONS == {"B1", "B5", "B13", "F1", "F3", "F4"}
+    d = donnees(local={"murs": [mur(), mur()]})
+    assert moteur.calculer(d, decisions=frozenset())["locaux"][0]["blocs"]["VN"]["regle"] == "VN-7"
+    assert moteur.calculer(d)["locaux"][0]["blocs"]["VN"]["regle"] == "VN-10"
+
+
+def test_b5_series_fenetres_de_toit_et_verrieres():
+    """Local avec les deux familles : la verrière a ses propres réponses (MEX-16-V, 18-V, 19-V)."""
+    from surya.questions import QUESTIONS_VERRIERE, libelle, visible
+    base = {"MEX-14": "Oui", "MEX-15": ["Fenêtre de toit (type Velux)", "Verrière"], "MEX-16": "Non",
+            "MEX-18": ["Aucune"], "MEX-16-V": "Oui", "MEX-18-V": ["Store extérieur"], "MEX-19-V": "Bon état"}
+    x = moteur.calculer(donnees(local=base))["locaux"][0]
+    assert (x["blocs"]["VN"]["regle"], x["blocs"]["VV"]["regle"]) == ("VN-8", "VV-5")
+    x0 = moteur.calculer(donnees(local=base), decisions=moteur.DECISIONS - {"B5"})["locaux"][0]
+    assert x0["blocs"]["VV"]["regle"] != "VV-5"
+    # questions : visibles seulement avec les deux familles, libellé précisé
+    c = moteur.calculer(donnees(local=base))["locaux"][0]["etats"]
+    assert all(visible(q["code"], c, base, {}) for q in QUESTIONS_VERRIERE)
+    q16 = {"code": "MEX-16", "libelle": "Ouvrant"}
+    assert "fenêtres de toit" in libelle(q16, base)
+    seul = dict(base, **{"MEX-15": ["Verrière"]})
+    c = moteur.calculer(donnees(local=seul))["locaux"][0]["etats"]
+    assert not any(visible(q["code"], c, seul, {}) for q in QUESTIONS_VERRIERE)
+    assert libelle(q16, seul) == "Ouvrant"
+
+
+def test_f3_toiture_sous_reserve_si_type_inconnu():
+    bat = {"B-18": SUPPR, "B-21": "Oui", "B-22": "En comble perdu"}
+    x = moteur.calculer(donnees(bat=bat, local=DERNIER))["locaux"][0]
+    s = solution(x, "Toiture")
+    assert (s["statut"], s["blocs"], s["cas_inconnu"]) == (SR, [], True)
+    x = moteur.calculer(donnees(bat=bat, local=DERNIER), decisions=frozenset())["locaux"][0]
+    assert solution(x, "Toiture")["blocs"] == ["CP"]
+
+
+def test_f4_alertes_ombrage_adosse_meme_si_donnee_manquante():
+    d = donnees(espace={"E-21": SUPPR})
+    x = moteur.calculer(d)["espaces"][0]
+    s = solution(x, "Ombrage rapporté adossé au bâtiment")
+    if s["statut"] == SR and x["blocs"]["OA"]["manquante"]:
+        assert {"OA-AL2", "OA-AL3"} <= set(s["alertes"])
+        x0 = moteur.calculer(d, decisions=frozenset())["espaces"][0]
+        assert not {"OA-AL2", "OA-AL3"} & set(solution(x0, "Ombrage rapporté adossé au bâtiment")["alertes"])
+
+
+def test_b6_aucun_exclusif_a_l_import():
+    from surya.validation import valider
+    d = donnees(local={"L-10": ["Aucun", "Ventilateur de plafond"]})
+    from surya.questions import SECTIONS_LOCAL
+    opts = next(q["options"] for s in SECTIONS_LOCAL for q in s["questions"] if q["code"] == "L-10")
+    if "Ventilateur de plafond" not in opts:
+        d["locaux"][0]["L-10"] = ["Aucun", next(o for o in opts if o != "Aucun")]
+    propre, notes = valider(d)
+    assert "Aucun" not in propre["locaux"][0]["L-10"] and any("« Aucun » retiré" in n for n in notes)
+    propre, _ = valider(donnees(local={"L-10": ["Aucun"]}))
+    assert propre["locaux"][0]["L-10"] == ["Aucun"]
