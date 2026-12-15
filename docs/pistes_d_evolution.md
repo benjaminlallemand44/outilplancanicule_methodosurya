@@ -130,7 +130,7 @@ Remarques question par question, faites pendant le même test. Rien n'est encore
 ## 2 quater. Compte rendu d'un diagnostic complet (même commune, édité le 04/12/2026, lu le 11/12/2026)
 
 Diagnostic complet d'une école élémentaire : 16 locaux (899 m², 364 personnes au plus) et une cour. Le moteur n'a pas
-changé entre l'édition du rapport et la version 0.3.0. B6, B13 et D3 sont appliqués en 0.4.0 ; les autres pistes ne le sont pas.
+changé entre l'édition du rapport et la version 0.3.0. B6, B13 et D3 sont appliqués en 0.4.0 ; T12, T24, T27, T28, T30, T31 et T32 en 0.4.1. T26 et T29 ne sont pas traités (décision de l'équipe du 15/12/2026).
 
 ### Ce que le rapport confirme (points déjà ouverts)
 

@@ -192,7 +192,7 @@ def dessin(donnees: dict, res: dict, largeur: float = 180 * mm, legende: bool = 
                 ty -= 7.6
             info = []
             if b["surface"]:
-                info.append(f"{b['surface']:g} m²".replace(".", ","))
+                info.append(f"{round(b['surface']):g} m²")  # T31 : arrondi, pour tenir dans la boîte
             if b.get("exterieur") and isinstance(b.get("effectif"), (int, float)):
                 info.append(f"{b['effectif']:g} pers.")
             info.append(f"{b['n']} à engager")

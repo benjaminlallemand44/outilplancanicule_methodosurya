@@ -307,6 +307,8 @@ def test_donnees_manquantes_et_alertes(sortie, jeu):
         for cle, defaut in (("locaux", "Local"), ("espaces", "Espace")):
             for nom, x in zip(_noms(res, cle, defaut), res[cle]):
                 codes = ([] if x.get("EX-AL") != 1 else ["EX-AL"]) + [a for s in x["solutions"] for a in s["alertes"]]
+                if "EX-AL" in codes:  # T30 : PR-AL4 regroupée avec EX-AL
+                    codes = [c for c in codes if c != "PR-AL4"]
                 for a in dict.fromkeys(codes):
                     att[a].append(nom)
         assert lues == {a: _norm(", ".join(n)) for a, n in att.items()}

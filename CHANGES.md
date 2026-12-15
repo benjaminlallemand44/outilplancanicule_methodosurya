@@ -3,6 +3,21 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.4.1 — 15 décembre 2026
+
+**Corrections tirées du compte rendu d'un diagnostic complet** (`docs/pistes_d_evolution.md`, section 2 quater).
+
+- **Saisie** : E-32 renommée « Support du sol de la cour (peut-on fonder ou planter ?) », avec une aide (une cour en
+  enrobé sur terre est « Pleine terre ou sol fondable ») (T12) ; aides pour BA-18 (laisser vide si le débit est
+  inconnu) (T24), L-11 (à demander à la direction) et PL-05 (soulever une dalle du faux plafond) (T32).
+- **Contrôles de cohérence** (avertissements, sans effet sur les statuts), à l'étape Vérification et dans la fiche :
+  locaux au relevé identique, souvent créés en série sans relecture (T27) ; cour à 0 % d'ombre alors qu'un préau ou
+  une autre source d'ombre est déclaré (T28).
+- **Rapport** : EX-AL et PR-AL4 (même constat) regroupées en une seule ligne dans le tableau des alertes (T30) ;
+  surfaces arrondies dans le plan simplifié et justifications de la partie 3 jamais tronquées (T31).
+- Non traités, sur décision de l'équipe : T26 (portes extérieures comptées comme ouvrants) et T29 (préau en bac
+  acier « En place »).
+
 ## 0.4.0 — 15 décembre 2026
 
 **Décisions de l'équipe appliquées (points où Vincent, Claire et Amaury sont d'accord).**

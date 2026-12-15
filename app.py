@@ -38,6 +38,7 @@ import surya as _surya  # noqa: E402
 _surya._signature = _SIGNATURE
 from surya import calendrier as CAL
 from surya import cctp as CC
+from surya import coherence as COH
 from surya import locaux as LOC
 from surya import ingenierie as IG
 from surya import lecture_ia as IA
@@ -105,6 +106,16 @@ AIDES = {
     "MEX-05": "16 cm n'est pas une valeur de dimensionnement : c'est la profondeur de tableau qui permet d'envisager "
               "une protection solaire parallèle au vitrage posée en tableau.",
     "MEX-32": "La pose de films solaires est la dernière solution à envisager, du fait de sa faible efficacité.",
+    # Retours du terrain (T12, T24, T32), version 0.4.0
+    "E-32": "Il s'agit du support, pas du revêtement : une cour en enrobé ou en béton posée sur la terre est « Pleine "
+            "terre ou sol fondable ». « Dalle sur ouvrage » ne vaut que pour une cour au-dessus d'un local, d'un "
+            "parking ou d'un vide sanitaire.",
+    "BA-18": "Laisser vide si le débit n'est pas connu : la ventilation mécanique sera « Sous réserve » "
+             "(donnée manquante). Le débit figure sur la plaque de la centrale ou dans le dossier de maintenance.",
+    "L-11": "Souvent inconnu le jour de la visite : à demander à l'enseignant ou à la direction (consigne d'extinction "
+            "le soir et le week-end).",
+    "PL-05": "Sous un faux plafond démontable, soulever une dalle pour voir la structure. Sinon, la demander au service "
+             "technique (plans, dossier des ouvrages exécutés).",
 }
 
 st.set_page_config(page_title="ACTEE — Audit de faisabilité d'actions d'adaptation",
@@ -1199,6 +1210,9 @@ def editeur(cle_liste: str, i: int):
         ss.edition[cle_liste] = None
         st.rerun()
     c2.markdown(f"### {html.escape(nom_entite(x, i, cle_liste))} :gray[· {cfg['defaut'].lower()} {i + 1} sur {len(D[cle_liste])}]")
+    for c, k, msg in COH.avertissements(D, nom=lambda c_, x_, i_: nom_entite(x_, i_, c_)):  # T27, T28
+        if c == cle_liste and k == i:
+            st.warning(msg, icon="🔎")
 
     gauche, droite = st.columns([2.6, 1], gap="large")
     with gauche:
@@ -1405,6 +1419,8 @@ def etape_verification():
         for n in doublons(c):
             st.warning(f"Plusieurs {ENTITES[c]['titre'].lower()} portent le même nom « {n} » : renommez-les pour les "
                        "distinguer dans les documents.", icon="⚠️")
+    for c, k, msg in COH.avertissements(D, nom=lambda c_, x_, i_: nom_entite(x_, i_, c_)):  # T27, T28
+        st.warning(f"**{html.escape(nom_entite(D[c][k], k, c))}** — {msg}", icon="🔎")
     if total == 0:
         st.success("Tout est renseigné.")
     pied(suivant_label="Générer les documents →" if ss.mode == "complet" else "Voir les résultats →")

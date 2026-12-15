@@ -1307,7 +1307,7 @@
     },
     {
      "code": "E-32",
-     "libelle": "Nature du sol de la cour",
+     "libelle": "Support du sol de la cour (peut-on fonder ou planter ?)",
      "info": false,
      "type": "choix",
      "options": [

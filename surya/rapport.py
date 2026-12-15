@@ -534,6 +534,20 @@ def _plan_action(res, d, S, titre="3. Plan d'action par solution"):
     return el
 
 
+# T30 : PR-AL4 (« préau petit au regard des effectifs ») n'est déclenchée que par EX-AL et dit la même chose :
+# les deux alertes sont regroupées en une seule ligne, sous EX-AL.
+REGROUPEES = {"PR-AL4": "EX-AL"}
+
+
+def _codes_alertes(x) -> list[str]:
+    """Codes d'alerte d'une entité, sans doublon, EX-AL en tête, PR-AL4 regroupée avec EX-AL."""
+    codes = [a for s in x["solutions"] for a in s["alertes"]]
+    if x.get("EX-AL") == 1:
+        codes.insert(0, "EX-AL")
+    codes = [REGROUPEES.get(a, a) if REGROUPEES.get(a) in codes else a for a in codes]
+    return list(dict.fromkeys(codes))
+
+
 def _alertes(res, S, titre="4. Alertes et points de vigilance", saut=True):
     el = ([PageBreak()] if saut else []) + [Titre1(titre, S["h1"]),
           Paragraph("Le type d'alerte (AL / VA) est proposé par l'outil d'après le tableau « Limites déclenchant une "
@@ -541,9 +555,7 @@ def _alertes(res, S, titre="4. Alertes et points de vigilance", saut=True):
     concernes = defaultdict(list)
     for cle, defaut in (("locaux", "Local"), ("espaces", "Espace")):
         for i, x in enumerate(res[cle]):
-            codes = [a for s in x["solutions"] for a in s["alertes"]]
-            if x.get("EX-AL") == 1:
-                codes.insert(0, "EX-AL")
+            codes = _codes_alertes(x)
             for a in dict.fromkeys(codes):
                 concernes[a].append(nom(x, i, defaut))
     if not concernes:
@@ -1173,9 +1185,7 @@ def _alertes_par_type(res) -> dict:
     out = {"AL": defaultdict(list), "VA": defaultdict(list), "INFO": defaultdict(list)}
     for cle, defaut in (("locaux", "Local"), ("espaces", "Espace")):
         for i, x in enumerate(res[cle]):
-            codes = [a for s in x["solutions"] for a in s["alertes"]]
-            if x.get("EX-AL") == 1:
-                codes.insert(0, "EX-AL")
+            codes = _codes_alertes(x)
             for a in dict.fromkeys(codes):
                 out[TYPES_ALERTE.get(a, "INFO")][a].append(nom(x, i, defaut))
     return out
@@ -1298,7 +1308,7 @@ def _bloc_piste(b, eng, val, com, usagers, ph, S):
         par_motif = defaultdict(list)  # un même motif pour plusieurs locaux : cité une fois
         for e in val:
             al = [a for a in e["s"]["alertes"] if TYPES_ALERTE.get(a) == "AL"]
-            motif = SUJETS_ALERTE.get(al[0], _court(REGLES[al[0]]["regle"])) if al else _court(_motif(justification(e["x"], e["s"])[1]), 130)
+            motif = SUJETS_ALERTE.get(al[0], REGLES[al[0]]["regle"]) if al else _motif(justification(e["x"], e["s"])[1])  # T31 : non tronqué
             par_motif[motif].append(e["nom"])
         details = [f"{_t(', '.join(noms))} ({_t(m[0].lower() + m[1:])})" for m, noms in par_motif.items()]
         bloc.append(Paragraph("<b>À valider avant de consulter</b> : " + " ; ".join(details) + ".", S["puce"], bulletText="n"))
@@ -1331,7 +1341,7 @@ def _points_a_lever(d, res, S, num):
         if not al[typ]:
             continue
         el.append(KeepTogether([Paragraph(titre, S["h2"]), Paragraph(intro, S["petit"])]
-                               + [Paragraph(f"{_t(_court(REGLES[a]['regle'], 200))} — <i>{_t(_lieux([{'nom': n_} for n_ in lieux], 4))}</i>",
+                               + [Paragraph(f"{_t(REGLES[a]['regle'])} — <i>{_t(_lieux([{'nom': n_} for n_ in lieux], 4))}</i>",
                                             S["puce"], bulletText="n") for a, lieux in al[typ].items()]))
     completer = defaultdict(list)
     for b in bil:
