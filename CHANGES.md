@@ -3,6 +3,17 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.4.2 — 15 décembre 2026
+
+**Saisie : compléments demandés lors des tests sur le terrain.**
+
+- Surface totale du bâtiment (B-29), pour information, sans effet sur les statuts (T19).
+- Champ « Préciser le type de local » quand le type est « Autre » (L-02-P, pour information) (T20).
+- MEX-34 reformulée (« La porte du local donne-t-elle sur un couloir ou un local voisin qui a une fenêtre
+  ouvrable sur l'extérieur ? ») avec une aide qui explique la ventilation traversante par la porte ; MEX-35
+  précisée (« pour laisser passer l'air »). Réponses et calcul inchangés (T23).
+- Non traités, sur décision de l'équipe : T21 (vitrage, joints) et T22 (porte-fenêtre).
+
 ## 0.4.1 — 15 décembre 2026
 
 **Corrections tirées du compte rendu d'un diagnostic complet** (`docs/pistes_d_evolution.md`, section 2 quater).

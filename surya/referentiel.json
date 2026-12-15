@@ -743,7 +743,7 @@
     },
     {
      "code": "MEX-34",
-     "libelle": "La porte du local donne-t-elle sur un local ou une circulation directement adjacent disposant d'une baie extérieure ouvrante ?",
+     "libelle": "La porte du local donne-t-elle sur un couloir ou un local voisin qui a une fenêtre ouvrable sur l'extérieur ?",
      "info": false,
      "type": "choix",
      "options": [
@@ -754,7 +754,7 @@
     },
     {
      "code": "MEX-35",
-     "libelle": "Cette porte peut-elle rester ouverte la nuit ?",
+     "libelle": "Cette porte peut-elle rester ouverte la nuit (pour laisser passer l'air) ?",
      "info": false,
      "type": "choix",
      "options": [

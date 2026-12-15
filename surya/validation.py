@@ -16,7 +16,7 @@ import unicodedata
 
 from . import questionnaire as QU
 from .moteur import NB_MURS_MAX, ORIENTATIONS, QUESTIONS_VERRIERE, REFERENTIEL, parametres
-from .questions import option_aucun
+from .questions import PRECISION_TYPE_LOCAL, SURFACE_BATIMENT, option_aucun
 
 BORNES = {"E-30": (0, 4)}  # bornes particulières ; tous les autres nombres doivent être positifs ou nuls
 
@@ -52,8 +52,8 @@ def _questions(sections):
 
 
 QUESTIONS = {
-    "batiment": _questions(REFERENTIEL["batiment"]),
-    "locaux": {**_questions(REFERENTIEL["locaux"]),
+    "batiment": {**_questions(REFERENTIEL["batiment"]), "B-29": SURFACE_BATIMENT},
+    "locaux": {**_questions(REFERENTIEL["locaux"]), "L-02-P": PRECISION_TYPE_LOCAL,
                "BA-18": {"code": "BA-18", "type": "nombre", "libelle": "Débit maximal de ventilation mécanique"},
                **{q["code"]: q for q in QUESTIONS_VERRIERE}},
     "espaces": _questions(REFERENTIEL["espaces"]),

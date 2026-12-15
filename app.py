@@ -114,6 +114,10 @@ AIDES = {
              "(donnée manquante). Le débit figure sur la plaque de la centrale ou dans le dossier de maintenance.",
     "L-11": "Souvent inconnu le jour de la visite : à demander à l'enseignant ou à la direction (consigne d'extinction "
             "le soir et le week-end).",
+    "MEX-34": "Sert à savoir si l'air peut traverser : il entre par une fenêtre du local, sort par la porte et "
+              "ressort par une fenêtre du couloir ou du local voisin. On regarde seulement si cette fenêtre existe et "
+              "peut s'ouvrir. Que la porte puisse rester ouverte la nuit est demandé à la question suivante.",  # T23
+    "B-29": "Pour information : la surface totale n'entre pas dans le calcul des statuts.",  # T19
     "PL-05": "Sous un faux plafond démontable, soulever une dalle pour voir la structure. Sinon, la demander au service "
              "technique (plans, dossier des ouvrages exécutés).",
 }

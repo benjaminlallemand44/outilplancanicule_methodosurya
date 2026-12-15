@@ -9,7 +9,14 @@ import copy
 
 from .moteur import FAUX_PLAFONDS, PRESENT, QUESTIONS_VERRIERE, REFERENTIEL, a, deux_familles_plafond
 
-SECTIONS_BATIMENT = REFERENTIEL["batiment"]
+# Questions d'information ajoutées après les retours du terrain (non utilisées par les règles)
+SURFACE_BATIMENT = {"code": "B-29", "type": "nombre", "unite": "m²", "info": True,
+                    "libelle": "Surface totale du bâtiment"}  # T19
+PRECISION_TYPE_LOCAL = {"code": "L-02-P", "type": "texte", "info": True,
+                        "libelle": "Préciser le type de local"}  # T20, si L-02 = Autre
+
+SECTIONS_BATIMENT = copy.deepcopy(REFERENTIEL["batiment"])
+SECTIONS_BATIMENT[0]["questions"].append(SURFACE_BATIMENT)
 SECTIONS_ESPACE = REFERENTIEL["espaces"]
 QUESTIONS_FACADE = REFERENTIEL["facades"]  # F-01 (façade décrite) puis F-02 à F-05
 QUESTIONS_MUR = REFERENTIEL["mur"]
@@ -24,6 +31,11 @@ for _s in SECTIONS_LOCAL:
                 "code": "BA-18", "type": "nombre", "unite": "m³/h", "info": False,
                 "libelle": "Débit maximal de ventilation mécanique du local"})
             break
+
+for _s in SECTIONS_LOCAL:
+    _codes = [q["code"] for q in _s["questions"]]
+    if "L-02" in _codes:
+        _s["questions"].insert(_codes.index("L-02") + 1, PRECISION_TYPE_LOCAL)
 
 # B5 : seconde série de questions pour les verrières, quand le local a aussi des fenêtres de toit
 for _s in SECTIONS_LOCAL:
@@ -62,6 +74,7 @@ def libelle(q: dict, d: dict) -> str:
 # code -> fonction(c, d, cb) : c = états calculés de l'entité, d = réponses saisies,
 # cb = états du bâtiment. Une question absente du dictionnaire est toujours affichée.
 VISIBLE = {
+    "L-02-P": lambda c, d, cb: d.get("L-02") == "Autre",
     # Bâtiment
     "B-10": lambda c, d, cb: c["B-09"] == "Oui",
     "B-11": lambda c, d, cb: c["B-10"] == "Double flux",

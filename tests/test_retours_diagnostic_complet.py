@@ -71,3 +71,35 @@ def test_t31_surface_arrondie_dans_le_plan():
 def test_t31_justifications_non_tronquees():
     src = (RACINE / "surya" / "rapport.py").read_text(encoding="utf-8")
     assert not re.search(r"_court\(_motif|_court\(REGLES", src)
+
+
+# ------------------------------------------------------------------ T19, T20, T23 (accord de l'utilisateur, 15/12/2026)
+def test_t19_surface_totale_du_batiment_pour_information():
+    from surya.questions import SECTIONS_BATIMENT
+    from surya.validation import valider
+    q = next(q for q in SECTIONS_BATIMENT[0]["questions"] if q["code"] == "B-29")
+    assert q["info"] and q["type"] == "nombre"
+    d = donnees(bat={"B-29": 1200})
+    propre, _ = valider(d)
+    assert propre["batiment"]["B-29"] == 1200
+    assert moteur.calculer(d)["locaux"][0]["solutions"] == moteur.calculer(donnees())["locaux"][0]["solutions"]
+    assert "B-29" not in moteur.REFERENTIEL["batiment"][0]["questions"].__repr__()  # référentiel SURYA intact
+
+
+def test_t20_preciser_le_type_de_local_si_autre():
+    from surya.questions import SECTIONS_LOCAL, visible
+    from surya.validation import valider
+    codes = [q["code"] for s in SECTIONS_LOCAL for q in s["questions"]]
+    assert codes.index("L-02-P") == codes.index("L-02") + 1
+    assert visible("L-02-P", {}, {"L-02": "Autre"}, {}) and not visible("L-02-P", {}, {"L-02": "Classe"}, {})
+    propre, _ = valider(donnees(local={"L-02": "Autre", "L-02-P": "Salle informatique"}))
+    assert propre["locaux"][0]["L-02-P"] == "Salle informatique"
+
+
+def test_t23_libelles_mex34_mex35_et_aide():
+    from surya.questions import SECTIONS_LOCAL
+    q = {q["code"]: q for s in SECTIONS_LOCAL for q in s["questions"]}
+    assert q["MEX-34"]["libelle"].startswith("La porte du local donne-t-elle sur un couloir ou un local voisin")
+    assert q["MEX-34"]["options"] == ["Oui", "Non", "Non évalué"]
+    assert "laisser passer l'air" in q["MEX-35"]["libelle"]
+    assert '"MEX-34": "Sert à savoir si l\'air peut traverser' in (RACINE / "app.py").read_text(encoding="utf-8")
