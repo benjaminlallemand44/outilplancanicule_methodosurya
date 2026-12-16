@@ -110,7 +110,8 @@ surya/stockage.py           stockage des réponses (mémoire ; Supabase plus tar
 surya/referentiel.json      textes extraits de l'Excel (questions, options, règles, seuils)
 surya/exemple.json          jeu d'exemple (celui de l'Excel)
 outils/extraire_referentiel.py   régénère referentiel.json depuis l'Excel
-reference/                  Excel d'origine, document de méthode, questionnaire usagers (PDF)
+reference/                  Excel d'origine, document de méthode, questionnaire usagers (PDF),
+                            entrants et règles V1-2 (127 règles, format de la grille SURYA)
 tests/                      tests
 ```
 

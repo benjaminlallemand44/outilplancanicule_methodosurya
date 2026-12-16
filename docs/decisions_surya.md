@@ -8,11 +8,12 @@ Ce document fait le point sur ce qui a été décidé depuis l'envoi des « Poin
 1. les **décisions de méthode** prises par l'équipe ACTEE (20 points d'accord et la partie acquise de 6 accords
    partiels), avec, pour chacune, **ce que nous vous demandons** et ce qui est déjà fait dans l'outil ;
 2. les **changements de l'outil** issus d'un premier diagnostic réalisé sur le terrain ;
-3. la **nouvelle organisation de l'outil** : un seul parcours de diagnostic ;
+3. la **nouvelle organisation de l'outil** : un seul parcours de diagnostic, et les autres choix de l'outil déjà
+   actés ;
 4. **ce qui reste ouvert**.
 
-Les numéros (A1, B5…) sont ceux du document « Points à trancher ». Le détail de chaque point (contexte,
-exemple, options) y figure.
+Les numéros (A1, B5…) sont ceux du document « Points à trancher ». Le détail des points tranchés (contexte, exemple,
+options) est disponible sur demande ; les points encore ouverts sont détaillés dans la version à jour de ce document.
 
 ## En bref : ce que nous vous demandons
 
@@ -125,9 +126,26 @@ et « Diagnostic complet »).
 - Le **passage en travaux** (pré-programme, accompagnement, cahiers des charges) reste accessible à la suite
   du diagnostic, ou à partir d'un diagnostic existant.
 
+### Autres choix de l'outil déjà actés
+
+| Sujet | Décision |
+|---|---|
+| Saisie | Parcours guidé, mode pas à pas ou fiches à onglets, modifiable à tout moment. Avertir sans bloquer ; étape Vérification avant les documents. Ordre : Bâtiment, Locaux, Espaces extérieurs, puis Façades. |
+| Réglages | Seuils, import et export dans un menu « Réglages » discret. |
+| Questionnaire usagers | Questionnaire en ligne ou import d'un fichier au même format ; synthèse pour tout l'établissement (pas de rattachement aux locaux) ; matrice de correspondance proposée par l'outil (E1, encore ouverte). |
+| Compte rendu | Orienté décision : synthèse en une page, présentation du bâtiment, rapprochement usagers / visite, détail en annexe. |
+| Base de données et comptes | Supabase, hébergée à Paris, offre gratuite pour la phase de test ; sans compte, rien n'est enregistré ; inscriptions ouvertes à tous. |
+| Conservation | Audits et photos : 3 ans après la dernière modification (ouvrir un audit le conserve 3 ans de plus, rappel un mois avant). Questionnaire ouvert 90 jours ; réponses brutes conservées 12 mois. Comptes supprimés après 3 ans sans connexion. Purge hebdomadaire. |
+| Lecture par IA d'un diagnostic externe | Annoncée pour février 2027 ; saisie manuelle en attendant. |
+| Nom et licence | « Méthode SURYA » partout ; diffusion prévue sous licence Creative Commons BY-SA 4.0 (pas encore déposée). |
+
+
 ## 4. Ce qui reste ouvert
 
+- Le détail des points ouverts est dans le document « Points à trancher » à jour.
 - **Points envoyés le 08/12/2026** (« Points à trancher : points ouverts »), en attente de votre avis :
   B3, B10, B11, B12, C1, C5, C6, D1, D2, D4, E1, E3, E7, F9, F12, F13, G1, G3, G4, H1, H2, et la partie
   ouverte des accords partiels ci-dessus.
+- **Proposition d'une matrice usagers par local** (ACTEE, 10/12/2026), qui pourrait changer des statuts : à
+  examiner avec E1, E3 et E7.
 - **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, B9, C3, F6, F8, F10, G2, G5.

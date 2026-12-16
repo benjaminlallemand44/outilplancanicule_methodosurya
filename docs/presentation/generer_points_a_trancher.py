@@ -46,8 +46,8 @@ SLIDES = [
                              "G. Compte rendu orienté décision · H. Passage en travaux",
                              "L’outil : décisions et suites"]}),
     ("partie", {"num": "A.", "titre": "Corrections de l’Excel", "layout": "Partie 1",
-                "desc": "Des références cassées dans l’Excel, corrigées dans l’outil. Elles ne font pas débat, mais elles "
-                        "changent des résultats."}),
+                "desc": "Des références cassées dans l’Excel, corrigées dans l’outil. A1 et A2 sont tranchés ; restent "
+                        "deux compléments, sur A3 et A4."}),
     ("tableau", {"titre": "Erreurs de l’Excel corrigées dans l’outil", "entete": ["N°", "Constat", "Proposition", "Décision"],
                  "lignes": [
                      ("A1", "Murs 2 à 4 lus une ligne trop bas : seul le mur 1 compte", "Les 4 murs lus correctement : valider"),
@@ -283,6 +283,109 @@ for _genre, _d in SLIDES:
                         + (" · A : échelle intercommunale" if t[:2] == "C1" else ""), n)
                        if t[:2] in MINEURS_AVIS else (t, n) for t, n in _d["paras"]]
 
+# ------------------------------------------------------------------ mise à jour du 16/12/2026
+# Les 20 points tranchés sortent des tableaux ; les accords partiels n'affichent que ce qui reste ouvert.
+# Détail : docs/points_a_trancher.md (points ouverts) et docs/decisions_surya.md (points tranchés).
+TRANCHES = {"A1", "A2", "B2", "B5", "B6", "B13", "C2", "C4", "C7", "D3", "D5", "E2", "E4", "E5", "F1", "F2", "F3", "F4",
+            "F5", "F11"}
+RESTE = {  # accords partiels : ce qui reste à trancher (l'acquis est appliqué)
+    "A3": ("Débit de ventilation : acquis, question BA-18 et « Sous réserve » sans débit (fait)",
+           "Reste : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas ?"),
+    "A4": ("Valeurs pile sur un seuil, valeurs nulles : acquis, arrondi et valeur nulle invalide (fait)",
+           "Reste : seuil d’ombre de la cour, 0,8 m² par enfant ou 1 m² ?"),
+    "B1": ("VN-7 : acquis, ouvrants sur une seule orientation, « Sous réserve » (fait, 0.4.0)",
+           "Reste : avertir à la saisie ; justification de l’effet de cheminée entre étages"),
+    "B4": ("Seuils d’isolant selon le type de toiture : trois questions posées à SURYA",
+           "Reste : tenir compte de la date de pose de l’isolant (plus de 10 ans) ?"),
+    "E6": ("Public du questionnaire : acquis, adultes ; pas de version élèves",
+           "Reste : proposer le même questionnaire aux CM1-CM2 ?"),
+    "F7": ("Matrice usagers et audit presque vide : acquis, les trois garde-fous (fait, 0.4.0)",
+           "Reste : seuil d’« audit trop incomplet » (provisoire : un tiers de « Sous réserve » faute de données)"),
+}
+OUVERTS_SURYA = ["B3", "B10", "B11", "B12", "C1", "C5", "C6", "D1", "D2", "D4", "E1", "E3", "E7", "F9", "F12", "F13",
+                 "G1", "G3", "G4", "H1", "H2"]
+A_REEXPLIQUER = ["B7", "B8", "B9", "C3", "F6", "F8", "F10", "G2", "G5"]
+
+
+def _codes(c):
+    return {x.strip() for x in c.replace(" ", "").split(",")} if c and c[0] in "ABCDEFGH" else set()
+
+
+_nouveau = []
+for _genre, _d in SLIDES:
+    if _genre == "tableau" and len(_d.get("entete", ENTETE)) == 4 and _d["lignes"] and _codes(_d["lignes"][0][0]):
+        _l2 = []
+        for _l in _d["lignes"]:
+            _c = _codes(_l[0])
+            if _c and _c <= TRANCHES:
+                continue
+            if _c & TRANCHES:  # « B3, F3 » : F3 tranché, B3 reste
+                _l = (", ".join(sorted(_c - TRANCHES)),) + tuple(_l[1:])
+            if _l[0] in RESTE:
+                _l = (_l[0],) + RESTE[_l[0]] + (_l[3] if len(_l) > 3 else "",)
+            _l2.append(_l)
+        if not _l2:
+            continue
+        _d["lignes"] = _l2
+    if _genre == "colonne" and _d.get("sous") == "Points mineurs":
+        _d["paras"] = [(t, n) for t, n in _d["paras"] if t[:2] not in TRANCHES]
+    _nouveau.append((_genre, _d))
+SLIDES[:] = _nouveau
+for _genre, _d in SLIDES:
+    if _genre == "tableau" and _d["titre"] == "Contenu du questionnaire":
+        _d["lignes"].append(("E7", "Collecte en ligne : registre de traitement, mention RGPD, limite de réponses par lien ; "
+                                   "anonymat dans les petites écoles, accès des élus aux réponses",
+                             "À instruire avant un usage réel", avis_complet("E7")))
+    if _genre == "tableau" and _d["titre"].startswith("Matrice ressenti"):
+        _d["lignes"].insert(2, ("E1", "Proposition du 10/12 (ACTEE) : matrice par local, qui peut changer un statut "
+                                      "(effet borné), réponses rattachées à un local, seuls les effets affichés",
+                                "Revient sur la synthèse pour tout l’établissement ; à trancher avec E3 et E7",
+                                "Nouvelle proposition"))
+    if _genre == "chiffres":
+        _d.update({
+            "titre": "Où en sont les points à trancher",
+            "sous": "Mise à jour du 16/12/2026",
+            "texte": ["Sur 56 points relevés, 20 sont tranchés et 13 décisions sont déjà appliquées dans l’outil "
+                      "(version 0.4.0) : ils ne figurent plus dans les tableaux, voir le « Résumé des décisions ».",
+                      "Restent 30 points : 21 envoyés à SURYA, 9 à réexpliquer d’abord en interne ; et la partie ouverte "
+                      "de 6 accords partiels.",
+                      "Colonne « Décision » : les avis reçus, à confirmer ou à trancher en séance."],
+            "chiffres": [("20", "points tranchés"), ("30", "points à trancher"), ("6", "accords partiels")],
+            "notes": "Points tranchés : A1, A2, B2, B5, B6, B13, C2, C4, C7, D3, D5, E2, E4, E5, F1, F2, F3, F4, F5, F11. "
+                     "À réexpliquer en interne : B7, B8, B9, C3, F6, F8, F10, G2, G5."})
+    if _genre == "sommaire":
+        _d["lignes"] = ["Ce qui est déjà tranché", "A. Corrections de l’Excel : ce qui reste",
+                        "B. Règles de la méthode SURYA et alertes, avec les questions F issues des tests",
+                        "C. Points mineurs", "D. Écarts entre l’Excel et le document de la méthode SURYA",
+                        "E. Questionnaire usagers", "G. Compte rendu orienté décision · H. Passage en travaux",
+                        "L’outil : décisions et suites"]
+    if _genre == "colonne" and _d.get("sous") == "L’outil":
+        _d["paras"] = [(t.replace("Passage en travaux : un 3ᵉ parcours après le diagnostic.",
+                                  "Un seul parcours de diagnostic, « Pré-faisabilité de solutions d’adaptation passive », "
+                                  "aux parties facultatives (0.5.0) ; passage en travaux à la suite."), n)
+                       for t, n in _d["paras"]]
+    if _genre == "tableau" and _d["titre"] == "Qui fait quoi":
+        _d["lignes"] = [
+            ("Corriger l’Excel et le document de la méthode SURYA (points tranchés)", "SURYA", "[date]"),
+            ("Répondre aux points envoyés le 08/12 et aux trois questions de B4", "SURYA", "[date]"),
+            ("Réexpliquer les 9 points non compris, puis les soumettre", "ACTEE", "[date]"),
+            ("Répondre à la proposition de matrice usagers par local", "ACTEE", "[date]"),
+            ("Base de coûts et relecture des CCTP du passage en travaux", "[équipe passage en travaux]", "[date]")]
+_i = next(k for k, (g, _) in enumerate(SLIDES) if g == "sommaire") + 1
+SLIDES.insert(_i, ("colonne", {
+    "titre": "Ce qui est déjà tranché", "sous": "20 points, détail dans le « Résumé des décisions »",
+    "paras": [("Excel : A1, A2 (corrigés dans l’outil, à corriger dans l’Excel par SURYA).", 0),
+              ("Règles : B2 (« Sous réserve » assumé), B5 (série verrières), B6 (« Aucun » exclusif), B13 (BR-AL si "
+               "brasseurs envisagés).", 0),
+              ("Libellés : C2 (MEX-17), C4 (MEX-25-a et -b), C7 (pas de « Non évalué » sur F-02 à F-04), D3 (CO-1).", 0),
+              ("Règle du doute : D5 (question vide = « Non évalué »).", 0),
+              ("Questionnaire : E2 (Q24), E4 (Q11.a à Q11.d), E5 (Q20 à choix multiple).", 0),
+              ("Tests : F1 (VM-9 avant VM-7), F2, F3, F4, F5, F11.", 0),
+              ("Appliqué dans l’outil le 15/12 (0.4.0) : B1, B5, B6, B13, C4, D3, E4, E5, F1, F3, F4, F5, F7.", 0)],
+    "notes": "SURYA reçoit le « Résumé des décisions » (docs/decisions_surya.pdf) : ce qu’on lui demande pour chaque "
+             "point tranché."}))
+
+
 def vider(prs):
     ids = prs.slides._sldIdLst
     for sld in list(ids):
@@ -381,7 +484,7 @@ def construire(gabarit, sortie):
             ecrire(zone(s, 11).text_frame, ["Points à trancher — outil méthode SURYA"])
             ecrire(zone(s, 1).text_frame, ["Réunion de décision · audit de faisabilité d’actions d’adaptation, plan "
                                            "rafraîchissement des écoles"])
-            ecrire(zone(s, 15).text_frame, ["[Date de la réunion]", "ACTEE"])
+            ecrire(zone(s, 15).text_frame, ["Points restant à trancher · mise à jour du 16/12/2026", "ACTEE"])
             bandeau_methode(s)
             notes(s, "Objet : prendre les décisions de la méthode SURYA qui conditionnent la suite de l’outil. Le document complet "
                      "« Points à trancher » (Word) est joint à l’invitation.")
