@@ -3,6 +3,22 @@
 Outil de test de la méthode SURYA Ingénierie / ACTEE (plan rafraîchissement des écoles). **Maquette** :
 il sert à éprouver la méthode SURYA et le parcours de saisie, pas encore à conduire des audits officiels.
 
+## Les parcours
+
+- **Pré-faisabilité de solutions d'adaptation passive** : Identification, Bâtiment, Locaux, Espaces
+  extérieurs, Façades, Questionnaires usagers, Vérification, Documents. Seul le nom de l'école est
+  demandé à l'identification. Sont **facultatifs** : adresse, commune et autres champs d'identification,
+  questionnaires usagers, photos, observations et commentaire général. Remplir seulement le bâtiment, les
+  locaux, les espaces et les façades revient à l'Excel de la méthode.
+- **Documents** : un seul compte rendu (PDF), qui ne contient que les parties remplies (pas de partie
+  usagers sans questionnaire, pas de photos sans photo), et le tableau des résultats (CSV).
+- **Passage en travaux** : à partir de l'audit en cours (depuis l'étape Documents) ou d'un diagnostic
+  existant (depuis l'écran de départ).
+
+Jusqu'à la version 0.4.2, l'outil proposait deux parcours, « Résultats de faisabilité » et « Diagnostic
+complet ». Les audits enregistrés avec l'un ou l'autre s'ouvrent normalement : le parcours n'était pas
+enregistré avec l'audit.
+
 ## Vos données
 
 - La saisie (bâtiment, locaux, espaces, questionnaires usagers, photos) reste **en mémoire pendant votre

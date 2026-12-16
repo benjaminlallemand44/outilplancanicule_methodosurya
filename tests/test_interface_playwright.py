@@ -97,7 +97,7 @@ def test_telephone_sans_defilement_horizontal(scenarios):
 def test_temps_de_reponse_trente_locaux(scenarios):
     d = scenarios[0]["trente_locaux"]["details"]
     assert d["saisie_ms"] < 3000 and d["ouvrir_local_ms"] < 3000 and d["liste_locaux_ms"] < 5000
-    assert d["pdf_cr"]["ms"] < 20000 and d["pdf_res"]["ms"] < 10000
+    assert d["pdf_cr"]["ms"] < 20000
 
 
 def test_questionnaire_en_ligne_aller_retour(scenarios):

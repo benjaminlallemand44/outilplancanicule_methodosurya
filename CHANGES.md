@@ -3,6 +3,29 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.5.0 — 16 décembre 2026
+
+**Un seul parcours de diagnostic : « Pré-faisabilité de solutions d'adaptation passive ».**
+
+Il remplace « Résultats de faisabilité » et « Diagnostic complet ». La version précédente est archivée :
+**0.4.2 = commit `7253b71`**. Pour la consulter ou la redéployer : `git checkout 7253b71`, ou, sur Streamlit
+Community Cloud, une seconde application pointant sur ce commit.
+
+- **Parcours** : Identification, Bâtiment, Locaux, Espaces extérieurs, Façades, Questionnaires usagers,
+  Vérification, Documents. Ce qui distinguait les deux anciens parcours devient **facultatif** : identification
+  au-delà du nom de l'école (seul champ demandé), questionnaires usagers, photos, observations par local et espace,
+  commentaire général. Sans ces parties, on retrouve l'équivalent de l'Excel.
+- **Documents** : un seul compte rendu (PDF), qui ne contient que ce qui a été rempli (page de garde limitée aux
+  champs renseignés ; partie et annexe usagers, observations et photos absentes si vides), et le tableau CSV. Les
+  annexes sont numérotées à la suite selon ce qui est présent. Le PDF « Résultats » séparé n'est plus proposé.
+- **Passage en travaux** : inchangé, à partir de l'audit en cours ou d'un diagnostic existant.
+- **Base de données** : aucun changement de structure, aucune migration. Le parcours n'a jamais été enregistré avec
+  l'audit (ni en base, ni dans le JSON exporté) : les audits enregistrés et les exports existants, quel que soit
+  le parcours d'origine, s'ouvrent normalement. Une session restée sur l'ancien parcours bascule sur le nouveau
+  sans perte de saisie. Vues d'analyse, export et notebook non concernés.
+- Non mis à jour : la présentation `docs/presentation/Outil_methode_SURYA_presentation.pptx` (captures d'écran de
+  la 0.4.x).
+
 ## 0.4.2 — 15 décembre 2026
 
 **Saisie : compléments demandés lors des tests sur le terrain.**

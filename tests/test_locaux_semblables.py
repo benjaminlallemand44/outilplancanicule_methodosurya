@@ -32,7 +32,7 @@ def test_copies_independantes_et_corrigees():
 def test_creer_plusieurs_dans_l_application():
     at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=120).run()
     next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if (b.key or "").startswith("nav:") and "Locaux" in b.label).click().run()
     avant = len(at.session_state["donnees"]["locaux"])
     next(b for b in at.button if (b.key or "").startswith("mod:locaux:")).click().run()

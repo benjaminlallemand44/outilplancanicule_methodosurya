@@ -33,7 +33,7 @@ const AXE = fs.readFileSync(process.env.AXE, 'utf8');
   await audit('depart');
   await p.getByText('Reprendre une saisie existante').click(); await w(800);
   await p.getByRole('button', { name: "Charger l'école type du Sud" }).click(); await w();
-  await p.getByRole('button', { name: 'Commencer — diagnostic complet' }).click(); await w(2600);
+  await p.getByRole('button', { name: 'Commencer la pré-faisabilité' }).click(); await w(2600);
   await audit('identification');
   await nav(/Bâtiment/); await audit('batiment');
   await nav(/Locaux/); await audit('locaux_liste');

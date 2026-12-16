@@ -69,10 +69,10 @@ def charger(at, d):
     return at.run()
 
 
-def demarrer(at, mode="resultats", saisie="guidee"):
+def demarrer(at, mode="complet", saisie="guidee"):
     if saisie != "guidee":
         at.radio[0].set_value(saisie).run()
-    libelles = {"resultats": "Commencer — résultats", "complet": "Commencer — diagnostic complet",
+    libelles = {"complet": "Commencer la pré-faisabilité",
                 "travaux": "À partir de l'audit en cours", "externe": "À partir d'un diagnostic existant"}
     clic(at, libelles[mode])
     assert at.session_state["mode"] == mode
@@ -88,7 +88,7 @@ def suivant(at):
 
 
 # ------------------------------------------------------------------ parcours de bout en bout
-@pytest.mark.parametrize("mode", ["resultats", "complet"])
+@pytest.mark.parametrize("mode", ["complet"])
 @pytest.mark.parametrize("saisie", ["guidee", "libre"])
 def test_parcours_complet_avec_exemple(mode, saisie):
     at = app()
@@ -108,16 +108,12 @@ def test_parcours_complet_avec_exemple(mode, saisie):
                 pass
         else:
             break
-    attendu = ["Bâtiment", "Locaux", "Espaces extérieurs", "Façades", "Vérification avant les documents", "Résultats"]
-    if mode == "complet":
-        attendu = ["Identification de l'audit", "Bâtiment", "Locaux", "Espaces extérieurs", "Façades",
-                   "Questionnaires usagers", "Vérification avant les documents", "Documents"]
+    attendu = ["Identification de l'audit", "Bâtiment", "Locaux", "Espaces extérieurs", "Façades",
+               "Questionnaires usagers", "Vérification avant les documents", "Documents"]
     assert [v for v in vues if v][:len(attendu)] == attendu
-    # téléchargements
+    # téléchargements (0.5.0 : un seul compte rendu, plus de PDF « Résultats » séparé)
     dl = {d.label: d for d in at.download_button}
-    assert "Résultats (PDF)" in dl and "Tableau (CSV)" in dl
-    if mode == "complet":
-        assert "Compte rendu complet (PDF)" in dl
+    assert "Compte rendu (PDF)" in dl and "Tableau (CSV)" in dl and "Résultats (PDF)" not in dl
 
 
 def choisir(at, key, valeur):
@@ -137,7 +133,7 @@ def bouton_existe(at, contient):
 def test_bloc_batiment_pas_a_pas_sans_suivant_d_etape():
     """En pas à pas, l'étape Bâtiment n'offre « Suivant : Locaux » qu'au dernier bloc ; avant, seulement
     « Bloc suivant ». On parcourt les 5 blocs."""
-    at = demarrer(app())
+    at = clic(demarrer(app()), contient="Suivant : Bâtiment")
     titres = []
     for _ in range(10):
         titres.append([p.value for p in at.get("progress")][0] if at.get("progress") else None)
@@ -156,7 +152,7 @@ def test_etape_finale_inaccessible_sans_les_etapes():
 
 
 def test_retour_arriere_conserve_les_donnees():
-    at = demarrer(app(), saisie="libre")
+    at = clic(demarrer(app(), saisie="libre"), contient="Suivant : Bâtiment")
     choisir(at, f"{gen(at)}:bat:B-05", "Oui")
     clic(at, contient="Suivant :")
     assert etape(at) == "Locaux"
@@ -168,7 +164,7 @@ def test_retour_arriere_conserve_les_donnees():
 def test_changer_de_type_d_audit_et_de_mode_sans_perte():
     at = app()
     clic(at, key="depart:exemple")
-    demarrer(at, "resultats")
+    demarrer(at, "complet")
     avant = copy.deepcopy(D(at))
     clic(at, "Changer de type d'audit")
     demarrer(at, "complet", "libre")
@@ -180,18 +176,20 @@ def test_changer_de_type_d_audit_et_de_mode_sans_perte():
     assert at.session_state["saisie"] == "guidee" and D(at) == avant
 
 
-def test_passer_au_diagnostic_complet_depuis_les_resultats():
+def test_ancien_parcours_resultats_redirige_vers_la_pre_faisabilite():
+    """0.5.0 : un seul parcours ; une session restée sur l'ancien mode « resultats » bascule sans perte."""
     at = app()
     clic(at, key="depart:exemple")
-    demarrer(at, "resultats")
-    clic(at, key="nav:5")
-    clic(at, "Passer au diagnostic complet")
-    assert etape(at) == "Identification de l'audit" and len(D(at)["locaux"]) == 3
+    demarrer(at, "complet")
+    avant = copy.deepcopy(D(at))
+    at.session_state["mode"] = "resultats"
+    at.run()
+    assert at.session_state["mode"] == "complet" and D(at) == avant and not at.exception
 
 
 # ------------------------------------------------------------------ questions conditionnelles
 def test_questions_conditionnelles_batiment():
-    at = demarrer(app(), saisie="libre")
+    at = clic(demarrer(app(), saisie="libre"), contient="Suivant : Bâtiment")
     g = gen(at)
     cles = lambda: {w.key for w in list(at.segmented_control) + list(at.selectbox) + list(at.number_input)}  # noqa: E731
     assert f"{g}:bat:B-10" not in cles()
@@ -212,8 +210,8 @@ def _ouvrir_premier_local(at):
 def test_questions_conditionnelles_local():
     at = app()
     charger(at, {"locaux": [{"L-01": "A"}]})
-    demarrer(at, "resultats", "libre")
-    clic(at, key="nav:1")
+    demarrer(at, "complet", "libre")
+    clic(at, key="nav:2")
     clic(at, contient="Modifier")
     g, i = gen(at), D(at)["locaux"][0]["_id"]
     k = lambda c: f"{g}:locaux:{i}:{c}"  # noqa: E731
@@ -233,7 +231,7 @@ def test_ajouter_dupliquer_supprimer_renommer():
     at = demarrer(app(), saisie="libre")
     at.session_state["etape_max"] = 5
     at.run()
-    clic(at, key="nav:1")
+    clic(at, key="nav:2")
     clic(at, "➕ Ajouter un local")
     g, i = gen(at), D(at)["locaux"][0]["_id"]
     at.text_input(key=f"{g}:locaux:{i}:L-01").set_value("CP Soleil").run()
@@ -263,8 +261,8 @@ def test_ajouter_dupliquer_supprimer_renommer():
 def test_dupliquer_puis_modifier_la_copie_ne_touche_pas_l_original():
     at = app()
     charger(at, {"locaux": [{"L-01": "A", "L-03": 50, "murs": [{"orientation": "S"}]}]})
-    demarrer(at, "resultats", "libre")
-    clic(at, key="nav:1")
+    demarrer(at, "complet", "libre")
+    clic(at, key="nav:2")
     i = D(at)["locaux"][0]["_id"]
     bouton(at, key=f"dup:locaux:{i}").click().run()
     i2 = D(at)["locaux"][1]["_id"]
@@ -278,15 +276,15 @@ def test_dupliquer_puis_modifier_la_copie_ne_touche_pas_l_original():
 def test_verification_completer_mene_au_bon_bloc_et_compteurs():
     at = app()
     charger(at, {"locaux": [{"L-01": "A"}, {"L-01": "B"}], "espaces": [{"E-01": "Cour"}]})
-    demarrer(at, "resultats", "guidee")
-    clic(at, key="nav:4")
+    demarrer(at, "complet", "guidee")
+    clic(at, key="nav:6")
     assert etape(at) == "Vérification avant les documents"
     ib = D(at)["locaux"][1]["_id"]
     clic(at, key=f"verif:locaux:{ib}")
     assert etape(at) is None or at.session_state["edition"]["locaux"] == 1
     assert any("B" in m.value and "local 2 sur 2" in m.value for m in at.markdown)
     # bâtiment : « Compléter » ouvre le premier bloc incomplet
-    clic(at, key="nav:4")
+    clic(at, key="nav:6")
     clic(at, key="verif:bat")
     assert etape(at) == "Bâtiment" and at.session_state["theme"]["batiment"] == 0
 
@@ -295,9 +293,10 @@ def test_verification_compteur_revient_a_zero():
     from cas_base import BATIMENT, FACADES, LOCAL
     loc = copy.deepcopy(LOCAL)
     at = app()
-    charger(at, {"batiment": copy.deepcopy(BATIMENT), "facades": copy.deepcopy(FACADES), "locaux": [loc]})
-    demarrer(at, "resultats", "guidee")
-    clic(at, key="nav:4")
+    charger(at, {"audit": {"etablissement": "École"}, "batiment": copy.deepcopy(BATIMENT),
+                 "facades": copy.deepcopy(FACADES), "locaux": [loc]})
+    demarrer(at, "complet", "guidee")
+    clic(at, key="nav:6")
     lignes = " ".join(m.value for m in at.markdown)
     assert "Tout est renseigné" in " ".join(s.value for s in at.success), lignes
 
@@ -306,8 +305,8 @@ def test_verification_compteur_revient_a_zero():
 def test_facades_citees_cochees_d_office_et_signalees():
     at = app()
     charger(at, {"locaux": [{"L-01": "A", "murs": [{"orientation": "SO"}]}], "espaces": [{"E-01": "C", "E-20": ["E"]}]})
-    demarrer(at, "resultats")
-    clic(at, key="nav:3")
+    demarrer(at, "complet")
+    clic(at, key="nav:4")
     assert etape(at) == "Façades"
     f = D(at)["facades"]
     assert f["SO"].get("F-01") and f["E"].get("F-01") and not f["N"].get("F-01")
@@ -315,9 +314,9 @@ def test_facades_citees_cochees_d_office_et_signalees():
     assert "sans réponse" in texte
     # décocher une façade citée : elle n'est pas recochée et la vérification la signale
     at.checkbox(key=f"{gen(at)}:fac:SO:F-01").uncheck().run()
-    clic(at, key="nav:3")
-    assert not D(at)["facades"]["SO"].get("F-01")
     clic(at, key="nav:4")
+    assert not D(at)["facades"]["SO"].get("F-01")
+    clic(at, key="nav:6")
     assert any("SO non décrite" in m.value for m in at.markdown)
 
 
@@ -410,8 +409,8 @@ def test_import_autre_excel_message_clair():
 def test_import_valeur_hors_bornes_ne_fait_pas_planter_l_editeur():
     at = app()
     charger(at, {"espaces": [{"E-01": "Cour", "E-02": ["Préau"], "E-30": 5}]})
-    demarrer(at, "resultats", "libre")
-    clic(at, key="nav:2")
+    demarrer(at, "complet", "libre")
+    clic(at, key="nav:3")
     bouton(at, contient="Modifier").click().run()
     assert not at.exception
 
@@ -419,8 +418,8 @@ def test_import_valeur_hors_bornes_ne_fait_pas_planter_l_editeur():
 def test_afficher_une_fiche_ne_modifie_pas_les_donnees():
     at = app()
     charger(at, {"locaux": [{"L-01": "A", "L-04": 25.5, "L-02": "Salle de classe"}]})
-    demarrer(at, "resultats", "libre")
-    clic(at, key="nav:1")
+    demarrer(at, "complet", "libre")
+    clic(at, key="nav:2")
     avant = copy.deepcopy(D(at)["locaux"][0])
     bouton(at, contient="Modifier").click().run()
     assert D(at)["locaux"][0] == avant
@@ -485,7 +484,7 @@ def test_saisie_papier_ajoute_une_reponse():
 
 
 def test_aucune_exception_sur_toutes_les_etapes_avec_l_exemple():
-    for mode, n in (("resultats", 6), ("complet", 8), ("travaux", 4)):  # externe : test dédié
+    for mode, n in (("complet", 8), ("travaux", 4)):  # externe : test dédié
         at = app()
         clic(at, key="depart:exemple")
         demarrer(at, mode, "guidee")
@@ -520,8 +519,8 @@ def test_tableau_ecran_identique_au_moteur(jeu):
     d = JEUX[jeu]()
     at = app()
     charger(at, d)
-    demarrer(at, "resultats")
-    clic(at, key="nav:5")
+    demarrer(at, "complet")
+    clic(at, key="nav:7")
     lu = _tableau_ecran(at)
     res = moteur.calculer(D(at))
     attendu = {}
@@ -537,8 +536,8 @@ def test_noms_en_double_signales():
     """Deux locaux de même nom : un avertissement invite à les renommer (correctif ANO-33)."""
     at = app()
     charger(at, {"locaux": [{"L-01": "Classe"}, {"L-01": "Classe", "L-03": 50}]})
-    demarrer(at, "resultats")
-    clic(at, key="nav:4")
+    demarrer(at, "complet")
+    clic(at, key="nav:6")
     assert any("même nom" in m.value for m in at.warning)
 
 
@@ -548,8 +547,8 @@ def test_legende_meme_ordre_que_les_pdf():
     from surya.rapport import STATUTS
     at = app()
     clic(at, key="depart:exemple")
-    demarrer(at, "resultats")
-    clic(at, key="nav:5")
+    demarrer(at, "complet")
+    clic(at, key="nav:7")
     legende = next(m.value for m in at.markdown if m.value.count("actee-statut") == 6)
     assert re.findall(r">([^<>]+)</span>", legende) == STATUTS
 
@@ -570,9 +569,9 @@ def test_verification_facades_en_clair():
     at = app()
     charger(at, {"locaux": [{"murs": [{"orientation": "S"}]}], "facades": {"S": {"F-01": True}}})
     demarrer(at)
-    at.session_state["etape_max"] = 5
+    at.session_state["etape_max"] = 7
     at.run()
-    clic(at, key="nav:4")
+    clic(at, key="nav:6")
     texte = " ".join(m.value for m in at.markdown)
     assert "F-03 sans réponse" not in texte
 
@@ -585,7 +584,7 @@ def test_photos_dans_le_diagnostic_complet():
     at = app()
     clic(at, key="depart:ecole_sud")
     demarrer(at, "complet")
-    assert any(s.value == "Photos générales du bâtiment" for s in at.subheader)
+    assert any(s.value.startswith("Photos générales du bâtiment") for s in at.subheader)
     # une photo du bâtiment, comme après un ajout
     b = _io.BytesIO()
     Image.new("RGB", (800, 600), "#0a17a6").save(b, "JPEG")

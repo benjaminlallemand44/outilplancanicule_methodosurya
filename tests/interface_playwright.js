@@ -98,7 +98,7 @@ async function aller(page, numero, nomEtape) {
   // 1. Diagnostic complet, pas à pas, avec l'exemple : parcours et téléchargement des 3 documents
   await scenario('complet_pas_a_pas', browser, async (page, d) => {
     await chargerExemple(page);
-    await cliquer(page, 'Commencer — diagnostic complet');
+    await cliquer(page, 'Commencer la pré-faisabilité');
     const etapes = [];
     for (let i = 0; i < 20; i++) {
       etapes.push((await page.locator('h2').first().innerText().catch(() => '')).trim());
@@ -129,18 +129,21 @@ async function aller(page, numero, nomEtape) {
     d.aria_balisage = await page.evaluate(() => [...document.querySelectorAll('[aria-label]')]
       .map((e) => e.getAttribute('aria-label')).filter((a) => a.includes(':gray[')).slice(0, 5));
     await aller(page, 8, 'Documents');
-    d.pdf_cr = await telecharger(page, 'Compte rendu complet (PDF)', path.join(OUT, 'cr.pdf'));
-    d.pdf_res = await telecharger(page, 'Résultats (PDF)', path.join(OUT, 'resultats.pdf'));
+    d.pdf_cr = await telecharger(page, 'Compte rendu (PDF)', path.join(OUT, 'cr.pdf'));
     d.csv = await telecharger(page, 'Tableau (CSV)', path.join(OUT, 'resultats.csv'));
     await page.screenshot({ path: path.join(OUT, 'documents.png'), fullPage: true });
   });
 
-  // 2. Résultats, fiches à onglets ; retour arrière ; étapes verrouillées au départ
+  // 2. Pré-faisabilité sans partie facultative, fiches à onglets ; retour arrière ; étapes verrouillées au départ
   await scenario('resultats_onglets', browser, async (page, d) => {
     await page.getByText('Fiches à onglets').click();
     await attendre(page);
-    await cliquer(page, 'Commencer — résultats');
-    d.etape6_desactivee = await page.getByRole('button', { name: /6\. Résultats/ }).isDisabled();
+    await cliquer(page, 'Commencer la pré-faisabilité');
+    d.etape6_desactivee = await page.getByRole('button', { name: /8\. Documents/ }).isDisabled();
+    await page.getByRole('textbox', { name: /Établissement/ }).fill('École test');
+    await page.keyboard.press('Tab');
+    await attendre(page);
+    await cliquer(page, 'Suivant : Bâtiment →');
     await cliquer(page, 'Suivant : Locaux →');
     await cliquer(page, '➕ Ajouter un local');
     await page.getByRole('textbox', { name: /Nom de la pièce/ }).fill('Classe « test » & <b>');
@@ -151,11 +154,12 @@ async function aller(page, numero, nomEtape) {
     await cliquer(page, '← Étape précédente');
     await cliquer(page, 'Suivant : Locaux →');
     d.nom_conserve = await page.getByText('Classe « test » & <b>').count();
-    for (const e of ['Espaces extérieurs', 'Façades', 'Vérification', 'Résultats']) {
-      await cliquer(page, new RegExp(`^Suivant : ${e}|^Voir les résultats`));
+    for (const e of ['Espaces extérieurs', 'Façades', 'Questionnaires usagers', 'Vérification']) {
+      await cliquer(page, new RegExp(`^Suivant : ${e}`));
     }
+    await cliquer(page, 'Générer les documents →');
     d.csv = await telecharger(page, 'Tableau (CSV)', path.join(OUT, 'resultats_onglets.csv'));
-    d.pdf = await telecharger(page, 'Résultats (PDF)', path.join(OUT, 'resultats_onglets.pdf'));
+    d.pdf = await telecharger(page, 'Compte rendu (PDF)', path.join(OUT, 'resultats_onglets.pdf'));
   });
 
   // 3. Téléphone (375 px) : page de départ, étape Locaux et résultats de l'exemple
@@ -163,12 +167,12 @@ async function aller(page, numero, nomEtape) {
     d.debordement_depart = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     await page.screenshot({ path: path.join(OUT, 'tel_depart.png'), fullPage: true });
     await chargerExemple(page);
-    await cliquer(page, 'Commencer — résultats');
-    await aller(page, 6, 'Résultats');
+    await cliquer(page, 'Commencer la pré-faisabilité');
+    await aller(page, 8, 'Documents');
     d.debordement_resultats = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     d.titre_y = (await page.locator('h2').first().boundingBox()).y;
     await page.screenshot({ path: path.join(OUT, 'tel_resultats.png'), fullPage: true });
-    await aller(page, 2, 'Locaux');
+    await aller(page, 3, 'Locaux');
     d.debordement_locaux = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     await page.screenshot({ path: path.join(OUT, 'tel_locaux.png'), fullPage: true });
   }, { width: 375, height: 812 });
@@ -176,7 +180,7 @@ async function aller(page, numero, nomEtape) {
   // 4. Grand écran
   await scenario('grand_ecran', browser, async (page, d) => {
     await chargerExemple(page);
-    await cliquer(page, 'Commencer — diagnostic complet');
+    await cliquer(page, 'Commencer la pré-faisabilité');
     await aller(page, 8, 'Documents');
     await page.screenshot({ path: path.join(OUT, 'grand_ecran_documents.png'), fullPage: false });
   }, { width: 2560, height: 1440 });
@@ -188,7 +192,7 @@ async function aller(page, numero, nomEtape) {
     let t = Date.now();
     await importerJSON(page, f);
     d.import_ms = Date.now() - t;
-    await cliquer(page, 'Commencer — diagnostic complet');
+    await cliquer(page, 'Commencer la pré-faisabilité');
     t = Date.now();
     await aller(page, 3, 'Locaux');
     d.liste_locaux_ms = Date.now() - t;
@@ -204,8 +208,7 @@ async function aller(page, numero, nomEtape) {
     t = Date.now();
     await aller(page, 8, 'Documents');
     d.documents_ms = Date.now() - t;
-    d.pdf_cr = await telecharger(page, 'Compte rendu complet (PDF)', path.join(OUT, 'cr_trente.pdf'));
-    d.pdf_res = await telecharger(page, 'Résultats (PDF)', path.join(OUT, 'res_trente.pdf'));
+    d.pdf_cr = await telecharger(page, 'Compte rendu (PDF)', path.join(OUT, 'cr_trente.pdf'));
   });
 
   // 6. Questionnaire en ligne : réponse → CSV téléchargé (réimporté par le test Python)

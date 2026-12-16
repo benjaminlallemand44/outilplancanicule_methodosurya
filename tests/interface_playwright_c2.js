@@ -80,7 +80,7 @@ async function exempleSud(page) {
   // 2. Photos : ajout d'un portrait (visage à flouter), export ZIP, réimport
   await scenario('photos_zip', browser, { width: 1440, height: 900 }, async (page, d) => {
     await exempleSud(page);
-    await cliquer(page, 'Commencer — diagnostic complet');
+    await cliquer(page, 'Commencer la pré-faisabilité');
     const t0 = Date.now();
     await page.locator('input[type=file]').first().setInputFiles(PHOTO);
     await attendre(page, 1500);

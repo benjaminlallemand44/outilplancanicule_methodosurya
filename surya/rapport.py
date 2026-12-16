@@ -116,6 +116,10 @@ QUESTIONS_DU_CAS = {
 }
 
 # Rubriques d'identification de l'audit (hors Excel), saisies dans l'outil pour la page de garde
+# Nom du parcours et du compte rendu (version 0.5.0) ; la méthode reste l'« audit de faisabilité d'actions
+# d'adaptation » de SURYA (cadre, annexes).
+TITRE_DOCUMENT = "Pré-faisabilité de solutions d'adaptation passive"
+
 CHAMPS_AUDIT = [
     ("etablissement", "Établissement"),
     ("adresse", "Adresse"),
@@ -375,14 +379,15 @@ def _logo(largeur=48 * mm):
 
 def _page_de_garde(audit, res, S):
     el = [_logo(), Spacer(1, 22 * mm), Paragraph("Compte rendu de visite", S["type_doc"]), Spacer(1, 2 * mm),
-          Titre1("Audit de faisabilité d'actions d'adaptation", S["titre"]),
+          Titre1(TITRE_DOCUMENT, S["titre"]),
           Spacer(1, 2 * mm), Paragraph("Plan rafraîchissement des écoles", S["sous_titre"]),
           Spacer(1, 10 * mm)]
     couverture = Couverture()
     couverture.hAlign = "LEFT"
     el += [couverture, Spacer(1, 12 * mm)]
-    lignes = [[Paragraph(f"<b>{_t(lib)}</b>", S["base"]), Paragraph(_t(audit.get(k) or "—"), S["base"])]
-              for k, lib in CHAMPS_AUDIT]
+    # parcours unique (0.5.0) : seuls les champs remplis figurent sur la page de garde
+    lignes = [[Paragraph(f"<b>{_t(lib)}</b>", S["base"]), Paragraph(_t(audit[k]), S["base"])]
+              for k, lib in CHAMPS_AUDIT if audit.get(k)]
     lignes.append([Paragraph("<b>Périmètre visité</b>", S["base"]),
                    Paragraph(f"{len(res['locaux'])} local(aux), {len(res['espaces'])} espace(s) extérieur(s)", S["base"])])
     lignes.append([Paragraph("<b>Édité le</b>", S["base"]), Paragraph(dt.date.today().strftime("%d/%m/%Y"), S["base"])])
@@ -1255,7 +1260,8 @@ def _presentation(d, res, S):
             choix += vue[:1]
     if choix:
         el += [CondPageBreak(60 * mm), Paragraph("Photos de la visite", S["h2"]), _planche(d, choix[:9], S),
-               Paragraph("Une photo par local ou espace ; toutes les photos figurent dans les fiches (annexe G).", S["petit"])]
+               Paragraph(f"Une photo par local ou espace ; toutes les photos figurent dans les fiches (annexe "
+                         f"{d.get('_annexe_fiches', 'G')}).", S["petit"])]
     return el
 
 
@@ -1396,7 +1402,7 @@ def generer_pdf(donnees: dict, complet: bool = True, photos: dict | None = None)
         canvas.saveState()
         canvas.setFont(_polices()["texte"], 7)
         canvas.setFillColor(NOIR)
-        canvas.drawString(15 * mm, 9 * mm, f"Audit de faisabilité d'actions d'adaptation — {titre_pied}"
+        canvas.drawString(15 * mm, 9 * mm, f"{TITRE_DOCUMENT} — {titre_pied}"
                           .encode("cp1252", "replace").decode("cp1252"))
         canvas.drawRightString(A4[0] - 15 * mm, 9 * mm, f"p. {doc.page}")
         canvas.setStrokeColor(BLEU)
@@ -1429,18 +1435,21 @@ def generer_pdf(donnees: dict, complet: bool = True, photos: dict | None = None)
         if audit.get("synthese"):
             el += [Paragraph("L'avis de l'auditeur", S["h2"]), Paragraph(_t(audit["synthese"]), S["base"])]
         el += _presentation(donnees, res, S)
-    # annexes : le détail complet
-    el += [PageBreak()] + _cadre(S, "Annexe A — Cadre de l'audit et définitions")
+    # annexes : le détail complet, numérotées dans l'ordre selon ce qui a été rempli (0.5.0)
+    lettres = iter("ABCDEFGHIJ")
+    titre_a = lambda t: f"Annexe {next(lettres)} — {t}"  # noqa: E731
+    el += [PageBreak()] + _cadre(S, titre_a("Cadre de l'audit et définitions"))
     if entites:
-        el += _synthese(res, S, "Annexe B — Statuts par local et par espace")
-        el += _plan_action(res, donnees, S, "Annexe C — Plan d'action détaillé")
-        el += _alertes(res, S, "Annexe D — Alertes")
-        el += [PageBreak()] + _donnees_manquantes(res, S, "Annexe E — Données manquantes")
+        el += _synthese(res, S, titre_a("Statuts par local et par espace"))
+        el += _plan_action(res, donnees, S, titre_a("Plan d'action détaillé"))
+        el += _alertes(res, S, titre_a("Alertes"))
+        el += [PageBreak()] + _donnees_manquantes(res, S, titre_a("Données manquantes"))
     if usagers:
-        el += _usagers_detail(donnees, S, "Annexe F — Questionnaire usagers : résultats détaillés")
-    el += _fiches(res, donnees, S, "G", "Annexe G — Fiches détaillées")
-    el += _annexe(donnees, S, "Annexe H — Seuils utilisés")
-    return _construire(el, audit, titre_pied, "Compte rendu — audit de faisabilité d'actions d'adaptation", pied)
+        el += _usagers_detail(donnees, S, titre_a("Questionnaire usagers : résultats détaillés"))
+    titre_fiches = titre_a("Fiches détaillées")
+    el += _fiches(res, donnees, S, titre_fiches.split()[1], titre_fiches)
+    el += _annexe(donnees, S, titre_a("Seuils utilisés"))
+    return _construire(el, audit, titre_pied, f"Compte rendu — {TITRE_DOCUMENT.lower()}", pied)
 
 
 def _construire(el, audit, titre_pied, titre, pied) -> bytes:

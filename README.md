@@ -57,12 +57,14 @@ statuts : `scripts/export_analyse.py`.
 
 Un **parcours guidé**. Au départ, l'utilisateur choisit :
 
-- **ce qu'il veut produire** :
-  - *Résultats de faisabilité* (équivalent de l'Excel) : Bâtiment → Locaux → Espaces extérieurs →
-    Façades → Vérification → Résultats (tableau, PDF des résultats, CSV) ;
-  - *Diagnostic complet* : Identification → Bâtiment → Locaux → Espaces extérieurs → Façades →
-    Questionnaires usagers → Vérification → Documents (compte rendu complet en PDF, PDF des résultats, CSV), avec en plus les
-    observations par local et espace et un commentaire général ;
+- **son parcours** :
+  - *Pré-faisabilité de solutions d'adaptation passive* (parcours unique depuis la version 0.5.0) :
+    Identification → Bâtiment → Locaux → Espaces extérieurs → Façades → Questionnaires usagers →
+    Vérification → Documents (compte rendu en PDF, tableau CSV). Seul le nom de l'école est demandé à
+    l'identification ; le reste de l'identification, les questionnaires usagers, les photos, les observations
+    et le commentaire général sont **facultatifs** : sans eux, on retrouve l'équivalent de l'Excel. Le compte
+    rendu ne contient que les parties remplies ;
+  - *Passage en travaux*, à partir de l'audit en cours ou d'un diagnostic existant ;
 - **comment remplir le questionnaire** (bâtiment, locaux, espaces) : *pas à pas* (un bloc par écran,
   « Suivant ») ou *fiches à onglets* (tous les blocs accessibles librement). Modifiable à tout moment.
 
@@ -73,18 +75,18 @@ tout ce qui manque avec un bouton « Compléter ». Les documents se génèrent 
 Le menu **⚙️ Réglages** (discret, en haut à droite) regroupe les seuils des règles (onglet
 `Paramètres` de l'Excel), l'exemple, l'import (JSON ou Excel de la méthode) et l'export de la saisie.
 
-**Compte rendu PDF** : page de garde, cadre de l'audit et statuts, synthèse, plan d'action par
+**Compte rendu PDF** (un seul document, selon ce qui a été rempli ; annexes numérotées dans l'ordre) : page de garde, cadre de l'audit et statuts, synthèse, plan d'action par
 solution (engageable / à valider / en place / exclue, avec quantités relevées), alertes typées AL / VA,
 données manquantes, fiche détaillée de chaque local et espace, seuils utilisés. Il est généré par
 `surya/rapport.py` (reportlab), sans dépendance à l'interface.
 
-**Questionnaire usagers** (diagnostic complet) : questionnaire confort estival (Q1 à Q24) en ligne
+**Questionnaire usagers** (facultatif) : questionnaire confort estival (Q1 à Q24) en ligne
 (lien `?questionnaire=<code>`), import CSV au même format, saisie de questionnaires papier, synthèse
 globale et matrice de correspondance ressenti / préconisations (proposition, voir
 `docs/points_a_trancher.md` § E1). Maquette : aucune réponse n'est stockée sur un serveur ; le passage
 à Supabase est préparé (`surya/stockage.py`, `docs/supabase.md`).
 
-**Photos** (diagnostic complet) : photos générales du bâtiment (étape Identification) et photos de
+**Photos** (facultatives) : photos générales du bâtiment (étape Identification) et photos de
 chaque local et espace (thème « Photos » de leur fiche), par fichier ou caméra de l'appareil, ou en
 une fois après la visite puis rattachées une à une. Chaque photo est réduite (1 600 px), redressée,
 datée d'après la prise de vue, et les visages détectés sont floutés (modèle YuNet, `surya/modeles`).

@@ -11,7 +11,7 @@ def test_logos_avec_texte_alternatif_et_titres_sans_niveau_saute():
     assert "alt='ACTEE" in htmls and "alt='Les certificats" in htmls
     assert not at.get("imgs")  # plus de st.image pour les logos (pas de texte alternatif possible)
     assert [h.value for h in at.header][:3] == ["1. Comment voulez-vous remplir le questionnaire ?",
-                                                 "2. Que voulez-vous produire ?", "3. Passer à l'action"]
+                                                 "2. Pré-faisabilité de solutions d'adaptation passive", "3. Passer à l'action"]
 
 
 def test_tableau_des_statuts_et_focus_clavier():

@@ -174,7 +174,7 @@ def test_app_enregistre_et_rouvre_un_audit(serveur):
     ph = PH.nouvelle("batiment", infos, "Façade")
     at.session_state["donnees"]["photos"].append(ph)
     at.session_state["photos_bin"] = {ph["id"]: j}
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if b.label.startswith("Suivant :")).click().run()  # changement d'étape : enregistré
     assert not at.exception, [e.value for e in at.exception]
     assert len(serveur.audits) == 1 and serveur.audits[0]["nom"].startswith("Groupe scolaire Les Pins")
@@ -194,7 +194,7 @@ def test_app_enregistre_et_rouvre_un_audit(serveur):
 def test_questionnaire_en_ligne_enregistre(serveur):
     at = app_connectee(serveur)
     next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if b.label.startswith("Suivant :")).click().run()
     code = serveur.audits[0]["code"]
     usager = AppTest.from_file(str(RACINE / "app.py"), default_timeout=120)
@@ -226,7 +226,7 @@ def test_ouvrir_un_audit_le_conserve(serveur):
     """Ouvrir un audit met à jour sa date de dernière modification (le délai de 3 ans repart)."""
     at = app_connectee(serveur)
     next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if b.label.startswith("Suivant :")).click().run()
     serveur.audits[0]["modifie_le"] = "2024-01-01T00:00:00+00:00"
     at2 = app_connectee(serveur)
@@ -247,7 +247,7 @@ def test_filtrer_audits():
 def test_nouvel_audit_garde_le_precedent(serveur):
     at = app_connectee(serveur)
     next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if b.key == "nouveau:entete").click().run()
     assert not at.exception, [e.value for e in at.exception]
     assert len(serveur.audits) == 1 and serveur.audits[0]["nom"].startswith("Groupe scolaire Les Pins")
@@ -255,7 +255,7 @@ def test_nouvel_audit_garde_le_precedent(serveur):
     assert at.session_state["mode"] is None and not at.warning  # connecté : pas de confirmation
     assert any(f"ouvrir:{serveur.audits[0]['id']}" == b.key for b in at.button)
     next(b for b in at.button if b.key == "depart:exemple").click().run()
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if b.label.startswith("Suivant :")).click().run()
     assert len(serveur.audits) == 2
 
@@ -285,7 +285,7 @@ def test_ouvrir_un_audit_ne_l_ecrase_pas(serveur):
     affichée avant l'ouverture (défaut trouvé en corrigeant C2-01 : l'audit était écrasé par une saisie vide)."""
     at = app_connectee(serveur)
     next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if b.label.startswith("Suivant :")).click().run()
     n = len(serveur.audits[0]["donnees"]["locaux"])
     at2 = app_connectee(serveur)  # nouvelle session : saisie vide à l'écran
@@ -297,14 +297,14 @@ def test_ouvrir_un_audit_ne_l_ecrase_pas(serveur):
 def test_pas_d_audit_vide_enregistre(serveur):
     """Changer d'étape sans rien avoir saisi ne crée pas de ligne « Audit sans nom » vide dans la base."""
     at = app_connectee(serveur)
-    next(b for b in at.button if b.label == "Commencer — résultats").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if b.label == "💾 Enregistrer").click().run()  # enregistrement demandé, rien de saisi
     assert not at.exception and serveur.audits == []
 
 
 def _vers_questionnaires(at):
     next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if (b.key or "").startswith("nav:") and "Questionnaires" in b.label).click().run()
     assert not at.exception, [e.value for e in at.exception]
 

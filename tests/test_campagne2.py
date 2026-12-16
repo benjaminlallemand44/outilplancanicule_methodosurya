@@ -105,7 +105,7 @@ def test_ouvrir_un_audit_ne_perd_pas_les_photos_si_le_telechargement_echoue(monk
     ph = PH.nouvelle("batiment", infos, "Façade")
     at.session_state["donnees"]["photos"].append(ph)
     at.session_state["photos_bin"] = {ph["id"]: j}
-    next(b for b in at.button if b.label == "Commencer — diagnostic complet").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
     next(b for b in at.button if b.label.startswith("Suivant :")).click().run()
     assert serveur.audits[0]["donnees"]["photos"][0]["id"] == ph["id"]
     # le stockage répond en erreur pendant l'ouverture

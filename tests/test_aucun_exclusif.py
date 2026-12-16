@@ -7,8 +7,8 @@ from test_interface_apptest import D, app, charger, clic, demarrer, gen
 def test_cocher_aucun_decoche_le_reste_et_inversement():
     at = app()
     charger(at, {"locaux": [{"L-01": "A"}]})
-    demarrer(at, "resultats", "libre")
-    clic(at, key="nav:1")
+    demarrer(at, "complet", "libre")
+    clic(at, key="nav:2")
     clic(at, contient="Modifier")
     g, i = gen(at), D(at)["locaux"][0]["_id"]
     base = f"{g}:locaux:{i}:L-10:"

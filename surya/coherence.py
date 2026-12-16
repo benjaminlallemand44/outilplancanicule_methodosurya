@@ -1,4 +1,4 @@
-"""Contrôles de cohérence de la saisie (retours du diagnostic complet, T27 et T28).
+"""Contrôles de cohérence de la saisie (retours d'un test de diagnostic sur le terrain, T27 et T28).
 
 Ce ne sont que des avertissements : ils ne changent aucun statut, ils signalent une réponse à relire.
 """

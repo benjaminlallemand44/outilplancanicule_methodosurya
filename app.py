@@ -2,9 +2,9 @@
 
 Lancement : streamlit run app.py
 
-L'utilisateur choisit d'abord le type d'audit (résultats de faisabilité, équivalent de l'Excel, ou
-diagnostic complet avec compte rendu) et la façon de saisir les locaux, puis suit les étapes dans
-l'ordre ; les documents sont générés à la dernière étape.
+L'utilisateur choisit la façon de saisir les locaux, puis suit les étapes du parcours « Pré-faisabilité de
+solutions d'adaptation passive » (parties facultatives comprises) ; le compte rendu est généré à la dernière
+étape. Le passage en travaux reprend ensuite l'audit.
 
 Les réponses vivent dans ``st.session_state.donnees`` (aucune base de données) ; le calcul est
 délégué à ``surya.moteur`` et le PDF à ``surya.rapport``, qui ne dépendent pas de l'interface.
@@ -58,18 +58,16 @@ from surya.rapport import donnee_manquante as _manquante
 RACINE = Path(__file__).parent
 
 MODES = {
-    "resultats": {
-        "titre": "Résultats de faisabilité",
-        "court": "Résultats",
-        "etapes": ["Bâtiment", "Locaux", "Espaces extérieurs", "Façades", "Vérification", "Résultats"],
-    },
+    # Parcours unique de diagnostic (version 0.5.0) : il remplace « Résultats de faisabilité » et « Diagnostic
+    # complet ». Identification détaillée, observations, photos, questionnaires et commentaire sont facultatifs :
+    # sans eux, on obtient l'équivalent de l'Excel SURYA. La clé interne reste « complet ».
     "complet": {
-        "titre": "Diagnostic complet",
-        "court": "Diagnostic complet",
+        "titre": "Pré-faisabilité de solutions d'adaptation passive",
+        "court": "Pré-faisabilité",
         "etapes": ["Identification", "Bâtiment", "Locaux", "Espaces extérieurs", "Façades", "Questionnaires usagers",
                    "Vérification", "Documents"],
     },
-    # 3e parcours : passage en travaux, à partir de l'audit en cours (diagnostic complet) ou d'un diagnostic existant
+    # Passage en travaux, à partir de l'audit en cours (pré-faisabilité) ou d'un diagnostic existant
     "travaux": {
         "titre": "Passage en travaux",
         "court": "Travaux",
@@ -507,26 +505,15 @@ def ecran_depart():
     ss.saisie = choix
     st.caption("Vous pourrez changer de mode à tout moment depuis les étapes Bâtiment, Locaux et Espaces extérieurs.")
 
-    st.header("2. Que voulez-vous produire ?")
-    c1, c2 = st.columns(2, gap="large")
-    with c1.container(border=True, height="stretch"):
-        st.markdown("### Résultats de faisabilité")
-        st.markdown("L'équivalent de l'Excel de la méthode SURYA : vous saisissez le nom de l'école, le bâtiment, les "
-                    "façades, les locaux et les espaces extérieurs, et vous obtenez les statuts de chaque solution.")
-        st.markdown("**À la fin :** tableau des statuts à l'écran, **PDF des résultats** (2 à 3 pages), export CSV.")
-        st.markdown(f":gray[{len(MODES['resultats']['etapes'])} étapes : "
-                    f"{' → '.join(MODES['resultats']['etapes'])}]")
-        if st.button("Commencer — résultats", type="primary", width="stretch"):
-            demarrer("resultats")
-    with c2.container(border=True, height="stretch"):
-        st.markdown("### Diagnostic complet")
-        st.markdown("Même saisie, avec en plus l'identification de l'audit (établissement, auditeur, date), vos "
-                    "observations par local et espace, les **questionnaires usagers** (confort estival) et un "
-                    "commentaire général.")
-        st.markdown("**À la fin :** le **compte rendu complet** (synthèse en une page, présentation du bâtiment, "
-                    "ressenti des usagers, pistes d'action, détail en annexes) et le PDF des résultats.")
+    st.header("2. Pré-faisabilité de solutions d'adaptation passive")
+    with st.container(border=True):
+        st.markdown("Vous saisissez le nom de l'école, le bâtiment, les locaux, les espaces extérieurs et les façades : "
+                    "l'outil établit les statuts de chaque solution, comme l'Excel de la méthode SURYA.")
+        st.markdown("**Facultatif**, selon le temps disponible : l'identification complète de l'audit (adresse, "
+                    "auditeur, date…), vos observations et photos, les **questionnaires usagers** et un commentaire "
+                    "général. Le compte rendu reprend ce que vous avez rempli et omet le reste.")
         st.markdown(f":gray[{len(MODES['complet']['etapes'])} étapes : {' → '.join(MODES['complet']['etapes'])}]")
-        if st.button("Commencer — diagnostic complet", type="primary", width="stretch"):
+        if st.button("Commencer la pré-faisabilité", type="primary", width="stretch"):
             demarrer("complet")
 
     st.header("3. Passer à l'action")
@@ -540,11 +527,11 @@ def ecran_depart():
         b1, b2 = st.columns(2)
         with b1:
             if st.button("À partir de l'audit en cours", type="primary", width="stretch", disabled=not audit_en_cours,
-                         help=None if audit_en_cours else "Faites d'abord un diagnostic complet, ou ouvrez un audit "
+                         help=None if audit_en_cours else "Faites d'abord une pré-faisabilité, ou ouvrez un audit "
                                                           "enregistré ou un exemple."):
                 demarrer("travaux")
-            st.caption("Diagnostic complet fait avec l'outil (méthode SURYA)." if audit_en_cours else
-                       "Disponible dès qu'un audit est en cours (diagnostic complet, audit enregistré ou exemple).")
+            st.caption("Pré-faisabilité faite avec l'outil (méthode SURYA)." if audit_en_cours else
+                       "Disponible dès qu'un audit est en cours (pré-faisabilité, audit enregistré ou exemple).")
         with b2:
             if st.button("À partir d'un diagnostic existant", width="stretch"):
                 demarrer("externe")
@@ -895,18 +882,20 @@ def import_groupe():
 # ------------------------------------------------------------------ étapes
 def etape_identification():
     st.header("Identification de l'audit")
-    st.markdown("Ces informations figurent en page de garde du compte rendu. Elles n'interviennent pas dans le calcul.")
+    st.markdown("Ces informations figurent en page de garde du compte rendu et dans « Vos audits enregistrés ». "
+                "Elles n'interviennent pas dans le calcul. Seul le **nom de l'école** est demandé ; le reste est "
+                "facultatif et n'apparaît dans le compte rendu que s'il est rempli.")
     a = D["audit"]
     cols = st.columns(2, gap="large")
     for n, (k, lib) in enumerate(CHAMPS_AUDIT):
-        v = cols[n % 2].text_input(lib, value=a.get(k, ""), key=cle("audit", k)).strip()
+        lib_aff = lib if k == "etablissement" else f"{lib} (facultatif)"
+        v = cols[n % 2].text_input(lib_aff, value=a.get(k, ""), key=cle("audit", k)).strip()
         if v:
             a[k] = v
         else:
             a.pop(k, None)
-    manque = [lib for k, lib in CHAMPS_AUDIT if not a.get(k)]
-    avertir([], [f"{lib}" for lib in manque])
-    st.subheader("Photos générales du bâtiment")
+    avertir([], [] if a.get("etablissement") else ["Établissement"])
+    st.subheader("Photos générales du bâtiment :gray[(facultatif)]")
     st.markdown("Façade principale, vue d'ensemble, cour : la photo étiquetée « Façade » illustre la synthèse du "
                 "compte rendu.")
     bloc_photos("batiment", "batiment")
@@ -947,18 +936,6 @@ def etape_batiment():
     with c2:
         selecteur_saisie("batiment")
     st.markdown("Données générales du bâtiment. Certaines questions n'apparaissent que si elles ont un objet.")
-    if ss.mode == "resultats":  # T1 : ce parcours n'a pas d'étape Identification ; le nom sert aussi à la liste d'audits
-        a_id = D["audit"]
-        with st.container(border=True):
-            st.markdown("**Établissement** :gray[(repris dans le PDF des résultats et dans « Vos audits enregistrés »)]")
-            cols = st.columns([1.2, 1.4, 1])
-            for col, (k, lib) in zip(cols, [("etablissement", "Nom de l'école ou du groupe scolaire"),
-                                            ("adresse", "Adresse"), ("commune", "Commune")]):
-                v = col.text_input(lib, value=a_id.get(k, ""), key=cle("audit_res", k)).strip()
-                if v:
-                    a_id[k] = v
-                else:
-                    a_id.pop(k, None)
     b = D["batiment"]
     etats = lambda: moteur.etats_batiment(b, D["facades"])  # noqa: E731
     secs = SECTIONS_BATIMENT
@@ -1076,9 +1053,8 @@ def themes(cle_liste: str) -> list[tuple]:
     th = [("section", s["titre"], s) for s in ENTITES[cle_liste]["sections"]]
     if cle_liste == "locaux":
         th.insert(2, ("murs", "Murs et baies en façade", None))
-    if ss.mode == "complet":
-        th.append(("observations", "Observations", None))
-        th.append(("photos", "Photos", None))
+    th.append(("observations", "Observations (facultatif)", None))
+    th.append(("photos", "Photos (facultatif)", None))
     return th
 
 
@@ -1155,8 +1131,7 @@ def liste_entites(cle_liste: str):
     if st.button(f"➕ Ajouter {cfg['un']}", type="primary" if not liste else "secondary"):
         liste.append({"_id": uuid.uuid4().hex[:8]})
         ouvrir(cle_liste, len(liste) - 1)
-    if ss.mode == "complet":
-        import_groupe()
+    import_groupe()
     pied()
 
 
@@ -1378,9 +1353,8 @@ def etape_verification():
             action()
 
     with st.container(border=True):
-        if ss.mode == "complet":
-            manque = [lib for k, lib in CHAMPS_AUDIT if not D["audit"].get(k)]
-            ligne("audit", "Identification", len(manque), ", ".join(manque), lambda: aller("Identification"))
+        manque = [] if D["audit"].get("etablissement") else ["nom de l'école"]
+        ligne("audit", "Identification", len(manque), ", ".join(manque), lambda: aller("Identification"))
         q = sans_reponse(SECTIONS_BATIMENT, D["batiment"], lambda: moteur.etats_batiment(D["batiment"], D["facades"]), CB)
         def vers_batiment():
             ss.theme["batiment"] = premier_bloc_batiment_incomplet()
@@ -1402,23 +1376,21 @@ def etape_verification():
                     ss.theme[c] = premier_theme_incomplet(c, xx)
                     aller(ENTITES[c]["titre"])
                 ligne(f"{cle_liste}:{x['_id']}", nom_entite(x, i, cle_liste), n, detail, action)
-    if ss.mode == "complet":
-        n = len(D["questionnaires"])
-        c1, c2, c3 = st.columns([3, 4, 1.3], vertical_alignment="center")
-        c1.markdown(f"{'✅' if n >= QU.MIN_REPONDANTS else 'ℹ️'} **Questionnaires usagers**")
-        c2.markdown(f"{n} réponse(s)" + ("" if n >= QU.MIN_REPONDANTS else
-                                           f" — facultatif ; la synthèse demande au moins {QU.MIN_REPONDANTS} réponses"))
-        if n < QU.MIN_REPONDANTS and c3.button("Ajouter", key="verif:quest", width="stretch"):
-            aller("Questionnaires usagers")
-    if ss.mode == "complet":
-        bilan = PH.bilan_attendues(D)
-        a_rattacher = len(PH.de_la_cible(D, ""))
-        c1, c2, c3 = st.columns([3, 4, 1.3], vertical_alignment="center")
-        c1.markdown(f"{'✅' if not bilan and not a_rattacher else 'ℹ️'} **Photos** ({len(D['photos'])})")
-        detail = " · ".join(f"{n} : {', '.join(m)}" for n, m in bilan[:6]) + (" …" if len(bilan) > 6 else "")
-        c2.markdown((f"{a_rattacher} photo(s) à rattacher. " if a_rattacher else "")
-                    + (f"Photos attendues manquantes — {html.escape(detail)}" if bilan else "Toutes les photos attendues sont là.")
-                    + " :gray[(facultatif)]")
+    n = len(D["questionnaires"])
+    c1, c2, c3 = st.columns([3, 4, 1.3], vertical_alignment="center")
+    c1.markdown(f"{'✅' if n >= QU.MIN_REPONDANTS else 'ℹ️'} **Questionnaires usagers**")
+    c2.markdown(f"{n} réponse(s)" + ("" if n >= QU.MIN_REPONDANTS else
+                                       f" — facultatif ; la synthèse demande au moins {QU.MIN_REPONDANTS} réponses"))
+    if n < QU.MIN_REPONDANTS and c3.button("Ajouter", key="verif:quest", width="stretch"):
+        aller("Questionnaires usagers")
+    bilan = PH.bilan_attendues(D)
+    a_rattacher = len(PH.de_la_cible(D, ""))
+    c1, c2, c3 = st.columns([3, 4, 1.3], vertical_alignment="center")
+    c1.markdown(f"{'✅' if not bilan and not a_rattacher else 'ℹ️'} **Photos** ({len(D['photos'])})")
+    detail = " · ".join(f"{n} : {', '.join(m)}" for n, m in bilan[:6]) + (" …" if len(bilan) > 6 else "")
+    c2.markdown((f"{a_rattacher} photo(s) à rattacher. " if a_rattacher else "")
+                + (f"Photos attendues manquantes — {html.escape(detail)}" if bilan else "Toutes les photos attendues sont là.")
+                + " :gray[(facultatif)]")
     for c in ("locaux", "espaces"):
         for n in doublons(c):
             st.warning(f"Plusieurs {ENTITES[c]['titre'].lower()} portent le même nom « {n} » : renommez-les pour les "
@@ -1427,7 +1399,7 @@ def etape_verification():
         st.warning(f"**{html.escape(nom_entite(D[c][k], k, c))}** — {msg}", icon="🔎")
     if total == 0:
         st.success("Tout est renseigné.")
-    pied(suivant_label="Générer les documents →" if ss.mode == "complet" else "Voir les résultats →")
+    pied(suivant_label="Générer les documents →")
 
 
 # --- questionnaires usagers ---------------------------------------------------------------------
@@ -1764,8 +1736,7 @@ def _pdf(donnees_json: str, complet: bool, photos: tuple = ()) -> bytes:
 
 
 def etape_documents():
-    complet = ss.mode == "complet"
-    st.header("Documents" if complet else "Résultats")
+    st.header("Documents")
     res = moteur.calculer(D)
     if not res["locaux"] and not res["espaces"]:
         st.info("Ajoutez au moins un local ou un espace extérieur pour obtenir des résultats.")
@@ -1775,52 +1746,35 @@ def etape_documents():
     base = unicodedata.normalize("NFKD", a.get("etablissement", "audit")).encode("ascii", "ignore").decode()
     suffixe = "".join(c if c.isalnum() else "_" for c in base).strip("_") + ".pdf"
     with st.container(border=True):
-        if complet:
-            st.subheader("Vos documents")
-            v = st.text_area("Commentaire général de l'auditeur (facultatif, repris dans le compte rendu)",
-                             value=a.get("synthese", ""), key=cle("audit", "synthese")).strip()
-            if v:
-                a["synthese"] = v
-            else:
-                a.pop("synthese", None)
+        st.subheader("Vos documents")
+        v = st.text_area("Commentaire général de l'auditeur (facultatif, repris dans le compte rendu s'il est rempli)",
+                         value=a.get("synthese", ""), key=cle("audit", "synthese")).strip()
+        if v:
+            a["synthese"] = v
         else:
-            st.subheader("Télécharger les résultats")
+            a.pop("synthese", None)
         donnees_json = json.dumps(D, ensure_ascii=False, sort_keys=True)
-        cols = st.columns([1.3, 1, 0.7] if complet else [1, 0.6, 1.4])
-        if complet:
-            utiles = tuple((ph["id"], ss.photos_bin[ph["id"]]) for ph in D["photos"] if ph["id"] in ss.photos_bin)
-            cols[0].download_button("Compte rendu complet (PDF)", _pdf(donnees_json, True, utiles),
-                                    file_name="compte_rendu_" + suffixe, mime="application/pdf", type="primary",
-                                    width="stretch")
-            cols[0].caption("Synthèse en une page, bâtiment, ressenti des usagers, pistes d'action et points à lever ; détail en annexes.")
-            k_res, k_csv = 1, 2
-        else:
-            k_res, k_csv = 0, 1
-        cols[k_res].download_button("Résultats (PDF)", _pdf(donnees_json, False), file_name="resultats_" + suffixe,
-                                    mime="application/pdf", type="secondary" if complet else "primary", width="stretch")
-        cols[k_res].caption("Statuts, alertes et données manquantes (2 à 3 pages).")
-        cols[k_csv].download_button("Tableau (CSV)", _export_csv(res).encode("utf-8-sig"),
-                                    file_name="resultats_surya.csv", mime="text/csv", width="stretch")
-        if not complet:
-            with cols[2]:
-                st.caption("Besoin du compte rendu complet (synthèse, bâtiment, pistes d'action, annexes) ?")
-                if st.button("Passer au diagnostic complet", width="stretch"):
-                    ss.mode = "complet"
-                    ss.etape_max = len(etapes()) - 1
-                    ss.message = None
-                    aller("Identification")
-    if complet:
-        with st.container(border=True):
-            st.subheader("Et maintenant : passer à l'action")
-            st.markdown("Le **passage en travaux** reprend cet audit pour préparer le pré-programme à présenter aux élus, "
-                        "choisir l'accompagnement (maîtrise d'œuvre, ingénierie du territoire) et produire les pièces "
-                        "de consultation (CCTP).")
-            if st.button("Préparer le passage en travaux →", type="primary", key="vers_travaux"):
-                enregistrer(silencieux=True)
-                ss.mode = "travaux"
-                ss.etape, ss.etape_max = 0, len(MODES["travaux"]["etapes"]) - 1
-                ss.vue, ss.haut = "parcours", True
-                st.rerun()
+        cols = st.columns([1.3, 0.7])
+        utiles = tuple((ph["id"], ss.photos_bin[ph["id"]]) for ph in D["photos"] if ph["id"] in ss.photos_bin)
+        cols[0].download_button("Compte rendu (PDF)", _pdf(donnees_json, True, utiles),
+                                file_name="compte_rendu_" + suffixe, mime="application/pdf", type="primary",
+                                width="stretch")
+        cols[0].caption("Synthèse, bâtiment, pistes d'action et points à lever, détail en annexes. Les parties "
+                        "facultatives (usagers, photos, observations) n'y figurent que si elles sont remplies.")
+        cols[1].download_button("Tableau (CSV)", _export_csv(res).encode("utf-8-sig"),
+                                file_name="resultats_surya.csv", mime="text/csv", width="stretch")
+        cols[1].caption("Statuts par local et par espace, pour comparer avec l'Excel SURYA.")
+    with st.container(border=True):
+        st.subheader("Et maintenant : passer à l'action")
+        st.markdown("Le **passage en travaux** reprend cet audit pour préparer le pré-programme à présenter aux élus, "
+                    "choisir l'accompagnement (maîtrise d'œuvre, ingénierie du territoire) et produire les pièces "
+                    "de consultation (CCTP).")
+        if st.button("Préparer le passage en travaux →", type="primary", key="vers_travaux"):
+            enregistrer(silencieux=True)
+            ss.mode = "travaux"
+            ss.etape, ss.etape_max = 0, len(MODES["travaux"]["etapes"]) - 1
+            ss.vue, ss.haut = "parcours", True
+            st.rerun()
     schema = plan.svg(D, res)
     if schema:
         st.subheader("Plan simplifié")
@@ -2032,7 +1986,7 @@ def etape_diagnostic_externe():
     """Saisie simplifiée d'un diagnostic réalisé hors de la méthode SURYA."""
     st.header("Diagnostic existant")
     st.markdown("<p class='actee-chapo'>Reportez ici les préconisations d'un diagnostic de confort d'été réalisé hors de "
-                "la méthode SURYA. L'outil leur applique ensuite les mêmes règles que pour un diagnostic complet : "
+                "la méthode SURYA. L'outil leur applique ensuite les mêmes règles que pour une pré-faisabilité : "
                 "niveau de mise en œuvre, maîtrise d'œuvre, prestations préalables, CCTP. L'auditeur reste responsable "
                 "de la traduction du rapport : en cas de doute, cochez « à confirmer ».</p>", unsafe_allow_html=True)
     de = D.setdefault("diagnostic_externe", {})
@@ -2640,6 +2594,9 @@ if st.query_params.get("questionnaire"):
     page_usager(st.query_params["questionnaire"])
 elif ss.mode is None:
     ecran_depart()
+elif ss.mode not in MODES:  # ancien parcours « Résultats » (0.4 et avant), encore en mémoire de session
+    ss.mode = "complet"
+    st.rerun()
 elif ss.vue == "reglages":
     entete()
     vue_reglages()

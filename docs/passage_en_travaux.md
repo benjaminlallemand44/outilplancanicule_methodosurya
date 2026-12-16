@@ -2,7 +2,8 @@
 
 Proposition d'un collègue d'ACTEE (base : commit `b094911`), intégrée à l'outil le 25/11/2026 sous la forme
 d'un **3ᵉ parcours, « Passage en travaux »**, à côté de « Résultats de faisabilité » et « Diagnostic
-complet ». Le diagnostic complet s'arrête à l'étape Documents, qui propose « Préparer le passage en
+complet ». Depuis la version 0.5.0, ces deux derniers sont fusionnés en un seul parcours, « Pré-faisabilité de
+solutions d'adaptation passive », appelé ci-dessous diagnostic. Le diagnostic s'arrête à l'étape Documents, qui propose « Préparer le passage en
 travaux → » ; le passage en travaux propose en retour « ← Documents du diagnostic ».
 
 ## Deux façons d'y arriver
