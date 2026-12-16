@@ -23,7 +23,7 @@ Community Cloud, une seconde application pointant sur ce commit.
   l'audit (ni en base, ni dans le JSON exporté) : les audits enregistrés et les exports existants, quel que soit
   le parcours d'origine, s'ouvrent normalement. Une session restée sur l'ancien parcours bascule sur le nouveau
   sans perte de saisie. Vues d'analyse, export et notebook non concernés.
-- Non mis à jour : la présentation `docs/presentation/Outil_methode_SURYA_presentation.pptx` (captures d'écran de
+- Présentation `docs/presentation/Outil_methode_SURYA_presentation.pptx` mise à jour (textes et captures de la 0.5.0).
   la 0.4.x).
 
 ## 0.4.2 — 15 décembre 2026

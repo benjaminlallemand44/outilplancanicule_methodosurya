@@ -143,7 +143,7 @@ def construire(gabarit, sortie):
     s = prs.slides.add_slide(mise_en_page(prs, "Titre"))
     ecrire(zone(s, 11).text_frame, ["L’outil d’audit de faisabilité — méthode SURYA"])
     ecrire(zone(s, 1).text_frame, ["Parcours, documents, passage à l’action et données"])
-    ecrire(zone(s, 15).text_frame, ["Maquette de test · novembre 2026", "ACTEE"])
+    ecrire(zone(s, 15).text_frame, ["Maquette de test · version 0.5.0 · décembre 2026", "ACTEE"])
     bandeau_methode(s)
     notes(s, "Outil en ligne : https://outilplancanicule.streamlit.app/ — les captures montrent l’école type du Sud, "
              "un exemple fictif livré avec l’outil.")
@@ -155,7 +155,7 @@ def construire(gabarit, sortie):
         "sans bloquer.",
         "À la fin : des documents prêts à diffuser, et désormais un passage en travaux."],
         [("134", "règles et alertes reprises de l’Excel"), ("0", "écart avec l’Excel corrigé (3 000 cas)"),
-         ("3", "parcours")],
+         ("1", "parcours de diagnostic, des parties facultatives")],
         "0 écart : l’Excel recalculé avec ses références réparées (catégorie A des points à trancher) donne exactement "
         "les statuts de l’outil.")
 
@@ -166,14 +166,14 @@ def construire(gabarit, sortie):
 
     # 1. parcours et saisie
     partie(prs, "Partie 1", "1.", "Les parcours et la saisie",
-           "Trois parcours selon ce que l’on veut produire, une saisie guidée, des statuts calculés en direct.")
-    une_capture(prs, "Au départ : trois parcours", "s01b_parcours", [
-        ("Résultats de faisabilité", True), "L’équivalent de l’Excel : 6 étapes, jusqu’au tableau des statuts et au PDF "
-        "des résultats.",
-        ("Diagnostic complet", True), "Même saisie, plus l’identification, les observations et les questionnaires "
-        "usagers : 8 étapes, jusqu’au compte rendu.",
-        ("Passage en travaux", True), "Depuis l’audit en cours ou un diagnostic réalisé hors méthode SURYA.",
-        "On passe d’un parcours à l’autre sans perdre la saisie."])
+           "Un parcours de pré-faisabilité avec des parties facultatives, une saisie guidée, des statuts calculés en direct.")
+    une_capture(prs, "Au départ : un parcours, et le passage à l’action", "s01b_parcours", [
+        ("Pré-faisabilité de solutions d’adaptation passive", True), "8 étapes, de l’identification aux documents. "
+        "Obligatoire : le nom de l’école, le bâtiment, les locaux, les espaces extérieurs et les façades — "
+        "l’équivalent de l’Excel.",
+        ("Facultatif", True), "Le reste de l’identification, les questionnaires usagers, les photos, les observations "
+        "et le commentaire général, selon le temps disponible.",
+        ("Passage en travaux", True), "Depuis l’audit en cours ou un diagnostic réalisé hors méthode SURYA."])
     deux_captures(prs, "Deux façons de remplir : pas à pas ou par onglets",
                   ("s04_batiment", "Bâtiment, pas à pas"), ("s06_local_theme1", "Local, premier thème"), [
                       "Pas à pas : un bloc par écran, avec « Suivant » — idéal pendant la visite. Fiches à onglets : tous les "
@@ -193,24 +193,23 @@ def construire(gabarit, sortie):
         "L’étape vient après les locaux et les espaces : l’outil coche d’office les façades qu’ils citent.",
         "Quatre questions par façade : alignement sur la rue, accès, obstacles, support des protections.",
         "Les règles des protections solaires et de l’ombrage adossé les lisent pour chaque local."])
-    deux_captures(prs, "Diagnostic complet : le ressenti des usagers",
+    deux_captures(prs, "Facultatif : le ressenti des usagers",
                   ("s17_usager", "Le questionnaire en ligne, côté enseignant"),
                   ("s09b_synthese", "Synthèse et croisement avec l’audit"), [
                       "Questionnaire confort estival (24 questions, 5 minutes), anonyme, par lien en ligne ; ou import d’un "
                       "fichier, ou saisie d’un questionnaire papier. Synthèse pour l’établissement et matrice qui croise "
                       "le ressenti avec les préconisations (proposition à valider, catégorie E des points à trancher)."])
     une_capture(prs, "Avant les documents : une vérification, sans blocage", "s10_verification", [
-        "Identification, bâtiment, façades citées, chaque local et chaque espace : réponses manquantes et solutions "
-        "« Sous réserve » faute de données.",
+        "Nom de l’école, bâtiment, façades citées, chaque local et chaque espace : réponses manquantes et solutions "
+        "« Sous réserve » faute de données. Les parties facultatives sont signalées sans être exigées.",
         "On peut générer les documents à tout moment : les manques y sont signalés."])
 
     # 2. documents
     partie(prs, "Partie 2", "2.", "Les documents",
-           "Un compte rendu orienté décision, le PDF des résultats et un export pour Excel.")
+           "Un seul compte rendu, selon ce qui a été rempli, et un export pour Excel.")
     une_capture(prs, "Les documents, en un clic", "s11_documents", [
-        ("Compte rendu complet (PDF)", True), "Synthèse en une page, bâtiment, ressenti des usagers, pistes d’action ; "
-        "le détail passe en annexes.",
-        ("Résultats (PDF)", True), "2 à 3 pages : statuts, alertes, données manquantes.",
+        ("Compte rendu (PDF)", True), "Synthèse en une page, bâtiment, pistes d’action ; le détail passe en annexes. "
+        "Les parties facultatives (usagers, photos, observations) n’y figurent que si elles sont remplies.",
         ("Tableau (CSV)", True), "Une ligne par solution et par local, pour Excel.",
         "En bas de l’écran : « Passer à l’action » ouvre le passage en travaux."])
     pages(prs, "Le compte rendu, orienté décision",
@@ -252,11 +251,13 @@ def construire(gabarit, sortie):
         ("Avant une diffusion institutionnelle : hébergement maîtrisé et notice RGPD.", 0)])
 
     chiffres(prs, "Fiabilité et suites", "Où en est la maquette", [
-        "Deux campagnes de tests : la n° 1 a corrigé 36 anomalies sur 37 ; la n° 2 (26/11) confirme le moteur et "
-        "relève des défauts dans les fonctions récentes (photos, imports, passage en travaux), en cours de correction.",
-        "À venir : décisions de méthode (réunions points à trancher), test sur une école réelle, base de coûts du "
-        "passage en travaux, lecture des diagnostics par IA (février 2027)."],
-        [("976", "tests automatiques"), ("0", "écart avec l’Excel corrigé"), ("2", "campagnes de tests")])
+        "Deux campagnes de tests, puis un premier diagnostic sur le terrain : ses retours ont donné des aides à la "
+        "saisie, des contrôles de cohérence et un compte rendu plus lisible (versions 0.4.1 et 0.4.2).",
+        "Décisions de méthode : les 13 points sur lesquels l’équipe est d’accord sont appliqués (version 0.4.0) ; "
+        "les deux parcours de diagnostic sont fusionnés (version 0.5.0).",
+        "À venir : points restant à trancher, base de coûts du passage en travaux, lecture des diagnostics par IA "
+        "(février 2027)."],
+        [("999", "tests automatiques"), ("0", "écart avec l’Excel corrigé"), ("2", "campagnes de tests")])
 
     s = prs.slides.add_slide(mise_en_page(prs, "Fin"))
     ecrire(zone(s, 1).text_frame, ["Merci pour votre attention !"])
