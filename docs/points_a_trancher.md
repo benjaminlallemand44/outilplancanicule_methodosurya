@@ -10,7 +10,7 @@ Ce document contient :
 
 - les points **sans réponse** de SURYA : A3 et A4 (partie ouverte), G1, G4, H1, H2 ;
 - les points **à moitié tranchés** : E1, E3, G3 (C1 tranché le 21/12/2026) (réponse de SURYA reportée en tête de chaque point) ;
-- les points que SURYA renvoie à l'outil (« question d'outil ») : B10, C6 ;
+- les points que SURYA renvoyait à l'outil (« question d'outil ») : B10 et C6, tranchés le 21/12/2026 ;
 - les points **à réexpliquer en interne** avant d'être soumis : B7, B8, B9, C3, F6, F10, G2, G5 (à relire au
   regard des règles V3) ;
 - **nouveau, partie I** : les choix d'interprétation faits pour appliquer les règles V3 dans l'outil et les points à
@@ -80,8 +80,8 @@ ils divergent, c'est à trancher en réunion :
 | Catégorie | Sans réponse de SURYA | Réponse partielle de SURYA | Renvoyés à l'outil | À réexpliquer en interne |
 |---|---|---|---|---|
 | A | A3, A4 (partie ouverte) | — | — | — |
-| B | — | — | B10 | B7, B8, B9 |
-| C | — | — (C1 tranché) | C6 | C3 |
+| B | — | — | — (B10 tranché) | B7, B8, B9 |
+| C | — | — (C1 tranché) | — (C6 tranché) | C3 |
 | E | — | E1, E3 | — | — |
 | F | — | — | — | F6, F10 (F8 sans objet) |
 | G | G1, G4 | G3 | — | G2, G5 |
@@ -308,7 +308,7 @@ peut saisir « RDC » pour un rez-de-jardin).
 
 **Bilan des retours : à trancher.** Vincent : option 2 (avertissement et texte explicatif) ; Claire : option 1 (façades obligatoires).
 
-**Réponse de SURYA (suivi des avis, 20/12/2026) :** « question d'outil » : SURYA laisse le choix à l'équipe ACTEE. **À trancher en interne**, avec les retours des testeurs sur la saisie.
+**Réponse de SURYA (suivi des avis, 20/12/2026) :** « question d'outil » : SURYA laisse le choix à l'équipe ACTEE. **Décision de l'équipe ACTEE (21/12/2026) :** option 2 (avertir sans bloquer), avec le texte demandé par Vincent : l'avertissement dit combien de solutions restent « Sous réserve » faute de données à cause de la façade. **Fait en 0.8.0.**
 
 **Contexte.** Plusieurs règles (PV-5 à PV-7, PH-4, PH-6, PH-8 à PH-10, OA-4) lisent la description de la
 façade du bâtiment qui a la même orientation que le mur du local (accès d'une nacelle, alignement sur la
@@ -350,6 +350,8 @@ cochées d'office ; l'étape Vérification signale celles qui restent incomplèt
 **Bilan des retours, C6 : à trancher.** Vincent : garder 4 murs ; Claire s'interroge sur les grands locaux aux façades traitées différemment.
 
 **Réponse de SURYA (suivi des avis, 20/12/2026) :** « question d'outil ». **À trancher en interne.**
+
+**Décision de l'équipe ACTEE (21/12/2026), C6 :** suivre Claire : 8 murs au plus par local, plusieurs murs pouvant avoir la même orientation ; nombre de locaux illimité. **Fait en 0.8.0.**
 
 **C3 en détail.** La règle CO-1 vise les bureaux trop occupés. Dans l'Excel, sa condition est écrite :
 « L-02 = Bureaux, Bureau, « Bureau, salle des maîtres, salle de réunion » ou « Bureau, salle des professeurs,
@@ -609,6 +611,8 @@ aussi choisir 5 ou 10).
 **Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : d'accord, avec des ajouts ; Amaury : risque de requalification en mission de maîtrise d'œuvre.
 
 **Réponse de SURYA (suivi des avis, 20/12/2026) :** « c'est une proposition très intéressante mais comment est-elle mise en place ? J'ai des doutes sur le fait qu'on arrive à le faire pour tous les bâtiments. » **Reste ouvert :** répondre sur la mise en place (schéma de principe calculé à partir des surfaces, sans plan réel) et décider s'il est gardé.
+
+**Décision de l'équipe ACTEE (21/12/2026) :** gardé et enrichi avec les idées de Claire (protections extérieures, baies fixes, VMC). Il sert à visualiser et ne correspond en aucun cas à une mission de maîtrise d'œuvre : il est présenté comme une « aide de lecture, sans valeur de plan ». **Fait en 0.8.0.** À répondre à SURYA : il est calculé à partir des données saisies (niveau, surface, orientation des murs), donc possible pour tous les bâtiments.
 
 Schéma de principe, sans géométrie réelle : une ligne par niveau, une boîte par local de largeur
 proportionnelle à la surface, couleur selon le nombre de solutions à engager, trait orange sur les côtés qui

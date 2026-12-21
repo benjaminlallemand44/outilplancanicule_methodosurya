@@ -177,10 +177,12 @@ et « Diagnostic complet »).
 - **C1 — Pièce refuge** : suivant votre proposition, l'outil la signale dans la synthèse du compte rendu et en tête du
   pré-programme quand B-07 vaut « Oui » (version 0.7.1) ; rien si « Non » ; aucun effet sur les statuts.
 - **Nouveau : choix d'application de la V3** à valider (partie I du document « Points à trancher »).
-- **Questions d'outil** (renvoyées par vous) : B10 (façades obligatoires ou non) et C6 (nombre de murs par
-  local), avec les remarques des testeurs sur l'ergonomie (saisie en série de locaux identiques, navigation dans
-  les onglets de la cour, ajout de plusieurs photos à la fois, import de plan, vue aérienne, périmètre des
-  monuments historiques). Nous y répondrons dans l'outil.
+- **Questions d'outil** (renvoyées par vous) : B10 et C6 sont tranchés (version 0.8.0) : façades non
+  obligatoires, avec un avertissement qui chiffre les réserves dues à une façade non décrite ; 8 murs au plus par
+  local. Le plan simplifié (G3) est gardé comme aide de lecture sans valeur de plan, calculé à partir des données
+  saisies, donc possible pour tous les bâtiments. Restent les remarques des testeurs sur l'ergonomie (saisie en
+  série de locaux identiques, navigation dans les onglets de la cour, ajout de plusieurs photos à la fois, import
+  de plan, vue aérienne, périmètre des monuments historiques) : nous y répondrons dans l'outil.
 - **Questionnaire usagers V1.0 et matrice de correspondance** : principe retenu (aucun effet sur les statuts) ; la
   proposition par local du 10/12/2026 n'est pas retenue sous cette forme. Intégré en 0.7.0, avec
   Q1-bis et l'affichage en effectifs (choix d'interprétation en partie 6). E1 est tranché sur le principe ; F8 devient sans objet.

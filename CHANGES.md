@@ -3,6 +3,22 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.8.0 — 21 décembre 2026
+
+Décisions de l'équipe ACTEE du 21/12/2026 sur les questions d'outil.
+
+- **B10 — Façades non décrites** : on avertit sans bloquer (option 2), en disant ce que coûte l'oubli. L'étape
+  Façades et l'étape Vérification affichent, par façade citée mais non décrite ou incomplète, le nombre de
+  solutions qui restent « Sous réserve » faute de données (« Façade S non décrite : 6 solution(s) restent « Sous
+  réserve » faute de données (…). La décrire lève ces réserves. »). Le compte rendu le rappelle dans les points de
+  vigilance de la page 1.
+- **C6 — Murs par local** : 8 murs au plus (au lieu de 4), pour les grands locaux aux façades traitées
+  différemment ; plusieurs murs peuvent avoir la même orientation.
+- **G3 — Plan simplifié** : présenté comme une **aide de lecture, sans valeur de plan** (titre, légende, interface).
+  Enrichi selon les idées de Claire : côté avec baies en vert si elles ont une protection extérieure, en orange
+  sinon, en pointillé si toutes les baies sont fixes ; mention « VMC » pour un local desservi par la ventilation
+  mécanique.
+
 ## 0.7.1 — 21 décembre 2026
 
 - **Pièce refuge (C1)** : quand B-07 (« Existe-t-il un local ou un espace de repli déjà plus frais ? ») vaut « Oui »,

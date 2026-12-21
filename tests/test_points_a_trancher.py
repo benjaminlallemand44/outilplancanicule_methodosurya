@@ -107,7 +107,7 @@ def test_c4_c6_c7():
     assert "MEX-27" in codes and "MEX-25b" not in codes  # V3 : MEX-25b devient MEX-27
     f = {q["code"]: q["options"] for q in moteur.REFERENTIEL["facades"]}
     assert "Non évalué" in f["F-05"] and all("Non évalué" not in f[k] for k in ("F-02", "F-03", "F-04"))
-    assert moteur.NB_MURS_MAX == 4
+    assert moteur.NB_MURS_MAX == 8  # C6 tranché le 21/12/2026 : 8 murs au plus
 
 
 # ------------------------------------------------------------------ décisions appliquées le 15/12/2026

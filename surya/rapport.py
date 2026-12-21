@@ -1210,6 +1210,11 @@ def _synthese_decision(d, res, S):
         puces.append("Études de maîtrise d'œuvre à prévoir avant de consulter : "
                      + " ; ".join(f"{_t(SUJETS_ALERTE.get(a, a))} ({_t(_lieux([{'nom': n_} for n_ in lieux], 2))})"
                                   for a, lieux in al["AL"].items()) + ".")
+    facades = {o: i for o, i in moteur.facades_a_completer(d, res).items() if i["solutions"]}
+    if facades:  # B10 : façades à décrire, avec ce qu'elles coûtent
+        puces.append("Façades à décrire : " + " ; ".join(
+            f"{o} ({i['solutions']} solution(s) « Sous réserve » faute de données)" for o, i in facades.items())
+            + ". Les décrire lève ces réserves.")
     manquants = sum(len(b["completer"]) for b in bil)
     if manquants:
         puces.append(f"{manquants} statut(s) restent « Sous réserve » faute d'information : compléter le relevé "
@@ -1277,7 +1282,7 @@ def _presentation(d, res, S):
         el.append(Paragraph(f"Façades décrites : {', '.join(facades)}.", S["base"]))
     schema = plan.dessin(d, res)
     if schema is not None:
-        el += [Paragraph("Plan simplifié", S["h2"]), schema]
+        el += [Paragraph("Plan simplifié — aide de lecture, sans valeur de plan", S["h2"]), schema]
     locaux = d.get("locaux") or []
     if res["locaux"]:
         el.append(Paragraph(f"Locaux visités ({per['nb_locaux']} local(aux)"

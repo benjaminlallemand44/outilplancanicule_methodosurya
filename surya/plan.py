@@ -1,16 +1,17 @@
-"""Plan simplifié de l'établissement : un schéma de principe, pas un plan à l'échelle.
+"""Plan simplifié de l'établissement : une aide de lecture, sans valeur de plan (G3, décision ACTEE du
+21/12/2026). Ni à l'échelle ni à l'emplacement réel ; il ne relève ni ne conçoit rien.
 
 Chaque local est une boîte rangée sur la ligne de son niveau (L-09), de largeur proportionnelle à sa
-surface (L-03). La couleur de la boîte dit le nombre de solutions à engager ; un trait orange sur un
-côté signale des baies dans cette orientation (N en haut, S en bas, E à droite, O à gauche) ; un
-disque orange signale une alerte maîtrise d'œuvre. Les espaces extérieurs forment la dernière ligne.
+surface (L-03). La couleur de la boîte dit le nombre de solutions à engager. Un trait sur un côté signale
+des baies dans cette orientation (N en haut, S en bas, E à droite, O à gauche) : vert si elles ont une
+protection extérieure (MEX-38), orange sinon ; en pointillé si elles sont toutes fixes (non ouvrantes).
+La mention « VMC » signale un local desservi par la ventilation mécanique (BA-15) ; un disque orange, une
+alerte maîtrise d'œuvre. Les espaces extérieurs forment la dernière ligne (ajouts proposés par Claire).
 
 ``dessin(donnees, res, largeur)`` renvoie un ``reportlab.graphics.shapes.Drawing`` : inséré tel quel
 dans le PDF, converti en SVG pour l'interface (``svg(donnees, res)``).
 """
 from __future__ import annotations
-
-from collections import Counter
 
 from reportlab.graphics.shapes import Circle, Drawing, Line, Rect, String
 from reportlab.lib import colors
@@ -20,6 +21,9 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 from . import moteur
 
 BLEU, ORANGE, NOIR = colors.HexColor("#0a17a6"), colors.HexColor("#ff5400"), colors.black
+VERT = colors.HexColor("#05700f")  # baies avec protection extérieure
+LEGENDE_PLAN = ("Aide de lecture, sans valeur de plan : ni à l'échelle ni à l'emplacement réel, une ligne par niveau, "
+                "largeur selon la surface ; côté avec baies : N en haut, S en bas, E à droite, O à gauche.")
 # Nombre de solutions à engager -> (fond, texte). Échelle séquentielle de la charte ACTEE.
 ECHELLE = [(0, "#e0e6de", NOIR, "aucune"), (1, "#d1bffc", NOIR, "1 à 2"), (3, "#0dcccc", NOIR, "3 à 4"),
            (5, "#0a17a6", colors.white, "5 ou plus")]
@@ -67,15 +71,24 @@ def _couleur(n: int):
     return colors.HexColor(fond), texte
 
 
-def _orientations(l: dict) -> Counter:
-    tot = Counter()
+def _orientations(l: dict) -> dict[str, dict]:
+    """{orientation: {"n": baies, "protege": bool, "ouvrant": bool}} : « protégé » si tous les murs de cette
+    orientation ont une protection extérieure (MEX-38 ≠ Aucune) ; « ouvrant » si au moins une baie s'ouvre."""
+    tot: dict[str, dict] = {}
     if l.get("aucune_baie"):
         return tot
     for m in (l.get("murs") or [])[:moteur.NB_MURS_MAX]:
         o = m.get("orientation")
-        if o:
-            n = sum(v for v in (m.get("baies") or {}).values() if isinstance(v, (int, float)) and not isinstance(v, bool))
-            tot[o] += max(int(n), 1)
+        if not o:
+            continue
+        baies = m.get("baies") or {}
+        n = sum(v for v in baies.values() if isinstance(v, (int, float)) and not isinstance(v, bool))
+        prot = [p for p in (m.get("MEX-38") or []) if p != "Aucune"]
+        ouvrant = (not baies) or any(t not in moteur.BAIES_FIXES for t in baies)  # types inconnus : supposés ouvrants
+        e = tot.setdefault(o, {"n": 0, "protege": True, "ouvrant": False})
+        e["n"] += max(int(n), 1)
+        e["protege"] = e["protege"] and bool(prot)
+        e["ouvrant"] = e["ouvrant"] or ouvrant
     return tot
 
 
@@ -110,14 +123,15 @@ def _boites(donnees: dict, res: dict) -> list[tuple[str, list[dict]]]:
         surf = l.get("L-03") if isinstance(l.get("L-03"), (int, float)) and not isinstance(l.get("L-03"), bool) else None
         lignes[niv.get(l.get("L-09"), "Niveau non renseigné")].append(
             {"nom": x["nom"] or f"Local {i + 1}", "surface": surf, "n": a_engager(x), "al": alerte_moe(x),
-             "orient": _orientations(l), "plain_pied": l.get("L-09") == "RDC et dernier niveau (plain-pied)"})
+             "orient": _orientations(l), "plain_pied": l.get("L-09") == "RDC et dernier niveau (plain-pied)",
+             "vmc": l.get("BA-15") == "Oui"})
     out = [(k, v) for k, v in ((k, lignes[k]) for k in ORDRE_LIGNES) if v]
     espaces = donnees.get("espaces") or []
     ext = []
     for i, x in enumerate(res["espaces"]):
         e = espaces[i] if i < len(espaces) else {}
         ext.append({"nom": x["nom"] or f"Espace {i + 1}", "surface": None, "n": a_engager(x), "al": alerte_moe(x),
-                    "orient": Counter(), "exterieur": True, "effectif": e.get("E-06")})
+                    "orient": {}, "exterieur": True, "effectif": e.get("E-06")})
     if ext:
         out.append(("Extérieur", ext))
     return out
@@ -148,7 +162,7 @@ def dessin(donnees: dict, res: dict, largeur: float = 180 * mm, legende: bool = 
     # une même échelle pour tous les niveaux : un niveau peu occupé reste court
     interieures = [bs for lib, bs in rangees if not any(b.get("exterieur") for b in bs)]
     echelle = min(((utile - ecart * (len(bs) - 1)) / sum(b["poids"] for b in bs) for bs in interieures), default=1.0)
-    h_legende = 15 * mm if legende else 0
+    h_legende = 20 * mm if legende else 0
     hauteur = len(rangees) * (h_boite + 4.5 * mm) + h_legende + 2 * mm
     d = Drawing(largeur, hauteur)
     y = hauteur - h_boite - 1 * mm
@@ -172,17 +186,18 @@ def dessin(donnees: dict, res: dict, largeur: float = 180 * mm, legende: bool = 
                            strokeDashArray=[3, 2]))
             else:
                 d.add(Rect(x, y, w, h_boite, fillColor=fond, strokeColor=NOIR, strokeWidth=0.6))
-            for o, nb in b["orient"].items():  # côtés exposés : baies dans cette orientation
+            for o, info in b["orient"].items():  # côtés avec baies : vert protégé, orange sinon, pointillé si fixes
+                coul = VERT if info["protege"] else ORANGE
                 for cote in COTES.get(o, ()):
                     ep = 2.6
                     if cote == "haut":
-                        d.add(Rect(x, y + h_boite - ep, w, ep, fillColor=ORANGE, strokeColor=None))
+                        _trait(d, x, y + h_boite - ep, w, ep, coul, info["ouvrant"], horizontal=True)
                     elif cote == "bas":
-                        d.add(Rect(x, y, w, ep, fillColor=ORANGE, strokeColor=None))
+                        _trait(d, x, y, w, ep, coul, info["ouvrant"], horizontal=True)
                     elif cote == "gauche":
-                        d.add(Rect(x, y, ep, h_boite, fillColor=ORANGE, strokeColor=None))
+                        _trait(d, x, y, ep, h_boite, coul, info["ouvrant"], horizontal=False)
                     else:
-                        d.add(Rect(x + w - ep, y, ep, h_boite, fillColor=ORANGE, strokeColor=None))
+                        _trait(d, x + w - ep, y, ep, h_boite, coul, info["ouvrant"], horizontal=False)
             tx = x + 4
             from .rapport import _imprimable  # les polices du PDF n'affichent pas les emojis
             noms = _lignes_texte(_imprimable(b["nom"]).strip() or "—", w - 9, POLICE_GRAS, 6.8)
@@ -200,6 +215,9 @@ def dessin(donnees: dict, res: dict, largeur: float = 180 * mm, legende: bool = 
             if stringWidth(pied, POLICE, 6.2) > w - 8:
                 pied = f"{b['n']} à engager"
             d.add(String(tx, y + 5, pied, fontName=POLICE, fontSize=6.2, fillColor=texte))
+            if b.get("vmc"):
+                d.add(String(x + w - 5, y + 5, "VMC", fontName=POLICE_GRAS, fontSize=5.6, fillColor=texte,
+                             textAnchor="end"))
             if b["al"]:
                 d.add(Circle(x + w - 6.5, y + h_boite - 6.5, 4.2, fillColor=ORANGE, strokeColor=None))
                 d.add(String(x + w - 6.5, y + h_boite - 8.8, "!", fontName=POLICE_GRAS, fontSize=6.5,
@@ -211,23 +229,42 @@ def dessin(donnees: dict, res: dict, largeur: float = 180 * mm, legende: bool = 
     return d
 
 
+def _trait(d: Drawing, x, y, w, h, coul, plein: bool, horizontal: bool):
+    """Trait d'un côté avec baies : plein si au moins une baie s'ouvre, en pointillé si toutes sont fixes."""
+    if plein:
+        d.add(Rect(x, y, w, h, fillColor=coul, strokeColor=None))
+        return
+    if horizontal:  # un seul trait en tirets (et non des segments séparés, lus comme une grille de tableau)
+        d.add(Line(x, y + h / 2, x + w, y + h / 2, strokeColor=coul, strokeWidth=h, strokeDashArray=[2.6, 2.4]))
+    else:
+        d.add(Line(x + w / 2, y, x + w / 2, y + h, strokeColor=coul, strokeWidth=w, strokeDashArray=[2.6, 2.4]))
+
+
 def _legende(d: Drawing, x0: float, y0: float, largeur: float):
+    f, fs = POLICE, 6.5
+    y1, y2 = y0 + 26, y0 + 13  # deux lignes de légende, puis la mention « aide de lecture »
     x = x0
-    d.add(String(x, y0 + 13, "Solutions à engager par local :", fontName=POLICE_GRAS, fontSize=6.5, fillColor=NOIR))
-    x = x0 + stringWidth("Solutions à engager par local :", POLICE_GRAS, 6.5) + 6
+    d.add(String(x, y1, "Solutions à engager par local :", fontName=POLICE_GRAS, fontSize=fs, fillColor=NOIR))
+    x = x0 + stringWidth("Solutions à engager par local :", POLICE_GRAS, fs) + 6
     for _, fond, _, lib in ECHELLE:
-        d.add(Rect(x, y0 + 11, 9, 7, fillColor=colors.HexColor(fond), strokeColor=NOIR, strokeWidth=0.4))
-        d.add(String(x + 12, y0 + 12.5, lib, fontName=POLICE, fontSize=6.5, fillColor=NOIR))
-        x += 16 + stringWidth(lib, POLICE, 6.5) + 6
+        d.add(Rect(x, y1 - 1.5, 9, 7, fillColor=colors.HexColor(fond), strokeColor=NOIR, strokeWidth=0.4))
+        d.add(String(x + 12, y1, lib, fontName=f, fontSize=fs, fillColor=NOIR))
+        x += 16 + stringWidth(lib, f, fs) + 6
     x += 4
-    d.add(Rect(x, y0 + 11, 12, 2.6, fillColor=ORANGE, strokeColor=None))
-    d.add(String(x + 15, y0 + 12.5, "côté avec baies", fontName=POLICE, fontSize=6.5, fillColor=NOIR))
-    x += 15 + stringWidth("côté avec baies", POLICE, 6.5) + 10
-    d.add(Circle(x + 3.5, y0 + 14.2, 3.6, fillColor=ORANGE, strokeColor=None))
-    d.add(String(x + 10, y0 + 12.5, "alerte maîtrise d'œuvre", fontName=POLICE, fontSize=6.5, fillColor=NOIR))
-    d.add(String(x0, y0, "Schéma de principe, ni à l'échelle ni à l'emplacement réel : une ligne par niveau, largeur selon la "
-                         "surface ; côté exposé : N en haut, S en bas, E à droite, O à gauche.",
-                 fontName=POLICE, fontSize=6.2, fillColor=NOIR))
+    d.add(Circle(x + 3.5, y1 + 1.7, 3.6, fillColor=ORANGE, strokeColor=None))
+    d.add(String(x + 10, y1, "alerte maîtrise d'œuvre", fontName=f, fontSize=fs, fillColor=NOIR))
+    x = x0
+    d.add(String(x, y2, "Côté avec baies :", fontName=POLICE_GRAS, fontSize=fs, fillColor=NOIR))
+    x += stringWidth("Côté avec baies :", POLICE_GRAS, fs) + 6
+    for coul, plein, lib in ((VERT, True, "protection extérieure"), (ORANGE, True, "sans protection extérieure"),
+                             (NOIR, False, "baies toutes fixes (pointillé)")):
+        _trait(d, x, y2 - 0.5, 12, 2.6, coul, plein, horizontal=True)
+        d.add(String(x + 15, y2, lib, fontName=f, fontSize=fs, fillColor=NOIR))
+        x += 15 + stringWidth(lib, f, fs) + 10
+    d.add(String(x, y2, "VMC", fontName=POLICE_GRAS, fontSize=5.6, fillColor=NOIR))
+    d.add(String(x + stringWidth("VMC", POLICE_GRAS, 5.6) + 3, y2, "local desservi par la ventilation mécanique",
+                 fontName=f, fontSize=fs, fillColor=NOIR))
+    d.add(String(x0, y0, LEGENDE_PLAN, fontName=POLICE, fontSize=6.2, fillColor=NOIR))
 
 
 def svg(donnees: dict, res: dict, largeur: float = 180 * mm) -> str | None:

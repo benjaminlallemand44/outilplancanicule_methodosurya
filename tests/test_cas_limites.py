@@ -402,8 +402,8 @@ def test_un_a_quatre_murs(n):
 
 
 def test_cinquieme_mur_ignore():
-    """Au-delà de 4 murs (import JSON), le 5e est ignoré sans avertissement."""
-    murs = [mur(orientation=o) for o in ("N", "N", "N", "N")] + [mur(orientation="S", MEX_07="Important")]
+    """Au-delà de NB_MURS_MAX murs (import JSON), les suivants sont ignorés sans avertissement."""
+    murs = [mur(orientation="N") for _ in range(moteur.NB_MURS_MAX)] + [mur(orientation="S", MEX_07="Important")]
     regle, statut, _, _ = evaluer(donnees(local={"murs": murs}), "PH")
     assert (regle, statut) == ("PH-3", NR)
 

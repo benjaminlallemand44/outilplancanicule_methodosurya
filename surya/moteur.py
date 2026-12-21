@@ -40,7 +40,7 @@ NON_RECOMMANDE = "Non recommandé ou non adapté"
 NON_CONCERNE = "Non concerné"
 
 ORIENTATIONS = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
-NB_MURS_MAX = 4
+NB_MURS_MAX = 8  # C6 (décision ACTEE du 21/12/2026) : 8 murs, pour les grands locaux aux façades traitées différemment
 
 REFERENTIEL = json.loads((Path(__file__).parent / "referentiel.json").read_text(encoding="utf-8"))
 REGLES = REFERENTIEL["regles"]
@@ -320,7 +320,7 @@ def etats_local(l: dict, cb: dict) -> dict:
     c["BA-15"] = porte(t3(cb["B-09"], cb["B-09"] == "Oui"), val(l.get("BA-15")))
     c["BA-18"] = porte(t3(c["BA-15"], c["BA-15"] == "Oui"), num(l.get("BA-18")))
 
-    # --- murs extérieurs (4 au maximum) ---
+    # --- murs extérieurs (NB_MURS_MAX au maximum) ---
     aucune = bool(l.get("aucune_baie"))
     murs_saisis = [m for m in (l.get("murs") or [])[:NB_MURS_MAX]]
     c["aucune_baie"] = aucune
@@ -842,3 +842,63 @@ def calculer(donnees: dict, decisions=DECISIONS) -> dict:
     # AM-AL (V3) : alerte générale du bâtiment, valable pour toutes les solutions
     return {"batiment": cb, "locaux": locaux, "espaces": espaces,
             "alertes_batiment": ["AM-AL"] if alerte_amiante(b) else []}
+
+
+# ------------------------------------------------------------------ B10 : effet des façades non décrites
+def faute_de_donnees(x: dict, s: dict) -> bool:
+    """« Sous réserve » qui vient d'une donnée manquante (et non d'une condition de la méthode)."""
+    return s["statut"] == SOUS_RESERVE and bool(
+        s.get("cas_inconnu") or any(((x.get("blocs") or {}).get(b) or {}).get("manquante") for b in s.get("blocs") or ()))
+
+
+def facades_a_completer(donnees: dict, res: dict | None = None) -> dict[str, dict]:
+    """B10 (décision ACTEE du 21/12/2026 : avertir sans bloquer, en disant ce que coûte l'oubli).
+
+    Pour chaque façade citée par un mur de local ou un espace extérieur, mais non décrite ou incomplète :
+    {orientation: {"non_decrite": bool, "lieux": [noms], "solutions": n}}, où ``n`` compte les solutions
+    « Sous réserve » faute de données qui ne le seraient plus une fois la façade décrite. Calcul : la façade
+    est complétée provisoirement (réponses « Non ») et les résultats sont comparés ; rien n'est enregistré."""
+    import copy
+
+    res = res or calculer(donnees)
+    codes = ("F-02", "F-03", "F-04", "F-05")
+    citees: dict[str, list[int]] = {}
+    for cle in ("locaux", "espaces"):
+        for i, x in enumerate(donnees.get(cle) or []):
+            oris = ([m.get("orientation") for m in (x.get("murs") or [])[:NB_MURS_MAX]] if cle == "locaux" and not x.get("aucune_baie")
+                    else list(x.get("E-20") or []) if cle == "espaces" else [])
+            for o in dict.fromkeys(o for o in oris if o in ORIENTATIONS):
+                citees.setdefault(o, []).append((cle, i))
+    facades = donnees.get("facades") or {}
+    a_faire = {o: lieux for o, lieux in citees.items()
+               if not (facades.get(o) or {}).get("F-01") or any(not (facades.get(o) or {}).get(k) for k in codes)}
+    if not a_faire:
+        return {}
+    d2 = copy.deepcopy(donnees)
+    d2.setdefault("facades", {})
+    for o in a_faire:
+        f = d2["facades"].setdefault(o, {})
+        f["F-01"] = True
+        for k in codes:
+            if not f.get(k):
+                f[k] = "Non"
+    res2 = calculer(d2)
+    out = {}
+    for o, lieux in a_faire.items():
+        n, noms = 0, []
+        for cle, i in lieux:
+            x, x2 = res[cle][i], res2[cle][i]
+            noms.append(x.get("nom") or ("Local" if cle == "locaux" else "Espace") + f" {i + 1}")
+            n += sum(1 for s, s2 in zip(x["solutions"], x2["solutions"]) if faute_de_donnees(x, s) and not faute_de_donnees(x2, s2))
+        out[o] = {"non_decrite": not (facades.get(o) or {}).get("F-01"), "lieux": noms, "solutions": n}
+    return out
+
+
+def phrase_facade(o: str, info: dict) -> str:
+    """Avertissement en clair, avec ce que coûte l'oubli (B10)."""
+    etat = "non décrite" if info["non_decrite"] else "incomplète"
+    lieux = ", ".join(dict.fromkeys(info["lieux"]))
+    if info["solutions"]:
+        return (f"Façade {o} {etat} : {info['solutions']} solution(s) restent « Sous réserve » faute de données "
+                f"({lieux}). La décrire lève ces réserves.")
+    return f"Façade {o} {etat}, citée par {lieux}."

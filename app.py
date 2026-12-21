@@ -1099,11 +1099,11 @@ def etape_facades():
     with st.expander("Autres façades", expanded=not citees or any(D["facades"][o].get("F-01") for o in reste)):
         for o in reste:
             _ligne_facade(o, D["facades"][o], autres, f01)
-    oublis = [f"façade {o} citée par {', '.join(dict.fromkeys(n))} mais non décrite" for o, n in utilisees.items()
-              if not (D["facades"].get(o) or {}).get("F-01")]
-    incompletes = [f"façade {o} : {q['libelle']}" for o, f in D["facades"].items() if f.get("F-01")
+    # B10 : avertir sans bloquer, en disant ce que coûte l'oubli (solutions « Sous réserve » faute de données)
+    effets = moteur.facades_a_completer(D)
+    incompletes = [f"façade {o} : {q['libelle']}" for o, f in D["facades"].items() if f.get("F-01") and o not in effets
                    for q in autres if not f.get(q["code"])]
-    avertir([], oublis + incompletes)
+    avertir([], [moteur.phrase_facade(o, i) for o, i in effets.items()] + incompletes)
     pied()
 
 
@@ -1321,8 +1321,10 @@ def afficher_theme(cle_liste: str, x: dict, pid: str, th: tuple):
 
 
 def _murs(l: dict, pid: str):
-    """Baies en façade : jusqu'à 4 murs extérieurs, un par orientation."""
-    st.caption("Décrivez chaque mur extérieur du local qui porte des baies (4 au maximum), un bloc par orientation.")
+    """Baies en façade : jusqu'à NB_MURS_MAX murs extérieurs."""
+    st.caption(f"Décrivez chaque mur extérieur du local qui porte des baies ({NB_MURS_MAX} au maximum), un bloc par "
+               "mur. Un grand local peut avoir plusieurs murs de même orientation s'ils sont traités différemment "
+               "(position des baies, débord, protections).")
     aucune = st.checkbox("Aucune baie en façade :gray[· MEX-01]", value=bool(l.get("aucune_baie")), key=cle(pid, "aucune"))
     if aucune:
         l["aucune_baie"] = True
@@ -1442,9 +1444,10 @@ def etape_verification():
             aller("Bâtiment")
         n_toit = len(toitures_incompletes(D["batiment"]))
         ligne("bat", "Bâtiment", len(q) + n_toit, f"{len(q) + n_toit} question(s) sans réponse", vers_batiment)
-        oublis = [f"{o} non décrite" for o in orientations_utilisees() if not (D["facades"].get(o) or {}).get("F-01")]
+        effets = moteur.facades_a_completer(D)  # B10 : ce que coûte chaque façade à décrire
+        oublis = [moteur.phrase_facade(o, i) for o, i in effets.items()]
         oublis += [f"{o} : « {q['libelle']} » sans réponse" for o, f in D["facades"].items() if f.get("F-01")
-                   for q in QUESTIONS_FACADE[1:] if not f.get(q["code"])]
+                   and o not in effets for q in QUESTIONS_FACADE[1:] if not f.get(q["code"])]
         ligne("fac", "Façades", len(oublis), " · ".join(oublis), lambda: aller("Façades"))
         for cle_liste in ("locaux", "espaces"):
             for i, x in enumerate(D[cle_liste]):
@@ -1919,6 +1922,8 @@ def etape_documents():
     schema = plan.svg(D, res)
     if schema:
         st.subheader("Plan simplifié")
+        st.caption("Aide de lecture, sans valeur de plan : il situe les locaux et leurs solutions, ni à l'échelle ni "
+                   "à l'emplacement réel, et ne remplace ni un relevé ni une étude.")
         img = base64.b64encode(schema.encode("utf-8")).decode()
         st.html(f"<img alt='Plan simplifié' style='width:100%;max-width:900px' src='data:image/svg+xml;base64,{img}'>")
     st.markdown(" ".join(pastille(s) for s in COULEURS), unsafe_allow_html=True)

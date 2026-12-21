@@ -564,3 +564,23 @@ def test_piece_refuge_b07():
         for pdf in (rapport.generer_pdf(d), rapport_preprogramme.generer_pdf(d)):  # compte rendu complet (synthèse) et pré-programme
             assert ("Pièce refuge" in sorties.texte(pdf)) is attendu, val
         assert d == {**base, "batiment": {**base["batiment"], "B-07": val}}  # aucune donnée modifiée
+
+
+def test_plan_enrichi_et_facades_b10():
+    """G3 : baies protégées / fixes et VMC dans le plan, mention « aide de lecture » ; B10 : coût d'une façade
+    non décrite, chiffré, sans rien modifier."""
+    from surya import plan, rapport
+    d = json.load(open(RACINE / "surya" / "exemple.json", encoding="utf-8"))
+    res = moteur.calculer(d)
+    for _, bs in plan._boites(d, res):
+        for b in bs:
+            assert all({"n", "protege", "ouvrant"} <= set(i) for i in b["orient"].values())
+    assert "sans valeur de plan" in sorties.texte(rapport.generer_pdf(d))
+    d2 = copy.deepcopy(d)
+    d2["facades"] = {}
+    avant = copy.deepcopy(d2)
+    eff = moteur.facades_a_completer(d2)
+    assert d2 == avant and eff and all(i["non_decrite"] for i in eff.values())
+    assert any(i["solutions"] > 0 for i in eff.values())
+    assert "Façades à décrire" in sorties.texte(rapport.generer_pdf(d2))
+    assert moteur.facades_a_completer(d) == {} or all(not i["non_decrite"] for i in moteur.facades_a_completer(d).values())
