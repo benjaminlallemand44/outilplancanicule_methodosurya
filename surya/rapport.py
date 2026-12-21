@@ -1104,6 +1104,15 @@ def _phrase_batiment(d: dict, res: dict) -> str:
     return txt[0].upper() + txt[1:] + "."
 
 
+def piece_refuge(d: dict) -> str:
+    """Phrase « pièce refuge » quand B-07 = Oui (C1 : SURYA demande de la faire remarquer dans le rapport final ;
+    décision ACTEE du 21/12/2026 : seulement quand la réponse est « Oui »). B-07 ne modifie aucun statut."""
+    if (d.get("batiment") or {}).get("B-07") != "Oui":
+        return ""
+    return ("L'école dispose d'un local ou d'un espace de repli déjà plus frais : il peut accueillir les élèves "
+            "et le personnel lors des épisodes de forte chaleur.")
+
+
 def _perimetre(d: dict, res: dict) -> dict:
     locaux, espaces = d.get("locaux") or [], d.get("espaces") or []
     num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 else 0  # noqa: E731
@@ -1135,6 +1144,8 @@ def _synthese_decision(d, res, S):
         el.append(t)
     else:
         el.append(bref)
+    if piece_refuge(d):
+        el.append(Paragraph(f"<b>Pièce refuge.</b> {_t(piece_refuge(d))}", S["base"]))
     engager = [b for b in bil if b["engager"]]
     nb_al = sum(1 for x in res["locaux"] + res["espaces"] for s in x["solutions"] for a in s["alertes"]
                 if TYPES_ALERTE.get(a) == "AL")

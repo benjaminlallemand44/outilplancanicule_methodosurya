@@ -9,7 +9,7 @@ le 08/12/2026 (complétée de F13 le 10/12) est `docs/points_a_trancher_surya.md
 Ce document contient :
 
 - les points **sans réponse** de SURYA : A3 et A4 (partie ouverte), G1, G4, H1, H2 ;
-- les points **à moitié tranchés** : C1, E1, E3, G3 (réponse de SURYA reportée en tête de chaque point) ;
+- les points **à moitié tranchés** : E1, E3, G3 (C1 tranché le 21/12/2026) (réponse de SURYA reportée en tête de chaque point) ;
 - les points que SURYA renvoie à l'outil (« question d'outil ») : B10, C6 ;
 - les points **à réexpliquer en interne** avant d'être soumis : B7, B8, B9, C3, F6, F10, G2, G5 (à relire au
   regard des règles V3) ;
@@ -81,7 +81,7 @@ ils divergent, c'est à trancher en réunion :
 |---|---|---|---|---|
 | A | A3, A4 (partie ouverte) | — | — | — |
 | B | — | — | B10 | B7, B8, B9 |
-| C | — | C1 | C6 | C3 |
+| C | — | — (C1 tranché) | C6 | C3 |
 | E | — | E1, E3 | — | — |
 | F | — | — | — | F6, F10 (F8 sans objet) |
 | G | G1, G4 | G3 | — | G2, G5 |
@@ -125,7 +125,7 @@ pour que les deux donnent les mêmes résultats.
 
 **Bilan des retours : accord partiel.** Acquis : Ajouter la question BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. Reste à trancher : Suggestion de Claire, qui change la méthode : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas (aujourd'hui « Non recommandé » ou « Sous réserve »).
 
-**Réponse de SURYA (suivi des avis, 20/12/2026) :** pas de réponse sur la suggestion. La V3 garde BA-18 (VM-9 « Sous réserve » si le débit est « Non connu ») et lit désormais VM-7 (« En place ») en premier ; VM-11 (« À optimiser ») devient la règle par défaut. **Reste ouvert :** la suggestion « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas.
+**Réponse de SURYA (suivi des avis, 20/12/2026) :** pas de réponse sur la suggestion. La V3 garde BA-18 (VM-9 « Sous réserve » si le débit est « Non connu ») et lit désormais VM-7 (« En place ») en premier ; VM-11 (« À optimiser ») devient la règle par défaut. **Reste ouvert :** la suggestion « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. SURYA n'y répond pas, mais la V3 garde les statuts contraires : VM-1 (pas de ventilation mécanique) et VM-2 (simple flux sans augmentation de débit) « Non recommandé », VM-10 (débit inférieur à 2 vol/h) « Sous réserve ». À confirmer auprès de SURYA comme un refus, ou à clore.
 
 **Contexte.** La ventilation mécanique nocturne n'est efficace que si elle renouvelle l'air au moins
 **2 fois par heure** (2 vol/h). Les règles VM-7 (« En place » si le débit est suffisant), VM-9 (« Sous
@@ -343,7 +343,7 @@ cochées d'office ; l'étape Vérification signale celles qui restent incomplèt
 
 **Bilan des retours, C1 : à trancher.** Trois propositions différentes : pièce refuge (Vincent), « info » et usage au pré-programme (Claire), échelle intercommunale (Amaury).
 
-**Réponse de SURYA (suivi des avis, 20/12/2026) :** « faire remarquer dans un rapport final la présence d'une pièce refuge ». **Reste ouvert :** où et comment le signaler (synthèse du compte rendu, pré-programme), et le statut de B-07 (toujours sans règle dans la V3).
+**Réponse de SURYA (suivi des avis, 20/12/2026) :** « faire remarquer dans un rapport final la présence d'une pièce refuge ». **Décision de l'équipe ACTEE (21/12/2026) :** la pièce refuge est signalée seulement quand B-07 vaut « Oui », dans la synthèse du compte rendu (page 1) et en tête du pré-programme ; rien quand la réponse est « Non ». B-07 reste sans règle (aucun effet sur les statuts), comme dans la V3. **Fait en 0.7.1.** Pas de dimensionnement d'un rafraîchissement du local refuge (renvoyé par SURYA à la maîtrise d'œuvre).
 
 **Bilan des retours, C3 : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : « pourquoi pas, est-ce important ? ». Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 

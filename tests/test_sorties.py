@@ -550,3 +550,17 @@ def test_plan_simplifie_cas_degeneres():
     for d in ({"locaux": [{}]}, {"espaces": [{}]}, {"locaux": [{"L-09": "Sous-sol", "L-03": 0}] * 25}):
         res = moteur.calculer(d)
         assert plan.dessin(d, res) is not None and plan.svg(d, res)
+
+
+def test_piece_refuge_b07():
+    """C1 : la pièce refuge figure dans la synthèse et le pré-programme seulement si B-07 = Oui."""
+    import copy
+    import json
+    from surya import rapport, rapport_preprogramme
+    base = json.load(open(RACINE / "surya" / "exemple.json", encoding="utf-8"))
+    for val, attendu in (("Oui", True), ("Non", False)):
+        d = copy.deepcopy(base)
+        d["batiment"]["B-07"] = val
+        for pdf in (rapport.generer_pdf(d), rapport_preprogramme.generer_pdf(d)):  # compte rendu complet (synthèse) et pré-programme
+            assert ("Pièce refuge" in sorties.texte(pdf)) is attendu, val
+        assert d == {**base, "batiment": {**base["batiment"], "B-07": val}}  # aucune donnée modifiée

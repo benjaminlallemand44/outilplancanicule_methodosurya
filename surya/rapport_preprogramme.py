@@ -21,7 +21,7 @@ from reportlab.lib.units import mm
 from reportlab.platypus import CondPageBreak, KeepTogether, PageBreak, Paragraph, Spacer
 
 from . import moteur, travaux
-from .rapport import BLEU, NOIR, Titre1, _construire, _logo, _polices, _styles, _t, _tableau
+from .rapport import BLEU, NOIR, Titre1, _construire, _logo, _polices, _styles, _t, _tableau, piece_refuge
 from .rapport_travaux import COULEURS_HORIZON, COULEURS_NIVEAU
 
 ORDRE_LEVIERS = list(travaux.LEVIERS)
@@ -116,6 +116,9 @@ def _essentiel(d, e, S):
         el.append(_encadre("<b>Les travaux peuvent être commandés sans maîtrise d'œuvre</b>, avec les cahiers des "
                            "charges du kit et, si la collectivité n'a pas de service technique, l'appui d'une "
                            "structure d'ingénierie du territoire.", S))
+    if piece_refuge(d):
+        el += [Spacer(1, 2 * mm), _encadre(f"<b>Pièce refuge.</b> {_t(piece_refuge(d))} À prévoir dans l'organisation "
+                                           "de l'école (qui l'ouvre, combien de personnes, à partir de quand).", S)]
     lignes = [[Paragraph("<b>Quand</b>", S["entete"]), Paragraph("<b>Quoi</b>", S["entete"])]]
     style = []
     for h in (1, 2, 3):

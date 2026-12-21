@@ -3,6 +3,13 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.7.1 — 21 décembre 2026
+
+- **Pièce refuge (C1)** : quand B-07 (« Existe-t-il un local ou un espace de repli déjà plus frais ? ») vaut « Oui »,
+  la synthèse du compte rendu complet et le pré-programme le signalent (« Pièce refuge »), comme le demande SURYA
+  (« faire remarquer dans un rapport final la présence d'une pièce refuge »). Rien n'est affiché si la réponse est
+  « Non ». B-07 ne modifie toujours aucun statut.
+
 ## 0.7.0 — 21 décembre 2026
 
 **Questionnaire usagers V1.0 et matrice M-01 à M-22 de la note de SURYA du 20/12/2026** (« Questionnaire confort

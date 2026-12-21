@@ -25,7 +25,7 @@ sont détaillés dans la version à jour de ce document.
 - **Nous vous demandons de valider** les choix faits pour appliquer la V3 là où le tableau laisse un cas ouvert
   (« Points à trancher », partie I) : films au nord, ventilation d'un local mono-orienté, ancienneté de l'isolant
   inconnue, ordre de lecture des règles, recoupements des alertes amiante.
-- **Restent ouverts** : A3 et A4 (partie ouverte), C1, E1, E3, G1, G3, G4, H1, H2 ; B10 et C6 sont traités comme
+- **Restent ouverts** : A3 et A4 (partie ouverte), E1, E3, G1, G3, G4, H1, H2 ; B10 et C6 sont traités comme
   des questions d'outil (partie 5).
 - **Questionnaire usagers** : nous retenons le principe de votre note du 20/12/2026 : **les réponses ne modifient
   aucun statut** ; pas de nombre minimal de réponses ; résultats en effectifs. La matrice de la note est intégrée dans l'outil (version 0.7.0) ;
@@ -57,7 +57,7 @@ v02) ; bac acier et fibrociment séparés ; MEX-27 (ancien MEX-25-b) ; cour oasi
 L-02 ; nouvelle formulation de E-32 et de MEX-34 ; suppression de FT-7, FT-AL, VV-4 et VV-8 ; ordre de lecture des
 règles selon la colonne « N° ». Les audits déjà enregistrés sont convertis automatiquement à leur ouverture.
 
-**Réponses partielles** (détail dans « Points à trancher ») : C1, E1, E3, G3.
+**Réponses partielles** (détail dans « Points à trancher ») : E1, E3, G3. C1 : voir ci-dessous.
 
 ## 2. Décisions de l'équipe ACTEE (16/12/2026)
 
@@ -117,7 +117,7 @@ B1, B4, E6 et F7 sont désormais tranchés (partie 1).
 
 | Point | Acquis | Dans l'outil | Reste ouvert |
 |---|---|---|---|
-| A3 — Débit de ventilation (BA-18) sans question | Ajouter BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. | Fait. | Suggestion : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. |
+| A3 — Débit de ventilation (BA-18) sans question | Ajouter BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. | Fait. | Suggestion : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. La V3 garde « Non recommandé » (VM-1, VM-2) et « Sous réserve » (VM-10) : nous le lisons comme un refus, merci de le confirmer. |
 | A4 — Valeurs pile sur un seuil, valeurs nulles | Arrondir avant comparaison ; une valeur nulle est une donnée invalide (« Sous réserve » avec un message). | Fait. | Seuil d'ombre de la cour : 0,8 m² par enfant ou 1 m². |
 
 ## 3. Changements issus d'un premier diagnostic sur le terrain
@@ -173,7 +173,9 @@ et « Diagnostic complet »).
 
 - Le détail des points ouverts est dans le document « Points à trancher » à jour (21/12/2026).
 - **Sans réponse de votre part** : A3 et A4 (partie ouverte), G1, G4, H1, H2.
-- **Réponses partielles** : C1, E1, E3, G3.
+- **Réponses partielles** : E1, E3, G3.
+- **C1 — Pièce refuge** : suivant votre proposition, l'outil la signale dans la synthèse du compte rendu et en tête du
+  pré-programme quand B-07 vaut « Oui » (version 0.7.1) ; rien si « Non » ; aucun effet sur les statuts.
 - **Nouveau : choix d'application de la V3** à valider (partie I du document « Points à trancher »).
 - **Questions d'outil** (renvoyées par vous) : B10 (façades obligatoires ou non) et C6 (nombre de murs par
   local), avec les remarques des testeurs sur l'ergonomie (saisie en série de locaux identiques, navigation dans
