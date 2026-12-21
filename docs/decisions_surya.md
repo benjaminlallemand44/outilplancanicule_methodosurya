@@ -25,8 +25,8 @@ sont détaillés dans la version à jour de ce document.
 - **Nous vous demandons de valider** les choix faits pour appliquer la V3 là où le tableau laisse un cas ouvert
   (« Points à trancher », partie I) : films au nord, ventilation d'un local mono-orienté, ancienneté de l'isolant
   inconnue, ordre de lecture des règles, recoupements des alertes amiante.
-- **Restent ouverts** : A3 et A4 (partie ouverte), E1, E3, G1, G3, G4, H1, H2 ; B10 et C6 sont traités comme
-  des questions d'outil (partie 5).
+- **Restent ouverts** : A3 et A4 (partie ouverte), E1, G1, G4, H1, H2. B10, C6 (questions d'outil) et G3 sont
+  tranchés par l'équipe ACTEE (partie 5) ; E3 est réglé par le questionnaire V1.0.
 - **Questionnaire usagers** : nous retenons le principe de votre note du 20/12/2026 : **les réponses ne modifient
   aucun statut** ; pas de nombre minimal de réponses ; résultats en effectifs. La matrice de la note est intégrée dans l'outil (version 0.7.0) ;
   nous vous demandons de valider les choix d'interprétation listés en partie 6.
