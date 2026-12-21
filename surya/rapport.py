@@ -923,9 +923,9 @@ SUITES = {"engager": "À engager", "valider": "À valider avant de consulter", "
           "en_place": "Déjà en place", "exclue": "Écartée"}
 COULEURS_SUITE = {"engager": "#5bba50", "valider": "#ffc300", "completer": "#e0e6de"}
 
-# Ordre de mise en œuvre — PROPOSITION (docs/points_a_trancher.md, § G) : trois étapes, de la moins
-# coûteuse et la plus rapide à la plus lourde. Une solution « À valider » garde l'étape qu'elle aurait
-# une fois la validation obtenue.
+# Étapes de mise en œuvre : utilisées par le passage en travaux (horizons du pré-programme) seulement. Le compte
+# rendu ne donne plus d'ordre de priorité (G1, décision ACTEE du 21/12/2026) : il range les solutions par
+# catégorie (CATEGORIES ci-dessous).
 PHASES = {
     1: ("Étape 1 — Dès maintenant", "Usages, réglages et remise en état : par l'exploitant ou en régie, coût nul "
         "ou faible, effet dès l'été qui vient."),
@@ -940,6 +940,20 @@ REMISE_EN_ETAT = ("Mise en place de brasseurs d'air plafonniers", "Protections v
                   "Sur fenêtres de toiture", "Sur vérandas et/ou verrières")
 PETITS_TRAVAUX = ("Mise en place de brasseurs d'air plafonniers", "Films solaires", "Éclairage", "Sur fenêtres de toiture",
                   "Ombrage autoportant ou végétal de la cour")
+
+
+def categories() -> list[tuple[str, str]]:
+    """[(famille de solutions, titre)] dans l'ordre de la démarche (G1 : catégories, sans ordre de priorité)."""
+    from .travaux import LEVIERS
+    return [(g, t) for g, (t, _) in LEVIERS.items()]
+
+
+def _par_categorie(blocs: list[dict]) -> list[tuple[str, list[dict]]]:
+    """Blocs de solutions regroupés par catégorie, dans l'ordre de la méthode à l'intérieur de chacune."""
+    ordre = [g for g, _ in categories()]
+    titres = dict(categories())
+    groupes = sorted({b["groupe"] for b in blocs}, key=lambda g: ordre.index(g) if g in ordre else 99)
+    return [(titres.get(g, g), sorted([b for b in blocs if b["groupe"] == g], key=lambda b: b["ordre"])) for g in groupes]
 
 
 def phase(solution: str, statut: str, alertes=()) -> int:
@@ -995,7 +1009,7 @@ def _bilan(res: dict, d: dict) -> list[dict]:
             continue
         for j, s0 in enumerate(entites[0]["solutions"]):
             b = {"solution": s0["solution"], "libelle": _libelle_solution(s0), "groupe": s0["groupe"], "cle": cle,
-                 **{k: [] for k in SUITES}}
+                 "ordre": j + (100 if cle == "espaces" else 0), **{k: [] for k in SUITES}}
             for i, x in enumerate(entites):
                 s = x["solutions"][j]
                 entree = entrees[i] if i < len(entrees) else {}
@@ -1165,30 +1179,30 @@ def _synthese_decision(d, res, S):
     if audit.get("synthese"):
         el += [Paragraph("L'avis de l'auditeur", S["h2"]), Paragraph(_t(audit["synthese"]), S["base"])]
 
-    # solutions principales, dans l'ordre de mise en œuvre
-    el.append(Paragraph("Les solutions principales, dans l'ordre de mise en œuvre", S["h2"]))
+    # solutions principales, par catégorie, sans ordre de priorité (G1, décision ACTEE du 21/12/2026). La
+    # sélection (7 à engager, 3 à valider, celles qui concernent le plus de personnes) reste celle de G2.
+    el.append(Paragraph("Les solutions principales, par type d'action", S["h2"]))
     if not engager:
         el.append(Paragraph("Aucune solution n'est engageable en l'état : voir les validations à obtenir.", S["base"]))
-    candidats = []
-    for b in engager:
-        for ph in sorted({e["phase"] for e in b["engager"]}):
-            ent = [e for e in b["engager"] if e["phase"] == ph]
-            candidats.append((ph, -sum(e["poids"] for e in ent), b, ent))
-    candidats.sort(key=lambda c: c[1])
-    retenus = sorted(candidats[:7], key=lambda c: (c[0], c[1]))  # les plus utiles, rangés par étape
+    retenus = sorted(engager, key=lambda b: -sum(e["poids"] for e in b["engager"]))[:7]
+    valider = sorted([b for b in bil if b["valider"]], key=lambda b: -sum(e["poids"] for e in b["valider"]))[:3]
     lignes = []
-    for ph, _, b, ent in retenus:
-        quoi = f"<b>{_t(b['libelle'])}</b>"
-        if ph == 1 and all(e["statut"] == A_OPTIMISER for e in ent) and b["solution"] in REMISE_EN_ETAT:
-            quoi += " <font size='6.5'>(remise en état)</font>"
-        detail = _t(_lieux(ent)) + (f" · {_personnes(ent)}" if _personnes(ent) else "")
-        if usagers.get(b["solution"]):
-            detail += f"<br/><font color='#0a17a6'>Confirmé par les usagers : {_t(usagers[b['solution']][0])}</font>"
-        lignes.append((PHASES[ph][0].split(" — ")[0], COULEURS_PHASE[ph], quoi, detail))
-    valider = sorted([b for b in bil if b["valider"]], key=lambda b: -sum(e["poids"] for e in b["valider"]))
-    for b in valider[:3]:
-        lignes.append(("À valider", COULEURS_SUITE["valider"], f"<b>{_t(b['libelle'])}</b>",
-                       _t(_lieux(b["valider"])) + " · " + _t(_raison_valider(b))))
+    for titre_cat, blocs in _par_categorie(retenus + [b for b in valider if b not in retenus]):
+        for b in blocs:
+            if b in retenus:
+                ent = b["engager"]
+                quoi = f"<b>{_t(b['libelle'])}</b>"
+                if all(e["statut"] == A_OPTIMISER for e in ent) and b["solution"] in REMISE_EN_ETAT:
+                    quoi += " <font size='6.5'>(remise en état)</font>"
+                quoi += f"<br/><font size='6.5'>{_t(titre_cat)}</font>"
+                detail = _t(_lieux(ent)) + (f" · {_personnes(ent)}" if _personnes(ent) else "")
+                if usagers.get(b["solution"]):
+                    detail += f"<br/><font color='#0a17a6'>Confirmé par les usagers : {_t(usagers[b['solution']][0])}</font>"
+                lignes.append(("À engager", COULEURS_SUITE["engager"], quoi, detail))
+            if b in valider:
+                lignes.append(("À valider", COULEURS_SUITE["valider"],
+                               f"<b>{_t(b['libelle'])}</b><br/><font size='6.5'>{_t(titre_cat)}</font>",
+                               _t(_lieux(b["valider"])) + " · " + _t(_raison_valider(b))))
     if lignes:
         data, style = [], []
         for tag, coul, quoi, detail in lignes:
@@ -1199,8 +1213,8 @@ def _synthese_decision(d, res, S):
                                        ("LINEBELOW", (0, 0), (-1, -1), 0.4, colors.HexColor("#9aa39a")),
                                        ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
         el.append(t)
-        el.append(Paragraph("Étape 1 : usages, réglages, remise en état · Étape 2 : petits travaux · Étape 3 : travaux "
-                            f"sur le bâtiment (ordre proposé). Le détail figure à la partie {n_pistes}.", S["petit"]))
+        el.append(Paragraph("Solutions regroupées par type d'action, sans ordre de priorité : le choix et le calendrier "
+                            f"reviennent au maître d'ouvrage. Le détail figure à la partie {n_pistes}.", S["petit"]))
 
     # points de vigilance
     el.append(Paragraph("Points de vigilance", S["h2"]))
@@ -1330,37 +1344,28 @@ def _presentation(d, res, S):
 
 
 def _pistes(d, res, S, num):
-    """Pistes d'action rédigées, rangées par étape de mise en œuvre puis par personnes concernées."""
+    """Pistes d'action rédigées, par catégorie, sans ordre de priorité (G1, décision ACTEE du 21/12/2026)."""
     bil = [b for b in _bilan(res, d) if b["engager"] or b["valider"] or b["completer"]]
     usagers = _ressentis_par_solution(d, res)
-    el = [PageBreak(), Titre1(f"{num}. Pistes d'action, dans l'ordre de mise en œuvre", S["h1"]),
-          Paragraph("Ordre proposé, en trois étapes, de la plus simple à la plus lourde. Dans chaque étape, les "
-                    "solutions sont classées par nombre de personnes concernées. <b>À engager</b> : statut Recommandé "
+    el = [PageBreak(), Titre1(f"{num}. Pistes d'action, par type d'action", S["h1"]),
+          Paragraph("Les solutions sont regroupées par type d'action, dans l'ordre de la méthode, sans ordre de "
+                    "priorité : le choix et le calendrier reviennent au maître d'ouvrage. <b>À engager</b> : statut Recommandé "
                     "ou À optimiser sans alerte de maîtrise d'œuvre ; consultation d'entreprises ou travaux en régie. "
                     "<b>À valider</b> : une étude ou une vérification technique est nécessaire avant de consulter. "
                     "Les quantités sont celles relevées lors de la visite ; le détail par local figure en annexe C.",
                     S["petit"])]
     if not bil:
         return el + [Paragraph("Aucune solution à engager ni à valider.", S["base"])]
-    for ph, (titre, intro) in PHASES.items():
-        blocs = []
-        for b in bil:
-            eng = [e for e in b["engager"] if e["phase"] == ph]
-            val = [e for e in b["valider"] if e["phase"] == ph]
-            com = [e for e in b["completer"] if e["phase"] == ph]
-            if eng or val or com:
-                blocs.append((sum(e["poids"] for e in eng) + 0.5 * sum(e["poids"] for e in val), b, eng, val, com))
-        if not blocs:
-            continue
-        el += [Paragraph(_t(titre), S["h2"]), Paragraph(_t(intro), S["petit"])]
-        for _, b, eng, val, com in sorted(blocs, key=lambda x: -x[0]):
-            el.append(KeepTogether(_bloc_piste(b, eng, val, com, usagers, ph, S)))
+    for titre, blocs in _par_categorie(bil):
+        el.append(Paragraph(_t(titre), S["h2"]))
+        for b in blocs:
+            el.append(KeepTogether(_bloc_piste(b, b["engager"], b["valider"], b["completer"], usagers, S)))
     return el
 
 
-def _bloc_piste(b, eng, val, com, usagers, ph, S):
+def _bloc_piste(b, eng, val, com, usagers, S):
     titre = b["libelle"]
-    if ph == 1 and eng and all(e["statut"] == A_OPTIMISER for e in eng) and b["solution"] in REMISE_EN_ETAT:
+    if eng and all(e["statut"] == A_OPTIMISER for e in eng) and b["solution"] in REMISE_EN_ETAT:
         titre += " (remise en état de l'existant)"
     bloc = [Paragraph(_t(titre), S["h3"])]
     if eng:

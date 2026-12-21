@@ -3,6 +3,18 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.8.1 — 21 décembre 2026
+
+- **G1 — Pas d'ordre de priorité dans le compte rendu** (décision ACTEE du 21/12/2026, suivant Claire et Amaury) :
+  les trois étapes (« Dès maintenant », « Petits travaux », « Travaux sur le bâtiment ») sont retirées de la page 1
+  et des pistes d'action. Les solutions sont regroupées **par type d'action**, dans l'ordre de la démarche
+  (arrêter le soleil, limiter la chaleur de la toiture, évacuer la chaleur la nuit, rendre la chaleur supportable,
+  réduire la chaleur produite à l'intérieur, créer de l'ombre dans la cour), et dans l'ordre de la méthode à
+  l'intérieur de chaque type : « le choix et le calendrier reviennent au maître d'ouvrage ». La distinction « à
+  engager / à valider » est gardée (résultat de faisabilité). La sélection de la page 1 (7 + 3) reste celle de G2.
+- **G4** : sans objet pour le compte rendu (plus d'étapes). Les horizons du pré-programme (passage en travaux)
+  sont inchangés.
+
 ## 0.8.0 — 21 décembre 2026
 
 Décisions de l'équipe ACTEE du 21/12/2026 sur les questions d'outil.

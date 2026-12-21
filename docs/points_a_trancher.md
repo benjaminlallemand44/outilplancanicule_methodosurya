@@ -84,7 +84,7 @@ ils divergent, c'est à trancher en réunion :
 | C | — | — (C1 tranché) | — (C6 tranché) | C3 |
 | E | — | E1, E3 | — | — |
 | F | — | — | — | F6, F10 (F8 sans objet) |
-| G | G1, G4 | G3 | — | G2, G5 |
+| G | — (G1, G3 tranchés ; G4 sans objet pour le compte rendu) | — | — | G2, G5 |
 | H | H1, H2 | — | — | — |
 | I | 8 points nés de la V3 (partie I) | — | — | — |
 
@@ -564,6 +564,8 @@ annexes. Les choix ci-dessous sont des propositions de l'outil, absentes de la m
 
 **Réponse de SURYA (suivi des avis, 20/12/2026) :** pas de réponse.
 
+**Décision de l'équipe ACTEE (21/12/2026) :** pas d'ordre de priorité. Le compte rendu garde des catégories (par type d'action, dans l'ordre de la démarche), sans étapes ni « dès maintenant ». **Fait en 0.8.1.** Le texte ci-dessous décrit l'ancienne proposition.
+
 **Contexte.** La méthode classe des solutions par lieu ; elle ne dit pas par quoi commencer. Les élus
 demandent un ordre.
 
@@ -633,6 +635,8 @@ d'un plan de l'établissement. **À valider** ; visible page 3 du compte rendu d
 **Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : option 1, sans phasage.
 
 **Réponse de SURYA (suivi des avis, 20/12/2026) :** pas de réponse.
+
+**Décision de l'équipe ACTEE (21/12/2026) :** sans objet pour le compte rendu depuis G1 (plus d'étapes, 0.8.1). Reste, côté passage en travaux (mis de côté), la cohérence des horizons du pré-programme.
 
 **Le problème.** Une même action était placée à l'étape 1 « Dès maintenant » dans le compte rendu et à
 l'horizon 2 ou 3 dans le pré-programme du passage en travaux (60 saisies aléatoires sur 150). Les deux

@@ -429,9 +429,9 @@ def test_partie_usagers_et_numerotation(sortie):
     _, _, _, avec = sortie("exemple + usagers")
     _, _, _, sans = sortie("exemple Excel")
     ta, ts = sorties.texte(avec), sorties.texte(sans)
-    assert "3. Ressenti des usagers" in ta and "4. Pistes d'action, dans l'ordre de mise en œuvre" in ta
+    assert "3. Ressenti des usagers" in ta and "4. Pistes d'action, par type d'action" in ta
     assert "5. Avant de consulter" in ta and "Annexe F — Questionnaire usagers" in ta
-    assert "Ressenti des usagers" not in ts and "3. Pistes d'action, dans l'ordre de mise en œuvre" in ts
+    assert "Ressenti des usagers" not in ts and "3. Pistes d'action, par type d'action" in ts
     assert "4. Avant de consulter" in ts and "Questionnaire usagers : résultats" not in ts
     # 0.5.0 : annexes numérotées sans trou selon ce qui a été rempli
     assert "Annexe G — Fiches détaillées" in ta and "Annexe H — Seuils utilisés" in ta
@@ -513,20 +513,22 @@ def test_toute_solution_a_une_phase():
 
 
 @pytest.mark.parametrize("jeu", list(JEUX))
-def test_pistes_par_etape_reprennent_toutes_les_solutions_a_engager(sortie, jeu):
+def test_pistes_par_categorie_reprennent_toutes_les_solutions_a_engager(sortie, jeu):
     """Chaque couple « à engager » de l'annexe C apparaît dans les pistes (partie 3 ou 4)."""
     d, res, _, pdf = sortie(jeu)
     if not (res["locaux"] or res["espaces"]):
         return
     t = " ".join(sorties.texte(pdf).split())
-    pistes = t[t.index("Pistes d'action, dans l'ordre"):t.index("Avant de consulter")]
+    pistes = t[t.index("Pistes d'action, par type"):t.index("Avant de consulter")]
     for cle, defaut in (("locaux", "Local"), ("espaces", "Espace")):
         for nom_, x in zip(_noms(res, cle, defaut), res[cle]):
             if any(s["statut"] in (moteur.RECOMMANDE, moteur.A_OPTIMISER) for s in x["solutions"]):
                 assert _norm(nom_) in _norm(pistes), nom_
-    etapes = [e for e in ("Étape 1 — Dès maintenant", "Étape 2 — Petits travaux", "Étape 3 — Travaux sur le bâtiment")
-              if e in pistes]
-    assert [pistes.index(e) for e in etapes] == sorted(pistes.index(e) for e in etapes)
+    # G1 : catégories dans l'ordre de la démarche, plus d'étapes ni de « dès maintenant »
+    from surya.rapport import categories
+    cats = [t_ for _, t_ in categories() if t_ in pistes]
+    assert cats and [pistes.index(c) for c in cats] == sorted(pistes.index(c) for c in cats)
+    assert "Étape 1" not in t and "Dès maintenant" not in t and "ordre de mise en œuvre" not in t
 
 
 def test_plan_simplifie():
