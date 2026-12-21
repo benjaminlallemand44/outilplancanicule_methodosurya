@@ -89,8 +89,9 @@ hasard). Détail : document « Points à trancher », partie A.
 
 - le type des alertes : AL (étude de maîtrise d'œuvre) ou VA (validation ponctuelle) ;
 - la matrice de correspondance entre le questionnaire usagers et les résultats de la visite ;
-- l'ordre de mise en œuvre en trois étapes et le classement des solutions principales ;
-- le plan simplifié de l'établissement.
+- le regroupement des solutions par type d'action, sans ordre de priorité (décision G1 du 21/12/2026), et le
+  choix des solutions principales de la page 1 ;
+- le plan simplifié de l'établissement, aide de lecture sans valeur de plan.
 
 Ces choix sont décrits dans « Points à trancher » (parties D, E et G).
 

@@ -125,7 +125,7 @@ pour que les deux donnent les mêmes résultats.
 
 **Bilan des retours : accord partiel.** Acquis : Ajouter la question BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. Reste à trancher : Suggestion de Claire, qui change la méthode : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas (aujourd'hui « Non recommandé » ou « Sous réserve »).
 
-**Réponse de SURYA (suivi des avis, 20/12/2026) :** pas de réponse sur la suggestion. La V3 garde BA-18 (VM-9 « Sous réserve » si le débit est « Non connu ») et lit désormais VM-7 (« En place ») en premier ; VM-11 (« À optimiser ») devient la règle par défaut. **Reste ouvert :** la suggestion « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. SURYA n'y répond pas, mais la V3 garde les statuts contraires : VM-1 (pas de ventilation mécanique) et VM-2 (simple flux sans augmentation de débit) « Non recommandé », VM-10 (débit inférieur à 2 vol/h) « Sous réserve ». À confirmer auprès de SURYA comme un refus, ou à clore.
+**Réponse de SURYA (suivi des avis, 20/12/2026) :** pas de réponse sur la suggestion. La V3 garde BA-18 (VM-9 « Sous réserve » si le débit est « Non connu ») et lit désormais VM-7 (« En place ») en premier ; VM-11 (« À optimiser ») devient la règle par défaut. **Reste ouvert :** la suggestion « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. SURYA n'y répond pas, mais la V3 garde les statuts contraires : VM-1 (pas de ventilation mécanique) et VM-2 (simple flux sans augmentation de débit) « Non recommandé », VM-10 (débit inférieur à 2 vol/h) « Sous réserve ». **Décision de l'équipe ACTEE (21/12/2026) :** pas de changement pour l'instant (l'outil suit la V3) ; à retrancher en interne avec Claire, Vincent et Amaury.
 
 **Contexte.** La ventilation mécanique nocturne n'est efficace que si elle renouvelle l'air au moins
 **2 fois par heure** (2 vol/h). Les règles VM-7 (« En place » si le débit est suffisant), VM-9 (« Sous
@@ -680,6 +680,9 @@ grands nombres, mais additionnables).
 ---
 
 ## H. Passage en travaux (campagne n° 2)
+
+**Mis de côté le 21/12/2026** : l'équipe se concentre d'abord sur le diagnostic ; H1, H2 et le volet
+pré-programme de G4 seront repris avec le passage en travaux.
 
 ### H1. Visa du pré-programme
 

@@ -1,6 +1,6 @@
 # Points à réexpliquer — diagnostic
 
-**Note interne à l'équipe ACTEE, 21/12/2026.** Huit points du document « Points à trancher » n'ont pas été
+**Note interne à l'équipe ACTEE, 21/12/2026 (mise à jour après les décisions du jour).** Huit points du document « Points à trancher » n'ont pas été
 compris lors de la première relecture. Ils n'ont donc pas été envoyés à SURYA. Cette note les réexplique un par
 un, en tenant compte des règles V3 du 20/12/2026, que l'outil applique depuis la version 0.6.0.
 
@@ -188,8 +188,9 @@ demande :** rien. Le point est à clore.
 
 **Comment l'outil choisit.**
 
-- **Les 7 solutions principales** : celles qui concernent le plus de personnes (élèves et adultes),
-  présentées dans l'ordre de mise en œuvre. Pour chacune, l'outil cite les 3 locaux les plus fréquentés.
+- **Les 7 solutions principales** : celles qui concernent le plus de personnes (élèves et adultes). Depuis
+  la décision G1 du 21/12/2026, elles sont regroupées par type d'action, **sans ordre de priorité**. Pour
+  chacune, l'outil cite les 3 locaux les plus fréquentés.
 - **Les 3 solutions « à valider »** : celles qui demandent une vérification avant de consulter des
   entreprises, avec la raison.
 
@@ -198,7 +199,9 @@ Les autres solutions figurent dans la suite du compte rendu (plan d'action par s
 **Pourquoi un choix.** Une page 1 qui cite 20 solutions ne se lit pas. Il faut une limite ; 7 + 3 tient sur une
 page avec la description du bâtiment et les points de vigilance.
 
-**Ce qu'on vous demande :** valider 7 + 3, ou proposer un autre nombre (5 + 3, 10 + 5…).
+**Ce qu'on vous demande :** valider 7 + 3, ou proposer un autre nombre (5 + 3, 10 + 5…). Autre possibilité,
+plus cohérente avec G1 : citer **toutes** les solutions à engager, regroupées par type d'action, avec seulement le
+nombre de lieux ; le choix « celles qui concernent le plus de personnes » disparaît alors.
 
 ## G5. Chiffres de la page 1 qui ne s'additionnent pas
 

@@ -25,7 +25,8 @@ sont détaillés dans la version à jour de ce document.
 - **Nous vous demandons de valider** les choix faits pour appliquer la V3 là où le tableau laisse un cas ouvert
   (« Points à trancher », partie I) : films au nord, ventilation d'un local mono-orienté, ancienneté de l'isolant
   inconnue, ordre de lecture des règles, recoupements des alertes amiante.
-- **Restent ouverts** : A3 et A4 (partie ouverte), E1, H1, H2. B10, C6 (questions d'outil), G1 et G3 sont
+- **Restent ouverts** : A3 et A4 (partie ouverte), E1 ; H1 et H2 (passage en travaux) sont mis de côté pour
+  l'instant. B10, C6 (questions d'outil), G1 et G3 sont
   tranchés par l'équipe ACTEE (partie 5) ; G4 est sans objet pour le compte rendu ; E3 est réglé par le
   questionnaire V1.0.
 - **Questionnaire usagers** : nous retenons le principe de votre note du 20/12/2026 : **les réponses ne modifient
@@ -118,7 +119,7 @@ B1, B4, E6 et F7 sont désormais tranchés (partie 1).
 
 | Point | Acquis | Dans l'outil | Reste ouvert |
 |---|---|---|---|
-| A3 — Débit de ventilation (BA-18) sans question | Ajouter BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. | Fait. | Suggestion : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. La V3 garde « Non recommandé » (VM-1, VM-2) et « Sous réserve » (VM-10) : nous le lisons comme un refus, merci de le confirmer. |
+| A3 — Débit de ventilation (BA-18) sans question | Ajouter BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. | Fait. | Suggestion : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. La V3 garde « Non recommandé » (VM-1, VM-2) et « Sous réserve » (VM-10) ; l'outil suit la V3. Point repris en interne avant de revenir vers vous. |
 | A4 — Valeurs pile sur un seuil, valeurs nulles | Arrondir avant comparaison ; une valeur nulle est une donnée invalide (« Sous réserve » avec un message). | Fait. | Seuil d'ombre de la cour : 0,8 m² par enfant ou 1 m². |
 
 ## 3. Changements issus d'un premier diagnostic sur le terrain

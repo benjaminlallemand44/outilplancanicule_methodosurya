@@ -84,8 +84,8 @@ général très positif (« bonne vision d'ensemble »).
 **Enseignement :** tout ne sera pas en place pour les canicules du début de l'été 2027. L'étape « marché »,
 obligatoire au-dessus des seuils de gré à gré, est celle qui a le plus allongé le calendrier ; la collectivité
 regrette de ne pas pouvoir y déroger de manière exceptionnelle. À relier à H2 des points à trancher (rappel des
-seuils de procédure, à faire relire par un juriste) et à l'étape 1 « Dès maintenant » du compte rendu, qui
-regroupe ce qui peut se faire sans marché.
+seuils de procédure, à faire relire par un juriste) et aux horizons du pré-programme (le compte rendu n'a plus
+d'étapes depuis la décision G1 du 21/12/2026).
 
 ## 2 bis. Retours d'un second test sur le terrain (commune, reçu le 10/12/2026)
 
