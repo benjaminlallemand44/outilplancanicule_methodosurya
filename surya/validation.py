@@ -15,7 +15,8 @@ import re
 import unicodedata
 
 from . import questionnaire as QU
-from .moteur import NB_MURS_MAX, ORIENTATIONS, QUESTIONS_VERRIERE, REFERENTIEL, parametres
+from .migration import migrer
+from .moteur import CODES_TOITURE, NB_MURS_MAX, ORIENTATIONS, QUESTIONS_VERRIERE, REFERENTIEL, parametres
 from .questions import PRECISION_TYPE_LOCAL, SURFACE_BATIMENT, option_aucun
 
 BORNES = {"E-30": (0, 4)}  # bornes particulières ; tous les autres nombres doivent être positifs ou nuls
@@ -52,7 +53,7 @@ def _questions(sections):
 
 
 QUESTIONS = {
-    "batiment": {**_questions(REFERENTIEL["batiment"]), "B-29": SURFACE_BATIMENT},
+    "batiment": {**_questions(REFERENTIEL["batiment"]), "B-SURF": SURFACE_BATIMENT},
     "locaux": {**_questions(REFERENTIEL["locaux"]), "L-02-P": PRECISION_TYPE_LOCAL,
                "BA-18": {"code": "BA-18", "type": "nombre", "libelle": "Débit maximal de ventilation mécanique"},
                **{q["code"]: q for q in QUESTIONS_VERRIERE}},
@@ -158,13 +159,23 @@ def _murs(murs, ou: str, notes: list[str]):
 
 def valider(donnees: dict) -> tuple[dict, list[str]]:
     """Saisie normalisée et liste des corrections apportées."""
-    d, notes = copy.deepcopy(donnees or {}), []
+    d, notes = migrer(copy.deepcopy(donnees or {})), []
     a = d.get("audit")  # C2-03 : identification de l'audit, textes courts seulement
     if a is not None and not isinstance(a, dict):
         notes.append("Bloc « audit » (identification) illisible : ignoré.")
     out = {"audit": {str(k): str(v)[:300] for k, v in (a if isinstance(a, dict) else {}).items()
                      if isinstance(v, (str, int, float)) and not isinstance(v, bool)}}
-    out["batiment"] = _entite(d.get("batiment") or {}, QUESTIONS["batiment"], "Bâtiment", notes, garder=())
+    b = d.get("batiment") or {}
+    out["batiment"] = _entite({k: v for k, v in b.items() if k != "toitures_sup"}, QUESTIONS["batiment"], "Bâtiment",
+                              notes, garder=())
+    q_toit = {k: q for k, q in QUESTIONS["batiment"].items() if k in CODES_TOITURE}
+    sup = b.get("toitures_sup")
+    if isinstance(sup, list):  # toitures 2 et suivantes (V3)
+        toits = [_entite(t, q_toit, f"Toiture {i}", notes, garder=()) for i, t in enumerate(sup, start=2) if isinstance(t, dict)]
+        if toits:
+            out["batiment"]["toitures_sup"] = toits
+    elif sup is not None:
+        notes.append("Bloc « toitures_sup » (toitures supplémentaires) illisible : ignoré.")
     facades = {}
     q_fac = {q["code"]: q for q in REFERENTIEL["facades"][1:]}
     for o, f in (d.get("facades") or {}).items():

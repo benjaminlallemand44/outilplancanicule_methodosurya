@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 
 import pytest
 
-import fuzz_excel
+import tirage_v3
 import sorties
 from cas_base import ESPACE, LOCAL, RACINE, SUPPR, donnees, fusion, moteur, mur
 from surya import questionnaire as QU
@@ -52,12 +52,12 @@ def _complet():
 
 def _trente_locaux():
     rnd = random.Random(30)
-    d = fuzz_excel.tirage(rnd)
+    d = tirage_v3.tirage(rnd)
     locaux = []
     for i in range(30):
-        l = fuzz_excel._muter(fuzz_excel.BASE_LOCAL, moteur.REFERENTIEL["locaux"], rnd)
+        l = tirage_v3._muter(tirage_v3.BASE_LOCAL, moteur.REFERENTIEL["locaux"], rnd)
         l["L-01"] = f"Salle {i + 1:02d}"
-        l["murs"] = [dict(fuzz_excel.BASE_MUR, orientation=rnd.choice(moteur.ORIENTATIONS)) for _ in range(rnd.randint(1, 4))]
+        l["murs"] = [dict(tirage_v3.MUR, orientation=rnd.choice(moteur.ORIENTATIONS)) for _ in range(rnd.randint(1, 4))]
         locaux.append(l)
     d["locaux"] = locaux
     for i, e in enumerate(d["espaces"]):
@@ -98,8 +98,8 @@ JEUX = {
     "seuils modifiés": _seuils,
     "locaux seuls": lambda: donnees(espaces=[]),
     "espaces seuls": lambda: donnees(locaux=[]),
-    "tirage 1": lambda: fuzz_excel.tirage(random.Random(101)),
-    "tirage 2": lambda: fuzz_excel.tirage(random.Random(202)),
+    "tirage 1": lambda: tirage_v3.tirage(random.Random(101)),
+    "tirage 2": lambda: tirage_v3.tirage(random.Random(202)),
 }
 
 
@@ -311,6 +311,8 @@ def test_donnees_manquantes_et_alertes(sortie, jeu):
                     codes = [c for c in codes if c != "PR-AL4"]
                 for a in dict.fromkeys(codes):
                     att[a].append(nom)
+        for a in res.get("alertes_batiment", []):  # V3 : alerte générale du bâtiment (AM-AL)
+            att[a] = ["tout le bâtiment"]
         assert lues == {a: _norm(", ".join(n)) for a, n in att.items()}
         for l in al:
             assert l[2] and len(l[2]) > 15, l  # chaque code a son libellé

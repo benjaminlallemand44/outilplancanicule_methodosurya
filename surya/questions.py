@@ -7,11 +7,12 @@ from __future__ import annotations
 
 import copy
 
-from .moteur import FAUX_PLAFONDS, PRESENT, QUESTIONS_VERRIERE, REFERENTIEL, a, deux_familles_plafond
+from .moteur import (CODES_TOITURE, FAUX_PLAFONDS, OUVRANTS_HAUTS, PRESENT, QUESTIONS_VERRIERE, REFERENTIEL, STORES_EXT,
+                     TYPES_TT, a, deux_familles_plafond)
 
 # Questions d'information ajoutées après les retours du terrain (non utilisées par les règles)
-SURFACE_BATIMENT = {"code": "B-29", "type": "nombre", "unite": "m²", "info": True,
-                    "libelle": "Surface totale du bâtiment"}  # T19
+SURFACE_BATIMENT = {"code": "B-SURF", "type": "nombre", "unite": "m²", "info": True,
+                    "libelle": "Surface totale du bâtiment"}  # T19 (code B-29 jusqu'à la 0.5.0, voir migration.py)
 PRECISION_TYPE_LOCAL = {"code": "L-02-P", "type": "texte", "info": True,
                         "libelle": "Préciser le type de local"}  # T20, si L-02 = Autre
 
@@ -44,8 +45,10 @@ for _s in SECTIONS_LOCAL:
         if _q["apres"] in codes:
             _s["questions"].insert(codes.index(_q["apres"]) + 1, {k: v for k, v in _q.items() if k != "apres"})
 
-# C4 : deux questions portaient le code MEX-25 dans l'Excel ; affichées MEX-25-a et MEX-25-b (le code interne,
-# celui des fichiers enregistrés, ne change pas)
+# Toiture (V3) : les questions B-18 à B-33 sont décrites pour chaque toiture
+SECTION_TOITURES = "Inertie et toitures"
+QUESTIONS_TOITURE = [q for s in SECTIONS_BATIMENT for q in s["questions"] if q["code"] in CODES_TOITURE]
+
 AUCUN = ("Aucun", "Aucune")
 
 
@@ -54,7 +57,8 @@ def option_aucun(options) -> str | None:
     return next((o for o in options if o in AUCUN), None)
 
 
-CODES_AFFICHES = {"MEX-25": "MEX-25-a", "MEX-25b": "MEX-25-b"}
+# C4 : deux questions portaient le code MEX-25 dans l'Excel V1 ; la V3 numérote la seconde MEX-27 (code repris)
+CODES_AFFICHES: dict[str, str] = {}
 
 
 def code_affiche(code: str) -> str:
@@ -83,12 +87,17 @@ VISIBLE = {
     "B-14": lambda c, d, cb: c["B-09"] == "Oui",
     "B-15": lambda c, d, cb: c["B-09"] == "Oui",
     "B-16": lambda c, d, cb: c["B-15"] == "Oui",
-    "B-19": lambda c, d, cb: c["B-18"] in ("Toiture-terrasse", "Bac acier ou fibro-ciment"),
+    "B-34": lambda c, d, cb: d.get("B-01") != "Après 1997",
+    "B-19": lambda c, d, cb: c["B-18"] in TYPES_TT,
     "B-20": lambda c, d, cb: c["B-19"] == "Isolée",
+    "B-30": lambda c, d, cb: c["B-19"] == "Isolée",
+    "B-31": lambda c, d, cb: c["B-19"] == "Isolée",
+    "B-32": lambda c, d, cb: c["B-18"] in TYPES_TT,
     "B-22": lambda c, d, cb: c["B-21"] == "Oui",
     "B-23": lambda c, d, cb: c["B-21"] == "Oui",
     "B-24": lambda c, d, cb: c["B-21"] == "Oui",
-    "B-25": lambda c, d, cb: c["B-21"] == "Oui",
+    "B-33": lambda c, d, cb: c["B-21"] == "Oui",
+    "B-25": lambda c, d, cb: c["B-22"] == "En comble perdu",
     "B-26": lambda c, d, cb: c["B-22"] == "En comble perdu",
     "B-27": lambda c, d, cb: c["B-21"] == "Oui",
     "B-28": lambda c, d, cb: c["B-22"] == "En comble perdu",
@@ -106,8 +115,8 @@ VISIBLE = {
     "MEX-21": lambda c, d, cb: c["MEX-15"] == "ok" and a(d.get("MEX-15"), "Fenêtre de toit (type Velux)"),
     "MEX-22": lambda c, d, cb: c["MEX-15"] == "ok" and a(d.get("MEX-15"), "Verrière", "Véranda"),
     "MEX-24": lambda c, d, cb: c["MEX-15"] == "ok" and a(d.get("MEX-15"), "Véranda"),
-    "MEX-25b": lambda c, d, cb: c["MEX-25"] == "Oui",
-    "MEX-30": lambda c, d, cb: a(d.get("MEX-29"), "Volets roulants", "Stores"),
+    "MEX-27": lambda c, d, cb: c["MEX-25"] == "Oui",
+    "MEX-30": lambda c, d, cb: any(a((m or {}).get("MEX-38"), STORES_EXT[0], "Volet roulant") for m in d.get("murs") or []),
     "MEX-33": lambda c, d, cb: c["MEX-32"] in ("Sur toutes les baies", "Sur une partie des baies"),
     "MEX-35": lambda c, d, cb: c["MEX-34"] == "Oui",
     "MEX-37": lambda c, d, cb: cb["B-08"] == "Oui",
@@ -135,7 +144,21 @@ VISIBLE = {
     "E-29": lambda c, d, cb: a(d.get("E-02"), "Préau"),
     "E-30": lambda c, d, cb: a(d.get("E-02"), "Préau"),
     "E-32": lambda c, d, cb: a(d.get("E-02"), "Cour de récréation"),
+    "E-33": lambda c, d, cb: a(d.get("E-02"), "Cour de récréation"),
 }
+
+# Questions de chaque mur (V3) : affichées selon les réponses du mur
+VISIBLE_MUR = {
+    "MEX-05": lambda m: m.get("MEX-04") in ("Nu intérieur", "En tunnel"),
+    "MEX-39": lambda m: bool(m.get("MEX-38")) and not a(m.get("MEX-38"), "Aucune"),
+    "MEX-40": lambda m: bool(m.get("MEX-38")) and not a(m.get("MEX-38"), "Aucune"),
+    "MEX-41": lambda m: any(t in OUVRANTS_HAUTS for t in (m.get("baies") or {})),
+}
+
+
+def visible_mur(code: str, m: dict) -> bool:
+    f = VISIBLE_MUR.get(code)
+    return True if f is None else bool(f(m))
 
 
 def visible(code: str, c: dict, d: dict, cb: dict) -> bool:

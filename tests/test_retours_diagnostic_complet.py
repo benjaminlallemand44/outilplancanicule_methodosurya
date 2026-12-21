@@ -18,7 +18,10 @@ from surya.rapport import _codes_alertes, generer_pdf
 def test_t12_libelle_e32_support_du_sol():
     q = next(q for s in SECTIONS_ESPACE for q in s["questions"] if q["code"] == "E-32")
     assert q["libelle"].startswith("Support du sol de la cour")
-    assert "Pleine terre ou sol fondable" in q["options"]  # options inchangées : audits existants compatibles
+    # V3 : nouvelle option ; les anciennes réponses sont converties à l'ouverture (surya/migration.py)
+    assert "Sol sur terrain naturel (terre, gazon, enrobé ou pavés)" in q["options"]
+    from surya.migration import migrer
+    assert migrer({"espaces": [{"E-32": "Pleine terre ou sol fondable"}]})["espaces"][0]["E-32"] == q["options"][0]
 
 
 def test_t12_t24_t32_aides_a_la_saisie():
@@ -77,13 +80,16 @@ def test_t31_justifications_non_tronquees():
 def test_t19_surface_totale_du_batiment_pour_information():
     from surya.questions import SECTIONS_BATIMENT
     from surya.validation import valider
-    q = next(q for q in SECTIONS_BATIMENT[0]["questions"] if q["code"] == "B-29")
+    # code B-SURF depuis la 0.6.0 : B-29 est désormais une question SURYA (procédure d'ouverture nocturne)
+    q = next(q for q in SECTIONS_BATIMENT[0]["questions"] if q["code"] == "B-SURF")
     assert q["info"] and q["type"] == "nombre"
-    d = donnees(bat={"B-29": 1200})
+    d = donnees(bat={"B-SURF": 1200})
     propre, _ = valider(d)
-    assert propre["batiment"]["B-29"] == 1200
+    assert propre["batiment"]["B-SURF"] == 1200
     assert moteur.calculer(d)["locaux"][0]["solutions"] == moteur.calculer(donnees())["locaux"][0]["solutions"]
-    assert "B-29" not in moteur.REFERENTIEL["batiment"][0]["questions"].__repr__()  # référentiel SURYA intact
+    assert "B-SURF" not in moteur.REFERENTIEL["batiment"][0]["questions"].__repr__()  # référentiel SURYA intact
+    ancien, _ = valider(donnees(bat={"B-29": 1200}))  # saisie 0.5.0 : surface sous B-29
+    assert ancien["batiment"]["B-SURF"] == 1200 and "B-29" not in ancien["batiment"]
 
 
 def test_t20_preciser_le_type_de_local_si_autre():

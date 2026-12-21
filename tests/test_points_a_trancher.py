@@ -1,4 +1,7 @@
-"""Vérifie que l'outil se comporte comme l'annonce docs/points_a_trancher.md (sans juger le choix)."""
+"""Vérifie que l'outil se comporte comme l'annonce docs/points_a_trancher.md (sans juger le choix).
+
+Depuis la 0.6.0, le moteur suit les règles V3 du 20/12/2026, qui intègrent plusieurs points tranchés (B1, B3, B4,
+F1, F9…) ; les tests ci-dessous décrivent le comportement V3 et signalent les écarts avec les accords d'équipe."""
 from __future__ import annotations
 
 from cas_base import DERNIER, SUPPR, donnees, evaluer, moteur, mur, solution
@@ -14,8 +17,9 @@ def test_a3_debit_non_renseigne_sous_reserve():
 
 
 def test_b1_deux_murs_meme_orientation():
-    """Appliqué le 15/12/2026 : orientations distinctes (option 1)."""
-    assert evaluer(donnees(local={"murs": [mur(), mur()]}), "VN")[:2] == ("VN-10", SR)
+    """Orientations distinctes (B1, reprise dans la V3). Écart : la V3 classe le local mono-orienté « Non
+    recommandé » (VN-10), l'accord d'équipe disait « Sous réserve » (signalé à SURYA)."""
+    assert evaluer(donnees(local={"murs": [mur(), mur()]}), "VN")[:2] == ("VN-10", NR)
     assert evaluer(donnees(local={"murs": [mur(), mur(orientation="N")]}), "VN")[:2] == ("VN-7", R)
 
 
@@ -31,15 +35,18 @@ def test_b3_terrasse_prioritaire():
     assert solution(x, "Toiture")["blocs"] == ["TT"]
 
 
-def test_b4_tt_ca_sans_defaut_et_ca_ignore_b23_b25_b27():
+def test_b4_toiture_v3():
+    """B4 (réponse SURYA, reprise dans la V3) : défauts TT-1 et CA-5, état et ancienneté de l'isolant pris en compte
+    (B-23, B-27, B-30, B-31, B-33) ; insuffisance d'isolant « À optimiser » en combles comme en rampants."""
     x = moteur.calculer(donnees(bat={"B-18": "Toiture-terrasse", "B-19": SUPPR}, local=DERNIER))["locaux"][0]
-    assert x["blocs"]["TT"]["regle"] == "TT-1" and x["blocs"]["TT"]["manquante"]
+    assert x["blocs"]["TT"]["regle"] == "TT-2" and x["blocs"]["TT"]["manquante"]
     ca = {"B-22": "Sous pente", "B-24": 25}
-    a = evaluer(donnees(bat=ca, local=DERNIER), "CA")[:2]
-    b = evaluer(donnees(bat=dict(ca, **{"B-23": ["Tassée"], "B-25": "Non", "B-27": "Oui"}), local=DERNIER), "CA")[:2]
-    assert a == b == ("CA-3", EP)
-    assert evaluer(donnees(bat={"B-24": 29}, local=DERNIER), "CP")[:2] == ("CP-7", R)       # combles : Recommandé
-    assert evaluer(donnees(bat=dict(ca, **{"B-24": 19}), local=DERNIER), "CA")[:2] == ("CA-2", SR)  # rampants : SR
+    assert evaluer(donnees(bat=ca, local=DERNIER), "CA")[:2] == ("CA-3", EP)
+    assert evaluer(donnees(bat=dict(ca, **{"B-23": ["Tassée"], "B-33": "Plus de 10 ans"}), local=DERNIER), "CA")[:2] == \
+        ("CA-4", AO)
+    assert evaluer(donnees(bat=dict(ca, **{"B-27": "Oui", "B-33": "Plus de 10 ans"}), local=DERNIER), "CA")[:2] == ("CA-6", SR)
+    assert evaluer(donnees(bat={"B-24": 29}, local=DERNIER), "CP")[:2] == ("CP-9", AO)
+    assert evaluer(donnees(bat=dict(ca, **{"B-24": 19}), local=DERNIER), "CA")[:2] == ("CA-2", AO)
 
 
 def test_b5_fenetre_de_toit_et_veranda_partagent_les_reponses():
@@ -47,7 +54,11 @@ def test_b5_fenetre_de_toit_et_veranda_partagent_les_reponses():
            "MEX-18": ["Store extérieur"], "MEX-19": "Hors service ou dégradée", "MEX-20": "Marque et modèle identifiables",
            "MEX-21": "Oui", "MEX-22": "Oui", "MEX-24": "Oui"}
     x = moteur.calculer(donnees(local=loc))["locaux"][0]
-    assert (x["blocs"]["FT"]["regle"], x["blocs"]["VV"]["regle"]) == ("FT-2", "VV-2")
+    # B5 : la verrière a sa propre série ; sans elle, la protection de la verrière reste à renseigner
+    assert x["blocs"]["FT"]["regle"] == "FT-2" and x["blocs"]["VV"]["manquante"]
+    x = moteur.calculer(donnees(local=dict(loc, **{"MEX-16-V": "Non", "MEX-18-V": ["Store extérieur"],
+                                                   "MEX-19-V": "Hors service ou dégradée"})))["locaux"][0]
+    assert (x["blocs"]["FT"]["regle"], x["blocs"]["VV"]["regle"], x["blocs"]["VVE"]["regle"]) == ("FT-2", "VV-2", "VVE-4")
 
 
 def test_b7_regle_indeterminee_masque_les_suivantes():
@@ -85,7 +96,7 @@ def test_b13_br_al_si_brasseurs_envisages_et_d1_types():
     x = moteur.calculer(donnees())["locaux"][0]
     s = solution(x, "Mise en place de brasseurs d'air plafonniers")
     assert s["statut"] in (R, SR, AO) and s["alertes"] == ["BR-AL"]
-    assert TYPES_ALERTE == {"BR-AL": "VA", "VN-AL1": "VA", "VN-AL2": "INFO", "FT-AL": "INFO", "VV-AL": "AL",
+    assert TYPES_ALERTE == {"BR-AL": "VA", "VN-AL1": "VA", "VN-AL2": "INFO", "VN-AL3": "INFO", "AM-AL": "AL", "VV-AL": "AL",
                             "EX-AL": "INFO", "OA-AL1": "INFO", "OA-AL2": "AL", "OA-AL3": "AL", "PR-AL1": "AL",
                             "PR-AL2": "AL", "PR-AL3": "AL", "PR-AL4": "INFO"}
 
@@ -93,7 +104,7 @@ def test_b13_br_al_si_brasseurs_envisages_et_d1_types():
 def test_c4_c6_c7():
     from surya.questions import SECTIONS_LOCAL
     codes = [q["code"] for s in SECTIONS_LOCAL for q in s["questions"]]
-    assert "MEX-25b" in codes
+    assert "MEX-27" in codes and "MEX-25b" not in codes  # V3 : MEX-25b devient MEX-27
     f = {q["code"]: q["options"] for q in moteur.REFERENTIEL["facades"]}
     assert "Non évalué" in f["F-05"] and all("Non évalué" not in f[k] for k in ("F-02", "F-03", "F-04"))
     assert moteur.NB_MURS_MAX == 4
@@ -101,10 +112,11 @@ def test_c4_c6_c7():
 
 # ------------------------------------------------------------------ décisions appliquées le 15/12/2026
 def test_decisions_appliquees_et_mode_excel():
-    """Le moteur applique les décisions par défaut ; ``decisions=frozenset()`` redonne l'Excel corrigé (0.3.0)."""
-    assert moteur.DECISIONS == {"B1", "B5", "B13", "F1", "F3", "F4"}
+    """V3 : B1 et F1 font partie des règles (orientations distinctes, VM-9 avant le défaut) ; restent optionnelles
+    les décisions d'outil B5, B13, F3 et F4. La comparaison avec l'Excel V1-2 utilise archives/moteur_0_5_0."""
+    assert moteur.DECISIONS == {"B5", "B13", "F3", "F4"}
     d = donnees(local={"murs": [mur(), mur()]})
-    assert moteur.calculer(d, decisions=frozenset())["locaux"][0]["blocs"]["VN"]["regle"] == "VN-7"
+    assert moteur.calculer(d, decisions=frozenset())["locaux"][0]["blocs"]["VN"]["regle"] == "VN-10"
     assert moteur.calculer(d)["locaux"][0]["blocs"]["VN"]["regle"] == "VN-10"
 
 

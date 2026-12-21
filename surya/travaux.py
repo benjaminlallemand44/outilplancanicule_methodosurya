@@ -78,8 +78,8 @@ CATEGORIES = {
 # une maîtrise d'œuvre (la ventilation naturelle nocturne seulement au niveau A, c'est-à-dire sans équipement).
 NON_TRAVAUX = ("Occupation", "Équipements", "Par ventilation mécanique nocturne", "Adaptation des usages")
 # Opérations qui chargent ou percent la structure, ou modifient les abords d'un ERP.
-STRUCTURE = ("Protections horizontales", "Sur vérandas et/ou verrières", "Ombrage rapporté adossé au bâtiment",
-             "Adaptation d'un préau existant")
+STRUCTURE = ("Protections horizontales", "Sur vérandas et/ou verrières", "Ventilation des vérandas et verrières",
+             "Ombrage rapporté adossé au bâtiment", "Adaptation d'un préau existant")
 ALERTES_STRUCTURE = ("BR-AL", "VV-AL", "OA-AL2", "PR-AL2")
 
 FACADE = ("Protections verticales", "Protections horizontales", "Sur fenêtres de toiture",
@@ -162,6 +162,12 @@ CATALOGUE = {
     "Sur fenêtres de toiture": dict(
         fiche=2, niveau="B", prestataire="Couvreur ou menuisier",
         action="Protéger les fenêtres de toit par l'extérieur", cout=None),
+    "Ventilation des vérandas et verrières": dict(
+        fiche=5, niveau="C", prestataire="Maîtrise d'œuvre, puis menuisier ou entreprise de verrières",
+        action="Créer des ouvrants en partie haute de la véranda ou de la verrière", cout=None,
+        bref="Des ouvrants en partie haute laissent sortir l'air chaud qui s'accumule sous le vitrage, en particulier "
+             "la nuit. Leur création touche à la structure et à l'étanchéité de l'ouvrage : elle se conçoit avec une "
+             "maîtrise d'œuvre (règles SURYA V3, bloc VVE)."),
     "Sur vérandas et/ou verrières": dict(
         fiche=3, niveau="C", prestataire="Maîtrise d'œuvre, puis entreprise spécialisée",
         action="Occulter ou protéger la verrière", cout=None),
@@ -221,6 +227,7 @@ GROUPES = {
     "Par ventilation naturelle nocturne": "Décharge thermique nocturne",
     "Par ventilation mécanique nocturne": "Décharge thermique nocturne",
     "Création d'une ventilation mécanique": "Décharge thermique nocturne",
+    "Ventilation des vérandas et verrières": "Décharge thermique nocturne",
     "Protections verticales": "Protections solaires extérieures",
     "Protections horizontales": "Protections solaires extérieures",
     "Films solaires": "Protections solaires extérieures",
@@ -240,14 +247,13 @@ GROUPES = {
 }
 # Horizon par défaut (diagnostics externes) : 1 dès maintenant, 2 avant l'été, 3 à programmer.
 HORIZON_DEFAUT = {s: 1 for s in ("Occupation", "Équipements", "Adaptation des usages")} | {
-    s: 3 for s in ("Protections horizontales", "Sur vérandas et/ou verrières", "Toiture", "Ombrage rapporté adossé au bâtiment",
+    s: 3 for s in ("Protections horizontales", "Sur vérandas et/ou verrières", "Ventilation des vérandas et verrières", "Toiture", "Ombrage rapporté adossé au bâtiment",
                    "Adaptation d'un préau existant", "Végétalisation et désimperméabilisation de la cour",
                    "Création d'une ventilation mécanique")}
 # Alertes de la méthode proposées à la saisie d'un diagnostic externe, par solution.
 ALERTES_PAR_SOLUTION = {
     "Mise en place de brasseurs d'air plafonniers": ["BR-AL"],
-    "Par ventilation naturelle nocturne": ["VN-AL1", "VN-AL2"],
-    "Sur fenêtres de toiture": ["FT-AL"],
+    "Par ventilation naturelle nocturne": ["VN-AL1", "VN-AL2", "VN-AL3"],
     "Sur vérandas et/ou verrières": ["VV-AL"],
     "Ombrage rapporté adossé au bâtiment": ["OA-AL2", "OA-AL3"],
     "Adaptation d'un préau existant": ["PR-AL1", "PR-AL2", "PR-AL3"],

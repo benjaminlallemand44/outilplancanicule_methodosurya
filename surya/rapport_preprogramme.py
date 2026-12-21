@@ -34,6 +34,7 @@ COURT = {
     "Films solaires": "Films solaires",
     "Sur fenêtres de toiture": "Protection des fenêtres de toit",
     "Sur vérandas et/ou verrières": "Protection de la verrière",
+    "Ventilation des vérandas et verrières": "Ouvrants hauts de la verrière",
     "Toiture": "Traitement de la toiture",
     "Occupation": "Réorganisation de l'occupation",
     "Éclairage": "Éclairage LED",

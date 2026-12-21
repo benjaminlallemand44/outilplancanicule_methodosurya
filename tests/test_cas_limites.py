@@ -56,21 +56,22 @@ BORNES = [
     *[b(f"tableau {x} cm", "PV", attendu, local={"murs": [mur(MEX_05=x)]})
       for x, attendu in ((15, ("PV-2", SR)), (15.9, ("PV-2", SR)), (16, ("PV-8", R)), (17, ("PV-8", R)))],
     # Isolant toiture-terrasse (III.c.v « R ≥ 7,5 soit 30 cm » / « R < 7,5 »)
-    *[b(f"terrasse {e} cm", "TT", attendu, bat={"B-18": "Toiture-terrasse", "B-19": "Isolée", "B-20": e}, local=DERNIER)
-      for e, attendu in ((29, ("TT-3", SR)), (30, ("TT-2", EP)), (31, ("TT-2", EP)))],
+    *[b(f"terrasse {e} cm", "TT", attendu, bat={"B-18": "Toiture-terrasse", "B-19": "Isolée", "B-20": e, "B-30": "Bon état", "B-31": "Moins de 10 ans", "B-32": "Non"},
+        local=DERNIER)
+      for e, attendu in ((29, ("TT-3", AO)), (30, ("TT-2", EP)), (31, ("TT-2", EP)))],
     # Combles perdus (CP-3 « au moins 30 cm »)
     *[b(f"combles {e} cm", "CP", attendu, bat={"B-24": e}, local=DERNIER)
-      for e, attendu in ((29, ("CP-7", R)), (30, ("CP-3", EP)), (31, ("CP-3", EP)))],
+      for e, attendu in ((29, ("CP-9", AO)), (30, ("CP-3", EP)), (31, ("CP-3", EP)))],
     # Rampants (CA-2 « moins de 20 cm », CA-3 « au moins 20 cm »)
     *[b(f"rampants {e} cm", "CA", attendu, bat={"B-22": "Sous pente", "B-24": e}, local=DERNIER)
-      for e, attendu in ((19, ("CA-2", SR)), (20, ("CA-3", EP)), (21, ("CA-3", EP)))],
+      for e, attendu in ((19, ("CA-2", AO)), (20, ("CA-3", EP)), (21, ("CA-3", EP)))],
     # Bureau : 6 m² par occupant (CO-1 « inférieure à 6 m² »)
     *[b(f"bureau {s} m² / 4", "CO", attendu,
         local={"L-02": "Bureau, salle des maîtres, salle de réunion", "L-03": s, "L-04": 4})
-      for s, attendu in ((23, ("CO-1", SR)), (24, ("CO-3", EP)), (25, ("CO-3", EP)))],
+      for s, attendu in ((23, ("CO-1", AO)), (24, ("CO-3", EP)), (25, ("CO-3", EP)))],
     # Classe : 1,5 m² par élève (CO-2)
     *[b(f"classe {s} m² / 25", "CO", attendu, local={"L-03": s, "L-04": 25})
-      for s, attendu in ((37, ("CO-2", SR)), (37.5, ("CO-3", EP)), (38, ("CO-3", EP)))],
+      for s, attendu in ((37, ("CO-2", AO)), (37.5, ("CO-3", EP)), (38, ("CO-3", EP)))],
     # Débit de 2 vol/h (VM-7 « au moins 2 vol/h », VM-10 « inférieur à 2 vol/h ») : 60 m² × 3 m = 180 m³
     *[b(f"débit {q} m³/h", "VM", attendu, local={"BA-18": q})
       for q, attendu in ((359, ("VM-10", SR)), (360, ("VM-7", EP)), (361, ("VM-7", EP)))],
@@ -130,27 +131,33 @@ PRIORITES = [
     b("BP-1 avant BP-3", "BP", ("BP-1", AO), local=dict(BP, **{"BA-05": "Présent, hors service", "BA-12": 290})),
     b("VN-1 avant tout", "VN", ("VN-1", NR), bat={"B-08": "Oui"}, local={"aucune_baie": True, "MEX-37": "Oui"}),
     b("VN-2 avant VN-3", "VN", ("VN-2", NR),
-      local={"murs": [mur(baies={"Vitrage fixe": 1})], "MEX-29": ["Stores"], "MEX-30": "Non (pleins)"}),
+      local={"murs": [mur(baies={"Vitrage fixe": 1}, MEX_38=["Volet roulant"], MEX_39="Oui", MEX_40="Bon état")],
+             "MEX-30": "Non (pleins)"}),
     b("VN-3 avant VN-7", "VN", ("VN-3", SR),
-      local={"murs": [mur(), mur(orientation="N")], "MEX-29": ["Volets roulants"], "MEX-30": "Non (pleins)"}),
+      local={"murs": [mur(MEX_38=["Volet roulant"], MEX_39="Oui", MEX_40="Bon état"), mur(orientation="N")], "MEX-30": "Non (pleins)"}),
     b("VN-6 avant VN-7 (oscillo sur 2 murs)", "VN", ("VN-6", SR),
       local={"murs": [mur(baies={"Fenêtre oscillo-battante": 1}), mur(orientation="N", baies={"Fenêtre oscillo-battante": 1})]}),
     b("VM-1 avant VM-3", "VM", ("VM-1", NR), bat={"B-13": "Filtres encrassés"}, local={"BA-15": "Non"}),
-    b("PV-1 avant PV-3", "PV", ("PV-1", NR), bat={"B-05": "Oui"}, local={"murs": [mur(MEX_04="Nu extérieur")]}),
+    b("PV-1 avant PV-3", "PV", ("PV-1", SR), bat={"B-05": "Oui"}, local={"murs": [mur(MEX_04="Nu extérieur")]}),
     b("PV-2 avant PV-5", "PV", ("PV-2", SR), fac={"S": {"F-03": "Non"}}, local={"murs": [mur(MEX_05=5)]}),
     b("PH-1 avant PH-4", "PH", ("PH-1", EP), fac={"S": {"F-02": "Oui"}},
       local={"L-09": "RDC", "murs": [mur(MEX_07="Important")]}),
     b("PH-1 un mur S important, un SO faible", "PH", ("PH-1", EP),
       local={"murs": [mur(orientation="SO", MEX_07="Faible"), mur(MEX_07="Important")]}),
     b("PH-3 avant PH-5", "PH", ("PH-3", NR), bat={"B-05": "Oui"}, local={"murs": [mur(orientation="N")]}),
-    b("FS-1 avant FS-2", "FS", ("FS-1", AO), local={"MEX-32": "Sur toutes les baies", "MEX-33": "État détérioré"}),
-    b("FT-2 avant FT-5", "FT", ("FT-2", AO), bat={"B-05": "Oui"},
+    b("FS-1 avant FS-2", "FS", ("FS-1", AO), fac={"S": {"F-02": "Oui"}},
+      local={"L-09": "RDC", "murs": [mur(MEX_04="Nu extérieur", MEX_05=SUPPR)], "MEX-32": "Sur toutes les baies",
+             "MEX-33": "État détérioré"}),
+    # V3 : ordre de la colonne « N° » (FT-5 avant FT-2, VV-6 avant VV-2, CP-4 avant CP-2, OC-4 avant OC-2)
+    b("FT-5 avant FT-2", "FT", ("FT-5", SR), bat={"B-05": "Oui"},
       local=dict(FENETRE_DE_TOIT, **{"MEX-18": ["Volet extérieur"], "MEX-19": "Hors service ou dégradée"})),
-    b("VV-4 avant VV-6", "VV", ("VV-4", AO), bat={"B-05": "Oui"}, local=dict(VERANDA, **{"MEX-16": "Non"})),
+    b("VV-6 avant VV-2", "VV", ("VV-6", SR), bat={"B-05": "Oui"},
+      local=dict(VERANDA, **{"MEX-18": ["Store extérieur"], "MEX-19": "Hors service ou dégradée"})),
     b("TT prioritaire sur combles (B3)", "TT", ("TT-2", EP),
-      bat={"B-18": "Toiture-terrasse", "B-19": "Isolée", "B-20": 40, "B-23": ["Tassée"]}, local=DERNIER),
+      bat={"B-18": "Toiture-terrasse", "B-19": "Isolée", "B-20": 40, "B-30": "Bon état", "B-31": "Moins de 10 ans",
+           "B-32": "Non", "B-23": ["Tassée"]}, local=DERNIER),
     b("CP-1 avant CP-3", "CP", ("CP-1", AO), bat={"B-23": ["Tassée"], "B-24": 40}, local=DERNIER),
-    b("CP-2 avant CP-4", "CP", ("CP-2", AO), bat={"B-25": "Non", "B-26": "Non"}, local=DERNIER),
+    b("CP-4 avant CP-2", "CP", ("CP-4", SR), bat={"B-25": "Non", "B-26": "Non"}, local=DERNIER),
     b("CQ-1 avant CQ-2", "CQ", ("CQ-1", SR), local={"L-10": ["Autre"], "L-11": "Non"}),
     b("OA-1 avant OA-5", "OA", ("OA-1", NR), bat={"B-05": "Oui"}, espace={"E-20": ["NE"]}),
     b("OA-2 avant OA-4", "OA", ("OA-2", EP), fac={"S": {"F-02": "Oui"}},
@@ -158,7 +165,7 @@ PRIORITES = [
     b("PR-2 avant PR-3", "PR", ("PR-2", AO), espace={"E-26": "Polycarbonate ou verrière", "E-27": "Non", "E-30": 3}),
     b("PR-3 avant PR-4", "PR", ("PR-3", AO), espace={"E-30": 2, "E-28": "Foncée"}),
     b("OC-1 avant OC-3", "OC", ("OC-1", EP), bat={"B-05": "Oui"}, espace={"E-09": "Entre 50 et 75 %"}),
-    b("OC-2 avant OC-4", "OC", ("OC-2", AO),
+    b("OC-4 avant OC-2", "OC", ("OC-4", NR),
       espace={"E-10": ["Arbres"], "E-12": "Dégradé", "E-32": "Faible épaisseur de terre"}),
 ]
 
@@ -186,6 +193,9 @@ NON_NECESSAIRES = {
     ("PV-4 ITE (MEX-26)", "MEX-26"), ("PV-4 ossature (MEX-26)", "MEX-26"), ("PH-7 ITE", "MEX-26"),
     # B-18 vide avec combles perdus décrits : le bloc CP s'applique (QM-03, lié au point B3)
     ("TT-1 terrasse non isolée", "B-18"),
+    # V3 : conditions « ou » de TT-4 et TT-5
+    ("TT-4 fibrociment avant 1997", "B-32"), ("TT-5 isolant de plus de 10 ans", "B-30"),
+    ("TT-5 isolant en mauvais état", "B-31"),
 }
 
 
@@ -307,7 +317,13 @@ MASQUEES = [
     ("B-08 Non avec MEX-37 = Oui", {"local": {"MEX-37": "Oui"}}),
     ("MEX-14 Non avec fenêtre de toit remplie", {"local": dict(FENETRE_DE_TOIT, **{"MEX-14": "Non", "MEX-16": "Oui",
                                                                                     "MEX-17": "Manuelle", "MEX-21": "Non"})}),
-    ("MEX-29 sans volets avec MEX-30 pleins", {"local": {"MEX-29": ["Persiennes"], "MEX-30": "Non (pleins)"}}),
+    ("MEX-38 sans volet roulant ni store avec MEX-30 pleins",
+     {"local": {"murs": [mur(MEX_38=["Volet plein (battant, persienne pleine)"], MEX_39="Oui", MEX_40="Bon état")],
+                "MEX-30": "Non (pleins)"}}),
+    ("MEX-38 Aucune avec MEX-39 / MEX-40 remplis", {"local": {"murs": [mur(MEX_39="Non", MEX_40="Hors service ou dégradée")]}}),
+    ("baies fixes seules avec MEX-41", {"local": {"murs": [mur(baies={"Vitrage fixe": 2}, MEX_41=2.0)]}}),
+    ("B-19 non isolée avec B-30 / B-31", {"bat": {"B-18": "Toiture-terrasse", "B-19": "Non isolée", "B-30": "Bon état",
+                                                  "B-31": "Moins de 10 ans"}, "local": DERNIER}),
     ("MEX-32 Aucun avec MEX-33 détérioré", {"local": {"MEX-32": "Aucun", "MEX-33": "État détérioré"}}),
     ("MEX-34 Non avec MEX-35 porte standard", {"local": {"MEX-34": "Non", "MEX-35": "Oui, porte standard"}}),
     ("Nu extérieur avec MEX-05 = 5", {"local": {"murs": [mur(MEX_04="Nu extérieur", MEX_07="Faible", MEX_05=5)]}}),
@@ -335,10 +351,10 @@ def test_reponse_masquee_sans_effet(kw):
 def test_reponses_masquees_sans_effet_tirages():
     """Sur 400 saisies aléatoires : retirer les réponses masquées ne change aucun statut ni alerte."""
     import random
-    import fuzz_excel
+    import tirage_v3
     rnd = random.Random(11)
     for _ in range(400):
-        d = fuzz_excel.tirage(rnd)
+        d = tirage_v3.tirage(rnd)
         assert _tous_statuts(d) == _tous_statuts(nettoyer_masquees(d))
 
 
@@ -347,7 +363,8 @@ CONTRADICTOIRES = [
     # (question, patch, bloc, résultat observé) — « Aucun » coché avec une autre option : l'option l'emporte
     ("L-10", {"local": {"L-10": ["Aucun", "Copieurs, imprimantes"]}}, "CQ", ("CQ-1", SR)),
     ("MEX-18", {"local": dict(FENETRE_DE_TOIT, **{"MEX-18": ["Aucune", "Store extérieur"], "MEX-19": "Bon état"})}, "FT", ("FT-4", EP)),
-    ("MEX-29", {"local": {"MEX-29": ["Aucune", "Volets roulants"], "MEX-30": "Non (pleins)"}}, "VN", ("VN-3", SR)),
+    ("MEX-38", {"local": {"murs": [mur(MEX_38=["Aucune", "Volet roulant"], MEX_39="Oui", MEX_40="Bon état")],
+                          "MEX-30": "Non (pleins)"}}, "VN", ("VN-3", SR)),
     ("MEX-36", {"local": {"MEX-36": ["Aucun", "Grilles"]}}, None, set()),
     ("BA-19", {"local": {"BA-19": ["Aucun", "Baffles acoustiques"]}}, "BS", ("BS-2", SR)),
     ("E-10", {"espace": {"E-10": ["Aucune", "Arbres"], "E-12": "Dégradé"}}, "OC", ("OC-2", AO)),
@@ -381,7 +398,7 @@ def test_aucun_mur_decrit():
 def test_un_a_quatre_murs(n):
     oris = ["S", "N", "E", "O"][:n]
     regle, statut, _, _ = evaluer(donnees(local={"murs": [mur(orientation=o) for o in oris]}), "VN")
-    assert (regle, statut) == (("VN-10", SR) if n == 1 else ("VN-7", R))
+    assert (regle, statut) == (("VN-10", NR) if n == 1 else ("VN-7", R))  # V3 : VN-10 non recommandé
 
 
 def test_cinquieme_mur_ignore():
@@ -400,9 +417,10 @@ def test_aucune_baie_cochee_avec_murs_remplis():
 
 def test_deux_murs_meme_orientation():
     """B1 (décidé le 08/12/2026) : deux murs « S » ne font pas un local traversant ; VN-7 compte les
-    orientations distinctes, le local mono-orienté passe « Sous réserve » (VN-10)."""
+    orientations distinctes. V3 : le local mono-orienté passe « Non recommandé » (VN-10), sauf ouvrant de plus de
+    1,5 m (VN-12)."""
     regle, statut, _, _ = evaluer(donnees(local={"murs": [mur(), mur()]}), "VN")
-    assert (regle, statut) == ("VN-10", SR)
+    assert (regle, statut) == ("VN-10", NR)
     regle, statut, _, _ = evaluer(donnees(local={"murs": [mur(), mur(orientation="N")]}), "VN")
     assert (regle, statut) == ("VN-7", R)
 
@@ -425,7 +443,7 @@ def test_baies_comptees_ou_non():
 
 def test_zero_baie_comme_l_excel():
     regle, statut, _, _ = evaluer(donnees(local={"murs": [mur(baies={"Fenêtre à la française": 0})]}), "VN")
-    assert (regle, statut) == ("VN-10", SR)  # résultat de l'Excel recalculé
+    assert (regle, statut) == ("VN-10", NR)  # Excel recalculé (V1-2) : sous réserve ; V3 : non recommandé
 
 
 def test_uniquement_fixes_et_uniquement_oscillo():
@@ -433,7 +451,7 @@ def test_uniquement_fixes_et_uniquement_oscillo():
     assert evaluer(donnees(local={"murs": [mur(baies={"Fenêtre oscillo-battante": 4})]}), "VN")[:2] == ("VN-6", SR)
     # fixe sur un mur, ouvrant sur l'autre : une seule orientation ouvrante
     m = [mur(baies={"Vitrage fixe": 2}), mur(orientation="N")]
-    assert evaluer(donnees(local={"murs": m}), "VN")[:2] == ("VN-10", SR)
+    assert evaluer(donnees(local={"murs": m}), "VN")[:2] == ("VN-10", NR)
 
 
 # ------------------------------------------------------------------ dépendances croisées

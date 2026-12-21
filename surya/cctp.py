@@ -139,7 +139,6 @@ def contexte(n: int, donnees: dict, etat: dict | None = None) -> tuple[dict, set
         "locaux_vn7": noms_si(lambda e: e["regle"] == "VN-7"),
         "locaux_vn4": noms_si(lambda e: e["regle"] == "VN-4"),
         "locaux_vn3": noms_si(lambda e: e["regle"] == "VN-3"),
-        "locaux_ftal": noms_si(lambda e: "FT-AL" in e["alertes"]),
         "locaux_ft": _liste(e["nom"] for e in (par_sol["Sur fenêtres de toiture"]["a_engager"]
                                                + par_sol["Sur fenêtres de toiture"]["a_valider"])) if "Sur fenêtres de toiture" in par_sol else None,
         "locaux_vm": _liste(e["nom"] for e in ents) if ents else None,

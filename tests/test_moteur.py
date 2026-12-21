@@ -52,11 +52,11 @@ def test_seuils_modifiables():
 
 def test_tirages_aleatoires_sans_erreur_et_regles_atteintes():
     """Le moteur ne plante sur aucune combinaison et les tirages atteignent presque toutes les règles."""
-    import fuzz_excel
+    import tirage_v3
 
     rnd, vues = random.Random(3), set()
     for _ in range(300):
-        res = moteur.calculer(fuzz_excel.tirage(rnd))
+        res = moteur.calculer(tirage_v3.tirage(rnd))
         for x in res["locaux"] + res["espaces"]:
             vues.update(b["regle"] for b in x["blocs"].values() if b["regle"])
             vues.update(c for s in x["solutions"] for c in s["alertes"])
@@ -75,12 +75,12 @@ def test_compte_rendu_pdf():
 
 
 def test_compte_rendu_pdf_tirages_aleatoires():
-    import fuzz_excel
+    import tirage_v3
     from surya.rapport import generer_pdf
 
     rnd = random.Random(5)
     for _ in range(15):
-        assert generer_pdf(fuzz_excel.tirage(rnd)).startswith(b"%PDF")
+        assert generer_pdf(tirage_v3.tirage(rnd)).startswith(b"%PDF")
 
 
 def test_pdf_resultats_seuls():

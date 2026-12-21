@@ -12,10 +12,6 @@ Ventilation traversante possible dans : {{locaux_vn7}}.
 
 {{tableau:baies}}
 
-[SI alerte FT-AL]
-Les fenêtres de toit ouvrantes ({{locaux_ftal}}) sont à intégrer comme ouvrants hauts : elles favorisent le tirage thermique.
-[FIN SI]
-
 ## 3. Consistance des prestations
 
 - Lot 1 : fourniture et pose des grilles, persiennes ou châssis, fixés de façon indémontable depuis l'extérieur ; adaptation des ouvrants si nécessaire.

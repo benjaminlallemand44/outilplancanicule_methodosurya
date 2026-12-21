@@ -89,7 +89,8 @@ TYPES_ALERTE = {
     "BR-AL": "VA",    # électricité + fixation simple
     "VN-AL1": "VA",   # sûreté
     "VN-AL2": "INFO",
-    "FT-AL": "INFO",
+    "VN-AL3": "INFO",   # procédure d'ouverture à créer (V3)
+    "AM-AL": "AL",    # matériaux dangereux (V3 : alerte générale du bâtiment)
     "VV-AL": "AL",    # structure
     "EX-AL": "INFO",
     "OA-AL1": "INFO",
@@ -104,7 +105,7 @@ SUJETS_ALERTE = {  # libellé court, pour la synthèse
     "BR-AL": "électricité et fixation des brasseurs", "VN-AL1": "grilles ou ventelles pour ventiler la nuit en sécurité",
     "VV-AL": "tenue structurelle de la véranda", "OA-AL2": "prise au vent de la voile", "OA-AL3": "réaction au feu de la toile",
     "PR-AL1": "avis de l'architecte des bâtiments de France", "PR-AL2": "capacité de la charpente du préau",
-    "PR-AL3": "repérage amiante",
+    "PR-AL3": "repérage amiante", "AM-AL": "repérage amiante avant tous travaux",
 }
 LIBELLES_TYPE = {"AL": "Alerte maîtrise d'œuvre", "VA": "Validation ponctuelle", "INFO": "Point d'attention"}
 
@@ -148,7 +149,7 @@ def questions_vides(x: dict, codes: str) -> str:
         if c in etats:
             if etats[c] == moteur.INC:
                 vides.append(c)
-        elif c.startswith(("MEX-0", "F-0")) and murs:  # questions des murs et des façades : par mur
+        elif c.startswith(("MEX-0", "MEX-38", "MEX-39", "MEX-40", "MEX-41", "F-0")) and murs:  # questions des murs et des façades : par mur
             if any(m.get(c) == moteur.INC or (c == "MEX-01" and not m.get("orientation")) for m in murs):
                 vides.append(c)
         else:
@@ -563,6 +564,8 @@ def _alertes(res, S, titre="4. Alertes et points de vigilance", saut=True):
             codes = _codes_alertes(x)
             for a in dict.fromkeys(codes):
                 concernes[a].append(nom(x, i, defaut))
+    for a in res.get("alertes_batiment", []):  # V3 : alerte générale (AM-AL)
+        concernes[a] = ["tout le bâtiment"]
     if not concernes:
         el.append(Paragraph("Aucune alerte.", S["base"]))
         return el
@@ -783,20 +786,37 @@ def _table_murs(l, questions_mur, S):
     murs = [m for m in (l.get("murs") or [])[:moteur.NB_MURS_MAX] if m]
     if not murs:
         return Paragraph("Baies en façade : non décrites.", S["cellule"])
-    qs = [q for q in questions_mur if q["type"] != "baies"]
+    # V3 : MEX-38 à MEX-40 (protections extérieures) regroupées en une colonne, MEX-41 (hauteur d'ouvrant) à part
+    groupe = ("MEX-38", "MEX-39", "MEX-40")
+    qs = [q for q in questions_mur if q["type"] != "baies" and q["code"] not in groupe[1:]]
     courts = {"orientation": "Orientation", "MEX-04": "Position des baies", "MEX-05": "Retrait vitrage (cm)",
-              "MEX-06": "État des menuiseries", "MEX-07": "Débord"}
+              "MEX-06": "État des menuiseries", "MEX-07": "Débord", "MEX-38": "Protections extérieures",
+              "MEX-41": "Plus grand ouvrant (m)"}
     data = [[Paragraph("Mur", S["entete"])] + [Paragraph(_t(courts.get(q["code"], q["libelle"])), S["entete"]) for q in qs]
             + [Paragraph("Baies (nombre)", S["entete"])]]
+
+    from .questions import visible_mur
+
+    def cellule(m, q):
+        if not visible_mur(q["code"], m):
+            return "—"
+        if q["code"] != "MEX-38":
+            return _reponse(m.get(q["code"]))
+        prot = _reponse(m.get("MEX-38"))
+        detail = [x for x in (("toutes les baies" if m.get("MEX-39") == "Oui" else
+                               "pas sur toutes les baies" if m.get("MEX-39") == "Non" else None),
+                              m.get("MEX-40") if visible_mur("MEX-40", m) else None) if x]
+        return f"{prot} ({', '.join(detail).lower()})" if prot != "—" and detail else prot
+
     for i, m in enumerate(murs, start=1):
         baies = ", ".join(f"{t} : {n if isinstance(n, (int, float)) else 'n.r.'}" for t, n in (m.get("baies") or {}).items())
-        # MEX-05 n'a d'objet que pour des baies au nu intérieur ou en tunnel
-        vis = lambda q: q["code"] != "MEX-05" or m.get("MEX-04") in ("Nu intérieur", "En tunnel")  # noqa: E731
         data.append([Paragraph(str(i), S["cellule"])]
-                    + [Paragraph(_t(_reponse(m.get(q["code"]) if vis(q) else None)), S["cellule"]) for q in qs]
+                    + [Paragraph(_t(cellule(m, q)), S["cellule"]) for q in qs]
                     + [Paragraph(_t(baies or "—"), S["cellule"])])
-    largeurs = [10 * mm, 18 * mm, 24 * mm, 20 * mm, 30 * mm, 22 * mm, 56 * mm]
-    return KeepTogether([Paragraph("Baies en façade", S["h3"]), _tableau(data, largeurs[:len(data[0])])])
+    largeurs = {"orientation": 16, "MEX-04": 20, "MEX-05": 15, "MEX-06": 19, "MEX-07": 16, "MEX-38": 34, "MEX-41": 17}
+    reste = 180 - 9 - sum(largeurs.get(q["code"], 18) for q in qs)
+    largeurs = [9 * mm] + [largeurs.get(q["code"], 18) * mm for q in qs] + [max(reste, 24) * mm]
+    return KeepTogether([Paragraph("Baies en façade", S["h3"]), _tableau(data, largeurs)])
 
 
 def _annexe(d, S, titre="Annexe — seuils utilisés"):
@@ -1037,16 +1057,24 @@ def _phrase_batiment(d: dict, res: dict) -> str:
         morceaux.append(f"structure {b['B-03'].lower()}")
     if b.get("B-04"):
         morceaux.append(f"isolation des murs : {b['B-04']}")
-    toit = b.get("B-18")
-    if toit:
-        t = toit.split(" (")[0].lower()
-        if b.get("B-19") == "Isolée":
-            t += " isolée" + (f" ({_dec(b['B-20'])} cm d'isolant)" if isinstance(b.get("B-20"), (int, float)) else "")
-        elif b.get("B-19") == "Non isolée":
+    toits = []
+    for tt in moteur.toitures(b):  # V3 : plusieurs toitures possibles
+        if not tt.get("B-18"):
+            continue
+        t = tt["B-18"].split(" (")[0].lower()
+        if tt.get("B-19") == "Isolée":
+            t += " isolée" + (f" ({_dec(tt['B-20'])} cm d'isolant)" if isinstance(tt.get("B-20"), (int, float)) else "")
+        elif tt.get("B-19") == "Non isolée":
             t += " non isolée"
-        if b.get("B-21") == "Oui":
+        if tt.get("B-21") == "Oui":
             t += ", avec combles"
-        morceaux.append(t)
+        toits.append(t)
+    if len(toits) == 1:
+        morceaux.append(toits[0])
+    elif toits:
+        morceaux.append("toitures : " + " / ".join(toits))
+    if res.get("alertes_batiment"):
+        morceaux.append("amiante présumée (bâtiment antérieur à 1997 sans repérage confirmé) : repérage avant tous travaux")
     if b.get("B-09") == "Non":
         morceaux.append("pas de ventilation mécanique")
     elif b.get("B-09") == "Oui":
@@ -1193,6 +1221,8 @@ def _alertes_par_type(res) -> dict:
             codes = _codes_alertes(x)
             for a in dict.fromkeys(codes):
                 out[TYPES_ALERTE.get(a, "INFO")][a].append(nom(x, i, defaut))
+    for a in res.get("alertes_batiment", []):
+        out[TYPES_ALERTE.get(a, "INFO")][a] = ["tout le bâtiment"]
     return out
 
 

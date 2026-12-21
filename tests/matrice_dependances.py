@@ -19,7 +19,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 sys.path.insert(0, str(RACINE / "tests"))
-import fuzz_excel  # noqa: E402
+import tirage_v3  # noqa: E402
 from surya import moteur  # noqa: E402
 from surya.questions import SECTIONS_BATIMENT, SECTIONS_ESPACE, SECTIONS_LOCAL  # noqa: E402
 
@@ -28,11 +28,12 @@ BLOC_SOLUTION = {
     "PV": "Prot. verticales", "PH": "Prot. horizontales", "FS": "Films", "FT": "Fenêtres de toit",
     "VV": "Vérandas", "TO": "Toiture", "TT": "Toiture", "CP": "Toiture", "CA": "Toiture", "CO": "Occupation",
     "CE": "Éclairage", "CQ": "Équipements", "OA": "Ombrage adossé", "PR": "Préau", "EX": "Préau",
-    "OC": "Ombrage cour",
+    "OC": "Ombrage cour", "VVE": "VVE", "AM": "Bâtiment",
 }
 COURT = {
     "Mise en place de brasseurs d'air plafonniers": "Brasseurs", "Par ventilation naturelle nocturne": "VN nocturne",
-    "Par ventilation mécanique nocturne": "VM nocturne", "Protections verticales": "Prot. verticales",
+    "Par ventilation mécanique nocturne": "VM nocturne", "Ventilation des vérandas et verrières": "VVE",
+    "Protections verticales": "Prot. verticales",
     "Protections horizontales": "Prot. horizontales", "Films solaires": "Films",
     "Sur fenêtres de toiture": "Fenêtres de toit", "Sur vérandas et/ou verrières": "Vérandas", "Toiture": "Toiture",
     "Occupation": "Occupation", "Éclairage": "Éclairage", "Équipements": "Équipements",
@@ -42,13 +43,18 @@ COURT = {
 # Questions qui choisissent le cas (bloc) d'une solution : elles n'apparaissent pas toujours dans la
 # colonne « Questions » des règles, mais ont naturellement un effet.
 CAS = {"BA-05": {"Brasseurs"}, "L-09": {"Toiture"}, "B-18": {"Toiture"}, "B-21": {"Toiture"}, "B-22": {"Toiture"},
-       "E-02": {"Ombrage cour", "Préau"}}
+       "E-02": {"Ombrage cour", "Préau"},
+       "MEX-16-V": {"VN nocturne", "VVE"}}  # série verrières (B5) : ouvrants de la véranda ou verrière
 # Questions conditionnelles : leur question « mère » agit via elles (porte « #SO »).
 MERES = {"MEX-14": ["MEX-15", "MEX-16", "MEX-18"], "MEX-15": ["MEX-20", "MEX-21", "MEX-22", "MEX-24"],
          "MEX-16": ["MEX-17"], "MEX-18": ["MEX-19"], "BA-06": ["BA-14"], "B-09": ["B-10", "B-13", "B-14", "B-15", "BA-15"],
          "B-10": ["B-11"], "B-11": ["B-12"], "B-15": ["B-16"], "B-19": ["B-20"], "BA-15": ["BA-18"], "PL-01": ["PL-02"],
          "E-04": ["E-07"], "E-10": ["E-12"], "E-20": ["E-21", "E-22", "E-23", "E-24", "E-25"], "E-26": ["E-27"],
-         "B-08": ["MEX-37"], "MEX-29": ["MEX-30"], "MEX-32": ["MEX-33"], "MEX-34": ["MEX-35"]}
+         "B-08": ["MEX-37"], "MEX-32": ["MEX-33"], "MEX-34": ["MEX-35"],
+         # V3
+         "B-18": ["B-19", "B-32"], "B-21": ["B-22", "B-23", "B-24", "B-33", "B-27"], "B-22": ["B-25", "B-26", "B-28"],
+         "B-01": ["B-34"], "MEX-38": ["MEX-30", "MEX-39", "MEX-40"]}
+MERES["B-19"] = ["B-20", "B-30", "B-31"]
 
 
 def attendues() -> dict[str, set[str]]:
@@ -65,9 +71,10 @@ def attendues() -> dict[str, set[str]]:
             att[mere] |= att.get(f, set())
     # OA-AL1 (alerte de l'ombrage adossé) dépend du statut PH des locaux du RDC : toute question de PH
     # touche donc indirectement l'ombrage adossé.
+    # V3 : OA-AL1 retient PV ou PH ; les films (FS-1, FS-3) dépendent des statuts PV et PH.
     for q in list(att):
-        if "Prot. horizontales" in att[q]:
-            att[q].add("Ombrage adossé")
+        if att[q] & {"Prot. horizontales", "Prot. verticales"}:
+            att[q] |= {"Ombrage adossé", "Films"}
     att["F-01"] = att["F-02"] | att["F-03"] | att["F-04"] | att["F-05"]  # « façade décrite »
     att["EX-AL"] = set()
     # EX-AL est rattachée à « Ombrage autoportant ou végétal de la cour » (correctif ANO-10)
@@ -104,7 +111,7 @@ def observer(n=60, graine=7):
     obs = defaultdict(set)
     plans = (("batiment", SECTIONS_BATIMENT), ("locaux", SECTIONS_LOCAL), ("espaces", SECTIONS_ESPACE))
     for _ in range(n):
-        d = fuzz_excel.tirage(rnd)
+        d = tirage_v3.tirage(rnd)
         d["locaux"], d["espaces"] = d["locaux"][:2], d["espaces"][:2]
         ref = _signature(moteur.calculer(d))
         for cle, sections in plans:

@@ -60,7 +60,17 @@ hébergement maîtrisé et une notice RGPD complète.
 
 ## Lien avec l'Excel de la méthode SURYA
 
-L'outil reprend toutes les formules de l'Excel « Outil d'aide au test de la méthode d'audit de
+Depuis la version 0.6.0, l'outil applique les **règles V3 de SURYA** (tableau « Entrants et règles » du 20/12/2026 et
+méthode v02 du 19/12/2026) : protections extérieures décrites par mur, plusieurs toitures par bâtiment, alerte
+générale amiante, nouvelle solution « Ventilation des vérandas et verrières ». La V3 n'existe pas encore sous forme
+d'Excel de calcul : la comparaison ci-dessous porte sur l'Excel des règles du 27/10/2026, avec le moteur de la
+version 0.5.0 conservé à cet effet (`archives/moteur_0_5_0/`).
+
+Les saisies faites avant la 0.6.0 sont converties à l'ouverture : les volets et stores (ancienne question MEX-29)
+sont reportés sur chaque mur, à vérifier ; les nouvelles questions restent à renseigner, sinon les solutions
+concernées passent « Sous réserve ».
+
+L'outil (version 0.5.0) reprend toutes les formules de l'Excel « Outil d'aide au test de la méthode d'audit de
 faisabilité d'actions d'adaptation » (règles du 27/10/2026). Il donne **les mêmes résultats**, sauf là où
 l'Excel contient des erreurs de références, corrigées dans l'outil :
 

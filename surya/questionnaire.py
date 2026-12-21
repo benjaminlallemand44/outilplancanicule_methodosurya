@@ -385,7 +385,7 @@ COHERENT, A_VERIFIER, NON_CORROBORE, NON_EVALUABLE = "Cohérent", "À vérifier"
 LEVIERS = (moteur.RECOMMANDE, moteur.A_OPTIMISER, moteur.SOUS_RESERVE)
 PROTECTIONS = ("Protections verticales", "Protections horizontales", "Films solaires", "Sur fenêtres de toiture",
                "Sur vérandas et/ou verrières")
-NOCTURNE = ("Par ventilation naturelle nocturne", "Par ventilation mécanique nocturne")
+NOCTURNE = ("Par ventilation naturelle nocturne", "Par ventilation mécanique nocturne", "Ventilation des vérandas et verrières")
 BRASSEURS = ("Mise en place de brasseurs d'air plafonniers",)
 
 # Proposition de matrice item / préconisation : (id, ressenti, indicateur, solutions de l'audit, explication)

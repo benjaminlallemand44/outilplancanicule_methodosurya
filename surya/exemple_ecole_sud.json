@@ -16,10 +16,15 @@
   "B-06": "Non",
   "B-07": "Non",
   "B-08": "Oui",
+  "B-29": "Non",
   "B-09": "Non",
+  "B-34": "Non",
   "B-18": "Toiture-terrasse",
   "B-19": "Isolée",
   "B-20": 8,
+  "B-30": "Mauvais état (humide, tassé, dégradé ou discontinu)",
+  "B-31": "Plus de 10 ans",
+  "B-32": "Non",
   "B-21": "Non"
  },
  "facades": {
@@ -79,9 +84,6 @@
    "L-03": 58,
    "L-04": 25,
    "L-09": "RDC",
-   "MEX-29": [
-    "Volets roulants"
-   ],
    "MEX-30": "Oui (lames ajourables, toile ajourée)",
    "MEX-34": "Non",
    "PL-01": "Sous-face de dalle ou de plancher béton apparente",
@@ -99,7 +101,13 @@
      "baies": {
       "Fenêtre à la française": 4
      },
-     "MEX-05": 20
+     "MEX-38": [
+      "Volet roulant"
+     ],
+     "MEX-05": 20,
+     "MEX-39": "Oui",
+     "MEX-40": "Bon état",
+     "MEX-41": 1.35
     },
     {
      "orientation": "N",
@@ -109,7 +117,11 @@
      "baies": {
       "Fenêtre à la française": 2
      },
-     "MEX-05": 18
+     "MEX-38": [
+      "Aucune"
+     ],
+     "MEX-05": 18,
+     "MEX-41": 1.35
     }
    ],
    "observations": "Volets roulants ajourés côté sud, utilisés l'après-midi."
@@ -140,9 +152,6 @@
    "L-03": 56,
    "L-04": 28,
    "L-09": "Dernier niveau",
-   "MEX-29": [
-    "Stores"
-   ],
    "MEX-30": "Non (pleins)",
    "MEX-34": "Oui",
    "MEX-35": "Non, porte coupe-feu ou à fermeture automatique",
@@ -161,7 +170,13 @@
      "MEX-07": "Aucun",
      "baies": {
       "Fenêtre oscillo-battante": 4
-     }
+     },
+     "MEX-38": [
+      "Store extérieur (toile, store vénitien, store banne)"
+     ],
+     "MEX-39": "Oui",
+     "MEX-40": "Bon état",
+     "MEX-41": 1.35
     }
    ],
    "observations": "Stores extérieurs pleins : la classe est plongée dans le noir quand ils sont baissés."
@@ -192,9 +207,6 @@
    "L-03": 120,
    "L-04": 30,
    "L-09": "RDC et dernier niveau (plain-pied)",
-   "MEX-29": [
-    "Aucune"
-   ],
    "MEX-34": "Non",
    "PL-01": "Sous-face de dalle ou de plancher béton apparente",
    "PL-03": 4.2,
@@ -218,7 +230,11 @@
       "Vitrage fixe": 6,
       "Porte extérieure": 1
      },
-     "MEX-05": 25
+     "MEX-38": [
+      "Aucune"
+     ],
+     "MEX-05": 25,
+     "MEX-41": 1.35
     }
    ]
   },
@@ -248,9 +264,6 @@
    "L-03": 45,
    "L-04": 20,
    "L-09": "RDC",
-   "MEX-29": [
-    "Aucune"
-   ],
    "MEX-34": "Non",
    "PL-01": "Sous-face de dalle ou de plancher béton apparente",
    "PL-03": 2.8,
@@ -267,7 +280,11 @@
      "baies": {
       "Fenêtre à la française": 3
      },
-     "MEX-05": 14
+     "MEX-38": [
+      "Aucune"
+     ],
+     "MEX-05": 14,
+     "MEX-41": 1.35
     }
    ]
   },
@@ -297,9 +314,6 @@
    "L-03": 14,
    "L-04": 3,
    "L-09": "RDC",
-   "MEX-29": [
-    "Volets battants"
-   ],
    "MEX-34": "Non",
    "PL-01": "Sous-face de dalle ou de plancher béton apparente",
    "PL-03": 2.7,
@@ -316,7 +330,13 @@
      "baies": {
       "Fenêtre à la française": 1
      },
-     "MEX-05": 18
+     "MEX-38": [
+      "Volet plein (battant, persienne pleine)"
+     ],
+     "MEX-05": 18,
+     "MEX-39": "Oui",
+     "MEX-40": "Bon état",
+     "MEX-41": 1.35
     }
    ]
   },
@@ -357,9 +377,6 @@
    "MEX-19": "Bon état",
    "MEX-20": "Marque et modèle identifiables",
    "MEX-21": "Non",
-   "MEX-29": [
-    "Aucune"
-   ],
    "MEX-34": "Non",
    "PL-01": "Sous-face de dalle ou de plancher béton apparente",
    "PL-03": 2.9,
@@ -376,7 +393,11 @@
      "baies": {
       "Fenêtre à la française": 2
      },
-     "MEX-05": 20
+     "MEX-38": [
+      "Aucune"
+     ],
+     "MEX-05": 20,
+     "MEX-41": 1.35
     },
     {
      "orientation": "O",
@@ -386,7 +407,11 @@
      "baies": {
       "Fenêtre à la française": 2
      },
-     "MEX-05": 20
+     "MEX-38": [
+      "Aucune"
+     ],
+     "MEX-05": 20,
+     "MEX-41": 1.35
     }
    ]
   }
@@ -427,7 +452,8 @@
    "E-29": 2.8,
    "E-30": 1,
    "E-31": "Non",
-   "E-32": "Pleine terre ou sol fondable",
+   "E-32": "Sol sur terrain naturel (terre, gazon, enrobé ou pavés)",
+   "E-33": "Non",
    "observations": "Préau métallique bas, très chaud l'après-midi ; deux platanes en bord de cour."
   }
  ],

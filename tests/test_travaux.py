@@ -66,10 +66,10 @@ def test_patrimoine_passe_les_facades_en_niveau_c():
     assert any(r.startswith("M4") for r in e["raisons_moe"])
 
 
-def test_films_proposes_en_repli_quand_les_locaux_sont_proteges():
+def test_films_non_proposes_quand_la_protection_exterieure_est_possible():
+    """V3 : les films ne sont recommandés que si PV et PH sont non recommandées (FS-3), sinon FS-5."""
     e = travaux.etat(charger("exemple_ecole_sud.json"))
-    films = next(o for o in e["operations"] if o["solution"] == "Films solaires")
-    assert films["retenue"] is False and films["motif"]
+    assert not any(o["solution"] == "Films solaires" and o["retenue"] for o in e["operations"])
     assert not any("Films" in a for a in e["anomalies"])
 
 

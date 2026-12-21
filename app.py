@@ -49,8 +49,9 @@ from surya import questionnaire as QU
 from surya.import_excel import ImportImpossible, importer
 from surya.stockage import DepotMemoire
 from surya.moteur import NB_MURS_MAX, ORIENTATIONS, REFERENTIEL, REGLES
-from surya.questions import (QUESTIONS_FACADE, QUESTIONS_MUR, SECTIONS_BATIMENT, SECTIONS_ESPACE, SECTIONS_LOCAL,
-                             code_affiche, option_aucun, visible)
+from surya.migration import migrer
+from surya.questions import (QUESTIONS_FACADE, QUESTIONS_MUR, QUESTIONS_TOITURE, SECTION_TOITURES, SECTIONS_BATIMENT,
+                             SECTIONS_ESPACE, SECTIONS_LOCAL, code_affiche, option_aucun, visible, visible_mur)
 from surya.questions import libelle as libelle_question
 from surya.rapport import CHAMPS_AUDIT, QUESTIONS_DU_CAS, generer_pdf
 from surya.rapport import donnee_manquante as _manquante
@@ -98,16 +99,39 @@ SAISIES = {
 from surya.rapport import COULEURS  # noqa: E402
 # Aides à la saisie tirées du document de méthode (SURYA, version 01 du 27/10/2026)
 AIDES = {
-    "MEX-07": "Estimé à l'œil ou sur photo, sans mesure. Aucun ; Faible : profondeur inférieure à la moitié de la "
-              "hauteur de la baie, ou débord nettement au-dessus de la baie ; Important : profondeur au moins égale à "
-              "la moitié de la hauteur de la baie et débord juste au-dessus.",
+    "MEX-07": "Débord : élément horizontal plein au-dessus de la baie (balcon, coursive, avancée de toiture, auvent, "
+              "casquette), pas les éléments ajourés. On estime à l'œil ou sur photo l'avancée et la hauteur D (du bas "
+              "de la baie au-dessous du débord). Aucun : pas de débord. Faible : avancée inférieure à D. Important : "
+              "avancée au moins égale à D ; ramené à « Faible » si D dépasse 1,5 fois la hauteur de la baie, ou si, "
+              "pour une baie plus haute que large, le débord ne dépasse pas de chaque côté d'au moins la moitié de "
+              "son avancée (méthode V02).",
+    "MEX-38": "Protections posées devant le vitrage, côté extérieur, sur les baies de ce mur. Casquette, débord de "
+              "toiture et balcon sont décrits par la question du débord. Un store extérieur ou un brise-soleil "
+              "orientable en bon état sur toutes les baies exposées donne « En place ».",
+    "MEX-41": "Hauteur de l'ouvrant lui-même, en mètres (la méthode SURYA doit encore préciser s'il s'agit de la "
+              "hauteur de l'ouvrant ou de son point haut au-dessus du sol). Au-delà de 1,5 m, une ventilation sur "
+              "une seule façade reste « Recommandée » (VN-12).",
+    "B-29": "Consigne connue des personnels et appliquée pendant les épisodes de chaleur : qui ouvre, quelles "
+            "fenêtres, à quelle heure, et qui referme le matin. Avec des grilles ou des ventelles, la ventilation "
+            "naturelle nocturne est alors « En place » (VN-11).",
+    "B-30": "Jugé sur des signes visibles (par en dessous, sur la terrasse, au plafond des locaux) : isolant humide, "
+            "tassé, dégradé ou discontinu.",
+    "B-31": "« Non connue » : la toiture passe « Sous réserve » (donnée à établir, par exemple dans le dossier des "
+            "ouvrages exécutés ou auprès du service technique).",
+    "B-33": "« Non connue » : la toiture passe « Sous réserve » (donnée à établir, par exemple dans le dossier des "
+            "ouvrages exécutés ou auprès du service technique).",
+    "B-34": "Repérage amiante avant travaux ou dossier technique amiante (DTA) consulté. Sans confirmation, l'alerte "
+            "générale amiante (AM-AL) s'applique à toutes les solutions du bâtiment.",
     "MEX-05": "16 cm n'est pas une valeur de dimensionnement : c'est la profondeur de tableau qui permet d'envisager "
               "une protection solaire parallèle au vitrage posée en tableau.",
     "MEX-32": "La pose de films solaires est la dernière solution à envisager, du fait de sa faible efficacité.",
     # Retours du terrain (T12, T24, T32), version 0.4.0
-    "E-32": "Il s'agit du support, pas du revêtement : une cour en enrobé ou en béton posée sur la terre est « Pleine "
-            "terre ou sol fondable ». « Dalle sur ouvrage » ne vaut que pour une cour au-dessus d'un local, d'un "
-            "parking ou d'un vide sanitaire.",
+    "E-32": "Il s'agit du support, pas du revêtement : une cour en enrobé ou en pavés posée sur le terrain, sans "
+            "parking ni local en dessous, relève de « Sol sur terrain naturel ». « Dalle sur ouvrage » ne vaut que "
+            "pour une cour au-dessus d'un local, d'un parking ou d'un vide sanitaire.",
+    "E-33": "Cour oasis : cour réaménagée pour limiter la chaleur, avec au moins deux de ces éléments : sols "
+            "désimperméabilisés ou clairs, végétation en pleine terre (arbres, massifs), points d'eau, zones "
+            "d'ombre. Information pour le compte rendu.",
     "BA-18": "Laisser vide si le débit n'est pas connu : la ventilation mécanique sera « Sous réserve » "
              "(donnée manquante). Le débit figure sur la plaque de la centrale ou dans le dossier de maintenance.",
     "L-11": "Souvent inconnu le jour de la visite : à demander à l'enseignant ou à la direction (consigne d'extinction "
@@ -115,7 +139,7 @@ AIDES = {
     "MEX-34": "Sert à savoir si l'air peut traverser : il entre par une fenêtre du local, sort par la porte et "
               "ressort par une fenêtre du couloir ou du local voisin. On regarde seulement si cette fenêtre existe et "
               "peut s'ouvrir. Que la porte puisse rester ouverte la nuit est demandé à la question suivante.",  # T23
-    "B-29": "Pour information : la surface totale n'entre pas dans le calcul des statuts.",  # T19
+    "B-SURF": "Pour information : la surface totale n'entre pas dans le calcul des statuts.",  # T19
     "PL-05": "Sous un faux plafond démontable, soulever une dalle pour voir la structure. Sinon, la demander au service "
              "technique (plans, dossier des ouvrages exécutés).",
 }
@@ -178,7 +202,7 @@ def charger(d: dict, contenus: dict | None = None, garder_sans_image: bool = Fal
     ``garder_sans_image`` : ouverture d'un audit enregistré ; une photo déjà envoyée dont l'image n'a pas pu être
     téléchargée est gardée (C2-01 de la campagne n° 2 : sinon le réenregistrement la supprimait pour de bon)."""
     base = donnees_vides()
-    base.update({k: v for k, v in d.items() if k in base})
+    base.update({k: v for k, v in migrer(d).items() if k in base})  # saisies d'avant la 0.6.0 (règles V3)
     for x in base["locaux"] + base["espaces"] + base["questionnaires"]:
         x.setdefault("_id", uuid.uuid4().hex[:8])
     ss.donnees = base
@@ -446,6 +470,12 @@ def murs_incomplets(l: dict) -> list[str]:
                   if not m.get(k)]
         if m.get("MEX-04") in ("Nu intérieur", "En tunnel") and m.get("MEX-05") is None:
             manque.append("distance vitrage-façade")
+        if not m.get("MEX-38"):
+            manque.append("protections extérieures")
+        for code, lib in (("MEX-39", "manœuvre des protections"), ("MEX-40", "état des protections"),
+                          ("MEX-41", "hauteur du plus grand ouvrant")):
+            if visible_mur(code, m) and m.get(code) in (None, ""):
+                manque.append(lib)
         if manque:
             out.append(f"mur {i} : " + ", ".join(manque))
     return out
@@ -917,15 +947,52 @@ def _bloc_batiment(s, b, etats):
     if s["titre"] == "Ventilation mécanique":
         st.caption("Cas technique : sans compétence suffisante, laissez les champs non évalués ; la ventilation "
                    "mécanique nocturne passera alors « Sous réserve ».")
+    if s["titre"] == SECTION_TOITURES:
+        _toitures(s, b, etats)
+        return
     section(s, b, etats, CB, "bat")
     avertir(sans_reponse([s], b, etats, CB))
+
+
+def toitures_incompletes(b: dict) -> list[str]:
+    """Questions sans réponse des toitures 2 et suivantes (la toiture 1 est contrôlée avec le bâtiment)."""
+    out = []
+    for n, t in enumerate(b.get("toitures_sup") or [], start=2):
+        q = sans_reponse([{"questions": QUESTIONS_TOITURE}], t, lambda t=t: moteur.etats_toiture(t), CB)
+        out += [f"toiture {n} : {x['libelle']}" for x in q]
+    return out
+
+
+def _toitures(s, b, etats):
+    """Section « Inertie et toitures » : questions générales, puis une fiche par toiture (règles V3)."""
+    generales = {"questions": [q for q in s["questions"] if q["code"] not in moteur.CODES_TOITURE]}
+    section(generales, b, etats, CB, "bat")
+    st.markdown("**Toitures du bâtiment**")
+    st.caption("Décrivez chaque toiture différente (par exemple une partie en terrasse et une partie à combles). "
+               "Le statut retenu pour les locaux du dernier niveau est le plus défavorable des toitures.")
+    sup = b.setdefault("toitures_sup", [])
+    onglets = st.tabs([f"Toiture {n}" for n in range(1, len(sup) + 2)])
+    with onglets[0]:
+        section({"questions": QUESTIONS_TOITURE}, b, etats, CB, "bat")
+    for n, (onglet, t) in enumerate(zip(onglets[1:], sup), start=2):
+        with onglet:
+            section({"questions": QUESTIONS_TOITURE}, t, lambda t=t: moteur.etats_toiture(t), CB, f"bat:toit{n}")
+            if st.button(f"🗑 Supprimer la toiture {n}", key=f"bat:deltoit{n}"):
+                sup.pop(n - 2)
+                st.rerun()
+    if st.button("➕ Ajouter une toiture", key="bat:addtoit"):
+        sup.append({})
+        st.rerun()
+    if not sup:
+        b.pop("toitures_sup", None)
+    avertir(sans_reponse([s], b, etats, CB), toitures_incompletes(b))
 
 
 def premier_bloc_batiment_incomplet() -> int:
     b = D["batiment"]
     etats = lambda: moteur.etats_batiment(b, D["facades"])  # noqa: E731
     for k, s in enumerate(SECTIONS_BATIMENT):
-        if sans_reponse([s], b, etats, CB):
+        if sans_reponse([s], b, etats, CB) or (s["titre"] == SECTION_TOITURES and toitures_incompletes(b)):
             return k
     return 0
 
@@ -1269,11 +1336,13 @@ def _murs(l: dict, pid: str):
         with st.container(border=True):
             st.markdown(f"**Mur extérieur {i + 1}**")
             cols = st.columns(2, gap="large")
-            for j, q in enumerate(q for q in QUESTIONS_MUR if q["type"] != "baies"):
-                if q["code"] == "MEX-05" and m.get("MEX-04") not in ("Nu intérieur", "En tunnel"):
+            j = 0
+            for q in QUESTIONS_MUR:
+                if q["type"] == "baies" or q["code"] == "MEX-41" or not visible_mur(q["code"], m):
                     continue
                 with cols[j % 2]:
                     champ(q, m, f"{pid}:mur{i}")
+                j += 1
             ori = m.get("orientation")
             if ori and not (D["facades"].get(ori) or {}).get("F-01"):
                 st.caption(f"ℹ️ La façade {ori} sera à décrire à l'étape Façades (alignement, accès, obstacles, "
@@ -1295,6 +1364,11 @@ def _murs(l: dict, pid: str):
                 m["baies"] = baies
             else:
                 m.pop("baies", None)
+            q41 = next((q for q in QUESTIONS_MUR if q["code"] == "MEX-41"), None)
+            if q41 and visible_mur("MEX-41", m):
+                champ(q41, m, f"{pid}:mur{i}")
+            elif q41:
+                m.pop("MEX-41", None)
     if l.get("murs") is not murs and any(murs):  # le mur affiché vient d'être rempli : on l'enregistre
         l["murs"] = murs
     c1, c2, _ = st.columns([1.5, 1.8, 4])
@@ -1327,6 +1401,12 @@ def premier_theme_incomplet(cle_liste: str, x: dict) -> int:
 
 
 # --- vérification ---------------------------------------------------------------------------
+def bandeau_alertes_batiment(res: dict):
+    """Alertes générales du bâtiment (AM-AL), affichées une fois plutôt que sur chaque solution."""
+    for code in res.get("alertes_batiment", []):
+        st.warning(f"**Alerte générale du bâtiment ({code})** : {REGLES[code]['regle'].split('. L')[0]}.")
+
+
 def etape_verification():
     st.header("Vérification avant les documents")
     st.markdown("Récapitulatif de ce qui n'est pas renseigné. Vous pouvez générer les documents dès maintenant : "
@@ -1341,6 +1421,7 @@ def etape_verification():
         pied(precedent=True)
         return
     res = moteur.calculer(D)
+    bandeau_alertes_batiment(res)
     total = 0
 
     def ligne(cle_ligne, titre, n, detail, action):
@@ -1359,7 +1440,8 @@ def etape_verification():
         def vers_batiment():
             ss.theme["batiment"] = premier_bloc_batiment_incomplet()
             aller("Bâtiment")
-        ligne("bat", "Bâtiment", len(q), f"{len(q)} question(s) sans réponse", vers_batiment)
+        n_toit = len(toitures_incompletes(D["batiment"]))
+        ligne("bat", "Bâtiment", len(q) + n_toit, f"{len(q) + n_toit} question(s) sans réponse", vers_batiment)
         oublis = [f"{o} non décrite" for o in orientations_utilisees() if not (D["facades"].get(o) or {}).get("F-01")]
         oublis += [f"{o} : « {q['libelle']} » sans réponse" for o, f in D["facades"].items() if f.get("F-01")
                    for q in QUESTIONS_FACADE[1:] if not f.get(q["code"])]
@@ -1742,6 +1824,7 @@ def etape_documents():
         st.info("Ajoutez au moins un local ou un espace extérieur pour obtenir des résultats.")
         pied()
         return
+    bandeau_alertes_batiment(res)
     a = D["audit"]
     base = unicodedata.normalize("NFKD", a.get("etablissement", "audit")).encode("ascii", "ignore").decode()
     suffixe = "".join(c if c.isalnum() else "_" for c in base).strip("_") + ".pdf"

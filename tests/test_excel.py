@@ -19,8 +19,9 @@ import openpyxl
 import pytest
 
 import fuzz_excel
-from cas_base import BRASSEURS_EN_PLACE, donnees, moteur, mur
-from surya.import_excel import lire_classeur
+from cas_base_0_5_0 import BRASSEURS_EN_PLACE, donnees, moteur, mur
+from surya import moteur as moteur_v3
+from surya.import_excel import _lire, lire_classeur
 
 REF = fuzz_excel.REF
 soffice = pytest.mark.skipif(not shutil.which("soffice"), reason="LibreOffice absent")
@@ -51,7 +52,7 @@ def test_import_de_l_excel_de_reference_vs_onglet_resultats():
     moteur sur QUATRE cellules, toutes dues aux corrections A1 et A2 (le recalcul de l'Excel corrigé donne 0
     écart, voir test suivant). points_a_trancher.md n'en annonce qu'une (VN de la Classe CM1) : ANO-28."""
     warnings.simplefilter("ignore")
-    d = lire_classeur(REF)
+    d = _lire(openpyxl.load_workbook(REF, data_only=True))  # saisie brute, au format 0.5.0 (sans migration V3)
     res = moteur.calculer(d, decisions=frozenset())
     wr = openpyxl.load_workbook(REF, data_only=True)["Résultats"]
     ecarts = []
@@ -73,7 +74,7 @@ def test_import_de_l_excel_de_reference_vs_onglet_resultats():
 @pytest.mark.excel
 @soffice
 def test_exemple_excel_corrige_recalcule_identique():
-    assert _recalcul([lire_classeur(REF)]) == [[]]
+    assert _recalcul([_lire(openpyxl.load_workbook(REF, data_only=True))]) == [[]]
 
 
 def test_import_excel_copies_modifiees(tmp_path):
@@ -107,7 +108,7 @@ def test_import_excel_reponse_hors_liste_signalee(tmp_path):
     ws.cell(fuzz_excel.plan_feuille(ws, fin=47)["questions"]["B-05"][0], 4).value = "oui"
     wb.save(tmp_path / "copie.xlsx")
     d = lire_classeur(tmp_path / "copie.xlsx")
-    x = moteur.calculer(d)["locaux"][0]
+    x = moteur_v3.calculer(d)["locaux"][0]
     assert x["blocs"]["PV"]["regle"] == "PV-3" or d["batiment"].get("B-05") == "Oui"
 
 

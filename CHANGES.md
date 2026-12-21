@@ -3,6 +3,43 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.6.0 — 21 décembre 2026
+
+**Règles de faisabilité V3 de SURYA (version 0.3 du 19/12/2026, modifiée le 20/12/2026) et points tranchés par
+SURYA dans le suivi des avis.**
+
+La version précédente est archivée : **0.5.0 = commit `2e4ed70`**. Pour la consulter ou la redéployer :
+`git checkout 2e4ed70`. Son moteur et son référentiel sont aussi conservés dans `archives/moteur_0_5_0/`, pour les
+tests qui comparent l'outil à l'Excel de calcul de la méthode (construit sur les règles V1-2).
+
+- **Moteur** : 154 règles régénérées depuis le tableau V3 (`reference/entrants_et_regles_V3_2026-12-20.xlsx`), lues
+  dans l'ordre de la colonne « N° ». Nouvelles règles et statuts V3, notamment :
+  - ventilation naturelle : procédure d'ouverture nocturne (VN-11, B-29), ouvrants de plus de 1,5 m (VN-12,
+    MEX-41, seuil P_OUVRANT_H), local mono-orienté « Non recommandé » (VN-10), alerte VN-AL3 (procédure à créer) ;
+  - nouvelle solution « Ventilation des vérandas et verrières » (bloc VVE) ;
+  - protections verticales décrites **par mur** (MEX-38 à MEX-40, qui remplacent MEX-29) : règles PV-9 à PV-15 ;
+  - films solaires seulement si la protection extérieure est impossible (FS-1, FS-3, FS-5) ;
+  - toiture : état et ancienneté de l'isolant (B-30, B-31, B-33), suspicion d'amiante (B-32), bac acier et
+    fibrociment séparés (B-18) ; **plusieurs toitures** par bâtiment, statut le plus défavorable reporté sur les
+    locaux du dernier niveau ;
+  - alerte générale amiante **AM-AL** (bâtiment antérieur à 1997 sans confirmation, B-34), affichée une fois pour
+    le bâtiment ;
+  - suppression de FT-7, FT-AL, VV-4, VV-8 et des règles PV-0, PH-0, FS-0 (remplacées par PV-9, PH-12, FS-4) ;
+    statuts modifiés (TT-1, PV-1, PR-7, OA-9, OC-4, VM-11, CO-1, CO-2, CA-2…).
+- **Saisie** : éditeur de toitures (onglets « Toiture 1 », « Toiture 2 »…), questions de mur MEX-38 à MEX-41,
+  nouvelles questions B-29 (procédure), B-30 à B-34, L-08, E-33, options mises à jour (L-02, L-10, E-32, MEX-20),
+  aides révisées (définition du débord MEX-07 selon la méthode V02, E-32, MEX-41…). La surface totale du bâtiment
+  prend le code **B-SURF** (B-29 est désormais une question SURYA).
+- **Saisies existantes** : converties à l'ouverture (`surya/migration.py`) : MEX-29 → MEX-38 sur chaque mur,
+  MEX-25b → MEX-27, surface B-29 → B-SURF, anciennes réponses de L-02 et E-32. Aucun changement de structure en
+  base ; un audit enregistré en 0.5.0 est converti quand il est rouvert, puis enregistré au nouveau format.
+- **Documents** : tableau des murs du compte rendu avec les protections extérieures et la hauteur d'ouvrant,
+  description des toitures multiples, alerte AM-AL « tout le bâtiment » ; travaux, pré-programme et CCTP intègrent
+  VVE et VN-AL3 (bloc FT-AL retiré du CCTP).
+- **Non repris à ce stade**, à discuter : questionnaire usagers V1.0 et nouvelle matrice de correspondance
+  (`reference/questionnaire_usagers_V1-0_2026-12-20.xlsx`).
+- Choix d'interprétation et écarts à signaler à SURYA : `docs/points_a_trancher.md`.
+
 ## 0.5.0 — 16 décembre 2026
 
 **Un seul parcours de diagnostic : « Pré-faisabilité de solutions d'adaptation passive ».**

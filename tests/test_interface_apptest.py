@@ -640,3 +640,29 @@ def test_lecture_ia_annoncee_pour_fevrier_2027():
     clic(at, contient="Essayer avec un exemple de diagnostic externe")
     assert any("février 2027" in i.value for i in at.info)
     assert not at.get("file_uploader") or all("rapport" not in f.label.lower() for f in at.get("file_uploader"))
+
+
+# ------------------------------------------------------------------ règles V3 (0.6.0)
+def test_v3_editeur_de_toitures_et_questions_de_mur():
+    from cas_base import BATIMENT, FACADES, LOCAL
+    at = app()
+    charger(at, {"audit": {"etablissement": "École"}, "batiment": copy.deepcopy(BATIMENT),
+                 "facades": copy.deepcopy(FACADES), "locaux": [copy.deepcopy(LOCAL)]})
+    demarrer(at, "complet", "libre")
+    clic(at, key="nav:1")
+    assert any(t.label == "Toiture 1" for t in at.tabs)
+    clic(at, key="bat:addtoit")
+    assert D(at)["batiment"]["toitures_sup"] == [{}]
+    assert any(t.label == "Toiture 2" for t in at.tabs)
+    clic(at, key="nav:6")  # vérification : la toiture 2 vide est signalée
+    assert any("question(s) sans réponse" in m.value for m in at.markdown)
+    clic(at, key="nav:1")
+    clic(at, key="bat:deltoit2")
+    assert "toitures_sup" not in D(at)["batiment"]
+
+
+def test_v3_saisie_0_5_0_migree_au_chargement():
+    """La fonction ``charger`` de l'application convertit une saisie 0.5.0 (import JSON, audit enregistré)."""
+    src = (RACINE / "app.py").read_text(encoding="utf-8")
+    corps = src[src.index("def charger("):]
+    assert "migrer(d)" in corps[:corps.index("\ndef ")]

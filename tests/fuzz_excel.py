@@ -25,7 +25,7 @@ from openpyxl.utils import get_column_letter
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
-from surya import moteur  # noqa: E402
+from archives.moteur_0_5_0 import moteur  # noqa: E402  (règles V1-2 de l'Excel de calcul)
 from surya.import_excel import plan_feuille  # noqa: E402
 
 REF = RACINE / "reference" / "outil_aide_test_methode.xlsx"

@@ -52,9 +52,6 @@
    "MEX-14": "Non",
    "MEX-25": "Non",
    "MEX-26": "Maçonnerie",
-   "MEX-29": [
-    "Volets roulants"
-   ],
    "MEX-30": "Oui (lames ajourables, toile ajourée)",
    "MEX-32": "Aucun",
    "MEX-34": "Oui",
@@ -87,7 +84,10 @@
      "MEX-07": "Aucun",
      "baies": {
       "Fenêtre à la française": 4
-     }
+     },
+     "MEX-38": [
+      "Volet roulant"
+     ]
     },
     {
      "orientation": "S",
@@ -97,7 +97,10 @@
      "MEX-07": "Aucun",
      "baies": {
       "Fenêtre à la française": 4
-     }
+     },
+     "MEX-38": [
+      "Volet roulant"
+     ]
     },
     {
      "orientation": "S",
@@ -107,7 +110,10 @@
      "MEX-07": "Aucun",
      "baies": {
       "Fenêtre à la française": 4
-     }
+     },
+     "MEX-38": [
+      "Volet roulant"
+     ]
     },
     {
      "orientation": "S",
@@ -117,13 +123,16 @@
      "MEX-07": "Aucun",
      "baies": {
       "Fenêtre à la française": 4
-     }
+     },
+     "MEX-38": [
+      "Volet roulant"
+     ]
     }
    ]
   },
   {
    "L-01": "Salle de motricité",
-   "L-02": "Salle de motricité, de sport ou d'activité physique",
+   "L-02": "Salle de motricité, de sport ou d'activité physique, préau couvert",
    "L-03": 96,
    "L-04": 30,
    "L-09": "RDC",
@@ -140,13 +149,7 @@
     "Aucune"
    ],
    "MEX-25": "Oui",
-   "MEX-25b": [
-    "Issue de secours"
-   ],
    "MEX-26": "Maçonnerie",
-   "MEX-29": [
-    "Aucune"
-   ],
    "MEX-32": "Aucun",
    "MEX-34": "Non",
    "MEX-36": [
@@ -184,7 +187,10 @@
       "Baie coulissante": 3,
       "Vitrage fixe": 3,
       "Porte extérieure": 1
-     }
+     },
+     "MEX-38": [
+      "Aucune"
+     ]
     },
     {
      "orientation": "S",
@@ -196,7 +202,10 @@
       "Baie coulissante": 3,
       "Vitrage fixe": 3,
       "Porte extérieure": 1
-     }
+     },
+     "MEX-38": [
+      "Aucune"
+     ]
     },
     {
      "orientation": "S",
@@ -208,7 +217,10 @@
       "Baie coulissante": 3,
       "Vitrage fixe": 3,
       "Porte extérieure": 1
-     }
+     },
+     "MEX-38": [
+      "Aucune"
+     ]
     },
     {
      "orientation": "S",
@@ -220,8 +232,14 @@
       "Baie coulissante": 3,
       "Vitrage fixe": 3,
       "Porte extérieure": 1
-     }
+     },
+     "MEX-38": [
+      "Aucune"
+     ]
     }
+   ],
+   "MEX-27": [
+    "Issue de secours"
    ]
   },
   {
@@ -245,9 +263,6 @@
    ],
    "MEX-20": "Marque et modèle identifiables",
    "MEX-25": "Non",
-   "MEX-29": [
-    "Aucune"
-   ],
    "MEX-32": "Aucun",
    "MEX-36": [
     "Aucun"
@@ -277,7 +292,10 @@
      "MEX-07": "Faible",
      "baies": {
       "Fenêtre à la française": 2
-     }
+     },
+     "MEX-38": [
+      "Aucune"
+     ]
     }
    ]
   }
@@ -319,7 +337,7 @@
    "E-29": 2.7,
    "E-30": 1,
    "E-31": "Non",
-   "E-32": "Pleine terre ou sol fondable"
+   "E-32": "Sol sur terrain naturel (terre, gazon, enrobé ou pavés)"
   }
  ]
 }

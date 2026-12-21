@@ -1,5 +1,5 @@
 """Partie C — invariants du moteur, vérifiés sur des milliers de saisies aléatoires
-(générateur ``fuzz_excel.tirage``) et partie B « seuils modifiés »."""
+(générateur ``tirage_v3.tirage``, format des règles V3) et partie B « seuils modifiés »."""
 from __future__ import annotations
 
 import copy
@@ -8,22 +8,23 @@ import re
 
 import pytest
 
-import fuzz_excel
+import tirage_v3
 from cas_base import donnees, moteur
 from matrice_dependances import comparer, observer
 
 STATUTS = {moteur.RECOMMANDE, moteur.A_OPTIMISER, moteur.EN_PLACE, moteur.SOUS_RESERVE, moteur.NON_RECOMMANDE,
            moteur.NON_CONCERNE}
 SOLUTIONS_LOCAL = ["Mise en place de brasseurs d'air plafonniers", "Par ventilation naturelle nocturne",
-                   "Par ventilation mécanique nocturne", "Protections verticales", "Protections horizontales",
+                   "Par ventilation mécanique nocturne", "Ventilation des vérandas et verrières", "Protections verticales", "Protections horizontales",
                    "Films solaires", "Sur fenêtres de toiture", "Sur vérandas et/ou verrières", "Toiture", "Occupation",
                    "Éclairage", "Équipements"]
 SOLUTIONS_ESPACE = ["Ombrage rapporté adossé au bâtiment", "Adaptation d'un préau existant",
                     "Ombrage autoportant ou végétal de la cour"]
 # Solutions pour lesquelles la méthode prévoit « Non concerné »
-NC_METHODE = {"Sur fenêtres de toiture", "Sur vérandas et/ou verrières", "Toiture", "Adaptation d'un préau existant",
+NC_METHODE = {"Ombrage rapporté adossé au bâtiment",  # V3 : OA-12 (pas de cour)
+              "Ventilation des vérandas et verrières", "Sur fenêtres de toiture", "Sur vérandas et/ou verrières", "Toiture", "Adaptation d'un préau existant",
               "Ombrage autoportant ou végétal de la cour"}
-# Ajoutées par l'Excel (règles PV-0, PH-0, FS-0, absentes de la méthode) quand « Aucune baie » est coché : QM-02
+# Quand « Aucune baie » est coché (V3 : règles PV-9, PH-12, FS-4 ; dans l'Excel V1-2 : PV-0, PH-0, FS-0)
 NC_AUCUNE_BAIE = {"Protections verticales", "Protections horizontales", "Films solaires"}
 N = 1500
 
@@ -31,7 +32,7 @@ N = 1500
 def tirages(n=N, graine=2026):
     rnd = random.Random(graine)
     for _ in range(n):
-        yield fuzz_excel.tirage(rnd)
+        yield tirage_v3.tirage(rnd)
 
 
 def test_un_statut_parmi_six_et_non_concerne_prevu():
@@ -114,7 +115,12 @@ def test_toute_question_non_info_a_un_effet():
 
 # ------------------------------------------------------------------ marqueur « donnée manquante »
 SIMPLES = re.compile(r"^(B|L|PL|BA|ECL|E|MEX)-\d+$")
-MUR = {"MEX-01", "MEX-04", "MEX-05", "MEX-06", "MEX-07", "MEX-08"}
+MUR = {"MEX-01", "MEX-04", "MEX-05", "MEX-06", "MEX-07", "MEX-08", "MEX-38", "MEX-39", "MEX-40", "MEX-41"}
+# V3 : VM-7 est lue en premier ; ses questions B-16 et B-12 ne sont posées que si B-09, B-15 et B-11 sont renseignées
+# (questions conditionnelles), comme BA-18 de BA-15 ; la colonne « Questions » ne les cite pas.
+PARENTS = {"VM-7": ["B-09", "B-15", "B-11", "BA-15"],
+           # idem pour les règles lues tôt dans l'ordre V3 : la toiture (B-18, B-19) et l'ombrage adossé (E-02, E-20)
+           **{f"TT-{k}": ["B-18", "B-19"] for k in range(1, 6)}, **{f"OA-{k}": ["E-02", "E-20"] for k in range(1, 13)}}
 
 
 def _remplir(ent: dict, code: str, sections):
@@ -147,13 +153,19 @@ def test_repondre_leve_le_marqueur_donnee_manquante():
                         continue
                     qs = re.findall(r"[A-Z]{1,3}-\d+", moteur.REGLES[r]["questions"])
                     qs += [q + "-V" for q in qs if q in ("MEX-16", "MEX-18", "MEX-19")]  # série verrières (B5)
+                    qs += PARENTS.get(r, [])
                     if any(q in MUR or q.startswith("F-") for q in qs):
                         continue
                     d2 = copy.deepcopy(d)
                     ent = d2[cle][i]
+                    # blocs « TT·2 », « CP·2 »… : toitures suivantes (V3), lues dans batiment["toitures_sup"]
+                    toit = (d2["batiment"]["toitures_sup"][int(nom_bloc.split("·")[1]) - 2] if "·" in nom_bloc
+                            else d2["batiment"])
                     for _ in range(3):  # les questions conditionnelles se révèlent en cascade
                         for q in qs:
-                            if q.startswith("B-"):
+                            if q in moteur.CODES_TOITURE:
+                                _remplir(toit, q, SECTIONS_BATIMENT)
+                            elif q.startswith("B-"):
                                 _remplir(d2["batiment"], q, SECTIONS_BATIMENT)
                             else:
                                 _remplir(ent, q, sections)
@@ -206,9 +218,14 @@ SEUILS_CAS = [
     ("P_HSP_CONF", 2.5, {"local": {"PL-03": 2.55}}, "BS", ("BS-3", "BS-7")),
     ("P_PLENUM", 1.0, {"local": {"PL-01": "Faux plafond démontable (dalles sur ossature)", "PL-02": 0.8}}, "BS", ("BS-4", "BS-7")),
     ("P_TABLEAU", 10, {"local": {"murs": [{"orientation": "S", "MEX-04": "Nu intérieur", "MEX-05": 12, "MEX-06": "Bon état",
-                                           "MEX-07": "Aucun", "baies": {"Fenêtre à la française": 1}}]}}, "PV", ("PV-2", "PV-8")),
-    ("P_ISOL_TOIT", 40, {"bat": {"B-18": "Toiture-terrasse", "B-19": "Isolée", "B-20": 35}, "local": {"L-09": "Dernier niveau"}}, "TT", ("TT-2", "TT-3")),
-    ("P_ISOL_COMBLE", 20, {"bat": {"B-24": 25}, "local": {"L-09": "Dernier niveau"}}, "CP", ("CP-7", "CP-3")),
+                                           "MEX-07": "Aucun", "MEX-38": ["Aucune"], "baies": {"Fenêtre à la française": 1}}]}},
+     "PV", ("PV-2", "PV-8")),
+    ("P_ISOL_TOIT", 40, {"bat": {"B-18": "Toiture-terrasse", "B-19": "Isolée", "B-20": 35, "B-30": "Bon état",
+                                 "B-31": "Moins de 10 ans", "B-32": "Non"}, "local": {"L-09": "Dernier niveau"}}, "TT", ("TT-2", "TT-3")),
+    ("P_ISOL_COMBLE", 20, {"bat": {"B-24": 25}, "local": {"L-09": "Dernier niveau"}}, "CP", ("CP-9", "CP-3")),
+    ("P_OUVRANT_H", 2.0, {"local": {"murs": [{"orientation": "S", "MEX-04": "Nu intérieur", "MEX-05": 20, "MEX-06": "Bon état",
+                                             "MEX-07": "Aucun", "MEX-38": ["Aucune"], "MEX-41": 1.8,
+                                             "baies": {"Fenêtre à la française": 1}}]}}, "VN", ("VN-12", "VN-10")),
     ("P_ISOL_RAMPANT", 30, {"bat": {"B-22": "Sous pente", "B-24": 25}, "local": {"L-09": "Dernier niveau"}}, "CA", ("CA-3", "CA-2")),
     ("P_BUREAU_M2", 4, {"local": {"L-02": "Bureau, salle des maîtres, salle de réunion", "L-03": 20, "L-04": 4}}, "CO", ("CO-1", "CO-3")),
     ("P_CLASSE_M2", 3, {}, "CO", ("CO-3", "CO-2")),

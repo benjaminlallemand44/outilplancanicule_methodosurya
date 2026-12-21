@@ -1,41 +1,71 @@
 # Résumé des décisions — outil de la méthode SURYA
 
-Document pour SURYA Ingénierie, 16/12/2026. Outil en ligne : version 0.5.0
+Document pour SURYA Ingénierie, 21/12/2026. Outil en ligne : version 0.6.0
 (https://outilplancanicule.streamlit.app/).
 
 Ce document fait le point sur ce qui a été décidé depuis l'envoi des « Points à trancher » du 08/12/2026 :
 
-1. les **décisions de méthode** prises par l'équipe ACTEE (20 points d'accord et la partie acquise de 6 accords
-   partiels), avec, pour chacune, **ce que nous vous demandons** et ce qui est déjà fait dans l'outil ;
-2. les **changements de l'outil** issus d'un premier diagnostic réalisé sur le terrain ;
-3. la **nouvelle organisation de l'outil** : un seul parcours de diagnostic, et les autres choix de l'outil déjà
+1. **vos réponses** (suivi des avis du 20/12/2026) sur les points tranchés, et ce que fait désormais l'outil, qui
+   applique les règles V3 (« Entrants et règles », 20/12/2026) et la méthode v02 ;
+2. les **décisions de méthode** prises par l'équipe ACTEE le 16/12/2026 (20 points d'accord et la partie acquise
+   des accords partiels), avec ce que nous vous demandions et ce qui est fait dans l'outil ;
+3. les **changements de l'outil** issus d'un premier diagnostic réalisé sur le terrain ;
+4. la **nouvelle organisation de l'outil** : un seul parcours de diagnostic, et les autres choix de l'outil déjà
    actés ;
-4. **ce qui reste ouvert**.
+5. **ce qui reste ouvert**.
 
 Les numéros (A1, B5…) sont ceux du document « Points à trancher ». Le détail des points tranchés (contexte, exemple,
-options) est disponible sur demande ; les points encore ouverts sont détaillés dans la version à jour de ce document.
+options) est disponible sur demande ; les points encore ouverts, et les choix faits pour appliquer la V3 (partie I),
+sont détaillés dans la version à jour de ce document.
 
-## En bref : ce que nous vous demandons
+## En bref
 
-- **Corriger l'Excel** : lecture des murs 2 à 4 (A1), règle FT-7 (A2), ligne de saisie du débit BA-18 (A3),
-  libellés de MEX-17 (C2), de MEX-25 (C4) et de CO-1 (D3), série de questions propre aux verrières (B5),
-  « Aucun » exclusif (B6).
-- **Mettre à jour le document de la méthode** : cas de toiture sans règle applicable (B2), règle du doute (D5),
-  règles « aucune baie » (F2), ordre des règles de ventilation mécanique et condition de VM-11 (F1), toiture
-  au type non renseigné (F3), alertes de l'ombrage adossé (F4) et de la cour (F5), affichage de BR-AL (B13),
-  orientations distinctes pour la ventilation traversante (B1), repérage amiante (F11).
-- **Nous répondre** sur les points ouverts (document du 08/12/2026) et sur les trois questions de B4.
-- **Nous dire** si les nouvelles questions et reformulations nées du terrain (partie 2) doivent entrer dans
-  la grille de la méthode.
+- **Merci pour vos réponses du 20/12/2026.** Les points B1, B3, B4, B11, B12, C5, D1, D2, D4, E6, E7, F7, F9, F12 et
+  F13 sont tranchés ; l'outil applique les règles V3 depuis la version 0.6.0 (partie 1).
+- **Nous vous demandons de valider** les choix faits pour appliquer la V3 là où le tableau laisse un cas ouvert
+  (« Points à trancher », partie I) : films au nord, ventilation d'un local mono-orienté, ancienneté de l'isolant
+  inconnue, ordre de lecture des règles, recoupements des alertes amiante.
+- **Restent ouverts** : A3 et A4 (partie ouverte), C1, E1, E3, G1, G3, G4, H1, H2 ; B10 et C6 sont traités comme
+  des questions d'outil (partie 5).
+- **Questionnaire usagers V1.0 et nouvelle matrice** : reçus, pas encore intégrés à l'outil. Nous revenons vers
+  vous après en avoir discuté en interne.
 
-## 1. Décisions de méthode
+## 1. Vos réponses du 20/12/2026 : points tranchés
+
+| Point | Votre réponse | Dans l'outil (0.6.0) |
+|---|---|---|
+| B1 — Ventilation nocturne, murs de même orientation | VN-7 exige des orientations distinctes ; nouvelles règles VN-10 à VN-12 selon la hauteur des ouvrants (MEX-41). | Fait. VN-10 « Non recommandé » appliqué tel quel (voir I1). |
+| B3 — Plusieurs toitures | Décrire chaque toiture ; retenir le statut le plus défavorable, sans découpage par local. | Fait : onglets « Toiture 2 », « Toiture 3 »… ; détail par toiture dans les fiches ; statut le plus défavorable (sous réserve, recommandé, à optimiser, en place). |
+| B4 — Seuils d'isolant | Seuils conservés (30, 30 et 20 cm) ; épaisseur insuffisante « À optimiser » partout (TT-3, CA-2, CP-9) ; isolant posé il y a plus de 10 ans ou en mauvais état « À optimiser » (B-31, B-33 ; TT-5, CP-8, CA-4) ; règles par défaut TT-1 et CA-5 ; B-25 en combles perdus seulement ; B-27 alimente CA-6 ; B-23 sert à CA-3 et CA-4. | Fait. « Non connue » traitée comme donnée manquante (voir I6). |
+| B11 — Ombrage adossé et protections | OA-AL1 porte sur les protections verticales et horizontales, rapprochées par orientation. | Fait. |
+| B12 — Règles d'occupation | Règles conservées, statut « À optimiser ». | Fait. |
+| C5 — Trous de numérotation | Normaux. | Rien à faire. |
+| D1 — Écarts Excel et méthode | « L'Excel n'est pas une fin en soi » ; les alertes typées sont dans la méthode v02. | Fait : les règles V3 et la méthode v02 font référence ; l'Excel de calcul V1-2 reste utilisé pour les tests de non-régression (moteur 0.5.0 archivé). |
+| D2 — Photos | À la discrétion de l'auditeur. | Inchangé (photos facultatives). |
+| D4 — Réfrigérateurs | Ajoutés aux apports internes (L-10, CQ-1). | Fait. |
+| E6 — Public du questionnaire | Adultes seulement. | Inchangé. |
+| E7 | RAS. | Rien à faire. |
+| F7 — Garde-fous de la matrice usagers | D'accord. | Inchangé (seuil provisoire maintenu en attendant la nouvelle matrice). |
+| F9 — Amiante | Alerte générale AM-AL, avec la question B-34 (repérage réalisé). | Fait : AM-AL affichée une fois pour le bâtiment (voir I5). |
+| F12 — Films solaires | Bloc FS complété (FS-5) ; seuls PV et PH « Non recommandé » ouvrent les films ; films pertinents au nord. | Fait. Le cas du nord reste à préciser (voir I2 et I3). |
+| F13 — Protections par façade | Traité par MEX-38 à MEX-40 et les règles PV-9 à PV-15. | Fait : protections décrites mur par mur. |
+
+**Autres apports de la V3 appliqués** : procédure d'ouverture nocturne (B-29, VN-11) et alerte VN-AL3 ; bloc VVE
+« Ventilation des vérandas et verrières » ; hauteur du plus grand ouvrant (MEX-41) ; définition des débords (méthode
+v02) ; bac acier et fibrociment séparés ; MEX-27 (ancien MEX-25-b) ; cour oasis (E-33) ; « préau couvert » dans
+L-02 ; nouvelle formulation de E-32 et de MEX-34 ; suppression de FT-7, FT-AL, VV-4 et VV-8 ; ordre de lecture des
+règles selon la colonne « N° ». Les audits déjà enregistrés sont convertis automatiquement à leur ouverture.
+
+**Réponses partielles** (détail dans « Points à trancher ») : C1, E1, E3, G3.
+
+## 2. Décisions de l'équipe ACTEE (16/12/2026)
 
 ### A. Erreurs de l'Excel
 
 | Point | Décision | Ce que nous vous demandons | Dans l'outil |
 |---|---|---|---|
 | A1 — Murs 2, 3 et 4 mal lus | Lire les quatre murs extérieurs. | Corriger les références de l'Excel. | Fait. |
-| A2 — Commande des fenêtres de toit (MEX-17) cassée | FT-7 s'applique quand MEX-17 n'est ni « Électrique » ni « Automatique ». | Réparer la référence `#REF!` de FT-7. | Fait. |
+| A2 — Commande des fenêtres de toit (MEX-17) cassée | FT-7 s'applique quand MEX-17 n'est ni « Électrique » ni « Automatique ». | Réparer la référence `#REF!` de FT-7. | Sans objet en V3 : FT-7 est supprimée. |
 
 ### B. Règles de la méthode
 
@@ -51,7 +81,7 @@ options) est disponible sur demande ; les points encore ouverts sont détaillés
 | Point | Décision | Ce que nous vous demandons | Dans l'outil |
 |---|---|---|---|
 | C2 — Libellé de MEX-17 | Aligner le libellé sur la liste (« Électrique », « Manuelle », « Automatique (sans action humaine) »). | Corriger le libellé. | Fait. |
-| C4 — Deux questions codées MEX-25 | Renuméroter en MEX-25-a et MEX-25-b. | Renuméroter dans la grille et l'Excel. | Fait (0.4.0). |
+| C4 — Deux questions codées MEX-25 | Renuméroter en MEX-25-a et MEX-25-b. | Renuméroter dans la grille et l'Excel. | Fait en V3 : MEX-25 et MEX-27. |
 | C7 — « Non évalué » sur F-05 seulement | Ne pas l'ajouter à F-02, F-03 et F-04 : ces champs factuels restent à renseigner. | Rien. | Inchangé. |
 
 ### D. Écarts entre l'Excel et le document de la méthode
@@ -73,25 +103,23 @@ options) est disponible sur demande ; les points encore ouverts sont détaillés
 
 | Point | Décision | Ce que nous vous demandons | Dans l'outil |
 |---|---|---|---|
-| F1 — Ventilation mécanique : VM-9 et VM-11 jamais retenues | Placer VM-9 avant VM-7. | Le valider, et préciser quand la ventilation mécanique est « Recommandé » (VM-11). | Fait (0.4.0) pour VM-9. |
+| F1 — Ventilation mécanique : VM-9 et VM-11 jamais retenues | Placer VM-9 avant VM-7. | Le valider, et préciser quand la ventilation mécanique est « Recommandé » (VM-11). | Fait en 0.4.0 ; depuis la 0.6.0, l'ordre de la colonne « N° » de la V3 s'applique (VM-7 lue d'abord, voir I7). |
 | F2 — Règles « aucune baie » dans l'Excel seulement | Reporter PV-0, PH-0, FS-0 et la condition de VN-1 dans le document de la méthode. | Les reporter. | Déjà appliqué. |
 | F3 — Toiture : type non renseigné | « Sous réserve » tant que le type de toiture (B-18) n'est pas renseigné. | L'écrire dans la méthode. | Fait (0.4.0). |
 | F4 — Alertes de l'ombrage adossé | Déclencher OA-AL2 et OA-AL3 aussi quand le « Sous réserve » vient d'une donnée manquante. | L'écrire dans la méthode. | Fait (0.4.0). |
 | F5 — Ombre de la cour indéterminée (EX-AL) | Signaler EX-AL « à vérifier » quand l'effectif ou la surface d'ombre manque. | L'écrire dans la méthode. | Fait (0.4.0). |
 | F11 — Repérage amiante, période inconnue | Proposer le repérage amiante avant travaux dès que la période de construction n'est pas « Après 1997 ». | L'écrire dans la méthode. | Fait. |
 
-### Accords partiels : ce qui est acquis
+### Accords partiels encore ouverts : ce qui est acquis
+
+B1, B4, E6 et F7 sont désormais tranchés (partie 1).
 
 | Point | Acquis | Dans l'outil | Reste ouvert |
 |---|---|---|---|
 | A3 — Débit de ventilation (BA-18) sans question | Ajouter BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. | Fait. | Suggestion : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. |
 | A4 — Valeurs pile sur un seuil, valeurs nulles | Arrondir avant comparaison ; une valeur nulle est une donnée invalide (« Sous réserve » avec un message). | Fait. | Seuil d'ombre de la cour : 0,8 m² par enfant ou 1 m². |
-| B1 — Ventilation nocturne : murs de même orientation (VN-7) | Un local dont tous les ouvrants donnent sur une même orientation est « Sous réserve » (VN-10). | Fait (0.4.0). | Avertissement à la saisie ; justification de l'effet de cheminée entre étages. |
-| B4 — Seuils d'isolant selon le type de toiture | Vous poser trois questions : différence de statut voulue ou non, règle par défaut pour TT et CA, usage de B-23, B-25 et B-27. | Inchangé. | Prise en compte de la date de pose de l'isolant (plus de 10 ans). |
-| E6 — Public du questionnaire | Questionnaire pour les adultes ; pas de version élèves. | Inchangé. | Le proposer aussi aux CM1-CM2. |
-| F7 — Matrice usagers : un audit presque vide paraît « cohérent » | Les trois garde-fous : « Sous réserve » faute de données exclus, « Non évaluable » si l'audit est trop incomplet, nombre de croisements évalués toujours affiché. | Fait (0.4.0), avec un seuil provisoire : plus d'un tiers des solutions « Sous réserve » faute de données. | Seuil définitif. |
 
-## 2. Changements issus d'un premier diagnostic sur le terrain
+## 3. Changements issus d'un premier diagnostic sur le terrain
 
 Un diagnostic complet réalisé avec l'outil a fait remonter des difficultés de saisie et de lecture du compte
 rendu. Ces changements ne modifient pas les statuts calculés, sauf mention contraire. **Les nouvelles questions
@@ -99,9 +127,9 @@ et les reformulations vous sont soumises** : faut-il les reprendre dans la grill
 
 | Changement | Détail |
 |---|---|
-| E-32 reformulée | « Support du sol de la cour (peut-on fonder ou planter ?) », avec une aide : une cour en enrobé sur terre est « Pleine terre ou sol fondable ». |
+| E-32 reformulée | Reprise dans la V3 ; aide conservée : une cour en enrobé sur terre est « Pleine terre ou sol fondable ». |
 | MEX-34 et MEX-35 reformulées | « La porte du local donne-t-elle sur un couloir ou un local voisin qui a une fenêtre ouvrable sur l'extérieur ? » ; « Cette porte peut-elle rester ouverte la nuit (pour laisser passer l'air) ? ». Réponses et calcul inchangés. |
-| Nouvelle question B-29 | Surface totale du bâtiment (m²), pour information. |
+| Nouvelle question B-SURF | Surface totale du bâtiment (m²), pour information (numérotée B-29 avant la V3, qui attribue B-29 à la procédure d'ouverture nocturne). |
 | Nouvelle question L-02-P | « Préciser le type de local » quand le type est « Autre », pour information. |
 | Aides à la saisie | BA-18 (laisser vide si le débit est inconnu), L-11 (à demander à la direction), PL-05 (soulever une dalle du faux plafond). |
 | Contrôles de cohérence | Avertissements, sans effet sur les statuts : locaux au relevé identique (souvent créés en série sans relecture) ; cour à 0 % d'ombre alors qu'un préau ou une autre source d'ombre est déclaré. |
@@ -111,7 +139,7 @@ et les reformulations vous sont soumises** : faut-il les reprendre dans la grill
 cas de la porte-fenêtre (T22), portes extérieures comptées comme ouvrants (T26), préau en bac acier considéré
 « En place » (T29).
 
-## 3. Un seul parcours de diagnostic
+## 4. Un seul parcours de diagnostic
 
 Depuis la version 0.5.0, l'outil propose un seul parcours, **« Pré-faisabilité de solutions d'adaptation
 passive »**. Il remplace les deux parcours précédents (« Résultats de faisabilité », équivalent de l'Excel,
@@ -132,7 +160,7 @@ et « Diagnostic complet »).
 |---|---|
 | Saisie | Parcours guidé, mode pas à pas ou fiches à onglets, modifiable à tout moment. Avertir sans bloquer ; étape Vérification avant les documents. Ordre : Bâtiment, Locaux, Espaces extérieurs, puis Façades. |
 | Réglages | Seuils, import et export dans un menu « Réglages » discret. |
-| Questionnaire usagers | Questionnaire en ligne ou import d'un fichier au même format ; synthèse pour tout l'établissement (pas de rattachement aux locaux) ; matrice de correspondance proposée par l'outil (E1, encore ouverte). |
+| Questionnaire usagers | Questionnaire en ligne ou import d'un fichier au même format ; synthèse pour tout l'établissement (pas de rattachement aux locaux) ; matrice de correspondance proposée par l'outil (E1 ; la matrice V1.0 reçue le 20/12/2026 n'est pas encore intégrée). |
 | Compte rendu | Orienté décision : synthèse en une page, présentation du bâtiment, rapprochement usagers / visite, détail en annexe. |
 | Base de données et comptes | Supabase, hébergée à Paris, offre gratuite pour la phase de test ; sans compte, rien n'est enregistré ; inscriptions ouvertes à tous. |
 | Conservation | Audits et photos : 3 ans après la dernière modification (ouvrir un audit le conserve 3 ans de plus, rappel un mois avant). Questionnaire ouvert 90 jours ; réponses brutes conservées 12 mois. Comptes supprimés après 3 ans sans connexion. Purge hebdomadaire. |
@@ -140,12 +168,16 @@ et « Diagnostic complet »).
 | Nom et licence | « Méthode SURYA » partout ; diffusion prévue sous licence Creative Commons BY-SA 4.0 (pas encore déposée). |
 
 
-## 4. Ce qui reste ouvert
+## 5. Ce qui reste ouvert
 
-- Le détail des points ouverts est dans le document « Points à trancher » à jour.
-- **Points envoyés le 08/12/2026** (« Points à trancher : points ouverts »), en attente de votre avis :
-  B3, B10, B11, B12, C1, C5, C6, D1, D2, D4, E1, E3, E7, F9, F12, F13, G1, G3, G4, H1, H2, et la partie
-  ouverte des accords partiels ci-dessus.
-- **Proposition d'une matrice usagers par local** (ACTEE, 10/12/2026), qui pourrait changer des statuts : à
-  examiner avec E1, E3 et E7.
+- Le détail des points ouverts est dans le document « Points à trancher » à jour (21/12/2026).
+- **Sans réponse de votre part** : A3 et A4 (partie ouverte), G1, G4, H1, H2.
+- **Réponses partielles** : C1, E1, E3, G3.
+- **Nouveau : choix d'application de la V3** à valider (partie I du document « Points à trancher »).
+- **Questions d'outil** (renvoyées par vous) : B10 (façades obligatoires ou non) et C6 (nombre de murs par
+  local), avec les remarques des testeurs sur l'ergonomie (saisie en série de locaux identiques, navigation dans
+  les onglets de la cour, ajout de plusieurs photos à la fois, import de plan, vue aérienne, périmètre des
+  monuments historiques). Nous y répondrons dans l'outil.
+- **Questionnaire usagers V1.0 et matrice de correspondance M-01 à M-22** : changement d'approche par rapport à la
+  matrice par local proposée par ACTEE le 10/12/2026 ; à discuter en interne avant intégration.
 - **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, B9, C3, F6, F8, F10, G2, G5.

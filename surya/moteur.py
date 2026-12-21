@@ -1,10 +1,14 @@
 """Moteur de calcul de la méthode SURYA (audit de faisabilité d'actions d'adaptation).
 
-Reprise en Python de la logique de l'Excel « outil d'aide au test de la méthode » :
+Reprise en Python des règles de la méthode SURYA (Excel « entrants et règles », version 0.3 du 19/12/2026
+modifiée le 20/12/2026, et document de méthode V02 du 19/12/2026, copies dans ``reference/``) :
 
-* onglets ``Calc_*``   -> fonctions ``etats_*``  (état de chaque réponse) ;
-* onglets ``Règles_*`` -> fonctions ``regles_*`` (règles ordonnées par priorité) ;
-* onglet ``Résultats`` -> fonction ``calculer``.
+* fonctions ``etats_*``  : état de chaque réponse ;
+* fonctions ``regles_*`` : règles de chaque solution, lues dans l'ordre de la colonne « N° » de l'Excel ;
+* fonction ``calculer``  : point d'entrée.
+
+Jusqu'à la version 0.5.0, l'outil reprenait l'Excel « outil d'aide au test de la méthode » du 27/10/2026
+(moteur archivé dans ``archives/moteur_0_5_0/``, avec son banc d'essai LibreOffice).
 
 Logique à trois valeurs, comme dans l'Excel :
 
@@ -13,8 +17,9 @@ Logique à trois valeurs, comme dans l'Excel :
 * une condition de règle vaut 1 (vraie), 0 (fausse) ou 0.5 (indéterminée, donnée
   manquante). « ET » = ``min``, « OU » = ``max``.
 
-Dans chaque bloc, la première règle (par ordre de priorité) dont la condition est > 0
-est retenue ; si sa condition vaut 0.5, le statut devient « Sous réserve ».
+Dans chaque bloc, la première règle (dans l'ordre de lecture « N° ») dont la condition est > 0
+est retenue ; si sa condition vaut 0.5, le statut devient « Sous réserve » (motif « investigation » de la
+méthode V02 : donnée manquante).
 
 Ce module ne dépend d'aucune interface : il prend des dictionnaires et en renvoie.
 """
@@ -41,10 +46,9 @@ REFERENTIEL = json.loads((Path(__file__).parent / "referentiel.json").read_text(
 REGLES = REFERENTIEL["regles"]
 PARAMETRES_DEFAUT = {p["nom"]: p["valeur"] for p in REFERENTIEL["parametres"]}
 
-# Décisions des points à trancher appliquées au moteur (accords du 08/12/2026, appliqués le 15/12/2026).
-# ``calculer(..., decisions=frozenset())`` reproduit l'Excel corrigé (A1, A2) : c'est ce que vérifie le banc
-# d'essai LibreOffice (tests/fuzz_excel.py), et c'est le comportement de la version 0.3.0.
-DECISIONS = frozenset({"B1", "B5", "B13", "F1", "F3", "F4"})
+# Décisions des points à trancher appliquées au moteur en plus des règles SURYA (accords du 08/12/2026). B1
+# (deux orientations différentes pour VN-7) et F1 (débit inconnu) sont repris par les règles V3 elles-mêmes.
+DECISIONS = frozenset({"B5", "B13", "F3", "F4"})
 
 # B5 (appliqué le 15/12/2026) : quand un local a à la fois des fenêtres de toit (ou lanterneaux, voûtes) et une
 # verrière (ou véranda, puits de lumière), MEX-16, MEX-18 et MEX-19 décrivent les fenêtres de toit et une seconde
@@ -66,7 +70,8 @@ def deux_familles_plafond(selection) -> bool:
     return a(selection, *FAMILLE_FT) and a(selection, *FAMILLE_VV)
 
 
-_INCONNUS = ("", "Non évalué", "Pas d'information", "Non renseigné")
+# « Non connue » (ancienneté de l'isolant, B-31 et B-33) est une donnée inconnue : la règle passe « Sous réserve »
+_INCONNUS = ("", "Non évalué", "Pas d'information", "Non renseigné", "Non connue")
 
 # Libellés d'options utilisés par les règles
 FAUX_PLAFONDS = ("Faux plafond démontable (dalles sur ossature)", "Faux plafond fixe (plaques de plâtre, enduit)")
@@ -78,6 +83,11 @@ BAIES_FIXES = ("Vitrage fixe", "Façade vitrée continue (mur-rideau)")
 BAIES_OSC = ("Fenêtre oscillo-battante", "Imposte en soufflet")
 ITE_MEX26 = ("Ossature légère avec bardage ou vêture", "Isolation par l'extérieur (enduit sur isolant, bardage ventilé)")
 ITE_B04 = "ITE (isolation par l'extérieur)"
+EXPOSEES = ("E", "SE", "S", "SO", "O")  # baies « exposées » des protections parallèles au vitrage (PV-10 à PV-15)
+STORES_EXT = ("Store extérieur (toile, store vénitien, store banne)", "Brise-soleil orientable")
+VOLETS = ("Volet roulant", "Volet plein (battant, persienne pleine)")
+OUVRANTS_HAUTS = ("Fenêtre à la française", "Fenêtre oscillo-battante", "Baie coulissante", "Porte extérieure")  # MEX-41
+TYPES_TT = ("Toiture-terrasse", "Bac acier", "Fibrociment", "Bac acier ou fibro-ciment")  # dernière : réponse d'avant la V3
 
 
 # ------------------------------------------------------------------ primitives
@@ -164,11 +174,18 @@ def parametres(valeurs: dict | None) -> dict:
 
 
 # Règles dont l'objet même est une donnée inconnue : leur « Sous réserve » vient d'une donnée manquante
-REGLES_DONNEE_INCONNUE = {"VM-9"}  # débit maximal inconnu (BA-18), placée avant VM-7 (PàT F1)
+# (motif « investigation » de la méthode V02)
+REGLES_DONNEE_INCONNUE = {"VM-9", "PV-15"}  # débit maximal inconnu (BA-18), état des protections non évalué (MEX-40)
+
+
+def ordre(code: str) -> int:
+    """Rang de lecture de la règle (colonne « N° » de l'Excel V3)."""
+    return REGLES.get(code, {}).get("ordre") or 0
 
 
 def bloc(regles):
-    """Évalue un bloc de règles ordonnées ``[(code, valeur), ...]``."""
+    """Évalue un bloc de règles ``[(code, valeur), ...]``, lues dans l'ordre « N° » de la méthode."""
+    regles = sorted(regles, key=lambda r: ordre(r[0]))
     for code, v in regles:
         if v > 0:
             manquante = v == 0.5 or code in REGLES_DONNEE_INCONNUE
@@ -188,11 +205,50 @@ def _solution(groupe, nom, statut, blocs, alertes=(), cas_inconnu=False):
 
 
 # ------------------------------------------------------------------ bâtiment
+# Questions décrites pour chaque toiture (B-18 à B-28 et B-30 à B-33, méthode V3) : la toiture 1 est rangée
+# avec les autres données du bâtiment (comme avant la V3), les suivantes dans ``batiment["toitures_sup"]``.
+CODES_TOITURE = ("B-18", "B-19", "B-20", "B-30", "B-31", "B-32", "B-21", "B-22", "B-23", "B-24", "B-33",
+                 "B-25", "B-26", "B-27", "B-28")
+
+
+def toitures(b: dict) -> list[dict]:
+    """Réponses de chaque toiture du bâtiment (la première est lue dans ``b`` lui-même)."""
+    return [b] + [t for t in (b.get("toitures_sup") or []) if isinstance(t, dict)]
+
+
+def etats_toiture(t: dict) -> dict:
+    """États des questions d'une toiture."""
+    c = {k: val(t.get(k)) for k in ("B-18", "B-21")}
+    c["B-19"] = porte(t3(c["B-18"], c["B-18"] in TYPES_TT), val(t.get("B-19")))
+    c["B-32"] = porte(t3(c["B-18"], c["B-18"] in TYPES_TT), val(t.get("B-32")))
+    isolee = t3(c["B-19"], c["B-19"] == "Isolée")
+    c["B-20"] = porte(isolee, num(t.get("B-20")))
+    c["B-30"] = porte(isolee, val(t.get("B-30")))
+    c["B-31"] = porte(isolee, val(t.get("B-31")))
+    combles = t3(c["B-21"], c["B-21"] == "Oui")
+    c["B-22"] = porte(combles, val(t.get("B-22")))
+    c["B-23"] = porte(combles, multi(t.get("B-23"), (
+        "Bon état (épaisseur régulière et continue)", "Tassée",
+        "Discontinue ou partiellement déplacée", "Dégradée (humidité, nuisibles, souillures)")))
+    c["B-24"] = porte(combles, num(t.get("B-24")))
+    c["B-33"] = porte(combles, val(t.get("B-33")))
+    perdus = t3(c["B-22"], c["B-22"] == "En comble perdu")
+    c["B-25"] = porte(perdus, val(t.get("B-25")))  # V3 : combles perdus seulement (PàT B4)
+    c["B-26"] = porte(perdus, val(t.get("B-26")))
+    c["B-27"] = porte(combles, val(t.get("B-27")))
+    c["B-28"] = porte(perdus, multi(t.get("B-28"), (
+        "Spots encastrés", "Conduits de fumée", "Gaines électriques non protégées",
+        "Matériaux suspects d'amiante", "Aucun")))
+    return c
+
+
 def etats_batiment(b: dict, facades: dict) -> dict:
-    """Onglet Calc_Bâtiment. ``facades`` : {orientation: {"F-01": bool, "F-02": ..., ...}}."""
+    """États des questions du bâtiment. ``facades`` : {orientation: {"F-01": bool, "F-02": ..., ...}}."""
     c = {}
-    for k in ("B-01", "B-03", "B-04", "B-05", "B-06", "B-07", "B-08", "B-09", "B-18", "B-21"):
+    for k in ("B-01", "B-03", "B-04", "B-05", "B-06", "B-07", "B-08", "B-09", "B-29"):
         c[k] = val(b.get(k))
+    # B-34 (absence d'amiante confirmée) : demandée si le bâtiment n'est pas d'après 1997, date inconnue comprise
+    c["B-34"] = SO if b.get("B-01") == "Après 1997" else val(b.get("B-34"))
     vm = t3(c["B-09"], c["B-09"] == "Oui")
     c["B-10"] = porte(vm, val(b.get("B-10")))
     c["B-11"] = porte(t3(c["B-10"], c["B-10"] == "Double flux"), val(b.get("B-11")))
@@ -200,27 +256,19 @@ def etats_batiment(b: dict, facades: dict) -> dict:
     for k in ("B-13", "B-14", "B-15"):
         c[k] = porte(vm, val(b.get(k)))
     c["B-16"] = porte(t3(c["B-15"], c["B-15"] == "Oui"), val(b.get("B-16")))
-    c["B-19"] = porte(t3(c["B-18"], c["B-18"] in ("Toiture-terrasse", "Bac acier ou fibro-ciment")), val(b.get("B-19")))
-    c["B-20"] = porte(t3(c["B-19"], c["B-19"] == "Isolée"), num(b.get("B-20")))
-    combles = t3(c["B-21"], c["B-21"] == "Oui")
-    c["B-22"] = porte(combles, val(b.get("B-22")))
-    c["B-23"] = porte(combles, multi(b.get("B-23"), (
-        "Bon état (épaisseur régulière et continue)", "Tassée",
-        "Discontinue ou partiellement déplacée", "Dégradée (humidité, nuisibles, souillures)")))
-    c["B-24"] = porte(combles, num(b.get("B-24")))
-    c["B-25"] = porte(combles, val(b.get("B-25")))
-    perdus = t3(c["B-22"], c["B-22"] == "En comble perdu")
-    c["B-26"] = porte(perdus, val(b.get("B-26")))
-    c["B-27"] = porte(combles, val(b.get("B-27")))
-    c["B-28"] = porte(perdus, multi(b.get("B-28"), (
-        "Spots encastrés", "Conduits de fumée", "Gaines électriques non protégées",
-        "Matériaux suspects d'amiante", "Aucun")))
+    c["toitures"] = [etats_toiture(t) for t in toitures(b)]
+    c.update(c["toitures"][0])  # toiture 1 : mêmes clés qu'avant la V3
     # Façades : une façade non décrite (F-01 non cochée) est inconnue.
     c["facades"] = {}
     for o in ORIENTATIONS:
         f = (facades or {}).get(o) or {}
         c["facades"][o] = {k: (val(f.get(k)) if f.get("F-01") else INC) for k in ("F-02", "F-03", "F-04", "F-05")}
     return c
+
+
+def alerte_amiante(b: dict) -> int:
+    """AM-AL : bâtiment d'avant 1997 (ou date non renseignée) et absence d'amiante non confirmée (B-34)."""
+    return 1 if b.get("B-01") != "Après 1997" and b.get("B-34") != "Oui" else 0
 
 
 def _patrimoine(cb):
@@ -236,7 +284,7 @@ def etats_local(l: dict, cb: dict) -> dict:
         c[k] = val(l.get(k))
     for k in ("L-03", "L-04", "PL-03"):
         c[k] = num(l.get(k))
-    for k in ("L-10", "MEX-29", "MEX-36", "BA-19", "ECL-02"):
+    for k in ("L-10", "MEX-36", "BA-19", "ECL-02"):
         c[k] = multi(l.get(k))
 
     plafond = t3(c["MEX-14"], c["MEX-14"] == "Oui")
@@ -257,8 +305,7 @@ def etats_local(l: dict, cb: dict) -> dict:
     c["MEX-22"] = porte(t3(c["MEX-15"], a(l.get("MEX-15"), "Verrière", "Véranda")), val(l.get("MEX-22")))
     c["MEX-24"] = porte(t3(c["MEX-15"], a(l.get("MEX-15"), "Véranda")), val(l.get("MEX-24")))
 
-    c["MEX-25b"] = porte(t3(c["MEX-25"], c["MEX-25"] == "Oui"), multi(l.get("MEX-25b")))
-    c["MEX-30"] = porte(t3(c["MEX-29"], a(l.get("MEX-29"), "Volets roulants", "Stores")), val(l.get("MEX-30")))
+    c["MEX-27"] = porte(t3(c["MEX-25"], c["MEX-25"] == "Oui"), multi(l.get("MEX-27")))
     c["MEX-33"] = porte(t3(c["MEX-32"], c["MEX-32"] in ("Sur toutes les baies", "Sur une partie des baies")),
                         val(l.get("MEX-33")))
     c["MEX-35"] = porte(t3(c["MEX-34"], c["MEX-34"] == "Oui"), val(l.get("MEX-35")))
@@ -291,6 +338,15 @@ def etats_local(l: dict, cb: dict) -> dict:
         e["MEX-05"] = porte(min(actif, t3(e["MEX-04"], e["MEX-04"] in ("Nu intérieur", "En tunnel"))), num(m.get("MEX-05")))
         e["MEX-06"] = porte(actif, val(m.get("MEX-06")))
         e["MEX-07"] = porte(actif, val(m.get("MEX-07")))
+        # protections extérieures parallèles au vitrage, décrites par mur (V3 : MEX-38 à MEX-40, remplacent MEX-29)
+        e["MEX-38"] = porte(actif, multi(m.get("MEX-38")))
+        e["MEX-38_sel"] = list(m.get("MEX-38") or []) if actif else []
+        protege = t3(e["MEX-38"], not a(m.get("MEX-38"), "Aucune"))
+        e["MEX-39"] = porte(min(actif, protege), val(m.get("MEX-39")))
+        e["MEX-40"] = porte(min(actif, protege), val(m.get("MEX-40")))
+        # hauteur du plus grand ouvrant (V3 : MEX-41, par type de baie ; ici une valeur par mur)
+        e["MEX-41"] = porte(1 if actif and any(t in OUVRANTS_HAUTS for t in baies) else 0, num(m.get("MEX-41")))
+        e["EXPOSE"] = 1 if ori in EXPOSEES else 0
         e["NTYPES"] = ntypes
         e["OSC"] = len([t for t in baies if t in BAIES_OSC])
         e["AUTRES"] = len([t for t in baies if t not in BAIES_FIXES and t not in BAIES_OSC])
@@ -300,6 +356,9 @@ def etats_local(l: dict, cb: dict) -> dict:
         for k in ("F-02", "F-03", "F-04", "F-05"):
             e[k] = SO if not actif else cb["facades"].get(ori, {}).get(k, INC)
         c["murs"].append(e)
+    # MEX-30 (stores ou volets laissant passer l'air) : si un mur a un store extérieur ou un volet roulant
+    stores = [t3(m["MEX-38"], a(m["MEX-38_sel"], STORES_EXT[0], "Volet roulant")) for m in c["murs"] if m["actif"]]
+    c["MEX-30"] = porte(0.5 if c["MURS_INC"] else max(stores, default=0), val(l.get("MEX-30")))
     return c
 
 
@@ -360,12 +419,13 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
                    [("BR-AL", 1 if "B13" not in decisions or statut in (RECOMMANDE, A_OPTIMISER, SOUS_RESERVE) else 0)],
                    cas_inconnu=not blocs)]
 
-    # --- Ventilation naturelle nocturne ---------------------------------------------
-    def ouvrants(test):  # murs (Excel) ou orientations distinctes (B1) ayant des baies ouvrantes
-        retenus = [m for m in murs if test(m["OUVRANT"])]
-        return {m["orientation"] for m in retenus} if "B1" in decisions else retenus
+    # --- Ventilation naturelle nocturne (V3 : VN-11 en place, VN-12 ouvrant haut, VN-10 non recommandé) ----------
+    def orientations_ouvrantes(test):  # orientations distinctes ayant des baies ouvrantes (libellé de VN-7)
+        return {m["orientation"] for m in murs if test(m["OUVRANT"])}
 
+    grilles = t3(c["MEX-36"], a(l.get("MEX-36"), "Grilles", "Ventelles"))
     R["VN"] = bloc([
+        ("VN-11", min(t3(cb["B-29"], cb["B-29"] == "Oui"), grilles)),
         ("VN-1", min(sans_baie, t3(c["MEX-14"], c["MEX-14"] == "Non"))),
         ("VN-2", min(0.5 if c["MURS_INC"] else min([m["SEULFIXE"] for m in murs], default=1),
                      1 - toit_ouvrant if c["MEX-16"] != SO else 1)),
@@ -374,47 +434,57 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
         ("VN-5", un_mur(lambda m: t3(m["MEX-06"], m["MEX-06"] in DEGRADE))),
         ("VN-6", 0.5 if (c["MURS_INC"] or any(m["NTYPES"] == 0 for m in actifs)) else
             (1 if sum(m["OSC"] for m in actifs) > 0 and sum(m["AUTRES"] for m in actifs) == 0 else 0)),
-        # au moins deux orientations différentes avec des baies ouvrantes (libellé de VN-7, PàT B1) : deux murs
-        # de même orientation (une longue façade saisie en plusieurs murs) ne font pas un local traversant
+        # au moins deux orientations différentes avec des baies ouvrantes : deux murs de même orientation (une longue
+        # façade saisie en plusieurs murs) ne font pas un local traversant (PàT B1, repris par la V3)
         ("VN-7", 0.5 if c["MURS_INC"] else
-            (1 if len(ouvrants(lambda o: o == 1)) >= 2 else (0.5 if len(ouvrants(lambda o: o > 0)) >= 2 else 0))),
+            (1 if len(orientations_ouvrantes(lambda o: o == 1)) >= 2 else
+             (0.5 if len(orientations_ouvrantes(lambda o: o > 0)) >= 2 else 0))),
         ("VN-8", min(ouvrant_facade, toit_ouvrant)),
         ("VN-9", min(ouvrant_facade, t3(c["MEX-34"], c["MEX-34"] == "Oui"),
                      t3(c["MEX-35"], c["MEX-35"] in ("Oui, porte standard",
                                                      "Oui, porte coupe-feu avec ventouse asservie à la détection incendie")))),
+        ("VN-12", un_mur(lambda m: calcul(lambda h: h > p["P_OUVRANT_H"], m["MEX-41"]))),
         ("VN-10", 1),
     ])
     vn = R["VN"]["statut"]
     S.append(_solution("Décharge thermique nocturne", "Par ventilation naturelle nocturne", vn, ["VN"], [
-        ("VN-AL1", 0 if vn == NON_RECOMMANDE else
+        ("VN-AL1", 0 if vn in (NON_RECOMMANDE, NON_CONCERNE) else
             (1 if t3(c["MEX-36"], not a(l.get("MEX-36"), "Grilles", "Ventelles"), si_so=1) == 1 else 0)),
         ("VN-AL2", 1 if vn == RECOMMANDE else 0),
+        ("VN-AL3", 1 if vn == RECOMMANDE else 0),
     ]))
 
-    # --- Ventilation mécanique nocturne ---------------------------------------------
+    # --- Ventilation mécanique nocturne (V3 : VM-7 « en place » lue en premier, défaut « à optimiser ») -----------
     double_flux = t3(cb["B-10"], cb["B-10"] == "Double flux")
     debit = lambda test: calcul(lambda q, s, h: test(_r(q / (s * h))), c["BA-18"], c["L-03"], c["PL-03"])  # noqa: E731
-    vm9 = 1 if c["BA-18"] == INC else 0
     R["VM"] = bloc([
+        ("VM-7", min(t3(cb["B-16"], cb["B-16"] == "Oui"),
+                     max(t3(cb["B-10"], cb["B-10"] != "Double flux", si_so=1), t3(cb["B-12"], cb["B-12"] == "Oui")),
+                     debit(lambda v: v >= p["P_VOL_H"]))),
         ("VM-1", max(t3(cb["B-09"], cb["B-09"] == "Non"), t3(c["BA-15"], c["BA-15"] == "Non"))),
         ("VM-2", min(t3(cb["B-10"], cb["B-10"] == "Simple flux"), t3(cb["B-14"], cb["B-14"] == "Non"))),
+        ("VM-8", min(double_flux, t3(cb["B-11"], cb["B-11"] == "Non"))),
+        ("VM-9", 1 if c["BA-18"] == INC else 0),
+        ("VM-10", debit(lambda v: v < p["P_VOL_H"])),
         ("VM-3", t3(cb["B-13"], cb["B-13"] in ("À l'arrêt ou hors service", "Filtres encrassés"))),
         ("VM-4", min(double_flux, t3(cb["B-11"], cb["B-11"] == "Oui"), t3(cb["B-12"], cb["B-12"] == "Non"))),
         ("VM-5", t3(cb["B-15"], cb["B-15"] == "Non")),
         ("VM-6", min(t3(cb["B-15"], cb["B-15"] == "Oui"), t3(cb["B-16"], cb["B-16"] == "Non"))),
-        # VM-9 avant VM-7 : la règle citée est « débit inconnu » (PàT F1) ; l'Excel la place après VM-8
-        *([("VM-9", vm9)] if "F1" in decisions else []),
-        ("VM-7", min(t3(cb["B-16"], cb["B-16"] == "Oui"),
-                     max(t3(cb["B-10"], cb["B-10"] != "Double flux", si_so=1), t3(cb["B-12"], cb["B-12"] == "Oui")),
-                     debit(lambda v: v >= p["P_VOL_H"]))),
-        ("VM-8", min(double_flux, t3(cb["B-11"], cb["B-11"] == "Non"))),
-        *([] if "F1" in decisions else [("VM-9", vm9)]),
-        ("VM-10", debit(lambda v: v < p["P_VOL_H"])),
         ("VM-11", 1),
     ])
     S.append(_solution("Décharge thermique nocturne", "Par ventilation mécanique nocturne", R["VM"]["statut"], ["VM"]))
 
-    # --- Protections solaires verticales --------------------------------------------
+    # --- Ventilation des vérandas et verrières (V3 : nouveau bloc VVE) -----------------------------------------------
+    pas_de_plafond = t3(c["MEX-14"], c["MEX-14"] == "Non")
+    R["VVE"] = bloc([
+        ("VVE-1", max(pas_de_plafond, t3(c["MEX-15"], not a(l.get("MEX-15"), "Verrière", "Véranda", "Puits de lumière, atrium")))),
+        ("VVE-2", t3(c[v16], c[v16] == "Oui")),
+        ("VVE-3", patrimoine),
+        ("VVE-4", t3(c[v16], c[v16] == "Non")),
+    ])
+    S.append(_solution("Décharge thermique nocturne", "Ventilation des vérandas et verrières", R["VVE"]["statut"], ["VVE"]))
+
+    # --- Protections solaires parallèles au vitrage (V3 : protections existantes, MEX-38 à MEX-40) -----------------
     if c["MEX-26"] not in (INC, SO, "Non identifiable"):
         ite = 1 if c["MEX-26"] in ITE_MEX26 else 0
     else:
@@ -423,8 +493,35 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
     obstacle = un_mur(lambda m: t3(m["F-04"], m["F-04"] == "Oui"))
     desordre = un_mur(lambda m: t3(m["F-05"], m["F-05"] == "Oui"))
     alignement = un_mur(lambda m: t3(m["F-02"], m["F-02"] == "Oui"))
+    nu_ext_alignement = un_mur(lambda m: min(t3(m["MEX-04"], m["MEX-04"] == "Nu extérieur"), t3(m["F-02"], m["F-02"] == "Oui")))
+    exposes = [m for m in actifs if m["EXPOSE"]]
+
+    def aucune(m):
+        return t3(m["MEX-38"], set(m["MEX-38_sel"]) <= {"Aucune"})
+
+    def tous_exposes(f):  # « pour chaque baie exposée » ; faux si le local n'a aucune baie exposée (voir CHANGES)
+        return 0.5 if c["MURS_INC"] else (min([f(m) for m in exposes]) if exposes else 0)
+
+    def un_expose(f):
+        return 0.5 if c["MURS_INC"] else max([f(m) for m in exposes], default=0)
+
+    # PV-10 : une protection dont l'état ou l'équipement de toutes les baies n'est pas connu n'est pas « en place »
+    # (PV-15, plus loin, traite l'état non évalué)
+    pv10 = tous_exposes(lambda m: min(t3(m["MEX-38"], a(m["MEX-38_sel"], *STORES_EXT)),
+                                      1 if m["MEX-39"] == "Oui" else 0, 1 if m["MEX-40"] == "Bon état" else 0))
+    hs = un_expose(lambda m: t3(m["MEX-40"], m["MEX-40"] == "Hors service ou dégradée", si_so=0))
+    pv15 = min(un_expose(lambda m: min(t3(m["MEX-38"], not a(m["MEX-38_sel"], "Aucune")), 1 if m["MEX-40"] == INC else 0)),
+               1 - hs if hs != 0.5 else 0.5)
+    pv13 = tous_exposes(lambda m: t3(m["MEX-38"], bool(m["MEX-38_sel"]) and set(m["MEX-38_sel"]) <= set(VOLETS)))
+    proteges = [m for m in exposes if m["MEX-38"] not in (INC, SO) and not set(m["MEX-38_sel"]) <= {"Aucune"}]
+    pv14 = un_expose(lambda m: max(t3(m["MEX-40"], m["MEX-40"] == "Hors service ou dégradée", si_so=0),
+                                   t3(m["MEX-39"], m["MEX-39"] == "Non", si_so=0),
+                                   min(aucune(m), 1 if any(x is not m for x in proteges) else 0)))
     R["PV"] = bloc([
-        ("PV-0", sans_baie),
+        ("PV-9", sans_baie),
+        ("PV-10", pv10),
+        ("PV-11", min(au_rdc, nu_ext_alignement)),
+        ("PV-12", min(hors_rdc, nu_ext_alignement)),
         ("PV-1", un_mur(lambda m: min(t3(m["MEX-04"], m["MEX-04"] == "Nu extérieur"), t3(m["MEX-07"], m["MEX-07"] == "Aucun")))),
         ("PV-2", un_mur(lambda m: min(t3(m["MEX-04"], m["MEX-04"] in ("Nu intérieur", "En tunnel")),
                                       calcul(lambda d: d < p["P_TABLEAU"], m["MEX-05"])))),
@@ -433,16 +530,18 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
         ("PV-5", sans_acces),
         ("PV-6", obstacle),
         ("PV-7", desordre),
+        ("PV-15", pv15),
+        ("PV-13", pv13),
+        ("PV-14", pv14),
         ("PV-8", 1),
     ])
     S.append(_solution("Protections solaires extérieures", "Protections verticales", R["PV"]["statut"], ["PV"]))
 
-    # --- Protections solaires horizontales ------------------------------------------
+    # --- Protections solaires perpendiculaires au vitrage ------------------------------------------------------------
     debord = lambda niveau: un_mur(lambda m: t3(m["MEX-07"], m["MEX-07"] == niveau) if m["SUD"] else 0)  # noqa: E731
     R["PH"] = bloc([
-        ("PH-0", sans_baie),
+        ("PH-12", sans_baie),
         ("PH-1", debord("Important")),
-        ("PH-2", debord("Faible")),
         ("PH-3", 0.5 if c["MURS_INC"] else (1 if not any(m["SUD"] for m in actifs) else 0)),
         ("PH-4", min(au_rdc, alignement)),
         ("PH-5", patrimoine),
@@ -451,106 +550,71 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
         ("PH-8", sans_acces),
         ("PH-9", obstacle),
         ("PH-10", desordre),
+        ("PH-2", debord("Faible")),
         ("PH-11", 1),
     ])
     S.append(_solution("Protections solaires extérieures", "Protections horizontales", R["PH"]["statut"], ["PH"]))
 
-    # --- Films solaires -----------------------------------------------------------------
+    # --- Films solaires (V3 : en dernier recours, si aucune protection extérieure n'est possible) --------------------
+    impossible = 1 if R["PV"]["statut"] == NON_RECOMMANDE and R["PH"]["statut"] == NON_RECOMMANDE else 0
     R["FS"] = bloc([
-        ("FS-0", min(sans_baie, t3(c["MEX-14"], c["MEX-14"] == "Non"))),
-        ("FS-1", t3(c["MEX-33"], c["MEX-33"] == "État détérioré")),
+        ("FS-4", min(sans_baie, t3(c["MEX-14"], c["MEX-14"] == "Non"))),
+        ("FS-1", min(t3(c["MEX-33"], c["MEX-33"] == "État détérioré"), impossible)),
         ("FS-2", min(t3(c["MEX-32"], c["MEX-32"] == "Sur toutes les baies"), t3(c["MEX-33"], c["MEX-33"] == "Bon état"))),
-        ("FS-3", 1),
+        ("FS-3", impossible),
+        ("FS-5", 1),
     ])
     S.append(_solution("Protections solaires extérieures", "Films solaires", R["FS"]["statut"], ["FS"]))
 
-    # --- Fenêtres de toiture ----------------------------------------------------------
-    pas_de_plafond = t3(c["MEX-14"], c["MEX-14"] == "Non")
+    # --- Fenêtres de toiture (V3 : FT-7 et FT-AL supprimées) ----------------------------------------------------------
     prot_ext = t3(c["MEX-18"], a(l.get("MEX-18"), "Volet extérieur", "Store extérieur"))
     prot_int_seule = t3(c["MEX-18"], not a(l.get("MEX-18"), "Volet extérieur", "Store extérieur", "Aucune", "Autre"))
     R["FT"] = bloc([
         ("FT-1", max(pas_de_plafond, t3(c["MEX-15"], not a(l.get("MEX-15"), "Fenêtre de toit (type Velux)", "Lanterneau", "Voûte", "Autre")))),
-        ("FT-2", min(prot_ext, t3(c["MEX-19"], c["MEX-19"] == "Hors service ou dégradée"))),
-        ("FT-3", prot_int_seule),
         ("FT-4", min(prot_ext, t3(c["MEX-19"], c["MEX-19"] == "Bon état"))),
         ("FT-5", patrimoine),
-        ("FT-6", t3(c["MEX-20"], c["MEX-20"] in ("Non identifiables", "Fenêtre très ancienne"))),
-        ("FT-7", min(t3(c["MEX-21"], c["MEX-21"] == "Non"),
-                     t3(c["MEX-17"], c["MEX-17"] not in ("Électrique", "Automatique (sans action humaine)"), si_so=1))),
+        ("FT-6", t3(c["MEX-20"], c["MEX-20"] == "Non identifiables")),
+        ("FT-2", min(prot_ext, t3(c["MEX-19"], c["MEX-19"] == "Hors service ou dégradée"))),
+        ("FT-3", prot_int_seule),
         ("FT-8", 1),
     ])
-    ft = R["FT"]["statut"]
-    S.append(_solution("Protections solaires extérieures", "Sur fenêtres de toiture", ft, ["FT"], [
-        ("FT-AL", 0 if ft == NON_CONCERNE else (1 if t3(c["MEX-16"], c["MEX-16"] == "Oui") == 1 else 0)),
-    ]))
+    S.append(_solution("Protections solaires extérieures", "Sur fenêtres de toiture", R["FT"]["statut"], ["FT"]))
 
-    # --- Vérandas et verrières -----------------------------------------------------------
+    # --- Vérandas et verrières : protection solaire (V3 : VV-4 et VV-8 supprimées, l'ouvrant passe au bloc VVE) ------
     v_ext = t3(c[v18], a(l.get(v18), "Volet extérieur", "Store extérieur"))
     v_int_seule = t3(c[v18], not a(l.get(v18), "Volet extérieur", "Store extérieur", "Aucune", "Autre"))
     R["VV"] = bloc([
         ("VV-1", max(pas_de_plafond, t3(c["MEX-15"], not a(l.get("MEX-15"), "Verrière", "Véranda", "Puits de lumière, atrium")))),
-        ("VV-2", min(v_ext, t3(c[v19], c[v19] == "Hors service ou dégradée"))),
-        ("VV-3", v_int_seule),
-        ("VV-4", t3(c[v16], c[v16] == "Non")),
-        ("VV-5", min(v_ext, t3(c[v19], c[v19] == "Bon état"), t3(c[v16], c[v16] == "Oui"))),
+        ("VV-5", min(v_ext, t3(c[v19], c[v19] == "Bon état"))),
         ("VV-6", patrimoine),
         ("VV-7", t3(c["MEX-22"], c["MEX-22"] == "Non")),
-        ("VV-8", t3(c["MEX-24"], c["MEX-24"] == "Non")),
+        ("VV-2", min(v_ext, t3(c[v19], c[v19] == "Hors service ou dégradée"))),
+        ("VV-3", v_int_seule),
         ("VV-9", 1),
     ])
     S.append(_solution("Protections solaires extérieures", "Sur vérandas et/ou verrières", R["VV"]["statut"], ["VV"], [
         ("VV-AL", 1 if t3(c["MEX-15"], a(l.get("MEX-15"), "Véranda", "Verrière")) == 1 else 0),
     ]))
 
-    # --- Toiture -------------------------------------------------------------------------
+    # --- Toiture (V3 : chaque toiture est évaluée, le statut le plus défavorable est retenu) --------------------------
     to0 = t3(c["L-09"], c["L-09"] not in DERNIER_NIVEAU, si_so=1)
     R["TO"] = bloc([("TO-0", to0)])
-    isolee = t3(cb["B-19"], cb["B-19"] == "Isolée")
-    cas_tt = t3(cb["B-18"], cb["B-18"] in ("Toiture-terrasse", "Bac acier ou fibro-ciment"))
-    R["TT"] = bloc([
-        ("TT-1", t3(cb["B-19"], cb["B-19"] == "Non isolée")),
-        ("TT-2", min(isolee, calcul(lambda e: e >= p["P_ISOL_TOIT"], cb["B-20"]))),
-        ("TT-3", min(isolee, calcul(lambda e: e < p["P_ISOL_TOIT"], cb["B-20"]))),
-    ])
-    combles = t3(cb["B-21"], cb["B-21"] == "Oui")
-    cas_cp = min(combles, t3(cb["B-22"], cb["B-22"] == "En comble perdu"))
-    isolant_abime = a(b.get("B-23"), "Tassée", "Discontinue ou partiellement déplacée", "Dégradée (humidité, nuisibles, souillures)")
-    R["CP"] = bloc([
-        ("CP-1", t3(cb["B-23"], isolant_abime)),
-        ("CP-2", t3(cb["B-25"], cb["B-25"] == "Non")),
-        ("CP-3", min(calcul(lambda e: e >= p["P_ISOL_COMBLE"], cb["B-24"]), t3(cb["B-23"], not isolant_abime))),
-        ("CP-4", t3(cb["B-26"], cb["B-26"] == "Non")),
-        ("CP-5", t3(cb["B-27"], cb["B-27"] == "Oui")),
-        ("CP-6", t3(cb["B-28"], a(b.get("B-28"), "Spots encastrés", "Conduits de fumée",
-                                  "Gaines électriques non protégées", "Matériaux suspects d'amiante"))),
-        ("CP-7", 1),
-    ])
-    cas_ca = min(combles, t3(cb["B-22"], cb["B-22"] == "Sous pente"))
-    R["CA"] = bloc([
-        ("CA-1", 1 if str(b.get("B-24") or "").strip().lower() == "inconnu" else 0),
-        ("CA-2", calcul(lambda e: e < p["P_ISOL_RAMPANT"], cb["B-24"])),
-        ("CA-3", calcul(lambda e: e >= p["P_ISOL_RAMPANT"], cb["B-24"])),
-    ])
+    evaluations = [evaluer_toiture(t, ct, cb, p, decisions) for t, ct in zip(toitures(b), cb["toitures"])]
+    for n, ev in enumerate(evaluations):
+        for nom, blc in ev["blocs"].items():
+            R[nom if n == 0 else f"{nom}·{n + 1}"] = blc
     if to0 == 1:
-        statut, blocs = NON_CONCERNE, ["TO"]
+        statut, blocs, inconnu = NON_CONCERNE, ["TO"], False
     elif to0 == 0.5:
-        statut, blocs = SOUS_RESERVE, ["TO"]
-    elif cas_tt == 0.5 and "F3" in decisions:
-        # type de toiture (B-18) non renseigné : une toiture-terrasse, prioritaire, n'est pas exclue (PàT F3)
-        statut, blocs = SOUS_RESERVE, []
-    elif cas_tt == 1:
-        statut, blocs = R["TT"]["statut"], ["TT"]
-    elif cas_cp == 1:
-        statut, blocs = R["CP"]["statut"], ["CP"]
-    elif cas_ca == 1:
-        statut, blocs = R["CA"]["statut"], ["CA"]
+        statut, blocs, inconnu = SOUS_RESERVE, ["TO"], False
     else:
-        statut, blocs = SOUS_RESERVE, []
-    # Sans bloc applicable : donnée manquante si l'un des cas est indéterminé, sinon cas non prévu (PàT B2)
-    S.append(_solution("Réduction de la surchauffe par la toiture", "Toiture", statut, blocs,
-                       cas_inconnu=not blocs and 0.5 in (cas_tt, cas_cp, cas_ca)))
+        retenue = min(range(len(evaluations)), key=lambda n: RANG_TOITURE.get(evaluations[n]["statut"], 0))
+        ev = evaluations[retenue]
+        statut, inconnu = ev["statut"], ev["cas_inconnu"]
+        blocs = [nom if retenue == 0 else f"{nom}·{retenue + 1}" for nom in ev["retenus"]]
+    S.append(_solution("Réduction de la surchauffe par la toiture", "Toiture", statut, blocs, cas_inconnu=inconnu))
 
-    # --- Charges internes ------------------------------------------------------------------
+    # --- Charges internes (V3 : CO-1 et CO-2 « à optimiser ») ---------------------------------------------------------
     R["CO"] = bloc([
         ("CO-1", min(t3(c["L-02"], c["L-02"] == "Bureau, salle des maîtres, salle de réunion"),
                      calcul(lambda s, n: n > 0 and _r(s / n) < p["P_BUREAU_M2"], c["L-03"], c["L-04"]))),
@@ -565,17 +629,83 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
     ])
     S.append(_solution("Réduction des charges internes", "Éclairage", R["CE"]["statut"], ["CE"]))
     R["CQ"] = bloc([
-        ("CQ-1", min(t3(c["L-10"], a(l.get("L-10"), "Copieurs, imprimantes", "Baies informatiques, serveurs", "Appareils de cuisson", "Autre")),
+        ("CQ-1", min(t3(c["L-10"], a(l.get("L-10"), "Copieurs, imprimantes", "Baies informatiques, serveurs", "Réfrigérateurs",
+                                     "Appareils de cuisson", "Autre")),
                      calcul(lambda n: n > 0, c["L-04"]))),
         ("CQ-2", t3(c["L-11"], c["L-11"] == "Non")),
         ("CQ-3", 1),
     ])
     S.append(_solution("Réduction des charges internes", "Équipements", R["CQ"]["statut"], ["CQ"]))
 
-    # Variable pour OA-AL1 : local au RDC dont la protection horizontale est Recommandée ou Sous réserve
-    mut = au_rdc == 1 and R["PH"]["statut"] in (RECOMMANDE, SOUS_RESERVE) and not R["PH"]["manquante"]
+    # Variable pour OA-AL1 : local au RDC dont une protection des baies (PV ou PH, V3) est Recommandée ou Sous réserve
+    mut = au_rdc == 1 and any(R[k]["statut"] in (RECOMMANDE, SOUS_RESERVE) and not R[k]["manquante"] for k in ("PV", "PH"))
     return {"blocs": R, "solutions": S,
             "orientations_mutualisables": [m["orientation"] for m in actifs] if mut else []}
+
+
+# Toitures multiples : « le plus défavorable » dans l'ordre de la méthode V3 (sous réserve, recommandé, à optimiser,
+# en place). Les autres statuts ne sont pas produits par les blocs de toiture.
+RANG_TOITURE = {SOUS_RESERVE: 0, RECOMMANDE: 1, A_OPTIMISER: 2, EN_PLACE: 3}
+
+
+def evaluer_toiture(t: dict, ct: dict, cb: dict, p: dict, decisions=DECISIONS) -> dict:
+    """Blocs TT, CP et CA d'une toiture, et le statut qu'elle donne au dernier niveau."""
+    R = {}
+    isolee = t3(ct["B-19"], ct["B-19"] == "Isolée")
+    cas_tt = t3(ct["B-18"], ct["B-18"] in TYPES_TT)
+    # Fibrociment : réponse « Bac acier ou fibro-ciment » d'avant la V3 = matériau inconnu
+    fibro = 0.5 if ct["B-18"] == "Bac acier ou fibro-ciment" else t3(ct["B-18"], ct["B-18"] == "Fibrociment")
+    R["TT"] = bloc([
+        ("TT-2", min(isolee, calcul(lambda e: e >= p["P_ISOL_TOIT"], ct["B-20"]),
+                     t3(ct["B-30"], ct["B-30"] == "Bon état"), t3(ct["B-31"], ct["B-31"] == "Moins de 10 ans"))),
+        ("TT-4", max(min(fibro, t3(cb["B-01"], cb["B-01"] != "Après 1997", si_so=1)), t3(ct["B-32"], ct["B-32"] == "Oui"))),
+        ("TT-3", min(isolee, calcul(lambda e: e < p["P_ISOL_TOIT"], ct["B-20"]))),
+        ("TT-5", max(t3(ct["B-30"], str(ct["B-30"]).startswith("Mauvais état")), t3(ct["B-31"], ct["B-31"] == "Plus de 10 ans"))),
+        ("TT-1", 1),
+    ])
+    combles = t3(ct["B-21"], ct["B-21"] == "Oui")
+    cas_cp = min(combles, t3(ct["B-22"], ct["B-22"] == "En comble perdu"))
+    abime = a(t.get("B-23"), "Tassée", "Discontinue ou partiellement déplacée", "Dégradée (humidité, nuisibles, souillures)")
+    bon_etat = t3(ct["B-23"], a(t.get("B-23"), "Bon état (épaisseur régulière et continue)") and not abime)
+    R["CP"] = bloc([
+        ("CP-3", min(calcul(lambda e: e >= p["P_ISOL_COMBLE"], ct["B-24"]), bon_etat,
+                     t3(ct["B-25"], ct["B-25"] == "Oui"), t3(ct["B-33"], ct["B-33"] == "Moins de 10 ans"))),
+        ("CP-4", t3(ct["B-26"], ct["B-26"] == "Non")),
+        ("CP-5", t3(ct["B-27"], ct["B-27"] == "Oui")),
+        ("CP-6", t3(ct["B-28"], a(t.get("B-28"), "Spots encastrés", "Conduits de fumée",
+                                  "Gaines électriques non protégées", "Matériaux suspects d'amiante"))),
+        ("CP-1", t3(ct["B-23"], abime)),
+        ("CP-8", max(t3(ct["B-33"], ct["B-33"] == "Plus de 10 ans"),
+                     t3(ct["B-23"], a(t.get("B-23"), "Dégradée (humidité, nuisibles, souillures)")))),
+        ("CP-2", t3(ct["B-25"], ct["B-25"] == "Non")),
+        ("CP-9", calcul(lambda e: 0 < e < p["P_ISOL_COMBLE"], ct["B-24"])),
+        ("CP-7", 1),
+    ])
+    cas_ca = min(combles, t3(ct["B-22"], ct["B-22"] == "Sous pente"))
+    inconnue = str(t.get("B-24") or "").strip().lower() == "inconnu"
+    R["CA"] = bloc([
+        ("CA-3", 0 if inconnue else min(calcul(lambda e: e >= p["P_ISOL_RAMPANT"], ct["B-24"]), bon_etat,
+                                        t3(ct["B-33"], ct["B-33"] == "Moins de 10 ans"))),
+        ("CA-1", 1 if inconnue else 0),
+        ("CA-6", t3(ct["B-27"], ct["B-27"] == "Oui")),
+        ("CA-2", 0 if inconnue else calcul(lambda e: 0 < e < p["P_ISOL_RAMPANT"], ct["B-24"])),
+        ("CA-4", max(t3(ct["B-23"], abime), t3(ct["B-33"], ct["B-33"] == "Plus de 10 ans"))),
+        ("CA-5", 1),
+    ])
+    if cas_tt == 0.5 and "F3" in decisions:
+        # type de toiture (B-18) non renseigné : une toiture-terrasse n'est pas exclue (PàT F3)
+        statut, retenus = SOUS_RESERVE, []
+    elif cas_tt == 1:
+        statut, retenus = R["TT"]["statut"], ["TT"]
+    elif cas_cp == 1:
+        statut, retenus = R["CP"]["statut"], ["CP"]
+    elif cas_ca == 1:
+        statut, retenus = R["CA"]["statut"], ["CA"]
+    else:
+        statut, retenus = SOUS_RESERVE, []
+    # Sans bloc applicable : donnée manquante si l'un des cas est indéterminé, sinon cas non prévu (PàT B2)
+    return {"blocs": R, "statut": statut, "retenus": retenus,
+            "cas_inconnu": not retenus and 0.5 in (cas_tt, cas_cp, cas_ca)}
 
 
 # ------------------------------------------------------------------ espaces extérieurs
@@ -600,6 +730,7 @@ def etats_espace(e: dict) -> dict:
     c["E-29"] = porte(preau, num(e.get("E-29")))
     c["E-30"] = porte(preau, num(e.get("E-30")))
     c["E-32"] = porte(t3(c["E-02"], a(e.get("E-02"), "Cour de récréation")), val(e.get("E-32")))
+    c["E-33"] = porte(t3(c["E-02"], a(e.get("E-02"), "Cour de récréation")), val(e.get("E-33")))  # cour oasis (info)
     return c
 
 
@@ -616,7 +747,9 @@ def regles_espace(e: dict, c: dict, cb: dict, orientations_mut: set, p: dict, de
 
     # --- Ombrage adossé au bâtiment ---
     facades_bordees = [o for o in ORIENTATIONS if a(e.get("E-20"), o)]
+    sans_cour = t3(c["E-02"], not a(e.get("E-02"), "Cour de récréation"))  # OA-12 et OC-7 (V3)
     R["OA"] = bloc([
+        ("OA-12", sans_cour),
         ("OA-1", t3(c["E-20"], not a(e.get("E-20"), "S", "SE", "SO", "E", "O"), si_so=1)),
         ("OA-2", t3(c["E-21"], c["E-21"] == "En bon état, couvre l'essentiel de la zone d'usage")),
         ("OA-3", t3(c["E-21"], c["E-21"] in ("En bon état, couvre une partie de la zone d'usage", "Hors service ou dégradée"))),
@@ -664,8 +797,8 @@ def regles_espace(e: dict, c: dict, cb: dict, orientations_mut: set, p: dict, de
     ]))
 
     # --- Ombrage autoportant ou végétal de la cour ---
-    cas_oc = t3(c["E-02"], a(e.get("E-02"), "Cour de récréation"))
     R["OC"] = bloc([
+        ("OC-7", sans_cour),
         ("OC-1", min(t3(c["E-09"], c["E-09"] in ("Entre 25 et 50 %", "Entre 50 et 75 %", "Entre 75 et 100 %")),
                      t3(c["E-12"], c["E-12"] != "Dégradé", si_so=1),
                      t3(c["E-15"], c["E-15"] != "Hors service ou dégradé", si_so=1))),
@@ -677,15 +810,9 @@ def regles_espace(e: dict, c: dict, cb: dict, orientations_mut: set, p: dict, de
         ("OC-5", t3(c["E-31"], c["E-31"] == "Oui")),
         ("OC-6", 1),
     ])
-    if cas_oc == 0:
-        statut, blocs = NON_CONCERNE, []
-    elif cas_oc == 0.5:
-        statut, blocs = SOUS_RESERVE, []
-    else:
-        statut, blocs = R["OC"]["statut"], ["OC"]
     # EX-AL (surface d'ombrage insuffisante) invite à compléter par un ombrage de la cour : rattachée à cette solution
-    S.append(_solution("Adaptation des espaces extérieurs", "Ombrage autoportant ou végétal de la cour", statut, blocs,
-                       [("EX-AL", ex_al)], cas_inconnu=cas_oc == 0.5))
+    S.append(_solution("Adaptation des espaces extérieurs", "Ombrage autoportant ou végétal de la cour", R["OC"]["statut"],
+                       ["OC"], [("EX-AL", ex_al)], cas_inconnu=sans_cour == 0.5))
     return {"blocs": R, "solutions": S, "EX-AL": ex_al}
 
 
@@ -712,4 +839,6 @@ def calculer(donnees: dict, decisions=DECISIONS) -> dict:
         c = etats_espace(e)
         espaces.append({"nom": e.get("E-01") or "", "etats": c, "etats_batiment": cb,
                         **regles_espace(e, c, cb, orientations_mut, p, decisions)})
-    return {"batiment": cb, "locaux": locaux, "espaces": espaces}
+    # AM-AL (V3) : alerte générale du bâtiment, valable pour toutes les solutions
+    return {"batiment": cb, "locaux": locaux, "espaces": espaces,
+            "alertes_batiment": ["AM-AL"] if alerte_amiante(b) else []}

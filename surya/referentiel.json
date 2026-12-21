@@ -1,5 +1,5 @@
 {
- "version": "Règles de faisabilité - locaux (version du 27/10/2026)",
+ "version": "Règles de faisabilité (version 0.3 du 19/12/2026, modifiée le 20/12/2026)",
  "batiment": [
   {
    "titre": "Identification et données de préparation",
@@ -15,6 +15,17 @@
       "De 1975 à 1997",
       "Après 1997",
       "Non renseigné"
+     ]
+    },
+    {
+     "code": "B-34",
+     "libelle": "L'absence d'amiante a-t-elle été confirmée (repérage amiante ou dossier technique amiante consulté) ?",
+     "info": false,
+     "type": "choix",
+     "options": [
+      "Oui",
+      "Non",
+      "Non évalué"
      ]
     },
     {
@@ -86,6 +97,17 @@
     {
      "code": "B-08",
      "libelle": "Le bâtiment est-il équipé d'une alarme anti-intrusion ?",
+     "info": false,
+     "type": "choix",
+     "options": [
+      "Oui",
+      "Non",
+      "Non évalué"
+     ]
+    },
+    {
+     "code": "B-29",
+     "libelle": "Une procédure d'ouverture nocturne des baies existe-t-elle et est-elle appliquée lors des épisodes de chaleur ?",
      "info": false,
      "type": "choix",
      "options": [
@@ -191,8 +213,20 @@
    ]
   },
   {
-   "titre": "Inertie et combles",
+   "titre": "Inertie et toitures",
    "questions": [
+    {
+     "code": "B-17",
+     "libelle": "Part des murs intérieurs en maçonnerie lourde",
+     "info": true,
+     "type": "choix",
+     "options": [
+      "1/3 des murs",
+      "2/3 des murs",
+      "La quasi-totalité",
+      "Non évalué"
+     ]
+    },
     {
      "code": "B-18",
      "libelle": "Type de toiture au-dessus du dernier niveau",
@@ -201,7 +235,8 @@
      "options": [
       "Toiture-terrasse",
       "Toiture à pentes (tuiles, ardoises, zinc)",
-      "Bac acier ou fibro-ciment",
+      "Bac acier",
+      "Fibrociment",
       "Autre"
      ]
     },
@@ -222,6 +257,39 @@
      "info": false,
      "type": "nombre",
      "unite": "cm"
+    },
+    {
+     "code": "B-30",
+     "libelle": "État de l'isolant de la toiture",
+     "info": false,
+     "type": "choix",
+     "options": [
+      "Bon état",
+      "Mauvais état (humide, tassé, dégradé ou discontinu)",
+      "Non évalué"
+     ]
+    },
+    {
+     "code": "B-31",
+     "libelle": "Ancienneté de pose de l'isolant de la toiture",
+     "info": false,
+     "type": "choix",
+     "options": [
+      "Moins de 10 ans",
+      "Plus de 10 ans",
+      "Non connue"
+     ]
+    },
+    {
+     "code": "B-32",
+     "libelle": "Y a-t-il une suspicion d'amiante en toiture ?",
+     "info": false,
+     "type": "choix",
+     "options": [
+      "Oui",
+      "Non",
+      "Non évalué"
+     ]
     },
     {
      "code": "B-21",
@@ -264,6 +332,17 @@
      "info": false,
      "type": "nombre",
      "unite": "cm"
+    },
+    {
+     "code": "B-33",
+     "libelle": "Ancienneté de pose de l'isolant (combles ou rampants)",
+     "info": false,
+     "type": "choix",
+     "options": [
+      "Moins de 10 ans",
+      "Plus de 10 ans",
+      "Non connue"
+     ]
     },
     {
      "code": "B-25",
@@ -425,6 +504,41 @@
    ]
   },
   {
+   "code": "MEX-38",
+   "libelle": "Protections extérieures parallèles au vitrage sur les baies de ce mur",
+   "info": false,
+   "type": "multi",
+   "options": [
+    "Store extérieur (toile, store vénitien, store banne)",
+    "Brise-soleil orientable",
+    "Volet roulant",
+    "Volet plein (battant, persienne pleine)",
+    "Aucune",
+    "Autre"
+   ]
+  },
+  {
+   "code": "MEX-39",
+   "libelle": "Toutes les baies de ce mur sont-elles équipées de cette protection ?",
+   "info": false,
+   "type": "choix",
+   "options": [
+    "Oui",
+    "Non"
+   ]
+  },
+  {
+   "code": "MEX-40",
+   "libelle": "État des protections extérieures parallèles au vitrage de ce mur",
+   "info": false,
+   "type": "choix",
+   "options": [
+    "Bon état",
+    "Hors service ou dégradée",
+    "Non évalué"
+   ]
+  },
+  {
    "code": "MEX-08",
    "libelle": "types de baie présents : nombre de baies (MEX-10), ou x si non compté",
    "info": false,
@@ -439,6 +553,13 @@
     "Porte extérieure",
     "Autre"
    ]
+  },
+  {
+   "code": "MEX-41",
+   "libelle": "Hauteur du plus grand ouvrant (fenêtre à la française, oscillo-battante, coulissante ou porte)",
+   "info": false,
+   "type": "nombre",
+   "unite": "m"
   }
  ],
  "locaux": [
@@ -460,7 +581,7 @@
       "Classe",
       "Dortoir ou salle de repos",
       "Restauration, cuisine, office",
-      "Salle de motricité, de sport ou d'activité physique",
+      "Salle de motricité, de sport ou d'activité physique, préau couvert",
       "Bureau, salle des maîtres, salle de réunion",
       "Circulation, hall",
       "Sanitaires",
@@ -484,6 +605,16 @@
      "unite": "pers."
     },
     {
+     "code": "L-08",
+     "libelle": "Charge interne forte",
+     "info": true,
+     "type": "choix",
+     "options": [
+      "Oui",
+      "Non"
+     ]
+    },
+    {
      "code": "L-09",
      "libelle": "Niveau du local",
      "info": false,
@@ -504,6 +635,7 @@
      "options": [
       "Copieurs, imprimantes",
       "Baies informatiques, serveurs",
+      "Réfrigérateurs",
       "Appareils de cuisson",
       "Aucun",
       "Autre"
@@ -563,7 +695,7 @@
     {
      "code": "MEX-17",
      "libelle": "Type de commande",
-     "info": false,
+     "info": true,
      "type": "choix",
      "options": [
       "Électrique",
@@ -602,14 +734,13 @@
      "type": "choix",
      "options": [
       "Marque et modèle identifiables",
-      "Non identifiables",
-      "Fenêtre très ancienne"
+      "Non identifiables"
      ]
     },
     {
      "code": "MEX-21",
      "libelle": "Fenêtres de toit atteignables à la main depuis le sol",
-     "info": false,
+     "info": true,
      "type": "choix",
      "options": [
       "Oui",
@@ -630,7 +761,7 @@
     {
      "code": "MEX-24",
      "libelle": "Séparation fermable entre la véranda et le local",
-     "info": false,
+     "info": true,
      "type": "choix",
      "options": [
       "Oui",
@@ -665,7 +796,7 @@
      ]
     },
     {
-     "code": "MEX-25b",
+     "code": "MEX-27",
      "libelle": "Fonction de la baie ou de l'ouvrant",
      "info": true,
      "type": "multi",
@@ -687,24 +818,6 @@
       "Isolation par l'extérieur (enduit sur isolant, bardage ventilé)",
       "Mur-rideau ou façade légère vitrée",
       "Non identifiable"
-     ]
-    },
-    {
-     "code": "MEX-29",
-     "libelle": "Protections extérieures des baies présentes",
-     "info": false,
-     "type": "multi",
-     "options": [
-      "Volets roulants",
-      "Stores",
-      "Persiennes",
-      "Volets battants",
-      "Stores bannes",
-      "Casquette",
-      "Débord de toiture",
-      "Balcon",
-      "Aucune",
-      "Autre"
      ]
     },
     {
@@ -743,7 +856,7 @@
     },
     {
      "code": "MEX-34",
-     "libelle": "La porte du local donne-t-elle sur un couloir ou un local voisin qui a une fenêtre ouvrable sur l'extérieur ?",
+     "libelle": "La porte du local donne-t-elle sur un couloir ou un local voisin qui a une fenêtre ouvrable sur l'extérieur, pouvant elle aussi rester ouverte la nuit ?",
      "info": false,
      "type": "choix",
      "options": [
@@ -1311,9 +1424,21 @@
      "info": false,
      "type": "choix",
      "options": [
-      "Pleine terre ou sol fondable",
+      "Sol sur terrain naturel (terre, gazon, enrobé ou pavés)",
       "Dalle sur ouvrage ou parking souterrain",
       "Faible épaisseur de terre",
+      "Non évalué"
+     ]
+    },
+    {
+     "code": "E-33",
+     "libelle": "La cour a-t-elle été aménagée en cour « oasis » ?",
+     "info": true,
+     "type": "choix",
+     "options": [
+      "Oui, sur l'ensemble de la cour",
+      "Oui, en partie",
+      "Non",
       "Non évalué"
      ]
     }
@@ -1396,7 +1521,7 @@
    "valeur": 30,
    "unite": "cm",
    "signification": "Épaisseur d’isolant de combles perdus jugée suffisante (R ≈ 7,5)",
-   "regles": "CP-3"
+   "regles": "CP-3, CP-9"
   },
   {
    "nom": "P_ISOL_RAMPANT",
@@ -1467,92 +1592,118 @@
    "unite": "côtés",
    "signification": "Nombre maximal de côtés fermés pour un préau « ouvert »",
    "regles": "PR-6"
+  },
+  {
+   "nom": "P_OUVRANT_H",
+   "valeur": 1.5,
+   "unite": "m",
+   "signification": "Hauteur d'ouvrant au-delà de laquelle une ventilation mono-orientée est recommandée",
+   "regles": "VN-12"
   }
  ],
  "regles": {
+  "AM-AL": {
+   "statut": null,
+   "alerte": true,
+   "regle": "Bâtiment construit avant 1997 (ou date non renseignée) et absence d'amiante non confirmée : présomption d'amiante, un repérage amiante est nécessaire avant tous travaux [AL - matériaux dangereux]. L'alerte s'applique à toutes les solutions du bâtiment. Elle est masquée dès que l'auditeur confirme l'absence d'amiante",
+   "condition": "B-01 ≠ Après 1997 et B-34 ≠ Oui",
+   "questions": "B-01, B-34"
+  },
   "BP-1": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Les brasseurs sont en place mais hors service",
    "condition": "BA-05 = Présent, hors service",
-   "questions": "BA-05"
+   "questions": "BA-05",
+   "ordre": 1
   },
   "BP-2": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "La commande de brasseur n'est pas fonctionnelle",
    "condition": "BA-11 = Non",
-   "questions": "BA-11"
+   "questions": "BA-11",
+   "ordre": 2
   },
   "BP-3": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Brasseurs trop proches du plafond (ratio distance pale-plafond / diamètre ≤ 0,15)",
    "condition": "(PL-03 × 100 − BA-12) / BA-09 ≤ 0,15",
-   "questions": "PL-03, BA-12, BA-09"
+   "questions": "PL-03, BA-12, BA-09",
+   "ordre": 3
   },
   "BP-4": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Brasseurs installés et l'équation 1 n'est pas vérifiée, ou l'assertion 1 n'est pas vérifiée, ou l'assertion 2 n'est pas vérifiée. Équation 1 : 0,2 < diamètre / (√surface de la pièce / nombre de brasseurs) < 0,4. Assertion 1 : distance entre le centre du brasseur et les murs > diamètre. Assertion 2 : distance entre les centres de deux brasseurs adjacents > 2,5 × diamètre.",
    "condition": "non [0,2 < (BA-09 / 100) / (√L-03 / BA-06) < 0,4] ou BA-13 ≤ BA-09 ou BA-14 ≤ 2,5 × BA-09",
-   "questions": "BA-09, L-03, BA-06, BA-13, BA-14"
+   "questions": "BA-09, L-03, BA-06, BA-13, BA-14",
+   "ordre": 4
   },
   "BP-5": {
    "statut": "En place",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 5
   },
   "BS-1": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Plafond ou faux plafond à moins de 2,40 m",
    "condition": "PL-03 < 2,40",
-   "questions": "PL-03"
+   "questions": "PL-03",
+   "ordre": 1
   },
   "BS-2": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Plafond avec baffles acoustiques, gaines techniques, éclairage suspendu ou décoration",
    "condition": "BA-19 contient Baffles acoustiques, Gaines de ventilation ou Décoration, ou ECL-02 contient Suspendu",
-   "questions": "BA-19, ECL-02"
+   "questions": "BA-19, ECL-02",
+   "ordre": 2
   },
   "BS-3": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Plafond ou faux plafond entre 2,40 m (inclus) et 2,60 m (exclu)",
    "condition": "2,40 ≤ PL-03 < 2,60",
-   "questions": "PL-03"
+   "questions": "PL-03",
+   "ordre": 3
   },
   "BS-4": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Faux plafond, plénum supérieur à 70 cm, structure béton",
    "condition": "PL-01 = Faux plafond démontable ou Faux plafond fixe et PL-02 > 0,70 et PL-05 = Béton",
-   "questions": "PL-01, PL-02, PL-05"
+   "questions": "PL-01, PL-02, PL-05",
+   "ordre": 4
   },
   "BS-5": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Faux plafond, structure porteuse autre que béton, quel que soit le plénum",
    "condition": "PL-01 = Faux plafond démontable ou Faux plafond fixe et PL-05 ≠ Béton",
-   "questions": "PL-01, PL-05"
+   "questions": "PL-01, PL-05",
+   "ordre": 5
   },
   "BS-6": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Plafond bois, lambris, rampants, charpente apparente ou autre (hors dalle béton apparente)",
    "condition": "PL-01 = Plafond bois, lambris, rampants ou charpente apparente, ou Autre",
-   "questions": "PL-01"
+   "questions": "PL-01",
+   "ordre": 6
   },
   "BS-7": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Aucun cas précédent (plafond ≥ 2,60 m et dalle béton apparente, ou faux plafond avec plénum ≤ 70 cm sur structure béton)",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 7
   },
   "BR-AL": {
    "statut": null,
@@ -1561,81 +1712,107 @@
    "condition": "Toujours",
    "questions": ""
   },
+  "VN-11": {
+   "statut": "En place",
+   "alerte": false,
+   "regle": "Une procédure d'ouverture nocturne des baies existe et est appliquée lors des épisodes de chaleur, et les baies peuvent rester ouvertes la nuit en sécurité (grilles ou ventelles)",
+   "condition": "B-29 = Oui et MEX-36 contient Grilles ou Ventelles",
+   "questions": "B-29, MEX-36",
+   "ordre": 1
+  },
   "VN-1": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Le local n'a aucune baie",
    "condition": "MEX-01 = Aucune baie et MEX-14 = Non",
-   "questions": "MEX-01, MEX-14"
+   "questions": "MEX-01, MEX-14",
+   "ordre": 2
   },
   "VN-2": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Le local n'a que des baies fixes",
    "condition": "Tous les MEX-08 ne contiennent que Vitrage fixe ou Façade vitrée continue (mur-rideau), et MEX-16 ≠ Oui",
-   "questions": "MEX-08, MEX-16"
+   "questions": "MEX-08, MEX-16",
+   "ordre": 3
   },
   "VN-3": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Volets roulants ou stores extérieurs non ajourés",
    "condition": "MEX-30 = Non (pleins)",
-   "questions": "MEX-29, MEX-30"
+   "questions": "MEX-38, MEX-30",
+   "ordre": 4
   },
   "VN-4": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Alarme dont l'armement nocturne empêche de laisser les baies ouvertes",
    "condition": "B-08 = Oui et MEX-37 = Oui",
-   "questions": "B-08, MEX-37"
+   "questions": "B-08, MEX-37",
+   "ordre": 5
   },
   "VN-5": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Au moins une baie dégradée ou très dégradée",
    "condition": "Au moins un MEX-06 = Dégradé ou Très dégradé",
-   "questions": "MEX-06"
+   "questions": "MEX-06",
+   "ordre": 6
   },
   "VN-6": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Uniquement des ouvrants oscillo-battants ou à soufflet",
    "condition": "Les ouvrants de MEX-08 sont uniquement Fenêtre oscillo-battante ou Imposte en soufflet",
-   "questions": "MEX-08"
+   "questions": "MEX-08",
+   "ordre": 7
   },
   "VN-7": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Baies ouvrantes sur au moins deux murs extérieurs d'orientations différentes (opposées ou adjacentes)",
    "condition": "Au moins deux orientations MEX-01 différentes ont chacune un type de baie MEX-08 autre que Vitrage fixe ou Façade vitrée continue (mur-rideau)",
-   "questions": "MEX-01, MEX-08"
+   "questions": "MEX-01, MEX-08",
+   "ordre": 8
   },
   "VN-8": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Au moins une baie ouvrante en façade et au moins un ouvrant en toiture (fenêtre de toit, lanterneau ou verrière ouvrants)",
    "condition": "Au moins une orientation MEX-01 a un type de baie MEX-08 autre que Vitrage fixe ou Façade vitrée continue (mur-rideau) et MEX-16 = Oui",
-   "questions": "MEX-01, MEX-08, MEX-16"
+   "questions": "MEX-01, MEX-08, MEX-16",
+   "ordre": 9
   },
   "VN-9": {
    "statut": "Recommandé",
    "alerte": false,
-   "regle": "Au moins une baie ouvrante, porte donnant sur un local directement adjacent qui possède une baie extérieure ouvrante, et porte pouvant rester ouverte la nuit (porte non coupe-feu, ou coupe-feu maintenue ouverte par une ventouse asservie à la détection incendie)",
+   "regle": "Au moins une baie ouvrante, porte donnant sur un local directement adjacent qui possède une baie extérieure ouvrante pouvant elle aussi rester ouverte la nuit, et porte pouvant rester ouverte la nuit (porte non coupe-feu, ou coupe-feu maintenue ouverte par une ventouse asservie à la détection incendie)",
    "condition": "Au moins un type de baie MEX-08 autre que Vitrage fixe ou Façade vitrée continue (mur-rideau) et MEX-34 = Oui et MEX-35 = Oui, porte standard ou Oui, porte coupe-feu avec ventouse asservie",
-   "questions": "MEX-08, MEX-34, MEX-35"
+   "questions": "MEX-08, MEX-34, MEX-35",
+   "ordre": 10
+  },
+  "VN-12": {
+   "statut": "Recommandé",
+   "alerte": false,
+   "regle": "Au moins une baie ouvrante sur une façade, à la française, oscillo-battante, coulissante ou porte extérieure, dont l'ouvrant a une hauteur supérieure à 1,5 m",
+   "condition": "Au moins un MEX-08 contient Fenêtre à la française, Fenêtre oscillo-battante, Baie coulissante ou Porte extérieure, avec MEX-41 > 1,5",
+   "questions": "MEX-08, MEX-41",
+   "ordre": 11
   },
   "VN-10": {
-   "statut": "Sous réserve",
+   "statut": "Non recommandé ou non adapté",
    "alerte": false,
-   "regle": "Aucun cas précédent (baies ouvrantes sur une seule orientation, sans ouvrant en toiture ni local adjacent ouvrant)",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "regle": "Aucun cas précédent (baies ouvrantes sur une seule orientation, à une hauteur inférieure à 1,5 m, sans ouvrant en toiture ni local adjacent ouvrant)",
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 12
   },
   "VN-AL1": {
    "statut": null,
    "alerte": true,
-   "regle": "Pas de grilles ni de ventelles : une ventilation nocturne sécurisée nécessite ces dispositifs",
-   "condition": "MEX-36 ne contient ni Grilles ni Ventelles (et statut VN ≠ Non recommandé)",
+   "regle": "Pas de grilles ni de ventelles : ces dispositifs sont recommandés pour sécuriser la ventilation nocturne. À défaut, elle peut être mise en place si le gestionnaire accepte les risques en connaissance de cause",
+   "condition": "MEX-36 ne contient ni Grilles ni Ventelles",
    "questions": "MEX-36"
   },
   "VN-AL2": {
@@ -1645,383 +1822,500 @@
    "condition": "Statut VN = Recommandé",
    "questions": ""
   },
+  "VN-AL3": {
+   "statut": null,
+   "alerte": true,
+   "regle": "Solution recommandée : une procédure d'ouverture des baies doit être créée",
+   "condition": "Statut VN = Recommandé",
+   "questions": ""
+  },
   "VM-1": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Le local n'est desservi par aucune ventilation mécanique",
    "condition": "B-09 = Non ou BA-15 = Non",
-   "questions": "B-09, BA-15"
+   "questions": "B-09, BA-15",
+   "ordre": 2
   },
   "VM-2": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "VMC simple flux sans possibilité d'augmenter le débit",
    "condition": "B-10 = Simple flux et B-14 = Non",
-   "questions": "B-10, B-14"
+   "questions": "B-10, B-14",
+   "ordre": 3
   },
   "VM-3": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Installation à l'arrêt, hors service ou avec des filtres encrassés",
    "condition": "B-13 = À l'arrêt ou hors service, ou Filtres encrassés",
-   "questions": "B-13"
+   "questions": "B-13",
+   "ordre": 7
   },
   "VM-4": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Double flux, by-pass existant mais non activé en été (ou roue non arrêtée)",
    "condition": "B-10 = Double flux et B-11 = Oui et B-12 = Non",
-   "questions": "B-10, B-11, B-12"
+   "questions": "B-10, B-11, B-12",
+   "ordre": 8
   },
   "VM-5": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Régulation sans programmation nocturne possible (pas d'horloge ni de GTB)",
    "condition": "B-15 = Non",
-   "questions": "B-15"
+   "questions": "B-15",
+   "ordre": 9
   },
   "VM-6": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Mode nocturne existant mais non programmé l'été",
    "condition": "B-15 = Oui et B-16 = Non",
-   "questions": "B-15, B-16"
+   "questions": "B-15, B-16",
+   "ordre": 10
   },
   "VM-7": {
    "statut": "En place",
    "alerte": false,
    "regle": "Surventilation nocturne programmée l'été, by-pass actif en double flux, débit ≥ 2 vol/h",
    "condition": "B-16 = Oui et (B-10 ≠ Double flux ou B-12 = Oui) et BA-18 / (L-03 × PL-03) ≥ 2",
-   "questions": "B-16, B-10, B-12, BA-18, L-03, PL-03"
+   "questions": "B-16, B-10, B-12, BA-18, L-03, PL-03",
+   "ordre": 1
   },
   "VM-8": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Double flux sans by-pass ni roue arrêtable",
    "condition": "B-10 = Double flux et B-11 = Non",
-   "questions": "B-10, B-11"
+   "questions": "B-10, B-11",
+   "ordre": 4
   },
   "VM-9": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Débit maximal de l'installation inconnu",
    "condition": "BA-18 = Non connu",
-   "questions": "BA-18"
+   "questions": "BA-18",
+   "ordre": 5
   },
   "VM-10": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Débit maximal rapporté au volume du local inférieur à 2 vol/h",
    "condition": "BA-18 / (L-03 × PL-03) < 2",
-   "questions": "BA-18, L-03, PL-03"
+   "questions": "BA-18, L-03, PL-03",
+   "ordre": 6
   },
   "VM-11": {
-   "statut": "Recommandé",
+   "statut": "À optimiser",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 11
   },
-  "PV-0": {
+  "VVE-1": {
    "statut": "Non concerné",
    "alerte": false,
-   "regle": "Aucune baie en façade",
+   "regle": "Le local n'a ni véranda ni verrière (toiture vitrée, atrium, puits de lumière)",
+   "condition": "MEX-14 = Non ou MEX-15 ne contient ni Verrière, ni Véranda, ni Puits de lumière, atrium",
+   "questions": "MEX-14, MEX-15",
+   "ordre": 1
+  },
+  "VVE-2": {
+   "statut": "En place",
+   "alerte": false,
+   "regle": "La véranda ou la verrière a des ouvrants en partie haute",
+   "condition": "MEX-16 = Oui",
+   "questions": "MEX-16",
+   "ordre": 2
+  },
+  "VVE-3": {
+   "statut": "Sous réserve",
+   "alerte": false,
+   "regle": "Monument historique, périmètre de protection ou intérêt patrimonial",
+   "condition": "B-05 = Oui ou B-06 = Oui",
+   "questions": "B-05, B-06",
+   "ordre": 3
+  },
+  "VVE-4": {
+   "statut": "À optimiser",
+   "alerte": false,
+   "regle": "La véranda ou la verrière n'a aucun ouvrant en partie haute",
+   "condition": "MEX-16 = Non",
+   "questions": "MEX-16",
+   "ordre": 4
+  },
+  "PV-9": {
+   "statut": "Non concerné",
+   "alerte": false,
+   "regle": "Le local n'a aucune baie",
    "condition": "MEX-01 = Aucune baie",
-   "questions": "MEX-01"
+   "questions": "MEX-01",
+   "ordre": 1
+  },
+  "PV-10": {
+   "statut": "En place",
+   "alerte": false,
+   "regle": "Toutes les baies exposées à l'est, au sud ou à l'ouest ont un store extérieur ou un brise-soleil orientable en bon état",
+   "condition": "Pour chaque MEX-01 parmi E, SE, S, SO, O : MEX-38 contient Store extérieur ou Brise-soleil orientable et MEX-39 = Oui et MEX-40 = Bon état",
+   "questions": "MEX-01, MEX-38, MEX-39, MEX-40",
+   "ordre": 2
+  },
+  "PV-11": {
+   "statut": "Non recommandé ou non adapté",
+   "alerte": false,
+   "regle": "Local au RDC et au moins une baie au nu extérieur sur une façade à l'alignement du domaine public, sans recul",
+   "condition": "L-09 = RDC ou RDC et dernier niveau (plain-pied) et au moins une orientation MEX-01 avec MEX-04 = Nu extérieur et F-02 = Oui (façade de même orientation)",
+   "questions": "L-09, MEX-04, F-02, MEX-01",
+   "ordre": 3
+  },
+  "PV-12": {
+   "statut": "Sous réserve",
+   "alerte": false,
+   "regle": "Local hors RDC et au moins une baie au nu extérieur sur une façade à l'alignement du domaine public, sans recul",
+   "condition": "L-09 ≠ RDC et ≠ RDC et dernier niveau (plain-pied) et au moins une orientation MEX-01 avec MEX-04 = Nu extérieur et F-02 = Oui (façade de même orientation)",
+   "questions": "L-09, MEX-04, F-02, MEX-01",
+   "ordre": 4
   },
   "PV-1": {
-   "statut": "Non recommandé ou non adapté",
+   "statut": "Sous réserve",
    "alerte": false,
    "regle": "Au moins une baie au nu extérieur sans débord",
    "condition": "Au moins une orientation avec MEX-04 = Nu extérieur et MEX-07 = Aucun",
-   "questions": "MEX-04, MEX-07"
+   "questions": "MEX-04, MEX-07",
+   "ordre": 5
   },
   "PV-2": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Baies en tunnel ou au nu intérieur, distance vitrage-façade < 16 cm",
    "condition": "MEX-04 = Nu intérieur ou En tunnel et MEX-05 < 16",
-   "questions": "MEX-04, MEX-05"
+   "questions": "MEX-04, MEX-05",
+   "ordre": 6
   },
   "PV-3": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Monument historique, périmètre de protection ou intérêt patrimonial",
    "condition": "B-05 = Oui ou B-06 = Oui",
-   "questions": "B-05, B-06"
+   "questions": "B-05, B-06",
+   "ordre": 7
   },
   "PV-4": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Au moins une façade isolée par l'extérieur ou en ossature légère",
    "condition": "MEX-26 = Ossature légère avec bardage ou vêture ou Isolation par l'extérieur (à défaut : B-03 = Ossature légère ou B-04 = ITE)",
-   "questions": "MEX-26, B-03, B-04"
+   "questions": "MEX-26, B-03, B-04",
+   "ordre": 8
   },
   "PV-5": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Local hors RDC et au moins une baie sur une façade sans accès pour un moyen d'élévation",
    "condition": "L-09 ≠ RDC et ≠ RDC et dernier niveau (plain-pied) et F-03 = Non (façade de même orientation qu'un MEX-01 du local)",
-   "questions": "L-09, F-03, MEX-01"
+   "questions": "L-09, F-03, MEX-01",
+   "ordre": 9
   },
   "PV-6": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Obstacle à proximité de la façade (arbres, structures, balcon…)",
    "condition": "F-04 = Oui (façade de même orientation qu'un MEX-01 du local)",
-   "questions": "F-04, MEX-01"
+   "questions": "F-04, MEX-01",
+   "ordre": 10
   },
   "PV-7": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Désordre visible du support à proximité des baies",
    "condition": "F-05 = Oui (façade de même orientation qu'un MEX-01 du local)",
-   "questions": "F-05, MEX-01"
+   "questions": "F-05, MEX-01",
+   "ordre": 11
+  },
+  "PV-15": {
+   "statut": "Sous réserve",
+   "alerte": false,
+   "regle": "Au moins une baie exposée a une protection extérieure parallèle au vitrage dont l'état n'a pas été évalué, et aucune n'est hors service ou dégradée",
+   "condition": "Pour au moins un MEX-01 parmi E, SE, S, SO, O : MEX-38 ≠ Aucune et MEX-40 = Non évalué ; et aucun MEX-01 parmi E, SE, S, SO, O avec MEX-40 = Hors service ou dégradée",
+   "questions": "MEX-01, MEX-38, MEX-40",
+   "ordre": 12
+  },
+  "PV-13": {
+   "statut": "À optimiser",
+   "alerte": false,
+   "regle": "Les baies exposées ne sont équipées que de volets roulants ou de volets pleins",
+   "condition": "Pour les MEX-01 parmi E, SE, S, SO, O : MEX-38 ne contient que Volet roulant et/ou Volet plein",
+   "questions": "MEX-01, MEX-38",
+   "ordre": 13
+  },
+  "PV-14": {
+   "statut": "À optimiser",
+   "alerte": false,
+   "regle": "Au moins une baie a une protection extérieure parallèle au vitrage hors service ou dégradée, ou seule une partie des baies exposées en est équipée (y compris une orientation exposée sans protection alors qu'une autre en a une)",
+   "condition": "Pour au moins un MEX-01 parmi E, SE, S, SO, O : MEX-40 = Hors service ou dégradée, ou MEX-39 = Non, ou (MEX-38 = Aucune et au moins un autre MEX-01 parmi E, SE, S, SO, O a MEX-38 ≠ Aucune)",
+   "questions": "MEX-01, MEX-38, MEX-39, MEX-40",
+   "ordre": 14
   },
   "PV-8": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Aucun cas précédent (tunnel ou nu intérieur, distance ≥ 16 cm)",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 15
   },
-  "PH-0": {
+  "PH-12": {
    "statut": "Non concerné",
    "alerte": false,
-   "regle": "Aucune baie en façade",
+   "regle": "Le local n'a aucune baie",
    "condition": "MEX-01 = Aucune baie",
-   "questions": "MEX-01"
+   "questions": "MEX-01",
+   "ordre": 1
   },
   "PH-1": {
    "statut": "En place",
    "alerte": false,
-   "regle": "Débord important au-dessus des baies orientées S, SE ou SO",
+   "regle": "Débord important au-dessus des baies orientées S, SE ou SO : avancée au moins égale à D, sans être trop haut (D ≤ 1,5 × hauteur de la baie) ni trop étroit (baie plus haute que large : débord dépassant de chaque côté d'au moins la moitié de son avancée)",
    "condition": "MEX-07 = Important pour une orientation S, SE ou SO",
-   "questions": "MEX-07, MEX-01"
+   "questions": "MEX-07, MEX-01",
+   "ordre": 2
   },
   "PH-2": {
    "statut": "À optimiser",
    "alerte": false,
-   "regle": "Débord faible au-dessus des baies orientées S, SE ou SO",
+   "regle": "Débord faible au-dessus des baies orientées S, SE ou SO, y compris un débord trop haut (D > 1,5 × hauteur de la baie) ou trop étroit",
    "condition": "MEX-07 = Faible pour une orientation S, SE ou SO",
-   "questions": "MEX-07, MEX-01"
+   "questions": "MEX-07, MEX-01",
+   "ordre": 11
   },
   "PH-3": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Aucun mur extérieur orienté S, SE ou SO",
    "condition": "Aucun MEX-01 = S, SE ou SO",
-   "questions": "MEX-01"
+   "questions": "MEX-01",
+   "ordre": 3
   },
   "PH-4": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Local au RDC et façade à l'alignement du domaine public, sans recul",
    "condition": "L-09 = RDC ou RDC et dernier niveau (plain-pied) et F-02 = Oui (façade de même orientation qu'un MEX-01 du local)",
-   "questions": "L-09, F-02, MEX-01"
+   "questions": "L-09, F-02, MEX-01",
+   "ordre": 4
   },
   "PH-5": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Monument historique, périmètre de protection ou intérêt patrimonial",
    "condition": "B-05 = Oui ou B-06 = Oui",
-   "questions": "B-05, B-06"
+   "questions": "B-05, B-06",
+   "ordre": 5
   },
   "PH-6": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Local hors RDC et façade à l'alignement du domaine public, sans recul",
    "condition": "L-09 ≠ RDC et ≠ RDC et dernier niveau (plain-pied) et F-02 = Oui (façade de même orientation qu'un MEX-01 du local)",
-   "questions": "L-09, F-02, MEX-01"
+   "questions": "L-09, F-02, MEX-01",
+   "ordre": 6
   },
   "PH-7": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Au moins une façade isolée par l'extérieur ou en ossature légère",
    "condition": "MEX-26 = Ossature légère avec bardage ou vêture ou Isolation par l'extérieur (à défaut : B-03 = Ossature légère ou B-04 = ITE)",
-   "questions": "MEX-26, B-03, B-04"
+   "questions": "MEX-26, B-03, B-04",
+   "ordre": 7
   },
   "PH-8": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Local hors RDC et au moins une baie sur une façade sans accès pour un moyen d'élévation",
    "condition": "L-09 ≠ RDC et ≠ RDC et dernier niveau (plain-pied) et F-03 = Non (façade de même orientation qu'un MEX-01 du local)",
-   "questions": "L-09, F-03, MEX-01"
+   "questions": "L-09, F-03, MEX-01",
+   "ordre": 8
   },
   "PH-9": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Autre obstacle à proximité de la façade (arbres, structures…)",
    "condition": "F-04 = Oui (façade de même orientation qu'un MEX-01 du local)",
-   "questions": "F-04, MEX-01"
+   "questions": "F-04, MEX-01",
+   "ordre": 9
   },
   "PH-10": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Désordre visible du support à proximité des baies",
    "condition": "F-05 = Oui (façade de même orientation qu'un MEX-01 du local)",
-   "questions": "F-05, MEX-01"
+   "questions": "F-05, MEX-01",
+   "ordre": 10
   },
   "PH-11": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 12
   },
-  "FS-0": {
+  "FS-4": {
    "statut": "Non concerné",
    "alerte": false,
-   "regle": "Aucune baie (ni en façade ni en plafond)",
+   "regle": "Le local n'a aucune baie",
    "condition": "MEX-01 = Aucune baie et MEX-14 = Non",
-   "questions": "MEX-01, MEX-14"
+   "questions": "MEX-01, MEX-14",
+   "ordre": 1
   },
   "FS-1": {
    "statut": "À optimiser",
    "alerte": false,
-   "regle": "Au moins une baie avec un film solaire dégradé, quel que soit l'état des autres baies",
-   "condition": "MEX-33 = État détérioré",
-   "questions": "MEX-32, MEX-33"
+   "regle": "Au moins une baie avec un film solaire dégradé et protection extérieure impossible",
+   "condition": "MEX-33 = État détérioré et statut PV = Non recommandé ou non adapté et statut PH = Non recommandé ou non adapté",
+   "questions": "MEX-32, MEX-33, statuts PV et PH",
+   "ordre": 2
   },
   "FS-2": {
    "statut": "En place",
    "alerte": false,
    "regle": "Toutes les baies ont un film solaire (intérieur ou extérieur) en bon état",
    "condition": "MEX-32 = Sur toutes les baies et MEX-33 = Bon état",
-   "questions": "MEX-32, MEX-33"
+   "questions": "MEX-32, MEX-33",
+   "ordre": 3
   },
   "FS-3": {
    "statut": "Recommandé",
    "alerte": false,
-   "regle": "Aucun cas précédent (au moins une baie sans film solaire)",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "regle": "Aucun cas précédent (au moins une baie sans film solaire) et protection extérieure impossible",
+   "condition": "Statut PV = Non recommandé ou non adapté et statut PH = Non recommandé ou non adapté",
+   "questions": "MEX-32, statuts PV et PH",
+   "ordre": 4
+  },
+  "FS-5": {
+   "statut": "Non recommandé ou non adapté",
+   "alerte": false,
+   "regle": "Aucun cas précédent (au moins une baie sans film solaire ou avec un film dégradé) et protection extérieure possible",
+   "condition": "Défaut (statut PV ou PH ≠ Non recommandé ou non adapté)",
+   "questions": "Statuts PV et PH",
+   "ordre": 5
   },
   "FT-1": {
    "statut": "Non concerné",
    "alerte": false,
    "regle": "Le local n'a aucune fenêtre de toit, ni lanterneau, ni voûte translucide",
-   "condition": "MEX-14 = Non, ou MEX-15 ne contient ni fenêtre de toit, ni lanterneau, ni voûte, ni autre (ajusté au texte de la règle)",
-   "questions": "MEX-14, MEX-15"
+   "condition": "MEX-14 = Non",
+   "questions": "MEX-14, MEX-15",
+   "ordre": 1
   },
   "FT-2": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Protection extérieure hors service ou dégradée sur au moins une fenêtre de toit",
    "condition": "MEX-18 contient Volet extérieur ou Store extérieur et MEX-19 = Hors service ou dégradée",
-   "questions": "MEX-18, MEX-19"
+   "questions": "MEX-18, MEX-19",
+   "ordre": 5
   },
   "FT-3": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Protection intérieure seule",
    "condition": "MEX-18 = Store intérieur seul",
-   "questions": "MEX-18"
+   "questions": "MEX-18",
+   "ordre": 6
   },
   "FT-4": {
    "statut": "En place",
    "alerte": false,
    "regle": "Protection extérieure en bon état sur toutes les fenêtres de toit",
    "condition": "MEX-18 contient Volet extérieur ou Store extérieur et MEX-19 = Bon état",
-   "questions": "MEX-18, MEX-19"
+   "questions": "MEX-18, MEX-19",
+   "ordre": 2
   },
   "FT-5": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Monument historique, périmètre de protection ou intérêt patrimonial",
    "condition": "B-05 = Oui ou B-06 = Oui",
-   "questions": "B-05, B-06"
+   "questions": "B-05, B-06",
+   "ordre": 3
   },
   "FT-6": {
    "statut": "Sous réserve",
    "alerte": false,
-   "regle": "Marque ou modèle non identifiable, ou fenêtre très ancienne",
-   "condition": "MEX-20 = Non identifiables ou Fenêtre très ancienne",
-   "questions": "MEX-20"
-  },
-  "FT-7": {
-   "statut": "Sous réserve",
-   "alerte": false,
-   "regle": "Fenêtre hors d'atteinte depuis le sol et sans commande à distance",
-   "condition": "MEX-21 = Non et MEX-17 ne contient ni Électrique ni Automatique",
-   "questions": "MEX-21, MEX-17"
+   "regle": "Fenêtre de toit dont la marque ou le modèle n'est pas identifiable (pas de plaque signalétique)",
+   "condition": "MEX-20 = Non identifiables",
+   "questions": "MEX-20",
+   "ordre": 4
   },
   "FT-8": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
-  },
-  "FT-AL": {
-   "statut": null,
-   "alerte": true,
-   "regle": "Fenêtre de toit ouvrante : excellent ouvrant haut pour la ventilation naturelle par tirage thermique",
-   "condition": "MEX-16 = Oui",
-   "questions": "MEX-16"
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 7
   },
   "VV-1": {
    "statut": "Non concerné",
    "alerte": false,
    "regle": "Ni véranda ni verrière (toiture vitrée, atrium, puits de lumière)",
    "condition": "MEX-14 = Non ou MEX-15 ne contient ni Verrière, ni Véranda, ni Puits de lumière, atrium",
-   "questions": "MEX-14, MEX-15"
+   "questions": "MEX-14, MEX-15",
+   "ordre": 1
   },
   "VV-2": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Protections extérieures existantes (stores, toiles d'ombrage) hors service ou dégradées",
    "condition": "MEX-18 contient Volet extérieur ou Store extérieur et MEX-19 = Hors service ou dégradée",
-   "questions": "MEX-18, MEX-19"
+   "questions": "MEX-18, MEX-19",
+   "ordre": 5
   },
   "VV-3": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Protection intérieure seule",
    "condition": "MEX-18 = Store intérieur seul",
-   "questions": "MEX-18"
-  },
-  "VV-4": {
-   "statut": "À optimiser",
-   "alerte": false,
-   "regle": "Aucun ouvrant en partie haute",
-   "condition": "MEX-16 = Non",
-   "questions": "MEX-16"
+   "questions": "MEX-18",
+   "ordre": 6
   },
   "VV-5": {
    "statut": "En place",
    "alerte": false,
-   "regle": "Protection extérieure en bon état et ouvrants en partie haute",
-   "condition": "MEX-18 contient Volet extérieur ou Store extérieur et MEX-19 = Bon état et MEX-16 = Oui",
-   "questions": "MEX-18, MEX-19, MEX-16"
+   "regle": "La véranda ou la verrière a une protection extérieure en bon état",
+   "condition": "MEX-18 contient Volet extérieur ou Store extérieur et MEX-19 = Bon état",
+   "questions": "MEX-18, MEX-19",
+   "ordre": 2
   },
   "VV-6": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Monument historique, périmètre de protection ou intérêt patrimonial",
    "condition": "B-05 = Oui ou B-06 = Oui",
-   "questions": "B-05, B-06"
+   "questions": "B-05, B-06",
+   "ordre": 3
   },
   "VV-7": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Toiture vitrée non accessible en sécurité (pas de passerelle ni de ligne de vie, toiture non circulable)",
    "condition": "MEX-22 = Non",
-   "questions": "MEX-22"
-  },
-  "VV-8": {
-   "statut": "Sous réserve",
-   "alerte": false,
-   "regle": "Véranda communiquant avec les locaux sans séparation fermable",
-   "condition": "MEX-24 = Non",
-   "questions": "MEX-24"
+   "questions": "MEX-22",
+   "ordre": 4
   },
   "VV-9": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 7
   },
   "VV-AL": {
    "statut": null,
@@ -2030,159 +2324,229 @@
    "condition": "Toujours (si véranda ou verrière)",
    "questions": ""
   },
-  "TO-0": {
-   "statut": "Non concerné",
-   "alerte": false,
-   "regle": "Local hors dernier niveau : la toiture ne le concerne pas",
-   "condition": "L-09 ≠ Dernier niveau et ≠ RDC et dernier niveau",
-   "questions": "L-09"
-  },
   "TT-1": {
-   "statut": "Sous réserve",
+   "statut": "Recommandé",
    "alerte": false,
-   "regle": "Toiture non isolée",
-   "condition": "B-19 = Non isolée",
-   "questions": "B-18, B-19, L-09"
+   "regle": "Aucun cas précédent (toiture non isolée)",
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 5
   },
   "TT-2": {
    "statut": "En place",
    "alerte": false,
-   "regle": "Toiture isolée avec R ≥ 7,5 m².K/W environ (soit 30 cm)",
-   "condition": "B-19 = Isolée et B-20 ≥ 30 cm",
-   "questions": "B-19, B-20"
+   "regle": "Toiture isolée avec R ≥ 7,5 m².K/W environ (soit 30 cm), isolant en bon état et posé il y a moins de 10 ans",
+   "condition": "B-19 = Isolée et B-20 ≥ 30 et B-30 = Bon état et B-31 = Moins de 10 ans",
+   "questions": "B-19, B-20, B-30, B-31",
+   "ordre": 1
   },
   "TT-3": {
-   "statut": "Sous réserve",
+   "statut": "À optimiser",
    "alerte": false,
    "regle": "Toiture isolée avec R < 7,5 m².K/W environ (soit 30 cm)",
    "condition": "B-19 = Isolée et B-20 < 30 cm",
-   "questions": "B-19, B-20"
+   "questions": "B-19, B-20",
+   "ordre": 3
+  },
+  "TT-4": {
+   "statut": "Sous réserve",
+   "alerte": false,
+   "regle": "Couverture en fibrociment posée avant 1997 ou suspicion d'amiante",
+   "condition": "(B-18 = Fibrociment et B-01 ≠ Après 1997) ou B-32 = Oui",
+   "questions": "B-18, B-01, B-32",
+   "ordre": 2
+  },
+  "TT-5": {
+   "statut": "À optimiser",
+   "alerte": false,
+   "regle": "Isolant en mauvais état ou posé il y a plus de 10 ans",
+   "condition": "B-30 = Mauvais état ou B-31 = Plus de 10 ans",
+   "questions": "B-30, B-31",
+   "ordre": 4
   },
   "CP-1": {
    "statut": "À optimiser",
    "alerte": false,
-   "regle": "Isolant tassé, humide, dégradé ou incomplet (zones non couvertes)",
+   "regle": "Isolant tassé, dégradé ou incomplet (zones non couvertes)",
    "condition": "B-23 contient Tassée, Discontinue ou partiellement déplacée, ou Dégradée",
-   "questions": "B-23"
+   "questions": "B-23",
+   "ordre": 5
   },
   "CP-2": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Combles non ventilés (pas de chatières, de closoirs ventilés ni de grilles en pignon)",
    "condition": "B-25 = Non",
-   "questions": "B-25"
+   "questions": "B-25",
+   "ordre": 7
   },
   "CP-3": {
    "statut": "En place",
    "alerte": false,
-   "regle": "Isolant d'au moins 30 cm (soit R ≥ 7,5 m².K/W environ) en bon état",
-   "condition": "B-24 ≥ 30 et B-23 = Bon état",
-   "questions": "B-24, B-23"
+   "regle": "Isolant d'au moins 30 cm (soit R ≥ 7,5 m².K/W environ), en bon état, posé il y a moins de 10 ans, et combles ventilés",
+   "condition": "B-24 ≥ 30 et B-23 = Bon état et B-25 = Oui et B-33 = Moins de 10 ans",
+   "questions": "B-24, B-23, B-25, B-33",
+   "ordre": 1
   },
   "CP-4": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Combles non accessibles",
    "condition": "B-26 = Non",
-   "questions": "B-26"
+   "questions": "B-26",
+   "ordre": 2
   },
   "CP-5": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Traces d'humidité ou d'infiltration en sous-face de couverture",
    "condition": "B-27 = Oui",
-   "questions": "B-27"
+   "questions": "B-27",
+   "ordre": 3
   },
   "CP-6": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Spots encastrés, conduits de fumée, gaines électriques non protégées ou suspicion d'amiante",
    "condition": "B-28 contient un élément (hors Aucun et Non évalué)",
-   "questions": "B-28, B-01"
+   "questions": "B-28, B-01",
+   "ordre": 4
+  },
+  "CP-8": {
+   "statut": "À optimiser",
+   "alerte": false,
+   "regle": "Isolant posé il y a plus de 10 ans ou humide",
+   "condition": "B-33 = Plus de 10 ans ou B-23 contient Dégradée",
+   "questions": "B-23, B-33",
+   "ordre": 6
+  },
+  "CP-9": {
+   "statut": "À optimiser",
+   "alerte": false,
+   "regle": "Isolant de moins de 30 cm (soit R < 7,5 m².K/W environ)",
+   "condition": "0 < B-24 < 30",
+   "questions": "B-24",
+   "ordre": 8
   },
   "CP-7": {
    "statut": "Recommandé",
    "alerte": false,
-   "regle": "Aucun cas précédent (isolant absent ou de moins de 30 cm)",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "regle": "Aucun cas précédent (isolant absent)",
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 9
   },
   "CA-1": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Isolation des rampants non visible et épaisseur inconnue",
-   "condition": "B-24 = « inconnu »",
-   "questions": "B-24"
+   "condition": "B-24 = Inconnue / non visible",
+   "questions": "B-24",
+   "ordre": 2
   },
-  "CA-2": {
+  "CA-6": {
    "statut": "Sous réserve",
    "alerte": false,
+   "regle": "Traces d'humidité ou d'infiltration en sous-face de couverture",
+   "condition": "B-27 = Oui",
+   "questions": "B-27",
+   "ordre": 3
+  },
+  "CA-2": {
+   "statut": "À optimiser",
+   "alerte": false,
    "regle": "Isolation des rampants de moins de 20 cm environ (soit R < 5 m².K/W)",
-   "condition": "B-24 < 20",
-   "questions": "B-24"
+   "condition": "0 < B-24 < 20",
+   "questions": "B-24",
+   "ordre": 4
   },
   "CA-3": {
    "statut": "En place",
    "alerte": false,
-   "regle": "Isolation des rampants d'au moins 20 cm (soit R ≥ 5 m².K/W)",
-   "condition": "B-24 ≥ 20",
-   "questions": "B-24"
+   "regle": "Isolation des rampants d'au moins 20 cm (soit R ≥ 5 m².K/W), en bon état et posée il y a moins de 10 ans",
+   "condition": "B-24 ≥ 20 et B-23 = Bon état et B-33 = Moins de 10 ans",
+   "questions": "B-24, B-23, B-33",
+   "ordre": 1
+  },
+  "CA-4": {
+   "statut": "À optimiser",
+   "alerte": false,
+   "regle": "Isolation des rampants en mauvais état ou posée il y a plus de 10 ans",
+   "condition": "B-23 contient Tassée, Discontinue ou partiellement déplacée, ou Dégradée, ou B-33 = Plus de 10 ans",
+   "questions": "B-23, B-33",
+   "ordre": 5
+  },
+  "CA-5": {
+   "statut": "Recommandé",
+   "alerte": false,
+   "regle": "Aucun cas précédent (isolation des rampants absente)",
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 6
   },
   "CO-1": {
-   "statut": "Sous réserve",
+   "statut": "À optimiser",
    "alerte": false,
-   "regle": "Bureau avec une surface inférieure à 6 m² par occupant",
+   "regle": "Bureau occupé en continu, surface inférieure à 6 m² par occupant",
    "condition": "L-02 = Bureaux, Bureau, « Bureau, salle des maîtres, salle de réunion » ou « Bureau, salle des professeurs, salle de réunion » et L-03 / L-04 < 6",
-   "questions": "L-02, L-03, L-04"
+   "questions": "L-02, L-03, L-04",
+   "ordre": 1
   },
   "CO-2": {
-   "statut": "Sous réserve",
+   "statut": "À optimiser",
    "alerte": false,
    "regle": "Salle de classe, surface inférieure à 1,5 m² par élève",
    "condition": "L-02 = Classe et L-03 / L-04 < 1,5",
-   "questions": "L-02, L-03, L-04"
+   "questions": "L-02, L-03, L-04",
+   "ordre": 2
   },
   "CO-3": {
    "statut": "En place",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 3
   },
   "CE-1": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Éclairage non LED",
    "condition": "ECL-01 = Non LED ou Mixte",
-   "questions": "ECL-01"
+   "questions": "ECL-01",
+   "ordre": 1
   },
   "CE-2": {
    "statut": "En place",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 2
   },
   "CQ-1": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Équipements à forte dissipation (copieurs, baies informatiques, réfrigérateurs, appareils de cuisson) dans un local occupé",
    "condition": "L-10 contient un équipement (hors Aucun) et L-04 > 0",
-   "questions": "L-10, L-04"
+   "questions": "L-10, L-04",
+   "ordre": 1
   },
   "CQ-2": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Postes et écrans allumés hors occupation (pas de mise en veille programmée)",
    "condition": "L-11 = Non",
-   "questions": "L-11"
+   "questions": "L-11",
+   "ordre": 2
   },
   "CQ-3": {
    "statut": "En place",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 3
   },
   "EX-AL": {
    "statut": null,
@@ -2191,94 +2555,113 @@
    "condition": "(E-04 contient Élémentaire et E-14 / E-06 < 0,8) ou (E-04 contient Maternelle et ((E-07 ≤ 5 et E-14 < 100) ou (E-07 ≥ 6 et E-14 < 150)))",
    "questions": "E-04, E-14, E-06, E-07"
   },
+  "OA-12": {
+   "statut": "Non concerné",
+   "alerte": false,
+   "regle": "Le site ne comporte aucun espace extérieur utilisé par les élèves (cour)",
+   "condition": "E-02 ne contient pas Cour de récréation",
+   "questions": "E-02",
+   "ordre": 1
+  },
   "OA-1": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Aucune façade du RDC bordant l'espace n'est exposée au sud, au sud-est, au sud-ouest, à l'est ou à l'ouest",
    "condition": "Aucune orientation de E-20 parmi S, SE, SO, E, O",
-   "questions": "E-20"
+   "questions": "E-20",
+   "ordre": 3
   },
   "OA-2": {
    "statut": "En place",
    "alerte": false,
    "regle": "Une structure adossée existe en bon état sur les façades exposées concernées et couvre l'essentiel de la zone d'usage",
    "condition": "E-21 = En bon état, couvre l'essentiel de la zone d'usage",
-   "questions": "E-21"
+   "questions": "E-21",
+   "ordre": 2
   },
   "OA-3": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Une structure adossée existe mais est hors service, dégradée ou ne couvre qu'une partie de la zone d'usage",
    "condition": "E-21 = En bon état, couvre une partie de la zone d'usage, ou Hors service ou dégradée",
-   "questions": "E-21"
+   "questions": "E-21",
+   "ordre": 10
   },
   "OA-4": {
    "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "La façade est à l'alignement du domaine public sans recul",
    "condition": "F-02 = Oui (façade d'une orientation listée en E-20)",
-   "questions": "F-02, E-20"
+   "questions": "F-02, E-20",
+   "ordre": 4
   },
   "OA-5": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Monument historique, périmètre de protection ou intérêt patrimonial",
    "condition": "B-05 = Oui ou B-06 = Oui",
-   "questions": "B-05, B-06"
+   "questions": "B-05, B-06",
+   "ordre": 6
   },
   "OA-6": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Support de façade ancien, fragile ou de nature incertaine (maçonnerie dégradée, bardage ancien), isolé par l'extérieur ou en ossature légère",
    "condition": "E-22 = Maçonnerie ancienne ou dégradée, Bardage, Isolation par l'extérieur, Ossature légère ou Non identifiable",
-   "questions": "E-22"
+   "questions": "E-22",
+   "ordre": 7
   },
   "OA-7": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "L'espace devant la façade sert de voie d'accès des secours, ou une baie au droit de la structure sert d'issue de secours ou d'exutoire de désenfumage",
    "condition": "E-31 = Oui ou E-23 = Oui",
-   "questions": "E-31, E-23"
+   "questions": "E-31, E-23",
+   "ordre": 8
   },
   "OA-8": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Les autres points d'ancrage demandent des mâts ou poteaux fondés au sol, non existants",
    "condition": "E-24 = Aucun existant, mâts ou poteaux à créer",
-   "questions": "E-24"
+   "questions": "E-24",
+   "ordre": 9
   },
   "OA-9": {
-   "statut": "Sous réserve",
+   "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Aucun autre point d'ancrage n'est possible : seules les solutions en porte-à-faux restent envisageables",
    "condition": "E-24 = Aucun possible",
-   "questions": "E-24"
+   "questions": "E-24",
+   "ordre": 5
   },
   "OA-10": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Espace dégagé devant la façade, sans contrainte de circulation, de secours ni de patrimoine, support massif (béton, maçonnerie pleine) et autres points d'ancrage existants",
    "condition": "E-25 = Oui et E-22 = Béton ou maçonnerie pleine et E-24 = Mâts, poteaux ou élément solide existants",
-   "questions": "E-25, E-22, E-24"
+   "questions": "E-25, E-22, E-24",
+   "ordre": 11
   },
   "OA-11": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 12
   },
   "OA-AL1": {
    "statut": null,
    "alerte": true,
-   "regle": "Solution mutualisable entre protection solaire des locaux et protection des espaces extérieurs : une seule structure, dimensionnée pour l'usage extérieur, peut répondre aux deux besoins",
-   "condition": "Statut OA = Recommandé ou Sous réserve, et un local au RDC dont un mur figure en E-20 a un statut PH = Recommandé ou Sous réserve",
+   "regle": "Solution mutualisable entre protection solaire des locaux (parallèle ou perpendiculaire au vitrage) et protection des espaces extérieurs : une seule structure, dimensionnée pour l'usage extérieur, peut répondre aux deux besoins",
+   "condition": "Statut OA = Recommandé ou Sous réserve, et un local au RDC (L-09) dont un MEX-01 figure en E-20 a un statut PV ou PH = Recommandé ou Sous réserve",
    "questions": "E-20, L-09, MEX-01"
   },
   "OA-AL2": {
    "statut": null,
    "alerte": true,
-   "regle": "Vent : la prise au vent d'une voile est reprise par la façade et par les mâts ; vérifier le dimensionnement et prévoir une dépose en hiver ou par vent fort",
+   "regle": "Vent : la prise au vent d'une voile est reprise par la façade et par les mâts. Vérifier le dimensionnement et prévoir une dépose en hiver ou par vent fort",
    "condition": "Statut OA = Recommandé ou Sous réserve",
    "questions": ""
   },
@@ -2294,49 +2677,56 @@
    "alerte": false,
    "regle": "L'espace ne comporte aucun préau",
    "condition": "E-02 ne contient pas Préau",
-   "questions": "E-02"
+   "questions": "E-02",
+   "ordre": 1
   },
   "PR-2": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Préau couvert d'une toiture translucide (polycarbonate clair, verrière) sans occultation complémentaire",
    "condition": "E-26 = Polycarbonate ou verrière et E-27 = Non",
-   "questions": "E-26, E-27"
+   "questions": "E-26, E-27",
+   "ordre": 2
   },
   "PR-3": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Préau fermé sur au moins deux côtés par des parois vitrées ou pleines sans ouverture",
    "condition": "E-30 ≥ 2",
-   "questions": "E-30"
+   "questions": "E-30",
+   "ordre": 3
   },
   "PR-4": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Préau couvert d'une toiture opaque de teinte foncée ou moyenne",
    "condition": "E-26 ≠ Polycarbonate ou verrière et E-28 = Foncée ou Moyenne",
-   "questions": "E-26, E-28"
+   "questions": "E-26, E-28",
+   "ordre": 4
   },
   "PR-5": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Toiture métallique (bac acier, tôle) non isolée avec sous-face basse (moins de 3 m environ)",
    "condition": "E-26 = Bac acier ou tôle, non isolé et E-29 < 3",
-   "questions": "E-26, E-29"
+   "questions": "E-26, E-29",
+   "ordre": 5
   },
   "PR-6": {
    "statut": "En place",
    "alerte": false,
    "regle": "Préau ouvert sur au moins trois côtés et couvert d'une toiture opaque de teinte claire ou de tuiles",
    "condition": "E-30 ≤ 1 et (E-26 = Tuiles ou E-28 = Claire)",
-   "questions": "E-30, E-26, E-28"
+   "questions": "E-30, E-26, E-28",
+   "ordre": 6
   },
   "PR-7": {
-   "statut": "Sous réserve",
+   "statut": "Recommandé",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 7
   },
   "PR-AL1": {
    "statut": null,
@@ -2366,47 +2756,68 @@
    "condition": "Alerte EX-AL déclenchée",
    "questions": ""
   },
+  "OC-7": {
+   "statut": "Non concerné",
+   "alerte": false,
+   "regle": "Le site ne comporte aucune cour",
+   "condition": "E-02 ne contient pas Cour de récréation",
+   "questions": "E-02",
+   "ordre": 1
+  },
   "OC-1": {
    "statut": "En place",
    "alerte": false,
    "regle": "L'ombrage existant (arbres en bon état ou structures fonctionnelles) couvre au moins 25 % de la cour en milieu de journée",
    "condition": "E-09 = Entre 25 et 50 %, Entre 50 et 75 % ou Entre 75 et 100 %, et E-12 ≠ Dégradé et E-15 ≠ Hors service ou dégradé",
-   "questions": "E-09, E-10, E-12, E-15"
+   "questions": "E-09, E-10, E-12, E-15",
+   "ordre": 2
   },
   "OC-2": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Arbres ou structures d'ombrage existants mais dégradés, hors service, ou couvrant moins de 25 % de la cour en milieu de journée",
    "condition": "E-10 contient Arbres, Voiles d'ombrage ou Pergola, et (E-12 = Dégradé ou E-15 = Hors service ou dégradé ou E-09 = 0 % ou Entre 0 et 25 %)",
-   "questions": "E-10, E-12, E-15, E-09"
+   "questions": "E-10, E-12, E-15, E-09",
+   "ordre": 6
   },
   "OC-3": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "Monument historique, périmètre de protection ou intérêt patrimonial",
    "condition": "B-05 = Oui ou B-06 = Oui",
-   "questions": "B-05, B-06"
+   "questions": "B-05, B-06",
+   "ordre": 4
   },
   "OC-4": {
-   "statut": "Sous réserve",
+   "statut": "Non recommandé ou non adapté",
    "alerte": false,
    "regle": "Aucune structure ne peut être fondée ni lestée et aucune plantation n'est possible (dalle sur ouvrage, parking souterrain, faible épaisseur de terre)",
    "condition": "E-32 = Dalle sur ouvrage ou parking souterrain, ou Faible épaisseur de terre",
-   "questions": "E-32"
+   "questions": "E-32",
+   "ordre": 3
   },
   "OC-5": {
    "statut": "Sous réserve",
    "alerte": false,
    "regle": "La cour sert de voie d'accès des secours ou de livraison",
    "condition": "E-31 = Oui",
-   "questions": "E-31"
+   "questions": "E-31",
+   "ordre": 5
   },
   "OC-6": {
    "statut": "Recommandé",
    "alerte": false,
    "regle": "Aucun cas précédent",
-   "condition": "Défaut (aucune règle précédente vérifiée)",
-   "questions": ""
+   "condition": "Défaut",
+   "questions": "",
+   "ordre": 7
+  },
+  "TO-0": {
+   "statut": "Non concerné",
+   "alerte": false,
+   "regle": "Local hors dernier niveau : la toiture ne le concerne pas",
+   "condition": "L-09 ≠ Dernier niveau et ≠ RDC et dernier niveau",
+   "questions": "L-09"
   }
  }
 }

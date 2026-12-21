@@ -107,11 +107,14 @@ surya/rapport.py            compte rendu PDF
 surya/questionnaire.py      questionnaire usagers : questions, CSV, synthèse, matrice
 surya/validation.py         contrôle et normalisation des saisies importées (JSON, Excel)
 surya/stockage.py           stockage des réponses (mémoire ; Supabase plus tard)
-surya/referentiel.json      textes extraits de l'Excel (questions, options, règles, seuils)
+surya/referentiel.json      questions, options, règles (V3) et seuils
 surya/exemple.json          jeu d'exemple (celui de l'Excel)
 outils/extraire_referentiel.py   régénère referentiel.json depuis l'Excel
-reference/                  Excel d'origine, document de méthode, questionnaire usagers (PDF),
-                            entrants et règles V1-2 (127 règles, format de la grille SURYA)
+reference/                  Excel de calcul d'origine (règles V1-2), documents de méthode v01 et v02,
+                            entrants et règles V1-2 et V3 (V3 : 154 règles, appliquées depuis la 0.6.0),
+                            questionnaire usagers (PDF v01, Excel V1.0)
+archives/moteur_0_5_0/      moteur et référentiel de la 0.5.0 (règles V1-2), pour les tests de l'Excel
+surya/migration.py          conversion des saisies d'avant la 0.6.0 au format V3
 tests/                      tests
 ```
 
