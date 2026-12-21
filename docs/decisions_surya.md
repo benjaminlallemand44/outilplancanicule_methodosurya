@@ -184,25 +184,119 @@ et « Diagnostic complet »).
   Q1-bis et l'affichage en effectifs (choix d'interprétation en partie 6). E1 est tranché sur le principe ; F8 devient sans objet.
 - **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, B9, C3, F6, F10, G2, G5.
 
-## 6. Questionnaire usagers : choix d'interprétation de la note du 20/12/2026
+## 6. Questionnaire usagers : comment l'outil applique votre note du 20/12/2026
 
-La note donne, pour chaque ligne, les questions, les préconisations et l'effet attendu, mais pas toujours le seuil
-qui fait compter un répondant. Voici ce que l'outil applique ; **merci de nous dire si un choix ne vous convient
-pas**.
+Votre note fixe le principe (aucun statut modifié, résultats en effectifs, pas de minimum de réponses), les
+22 lignes de la matrice (M-01 à M-22) avec leurs questions, leurs préconisations et leur effet attendu, les cinq
+types d'effets et les quatre résultats. Elle ne dit pas toujours **quelle réponse fait compter un répondant**, ni
+**quelles préconisations de l'audit regarder**. Cette partie décrit ce que l'outil fait, pour que vous puissiez
+valider ou corriger chaque point. Les questions qui appellent une réponse de votre part sont regroupées en 6.5.
 
-| Sujet | Choix de l'outil |
-|---|---|
-| Répondant « gêné » (M-01, M-02) | Q9 « Assez gênant » ou plus. |
-| M-03 (stores peu utilisés) | Q12 « Jamais » ou « Rarement », ou « Je n'y pense pas ». |
-| M-07 (surchauffe en fin de journée) | Q10 « Souvent » ou plus, ou Q22 « fin d'après-midi ». |
-| M-16 (après-midi) | Q22 ou Q3 « après-midi ». |
-| M-18 (dernier niveau) | Répondant au dernier niveau (L-09) qui déclare une gêne. |
-| M-19 (restauration, bureau) | Salle de restauration ou bureau (Q1) avec un inconfort déclaré. |
-| M-22 (inconfort global) | Q4 « Chaude » ou plus, Q5 « Inconfortable » ou plus, Q7 « Peu tolérable » ou plus, Q21 « Souvent » ou plus, ou Q23 « Assez gênant » ou plus. |
-| M-01 (exposition) | Le moment de Q3 est rapproché des murs de l'audit : matin → E, SE, NE ; midi → S, SE, SO ; après-midi → O, SO, NO. |
-| M-14 | Rapproché de la procédure d'ouverture nocturne (B-29). |
-| M-17 (partie plus chaude) | Partie dont la sensation moyenne (Q4) dépasse celle de l'établissement, s'il y a au moins deux parties ; rapprochement par niveau (L-09). |
-| Solution « préconisée » | Recommandé, À optimiser ou Sous réserve, sauf « Sous réserve » faute de données (alors « Non évaluable »). |
-| Lignes sans résultat de cohérence | Une ligne qui n'a qu'un levier, un point à vérifier ou une information affiche « — » et n'entre pas dans l'indicateur. |
-| Anciennes réponses | Les réponses Q1, Q2 (étages) et Q3 (orientations) de l'ancien format sont retirées à la lecture ; l'option « Autre équipement » de Q20 aussi. |
+### 6.1 Le calcul d'une ligne, en trois temps
 
+1. **Côté usagers : « n répondants sur N ».** N = les répondants qui ont répondu aux questions de la ligne
+   (exemple, M-04 : ceux qui ont répondu à Q13). n = ceux dont la réponse exprime le ressenti de la ligne
+   (exemple, M-04 : ceux qui ont coché « en panne ou cassées » ou « commande inaccessible ou difficile à
+   manœuvrer »). Les réponses retenues pour chaque ligne sont données en 6.2.
+2. **Côté audit : les solutions concernées.** L'outil regarde, dans **tous les locaux audités de l'école**, les
+   solutions que la note associe à la ligne (exemple, M-07 : ventilation naturelle nocturne, ventilation mécanique
+   nocturne, brasseurs d'air). Une solution compte comme **préconisée** si son statut est « Recommandé », « À
+   optimiser » ou « Sous réserve ». Un « Sous réserve » dû à une **donnée manquante** n'est pas compté : il ne dit
+   rien de la préconisation. Les locaux « Non concerné » sont ignorés. Le questionnaire étant anonyme et sans
+   numéro de salle, une réponse n'est pas rattachée à un local ; les seuls filtres sont l'orientation (M-01, M-16)
+   et le niveau (M-17, M-18).
+3. **Le résultat**, pour les lignes de confirmation :
+
+| Usagers | Audit | Résultat |
+|---|---|---|
+| au moins **un** répondant exprime le ressenti | au moins une solution concernée préconisée | **Confirmé** |
+| au moins un répondant exprime le ressenti | aucune solution concernée préconisée | **Écart à expliquer** (avec une alerte quand la note en prévoit une) |
+| personne n'exprime le ressenti | au moins une solution concernée préconisée | **Non perçu** |
+| personne n'a répondu aux questions de la ligne, ou aucune solution concernée n'est évaluable | | **Non évaluable** |
+
+**Un seul répondant suffit** pour qu'une ligne compte : la note ne fixe pas de seuil et demande que l'auditeur
+juge à partir des effectifs affichés (« 1 répondant sur 14 » reste visible). Les lignes qui ne produisent qu'un
+levier d'usage, un point à vérifier ou une information n'ont pas de résultat de cohérence : elles affichent « — »
+et n'entrent pas dans l'indicateur (« 3 constats confirmés sur 6, 2 écarts à expliquer, 1 non perçu » : le « sur 6 »
+compte les lignes confirmées, en écart ou non perçues).
+
+### 6.2 Ligne par ligne : qui compte comme répondant concerné, et ce que l'outil en tire
+
+**Protections solaires**
+
+| Ligne | Répondant compté si… | Rapprochement avec l'audit et effet |
+|---|---|---|
+| M-01 Gêne liée au soleil direct | Q9 (gêne quand le soleil entre) « Assez gênant », « Très gênant » ou « Extrêmement gênant ». N = ceux qui ont répondu à Q8. | Protections verticales, horizontales, films, fenêtres de toit, vérandas. Seuls les locaux qui ont un mur orienté selon le moment cité en Q3 par les répondants gênés : matin → E, SE, NE ; vers midi → S, SE, SO ; après-midi → O, SO, NO (un local sans mur décrit est gardé). Confirmation, ou alerte en cas d'écart. |
+| M-02 Éblouissement, tableau ou écrans illisibles | Même réponse que M-01 : Q9 regroupe chaleur, éblouissement et lisibilité, et ne permet pas de les séparer. | Alerte si des films sont préconisés et aucune protection verticale (stores, brise-soleil). Confirmé si une protection verticale est préconisée. |
+| M-03 Stores existants non utilisés | Q12 « Jamais » ou « Rarement », ou Q13 « Je n'y pense pas ». | Toujours un levier d'usage (sensibilisation). En plus, alerte et « Écart à expliquer » si une protection est « En place » dans l'audit. |
+| M-04 Protections en panne | Q13 « En panne ou cassées » ou « Commande inaccessible ou difficile à manœuvrer ». | Point à vérifier sur place (pas de résultat de cohérence). Le commentaire signale si l'auditeur a déjà mis « À optimiser ». |
+| M-05 Protections fermées trop tard | Q14 « À partir du moment où il fait chaud », « En partant le soir » ou « Jamais ». | Levier d'usage seul : fermer dès l'arrivée du soleil. |
+| M-06 Protections jugées peu efficaces | Q15 « Pas du tout efficaces » ou « Peu efficaces ». | Alerte et « Écart à expliquer » si une protection verticale ou horizontale est « En place ». Sinon, ligne de confirmation sur les protections verticales et horizontales, sans alerte. |
+
+**Ventilation et mouvement d'air**
+
+| Ligne | Répondant compté si… | Rapprochement avec l'audit et effet |
+|---|---|---|
+| M-07 Air stagnant, chaleur en fin de journée | Q10 (air lourd) « Souvent » ou « Très souvent », **ou** Q22 « En fin d'après-midi ». | Ventilation naturelle ou mécanique nocturne, brasseurs d'air. Confirmation, ou alerte en cas d'écart. |
+| M-08 Air confiné malgré une ventilation | Q10 « Souvent » ou « Très souvent ». | Alerte (vérifier les débits, mesure de CO₂) si une ventilation mécanique est « En place ». |
+| M-09 Chaleur dès l'arrivée le matin | Q22 « Dès l'arrivée le matin ». | Ventilation nocturne naturelle ou mécanique. Confirmation, ou alerte en cas d'écart. |
+| M-10 Fenêtres fermées la nuit | Q18 « Non, pour des raisons de sécurité » ou « Non, les fenêtres ne le permettent pas ». | Alerte (condition préalable à lever : grilles, ventelles, alarme, consigne) si la ventilation naturelle nocturne est préconisée ; le commentaire précise si elle est « Recommandé ». |
+| M-11 Fenêtres bloquées | Q17b « Oui », ou Q17 « Fenêtres bloquées ou difficiles à manœuvrer ». | Point à vérifier sur place (état des menuiseries). |
+| M-12 Fenêtres ouvertes aux heures chaudes | Q16 « Pendant les cours ». | Levier d'usage seul : aérer tôt le matin et le soir. |
+| M-13 Ouverture freinée (bruit, insectes, pollution) | Q17 « Bruit extérieur » ou « Insectes, pollution, pollens ». | Alerte si la ventilation naturelle est préconisée et pas la ventilation mécanique. |
+| M-14 Ouverture le soir déjà pratiquée | Q16 « Le soir en partant », **ou** Q18 « Oui ». | Information : pratique à formaliser. Le commentaire indique si la procédure d'ouverture nocturne existe (B-29). |
+| M-15 Ouverture des fenêtres peu efficace | Q19 « Pas du tout efficaces » ou « Peu efficaces ». | Ventilation nocturne, brasseurs d'air. Confirmation ; pas d'alerte en cas d'écart (la note n'en prévoit pas). |
+
+**Enveloppe, toiture et occupation**
+
+| Ligne | Répondant compté si… | Rapprochement avec l'audit et effet |
+|---|---|---|
+| M-16 Chaleur l'après-midi | Q22 « En début d'après-midi », « En fin d'après-midi » ou « Toute la journée », **ou** Q3 « L'après-midi ». | Protections verticales et horizontales des locaux qui ont un mur O, SO ou NO, et toiture. Confirmation, ou alerte en cas d'écart. |
+| M-17 Une partie de l'école plus chaude | Une « partie » = un bâtiment (Q1-bis) et un niveau (Q2). Une partie est **plus chaude** si la sensation moyenne de ses répondants (Q4) dépasse celle de toute l'école et qu'au moins un de ses répondants déclare un inconfort (voir M-19). Il faut au moins deux parties déclarées, sinon « Non évaluable ». | Toiture et protections des locaux du même niveau (L-09). Confirmation si la partie a des préconisations ; alerte et « Écart à expliquer » sinon. |
+| M-18 Chaleur au dernier niveau | Q2 « Dernier niveau » ou « RDC et dernier niveau (plain-pied) », **et** une chaleur gênante en Q22 (à n'importe quel moment). | Toiture, fenêtres de toit, verrières, des locaux du dernier niveau. Confirmation, ou alerte en cas d'écart. |
+| M-19 Chaleur dans les locaux à équipements | Q1 « Restauration, cuisine, office » ou « Bureau, salle des maîtres, salle de réunion », **et** un inconfort déclaré : Q4 « Chaude » ou « Très chaude », Q5 « Inconfortable » ou plus, ou Q7 « Peu tolérable » ou plus. | Occupation et équipements. Confirmation ou alerte, plus un levier d'usage (éteindre, déplacer). |
+
+**Équipements et confort global**
+
+| Ligne | Répondant compté si… | Rapprochement avec l'audit et effet |
+|---|---|---|
+| M-20 Ventilateurs utilisés | Q20 « Ventilateur fixe » ou « Ventilateur d'appoint mobile ». | Point à vérifier ; « Confirmé » si des brasseurs d'air sont préconisés. |
+| M-21 Climatiseur utilisé | Q20 « Climatiseur mobile » ou « Climatiseur fixe ». | Point à vérifier, rapproché des climatisations relevées (BA-02, BA-04). Alerte sobriété et « Écart à expliquer » seulement pour un climatiseur **mobile**. |
+| M-22 Inconfort global marqué | Inconfort sur au moins une échelle : Q4 « Chaude » ou plus, Q5 « Inconfortable » ou plus, Q7 « Peu tolérable » ou plus, Q21 « Souvent » ou plus, ou Q23 « Assez gênant » ou plus. | Information (état de référence avant / après). Alerte et « Écart à expliquer » si aucune solution n'est « Recommandé » ou « À optimiser » (ici, « Sous réserve » ne compte pas comme une solution à engager). |
+
+### 6.3 Ce qui s'affiche
+
+- **Préparation de la visite** : les points à vérifier et les alertes, sous forme de « points à regarder sur
+  place », dès que les réponses sont reçues.
+- **État de référence** : moyennes de Q4 à Q7 sur l'échelle ISO 10551, avec le nombre de jours chauds de l'été de
+  l'enquête, saisi par l'auditeur.
+- **Avis par partie** de l'école (bâtiment et niveau), en effectifs.
+- **Compte rendu** : la matrice avec ses résultats, l'indicateur, les alertes du questionnaire dans le tableau des
+  alertes (code M-xx, « tout l'établissement »), « Confirmé par les usagers » sur les préconisations confirmées, les
+  leviers d'usage avec les préconisations « usages et sobriété ».
+- **Base statistique** : export anonyme (période de construction, type de toiture, jours chauds, niveau,
+  exposition, Q4 à Q7, Q21, Q23), sans nom d'école ni texte libre.
+
+### 6.4 Autres choix de mise en œuvre
+
+- **Q1-bis** n'est posée que si l'auditeur a indiqué au moins deux bâtiments ; la liste est transmise par le lien
+  du questionnaire, pour que les répondants choisissent un nom plutôt que de le taper.
+- **Anciennes réponses** (format antérieur à la V1.0) : les anciens en-têtes Q11.a à Q11.d sont lus comme Q12 à
+  Q15. Les réponses Q1 (ancienne liste de salles), Q2 (étages numérotés) et Q3 (orientations) ne correspondent pas
+  aux nouvelles listes et sont retirées ; l'option « Autre équipement » de Q20 aussi.
+
+### 6.5 Questions à SURYA
+
+1. **Un seul répondant suffit-il** pour qu'une ligne soit « Confirmé » ou « Écart à expliquer », l'auditeur jugeant
+   à partir des effectifs ? Ou souhaitez-vous un seuil (par exemple, un quart des répondants) ?
+2. **Seuil de gêne** (M-01, M-02, M-22) : à partir de « Assez gênant » ; faut-il inclure « Légèrement gênant » ?
+3. **Fréquence** (M-07, M-08, M-22) : à partir de « Souvent » ; faut-il inclure « Parfois » ?
+4. **M-02** : Q9 mélange chaleur, éblouissement et lisibilité. Faut-il une question distincte sur l'éblouissement,
+   ou M-02 reste-t-elle calculée sur Q9 ?
+5. **Moment ↔ orientation** (M-01, M-16) : la correspondance matin → E, SE, NE ; midi → S, SE, SO ; après-midi →
+   O, SO, NO vous convient-elle ?
+6. **M-17** : « plus chaude » = sensation moyenne (Q4) au-dessus de celle de l'école. Préférez-vous un autre
+   critère (par exemple, la part de répondants en inconfort) ?
+7. **« Préconisé »** : « Sous réserve » compte comme préconisé (sauf s'il vient d'une donnée manquante), sauf pour
+   M-22. Est-ce correct ?
+8. **M-06 et M-03** : l'alerte vise une protection « En place ». Faut-il l'étendre à « À optimiser » ?
