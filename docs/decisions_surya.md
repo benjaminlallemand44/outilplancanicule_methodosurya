@@ -27,8 +27,9 @@ sont détaillés dans la version à jour de ce document.
   inconnue, ordre de lecture des règles, recoupements des alertes amiante.
 - **Restent ouverts** : A3 et A4 (partie ouverte), C1, E1, E3, G1, G3, G4, H1, H2 ; B10 et C6 sont traités comme
   des questions d'outil (partie 5).
-- **Questionnaire usagers V1.0 et nouvelle matrice** : reçus, pas encore intégrés à l'outil. Nous revenons vers
-  vous après en avoir discuté en interne.
+- **Questionnaire usagers** : nous retenons le principe de votre note du 20/12/2026 : **les réponses ne modifient
+  aucun statut** ; pas de nombre minimal de réponses ; résultats en effectifs. La matrice de la note sera intégrée
+  dans une prochaine version de l'outil.
 
 ## 1. Vos réponses du 20/12/2026 : points tranchés
 
@@ -160,7 +161,7 @@ et « Diagnostic complet »).
 |---|---|
 | Saisie | Parcours guidé, mode pas à pas ou fiches à onglets, modifiable à tout moment. Avertir sans bloquer ; étape Vérification avant les documents. Ordre : Bâtiment, Locaux, Espaces extérieurs, puis Façades. |
 | Réglages | Seuils, import et export dans un menu « Réglages » discret. |
-| Questionnaire usagers | Questionnaire en ligne ou import d'un fichier au même format ; synthèse pour tout l'établissement (pas de rattachement aux locaux) ; matrice de correspondance proposée par l'outil (E1 ; la matrice V1.0 reçue le 20/12/2026 n'est pas encore intégrée). |
+| Questionnaire usagers | Questionnaire en ligne ou import d'un fichier au même format ; synthèse pour tout l'établissement (pas de rattachement aux locaux) ; matrice de correspondance proposée par l'outil (E1 : les réponses ne changent aucun statut ; la matrice de la note V1.0 du 20/12/2026 reste à intégrer). |
 | Compte rendu | Orienté décision : synthèse en une page, présentation du bâtiment, rapprochement usagers / visite, détail en annexe. |
 | Base de données et comptes | Supabase, hébergée à Paris, offre gratuite pour la phase de test ; sans compte, rien n'est enregistré ; inscriptions ouvertes à tous. |
 | Conservation | Audits et photos : 3 ans après la dernière modification (ouvrir un audit le conserve 3 ans de plus, rappel un mois avant). Questionnaire ouvert 90 jours ; réponses brutes conservées 12 mois. Comptes supprimés après 3 ans sans connexion. Purge hebdomadaire. |
@@ -178,6 +179,7 @@ et « Diagnostic complet »).
   local), avec les remarques des testeurs sur l'ergonomie (saisie en série de locaux identiques, navigation dans
   les onglets de la cour, ajout de plusieurs photos à la fois, import de plan, vue aérienne, périmètre des
   monuments historiques). Nous y répondrons dans l'outil.
-- **Questionnaire usagers V1.0 et matrice de correspondance M-01 à M-22** : changement d'approche par rapport à la
-  matrice par local proposée par ACTEE le 10/12/2026 ; à discuter en interne avant intégration.
-- **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, B9, C3, F6, F8, F10, G2, G5.
+- **Questionnaire usagers V1.0 et matrice de correspondance** : principe retenu (aucun effet sur les statuts) ; la
+  proposition par local du 10/12/2026 n'est pas retenue sous cette forme. Intégration dans l'outil à venir, avec
+  Q1-bis et l'affichage en effectifs. E1 est tranché sur le principe ; F8 devient sans objet.
+- **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, B9, C3, F6, F10, G2, G5.

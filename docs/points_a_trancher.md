@@ -11,7 +11,7 @@ Ce document contient :
 - les points **sans réponse** de SURYA : A3 et A4 (partie ouverte), G1, G4, H1, H2 ;
 - les points **à moitié tranchés** : C1, E1, E3, G3 (réponse de SURYA reportée en tête de chaque point) ;
 - les points que SURYA renvoie à l'outil (« question d'outil ») : B10, C6 ;
-- les points **à réexpliquer en interne** avant d'être soumis : B7, B8, B9, C3, F6, F8, F10, G2, G5 (à relire au
+- les points **à réexpliquer en interne** avant d'être soumis : B7, B8, B9, C3, F6, F10, G2, G5 (à relire au
   regard des règles V3) ;
 - **nouveau, partie I** : les choix d'interprétation faits pour appliquer les règles V3 dans l'outil et les points à
   signaler à SURYA.
@@ -83,7 +83,7 @@ ils divergent, c'est à trancher en réunion :
 | B | — | — | B10 | B7, B8, B9 |
 | C | — | C1 | C6 | C3 |
 | E | — | E1, E3 | — | — |
-| F | — | — | — | F6, F8, F10 |
+| F | — | — | — | F6, F10 (F8 sans objet) |
 | G | G1, G4 | G3 | — | G2, G5 |
 | H | H1, H2 | — | — | — |
 | I | 8 points nés de la V3 (partie I) | — | — | — |
@@ -375,10 +375,17 @@ seuls effets. Elle revient sur le choix d'une synthèse pour tout l'établisseme
 **Réponse de SURYA (suivi des avis, 20/12/2026) :** colonne ajoutée au tableau des croisements : M1, M2, M4 « Oui » ; M3 « Oui, et/ou pas de
 protection solaire à l'Est » ; M6 « surtout “à optimiser” » (au lieu de « En place ») ; M7 « “Sous réserve” » (au lieu
 de « Recommandé ») ; pas d'avis sur M5 et M8. Le questionnaire V1.0 du 20/12/2026
-(`reference/questionnaire_usagers_V1-0_2026-12-20.xlsx`) propose en outre **une nouvelle matrice** (M-01 à M-22,
-avec effets sur les statuts, sans minimum de réponses, résultats en effectifs), qui change de méthode par rapport à
-la proposition par local. **Reste ouvert, à discuter en interne avant toute mise en œuvre :** matrice V1.0, suite
-donnée à la proposition par local, anonymat (E7, sans remarque de SURYA).
+(`reference/questionnaire_usagers_V1-0_2026-12-20.xlsx`) propose en outre **une nouvelle matrice** (M-01 à M-22),
+décrite dans une note de proposition du 20/12/2026 (« Questionnaire confort estival : exploitation des réponses et lien
+avec les préconisations de l'audit », version 1.0) : **le questionnaire ne modifie aucun statut** ; les réponses
+produisent des confirmations, des points à vérifier, des alertes, des leviers d'usage et des informations ; pas de
+nombre minimal de réponses (l'auditeur juge) ; résultats en effectifs (« 5 répondants sur 7 ») ; indicateur
+« confirmé / écart à expliquer / non perçu » ; nouvelle question Q1-bis (bâtiment).
+
+**Décision de l'équipe ACTEE (21/12/2026) :** les réponses au questionnaire ne changent pas les statuts. La
+proposition par local du 10/12/2026, qui pouvait modifier des statuts, n'est pas retenue sous cette forme. **Reste à
+faire :** intégrer la matrice de la note V1.0 dans l'outil (questions de contexte, effets, indicateur), et vérifier
+l'anonymat avec Q1-bis et l'affichage en effectifs (E7).
 
 **Contexte.** Le questionnaire (§ I.a, 4e objectif) doit permettre de « vérifier l'adéquation entre
 préconisations et ressenti grâce à une matrice de correspondance item / préconisation et à un indicateur de
@@ -484,6 +491,10 @@ la charge ajoutée est faible).
 *Précision en réponse.* Ce n'est pas le puits de lumière lui-même qui pose question, mais la **protection qu'on y ajoute** (store extérieur, toile tendue) : elle pèse et elle prend le vent, et une structure vitrée légère n'est pas toujours faite pour cela. Pour un petit puits de lumière, l'enjeu est faible ; pour un grand atrium vitré, il est réel.
 
 ### F8. Matrice usagers : équipements déclarés par les usagers (M8)
+
+**Sans objet depuis la note de SURYA du 20/12/2026** (voir E1) : plus de seuil de 30 %, résultats en effectifs,
+l'auditeur juge ; un ventilateur ou un climatiseur déclaré devient un « point à vérifier ». Point conservé pour
+mémoire, à ne pas envoyer.
 
 **Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire : point non compris. Non envoyé à SURYA : point non compris par Vincent et Claire, à réexpliquer en interne d'abord.
 
