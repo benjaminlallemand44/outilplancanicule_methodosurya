@@ -445,13 +445,13 @@ def test_page_usager_via_lien():
     at.run()
     assert at.title[0].value == "Questionnaire confort estival"
     radios = {r.label.split("**")[1].rstrip(".") if "**" in r.label else r.label: r for r in at.radio}
-    assert "11.a" not in radios  # Q11.a (Q12) masquée tant que Q11 est vide
+    assert "12" not in radios  # Q12 masquée tant que Q11 est vide
     clic(at, "Envoyer mes réponses")
     assert any("vide" in e.value for e in at.error)
     [r for r in at.radio if r.label.startswith("**4.**")][0].set_value("Chaude").run()
     cb = [c for c in at.checkbox if c.label == "Rideaux"][0]
     cb.check().run()
-    assert any(r.label.startswith("**11.a.**") for r in at.radio)
+    assert any(r.label.startswith("**12.**") for r in at.radio)
     clic(at, "Envoyer mes réponses")
     dl = [d for d in at.download_button if "ma réponse" in d.label]
     assert dl and at.session_state["usager_envoye"]["Q4"] == "Chaude"

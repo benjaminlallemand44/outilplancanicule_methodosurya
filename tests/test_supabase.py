@@ -82,12 +82,12 @@ def test_reponses_usagers(serveur):
     d["audit"]["code"] = "aaaabbbbccccdddd"
     SB.DepotAudits(a).enregistrer(d)
     anonyme = SB.DepotReponsesSupabase(SB.Supabase(URL, CLE))
-    anonyme.ajouter("aaaabbbbccccdddd", {"Q4": "Chaude", "Q11": ["Stores"], "_id": "x", "vide": ""})
+    anonyme.ajouter("aaaabbbbccccdddd", {"Q4": "Chaude", "Q11": ["Stores intérieurs"], "_id": "x", "vide": ""})
     with pytest.raises(SB.ErreurSupabase, match="pas valide"):
         anonyme.ajouter("code-inconnu", {"Q4": "Chaude"})
     assert anonyme.lister("aaaabbbbccccdddd") == []  # un anonyme ne lit rien
     reps = SB.DepotReponsesSupabase(a).lister("aaaabbbbccccdddd")
-    assert len(reps) == 1 and reps[0]["Q11"] == ["Stores"] and reps[0]["source"] == "en ligne" and "vide" not in reps[0]
+    assert len(reps) == 1 and reps[0]["Q11"] == ["Stores intérieurs"] and reps[0]["source"] == "en ligne" and "vide" not in reps[0]
     # questionnaire clos : plus de dépôt
     serveur.audits[0]["questionnaire_ouvert"] = False
     with pytest.raises(SB.ErreurSupabase, match="clos"):

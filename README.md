@@ -82,8 +82,8 @@ données manquantes, fiche détaillée de chaque local et espace, seuils utilis�
 
 **Questionnaire usagers** (facultatif) : questionnaire confort estival (Q1 à Q24) en ligne
 (lien `?questionnaire=<code>`), import CSV au même format, saisie de questionnaires papier, synthèse
-globale et matrice de correspondance ressenti / préconisations (proposition, voir
-`docs/points_a_trancher.md` § E1). Maquette : aucune réponse n'est stockée sur un serveur ; le passage
+globale en effectifs et matrice de correspondance M-01 à M-22 de la note de SURYA du 20/12/2026 (les réponses
+ne modifient aucun statut). Maquette : aucune réponse n'est stockée sur un serveur ; le passage
 à Supabase est préparé (`surya/stockage.py`, `docs/supabase.md`).
 
 **Photos** (facultatives) : photos générales du bâtiment (étape Identification) et photos de

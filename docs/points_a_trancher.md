@@ -383,9 +383,11 @@ nombre minimal de réponses (l'auditeur juge) ; résultats en effectifs (« 5 r�
 « confirmé / écart à expliquer / non perçu » ; nouvelle question Q1-bis (bâtiment).
 
 **Décision de l'équipe ACTEE (21/12/2026) :** les réponses au questionnaire ne changent pas les statuts. La
-proposition par local du 10/12/2026, qui pouvait modifier des statuts, n'est pas retenue sous cette forme. **Reste à
-faire :** intégrer la matrice de la note V1.0 dans l'outil (questions de contexte, effets, indicateur), et vérifier
-l'anonymat avec Q1-bis et l'affichage en effectifs (E7).
+proposition par local du 10/12/2026, qui pouvait modifier des statuts, n'est pas retenue sous cette forme. **Fait en
+0.7.0 :** matrice M-01 à M-22 de la note V1.0 intégrée (questions de contexte, effets, indicateur en clair), avec
+Q1-bis et l'affichage en effectifs. Les choix d'interprétation (seuils par répondant que la note ne précise pas)
+sont listés dans `docs/decisions_surya.md`, partie 6, pour validation par SURYA. Anonymat (E7) : Q1-bis n'est posée
+que si l'école compte au moins deux bâtiments.
 
 **Contexte.** Le questionnaire (§ I.a, 4e objectif) doit permettre de « vérifier l'adéquation entre
 préconisations et ressenti grâce à une matrice de correspondance item / préconisation et à un indicateur de
@@ -439,8 +441,8 @@ de l'indicateur et le sens de « Non corroboré ». Voir aussi F7 et F8.
 **Réponse de SURYA (suivi des avis, 20/12/2026) :** Q2 : harmoniser les étages avec l'outil (sous-sol ou étage semi-enterré / RDC ou RDJ hors
 plain-pied / étage intermédiaire / dernier étage ou plain-pied) ; Q3 : les 8 orientations sont nécessaires pour
 l'outil, la question peut être supprimée du questionnaire. Questionnaire pour les adultes seulement (E6, tranché). Le
-questionnaire V1.0 aligne Q2 sur L-09 et remplace Q3 par le moment d'ensoleillement. **Reste ouvert :** reprendre le
-questionnaire V1.0 dans l'outil (avec E1).
+questionnaire V1.0 aligne Q2 sur L-09 et remplace Q3 par le moment d'ensoleillement. Questionnaire V1.0 repris dans
+l'outil en 0.7.0 (avec E1).
 
 Q2 propose « RDC / 1er étage / 2ème étage / etc. » ; l'outil propose RDC, 1er, 2e, 3e étage ou plus. Q3 ne
 propose que 4 orientations (contre 8 dans la grille d'audit) et pas de « Je ne sais pas ». **Sans incidence

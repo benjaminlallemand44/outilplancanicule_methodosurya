@@ -164,7 +164,16 @@ def valider(donnees: dict) -> tuple[dict, list[str]]:
     if a is not None and not isinstance(a, dict):
         notes.append("Bloc « audit » (identification) illisible : ignoré.")
     out = {"audit": {str(k): str(v)[:300] for k, v in (a if isinstance(a, dict) else {}).items()
-                     if isinstance(v, (str, int, float)) and not isinstance(v, bool)}}
+                     if isinstance(v, (str, int, float)) and not isinstance(v, bool)
+                     and k not in ("batiments_questionnaire", "jours_chauds")}}
+    a = a if isinstance(a, dict) else {}
+    if isinstance(a.get("batiments_questionnaire"), list):  # Q1-bis : noms d'usage des bâtiments
+        bats = [str(x).strip()[:60] for x in a["batiments_questionnaire"] if isinstance(x, str) and x.strip()][:20]
+        if bats:
+            out["audit"]["batiments_questionnaire"] = bats
+    jc = a.get("jours_chauds")
+    if isinstance(jc, (int, float)) and not isinstance(jc, bool) and 0 <= jc <= 366:
+        out["audit"]["jours_chauds"] = int(jc)
     b = d.get("batiment") or {}
     out["batiment"] = _entite({k: v for k, v in b.items() if k != "toitures_sup"}, QUESTIONS["batiment"], "Bâtiment",
                               notes, garder=())
@@ -219,7 +228,7 @@ def valider(donnees: dict) -> tuple[dict, list[str]]:
     reps = []
     for i, r in enumerate(d.get("questionnaires") or [], start=1):
         r2 = {k: v for k, v in r.items() if k in ("_id", "source", "horodatage")}
-        for k, v in QU.normaliser(r).items():  # anciennes réponses à Q20 (E5)
+        for k, v in QU.normaliser(r).items():  # réponses antérieures au questionnaire V1.0 converties
             if k in QU.PAR_CODE:
                 v2 = _valeur(QU.PAR_CODE[k], v, f"Questionnaire {i}", notes)
                 if v2 is not None:

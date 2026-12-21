@@ -554,7 +554,7 @@ def _codes_alertes(x) -> list[str]:
     return list(dict.fromkeys(codes))
 
 
-def _alertes(res, S, titre="4. Alertes et points de vigilance", saut=True):
+def _alertes(res, S, titre="4. Alertes et points de vigilance", saut=True, d=None):
     el = ([PageBreak()] if saut else []) + [Titre1(titre, S["h1"]),
           Paragraph("Le type d'alerte (AL / VA) est proposé par l'outil d'après le tableau « Limites déclenchant une "
                     "alerte maîtrise d'œuvre » de la méthode SURYA.", S["petit"])]
@@ -566,7 +566,11 @@ def _alertes(res, S, titre="4. Alertes et points de vigilance", saut=True):
                 concernes[a].append(nom(x, i, defaut))
     for a in res.get("alertes_batiment", []):  # V3 : alerte générale (AM-AL)
         concernes[a] = ["tout le bâtiment"]
-    if not concernes:
+    usagers = []
+    if d and d.get("questionnaires"):  # note SURYA du 20/12/2026 : alertes du questionnaire dans la liste
+        from . import questionnaire as QU
+        usagers = QU.par_effet(QU.matrice(d["questionnaires"], res, d)).get(QU.ALERTE, [])
+    if not concernes and not usagers:
         el.append(Paragraph("Aucune alerte.", S["base"]))
         return el
     ordre = {"AL": 0, "VA": 1, "INFO": 2}
@@ -575,6 +579,10 @@ def _alertes(res, S, titre="4. Alertes et points de vigilance", saut=True):
         typ = TYPES_ALERTE.get(a, "INFO")
         data.append([Paragraph(f"<b>{_t(LIBELLES_TYPE[typ])}</b>", S["cellule"]), Paragraph(a, S["cellule"]),
                      Paragraph(_t(REGLES[a]["regle"]), S["cellule"]), Paragraph(_t(", ".join(concernes[a])), S["cellule"])])
+    for l in usagers:
+        data.append([Paragraph("<b>Questionnaire usagers</b>", S["cellule"]), Paragraph(l["id"], S["cellule"]),
+                     Paragraph(_t(f"{l['ressenti']} ({l['usagers']}). {l['commentaire'] or l['effet_attendu']}"), S["cellule"]),
+                     Paragraph("tout l'établissement", S["cellule"])])
     el.append(_tableau(data, [30 * mm, 17 * mm, 88 * mm, 45 * mm]))
     return el
 
@@ -637,59 +645,73 @@ def _table_reponses(lignes, S):
     return _tableau(data, [110 * mm, 70 * mm], style, entete=False) if data else Spacer(1, 1)
 
 
-def _indicateurs_usagers(syn, S):
-    from . import questionnaire as QU
-
-    ind = syn["indicateurs"]
-    data = [[Paragraph(h, S["entete"]) for h in ("Indicateur", "Valeur", "Répondants")]]
-    for cle_i, lib in (("sensation_moyenne", "Sensation thermique moyenne (Q4), de −3 très froide à +3 très chaude"),
-                       ("preference_moyenne", "Préférence moyenne (Q6), de −3 beaucoup plus froide à +3 beaucoup plus chaude")):
-        v = ind[cle_i]
-        data.append([Paragraph(_t(lib), S["cellule"]), Paragraph("—" if v is None else _dec(v, signe=True, decimales=1), S["cellule"]), ""])
-    for cle_i, lib in QU.LIBELLES_INDICATEURS.items():
-        v = ind[cle_i]
+def _reference_usagers(syn, S):
+    """État de référence (Q4 à Q7, ISO 10551), moyennes et effectifs."""
+    data = [[Paragraph(h, S["entete"]) for h in ("Jugement (ISO 10551)", "Moyenne", "Répondants")]]
+    for code, lib, signe in (("Q4", "Perception de la température (Q4), de −3 très froide à +3 très chaude", True),
+                             ("Q5", "Évaluation du confort (Q5), de 0 confortable à 4 extrêmement inconfortable", False),
+                             ("Q6", "Préférence (Q6), de −3 beaucoup plus froide à +3 beaucoup plus chaude", True),
+                             ("Q7", "Tolérance (Q7), de 0 tolérable à 4 impossible à tolérer", False)):
+        v = syn["reference"][code]
         data.append([Paragraph(_t(lib), S["cellule"]),
-                     Paragraph("—" if v["part"] is None else f"<b>{v['part']:.0%}</b>", S["cellule"]),
-                     Paragraph(f"{v['nb']} / {v['sur']}", S["cellule"])])
+                     Paragraph("—" if v["moyenne"] is None else _dec(v["moyenne"], signe=signe, decimales=1), S["cellule"]),
+                     Paragraph(str(v["sur"]), S["cellule"])])
     return _tableau(data, [120 * mm, 25 * mm, 35 * mm])
 
 
 def _usagers(d, res, S, num):
-    """Ressenti des usagers rapproché des résultats de la visite (matrice de correspondance)."""
+    """Ressenti des usagers (note de SURYA du 20/12/2026) : aucun statut n'est modifié ; effectifs, matrice de
+    correspondance, alertes, points à vérifier, leviers d'usage, informations."""
     from . import questionnaire as QU
 
     reponses = d.get("questionnaires") or []
-    m = QU.matrice(reponses, res)
-    syn, ind = m["synthese"], m["synthese"]["indicateurs"]
-    el = [PageBreak(), Titre1(f"{num}. Ressenti des usagers et résultats de la visite", S["h1"]),
-          Paragraph(f"Questionnaire confort estival : <b>{syn['repondants']} répondant(s)</b>, synthèse pour l'ensemble "
-                    "de l'établissement. Enquête déclarative ponctuelle : elle ne remplace pas une campagne de mesures ; "
-                    "elle sert à confirmer ou à interroger les préconisations de la visite.", S["base"])]
-    if syn["repondants"] < QU.MIN_REPONDANTS:
-        el.append(Paragraph(f"Moins de {QU.MIN_REPONDANTS} réponses : synthèse non interprétable.", S["base"]))
-    cles = [("trop_chaud_souvent", "ont trop chaud souvent ou très souvent"),
-            ("inconfort", "jugent l'ambiance inconfortable"),
-            ("soleil_gene", "sont gênés par le soleil direct"),
-            ("fenetres_fermees_nuit", "ne peuvent pas laisser les fenêtres ouvertes la nuit")]
-    chiffres = [(f"{ind[c]['part']:.0%}", lib) for c, lib in cles if ind[c]["part"] is not None]
-    if chiffres:
-        el += [Spacer(1, 3 * mm), _chiffres_cles(chiffres, S), Spacer(1, 2 * mm)]
-    el.append(Paragraph("Ce que le ressenti confirme ou interroge", S["h2"]))
-    el.append(Paragraph(f"Chaque ressenti est jugé « signalé » à partir de {m['seuil']:.0%} des répondants et rapproché "
-                        "des statuts de la visite pour l'ensemble des locaux (matrice proposée, à valider). "
-                        "<b>Cohérent</b> : ressenti et préconisation concordent. <b>À vérifier</b> : contradiction entre "
-                        "le ressenti et la visite. <b>Non corroboré</b> : préconisation sans ressenti signalé (elle reste "
-                        "valable).", S["petit"]))
-    couleurs = {QU.COHERENT: "#5bba50", QU.A_VERIFIER: "#ff5400", QU.NON_CORROBORE: "#e0e6de", QU.NON_EVALUABLE: "#ffffff"}
-    data = [[Paragraph(h, S["entete"]) for h in ("Croisement", "Usagers", "Audit", "Résultat", "Commentaire")]]
+    m = QU.matrice(reponses, res, d)
+    syn = m["synthese"]
+    effets = QU.par_effet(m)
+    el = [PageBreak(), Titre1(f"{num}. Ressenti des usagers", S["h1"]),
+          Paragraph(f"Questionnaire confort estival (version 1.0) : <b>{syn['repondants']} répondant(s)</b>. Le "
+                    "questionnaire <b>ne modifie aucun statut</b> : les statuts restent produits par la grille, à partir "
+                    "des constats de l'auditeur. Les réponses confirment des préconisations, signalent des points à "
+                    "vérifier, déclenchent des alertes ou des leviers d'usage. Résultats en effectifs ; l'auditeur juge "
+                    "de leur pertinence.", S["base"])]
+    jc = (d.get("audit") or {}).get("jours_chauds")
+    if jc is not None:
+        el.append(Paragraph(f"Été de l'enquête : {jc} jour(s) chaud(s).", S["petit"]))
+    el += [Paragraph("État de référence", S["h2"]),
+           Paragraph("Mesure de l'inconfort comparable dans le temps (avant / après travaux, sur la même période) et "
+                     "d'une école à l'autre.", S["petit"]), _reference_usagers(syn, S)]
+    if len(syn["parties"]) > 1:
+        data = [[Paragraph(h, S["entete"]) for h in ("Partie de bâtiment", "Répondants", "Inconfort déclaré", "Sensation (Q4)")]]
+        data += [[Paragraph(_t(p["partie"]), S["cellule"]), Paragraph(str(p["repondants"]), S["cellule"]),
+                  Paragraph(str(p["inconfort"]), S["cellule"]),
+                  Paragraph("—" if p["sensation"] is None else _dec(p["sensation"], signe=True, decimales=1), S["cellule"])]
+                 for p in syn["parties"]]
+        el += [Paragraph("Avis par partie de bâtiment", S["h2"]), _tableau(data, [80 * mm, 30 * mm, 35 * mm, 35 * mm])]
+    el.append(Paragraph("Matrice de correspondance", S["h2"]))
+    el.append(Paragraph("<b>Confirmé</b> : le ressenti recoupe la préconisation. <b>Écart à expliquer</b> : ressenti marqué "
+                        "sans préconisation correspondante, ou préconisation dont une condition de réussite est contredite "
+                        "par les pratiques. <b>Non perçu</b> : préconisation sans ressenti correspondant (ce n'est pas une "
+                        "incohérence : l'audit anticipe les canicules). <b>Non évaluable</b> : pas de réponse, ou audit "
+                        "trop incomplet.", S["petit"]))
+    couleurs = {QU.CONFIRME: "#5bba50", QU.ECART: "#ff5400", QU.NON_PERCU: "#e0e6de"}
+    data = [[Paragraph(h, S["entete"]) for h in ("Ligne", "Usagers", "Audit", "Résultat", "Effets")]]
     style = []
     for l in m["lignes"]:
         data.append([Paragraph(f"<b>{l['id']}</b> {_t(l['ressenti'])}", S["cellule"]), Paragraph(_t(l["usagers"]), S["cellule"]),
                      Paragraph(_t(l["audit"]), S["cellule"]), Paragraph(f"<b>{_t(l['resultat'])}</b>", S["cellule"]),
-                     Paragraph(_t(l["commentaire"]), S["cellule"])])
-        style.append(("BACKGROUND", (3, len(data) - 1), (3, len(data) - 1), colors.HexColor(couleurs[l["resultat"]])))
-    el.append(_tableau(data, [34 * mm, 30 * mm, 28 * mm, 22 * mm, 66 * mm], style))
+                     Paragraph(_t(", ".join(l["effets"]) or "—"), S["cellule"])])
+        if l["resultat"] in couleurs:
+            style.append(("BACKGROUND", (3, len(data) - 1), (3, len(data) - 1), colors.HexColor(couleurs[l["resultat"]])))
+    el.append(_tableau(data, [44 * mm, 26 * mm, 50 * mm, 24 * mm, 36 * mm], style))
     el.append(Paragraph(f"<b>{_t(QU.texte_indicateur(m))}</b>", S["base"]))
+    for effet, titre in ((QU.ALERTE, "Alertes issues du questionnaire"), (QU.POINT_A_VERIFIER, "Points à vérifier"),
+                         (QU.LEVIER, "Leviers d'usage et sensibilisation (usages et sobriété)"),
+                         (QU.INFORMATION, "Informations")):
+        if effets.get(effet):
+            el.append(Paragraph(titre, S["h2"]))
+            el += [Paragraph(f"<b>{l['id']}</b> {_t(l['ressenti'])} ({_t(l['usagers'])})"
+                             + (f" : {_t(l['commentaire'])}" if l["commentaire"] else "."), S["puce"], bulletText="n")
+                   for l in effets[effet]]
     if syn["remarques"]:
         el.append(Paragraph("Remarques libres (extraits)", S["h2"]))
         freq = Counter(" ".join(t.split()) for t in syn["remarques"])
@@ -701,23 +723,24 @@ def _usagers(d, res, S, num):
 
 
 def _usagers_detail(d, S, titre):
-    """Annexe : indicateurs complets et répartition des réponses."""
+    """Annexe : répartition des réponses, en effectifs."""
     from . import questionnaire as QU
 
     syn = QU.synthese(d.get("questionnaires") or [])
     el = [PageBreak(), Titre1(titre, S["h1"]),
-          Paragraph(f"{syn['repondants']} répondant(s), synthèse pour l'ensemble de l'établissement.", S["base"]),
-          Paragraph("Indicateurs", S["h2"]), _indicateurs_usagers(syn, S), Paragraph("Répartition des réponses", S["h2"])]
-    for code in ("Q4", "Q5", "Q21", "Q8", "Q10", "Q22", "Q11", "Q12", "Q15", "Q13", "Q16", "Q18", "Q19", "Q20"):
+          Paragraph(f"{syn['repondants']} répondant(s). Effectifs par réponse.", S["base"]),
+          Paragraph("Répartition des réponses", S["h2"])]
+    for code in QU.COLONNES:
+        if code not in syn["repartition"]:
+            continue
         q = QU.PAR_CODE[code]
         rep_q = syn["repartition"][code]
         if not rep_q["repondants"]:
             continue
-        lignes = [[Paragraph(_t(o), S["cellule"]), Paragraph(str(n), S["cellule"]),
-                   Paragraph(f"{n / rep_q['repondants']:.0%}", S["cellule"])] for o, n in rep_q["comptes"].items()]
+        lignes = [[Paragraph(_t(o), S["cellule"]), Paragraph(str(n), S["cellule"])] for o, n in rep_q["comptes"].items()]
         bloc = [Paragraph(f"{QU.code_affiche(code)}. {_t(q['libelle'])} <font color='#555555'>({rep_q['repondants']} répondant(s)"
                           f"{', plusieurs réponses possibles' if q['type'] == 'multi' else ''})</font>", S["h3"]),
-                _tableau(lignes, [110 * mm, 20 * mm, 20 * mm], entete=False)]
+                _tableau(lignes, [130 * mm, 20 * mm], entete=False)]
         el.append(KeepTogether(bloc))
     if syn["remarques"]:
         el.append(Paragraph("Remarques libres", S["h2"]))
@@ -998,21 +1021,15 @@ def _bilan(res: dict, d: dict) -> list[dict]:
     return sorted(out, key=lambda b: -b["score"])
 
 
-def _ressentis_par_solution(d: dict) -> dict:
-    """{solution: [« soleil direct gênant (64 %) », …]} pour les ressentis signalés par les usagers."""
+def _ressentis_par_solution(d: dict, res: dict | None = None) -> dict:
+    """{solution: [« gêne liée à l'ensoleillement direct (5 répondants sur 7) »]} : effet « Confirmation » de la
+    matrice (mention « confirmé par les usagers » sur la préconisation)."""
     from . import questionnaire as QU
 
     reponses = d.get("questionnaires") or []
-    if len(reponses) < QU.MIN_REPONDANTS:
+    if not reponses:
         return {}
-    ind = QU.synthese(reponses)["indicateurs"]
-    out = defaultdict(list)
-    for _, ressenti, cle, solutions, _ in QU.MATRICE:
-        i = ind[cle]
-        if solutions and i["part"] is not None and i["sur"] >= QU.MIN_REPONDANTS and i["part"] >= QU.SEUIL_SIGNAL:
-            for sol in solutions:
-                out[sol].append(f"{ressenti[0].lower() + ressenti[1:]} ({i['part']:.0%})")
-    return out
+    return QU.confirmations_par_solution(QU.matrice(reponses, res if res is not None else moteur.calculer(d), d))
 
 
 def _lieux(entites, n=3) -> str:
@@ -1099,7 +1116,7 @@ def _synthese_decision(d, res, S):
     """Page 1 : le bâtiment en bref, les solutions principales et les points de vigilance."""
     audit = d.get("audit") or {}
     bil = _bilan(res, d)
-    usagers = _ressentis_par_solution(d)
+    usagers = _ressentis_par_solution(d, res)
     per = _perimetre(d, res)
     n_pistes = 4 if d.get("questionnaires") else 3  # numéros des parties citées
     el = [Titre1("1. Synthèse", S["h1"])]
@@ -1128,9 +1145,9 @@ def _synthese_decision(d, res, S):
                 (f"{nb_al}", "alertes maîtrise d'œuvre")]
     if d.get("questionnaires"):
         from . import questionnaire as QU
-        i = QU.synthese(d["questionnaires"])["indicateurs"]["trop_chaud_souvent"]
-        if i["part"] is not None:
-            chiffres.append((f"{i['part']:.0%}", "des usagers ont trop chaud souvent ou très souvent"))
+        e = QU.effectif([QU.nettoyer(r) for r in d["questionnaires"]], "M-22")
+        if e["sur"]:
+            chiffres.append((f"{e['nb']} / {e['sur']}", "répondants déclarent un inconfort marqué"))
     if per["surface"] and len(chiffres) < 4:
         chiffres.append((f"{_dec(per['surface'])} m²", "de locaux visités"))
     el += [Spacer(1, 3 * mm), _chiffres_cles(chiffres, S), Spacer(1, 1 * mm)]
@@ -1188,11 +1205,12 @@ def _synthese_decision(d, res, S):
                      f"lève la réserve (partie {n_pistes + 1}).")
     if d.get("questionnaires"):
         from . import questionnaire as QU
-        m = QU.matrice(d["questionnaires"], res)
-        for l in m["lignes"]:
-            if l["resultat"] == QU.A_VERIFIER:
-                puces.append(f"Ressenti des usagers à rapprocher de la visite : {_t(l['ressenti'][0].lower() + l['ressenti'][1:])} "
-                             f"({_t(l['usagers'])}), voir partie 3.")
+        m = QU.matrice(d["questionnaires"], res, d)
+        ecarts = [l for l in m["lignes"] if l["resultat"] == QU.ECART]
+        if ecarts:
+            puces.append("Écarts à expliquer entre le ressenti des usagers et la visite : "
+                         + " ; ".join(f"{_t(l['ressenti'][0].lower() + l['ressenti'][1:])} ({_t(l['usagers'])})"
+                                      for l in ecarts[:3]) + (" ; …" if len(ecarts) > 3 else "") + ", voir partie 3.")
     if not puces:
         puces.append("Aucune alerte de maîtrise d'œuvre ni donnée manquante.")
     el += [Paragraph(p, S["puce"], bulletText="n") for p in puces[:5]]
@@ -1298,7 +1316,7 @@ def _presentation(d, res, S):
 def _pistes(d, res, S, num):
     """Pistes d'action rédigées, rangées par étape de mise en œuvre puis par personnes concernées."""
     bil = [b for b in _bilan(res, d) if b["engager"] or b["valider"] or b["completer"]]
-    usagers = _ressentis_par_solution(d)
+    usagers = _ressentis_par_solution(d, res)
     el = [PageBreak(), Titre1(f"{num}. Pistes d'action, dans l'ordre de mise en œuvre", S["h1"]),
           Paragraph("Ordre proposé, en trois étapes, de la plus simple à la plus lourde. Dans chaque étape, les "
                     "solutions sont classées par nombre de personnes concernées. <b>À engager</b> : statut Recommandé "
@@ -1360,7 +1378,7 @@ def _bloc_piste(b, eng, val, com, usagers, ph, S):
         txt = "; ".join(reste)
         bloc.append(Paragraph(_t(txt[0].upper() + txt[1:] + "."), S["petit"]))
     if usagers.get(b["solution"]):
-        bloc.append(Paragraph(f"<font color='#0a17a6'>Ressenti des usagers : {_t(', '.join(usagers[b['solution']]))}.</font>",
+        bloc.append(Paragraph(f"<font color='#0a17a6'>Confirmé par les usagers : {_t(', '.join(usagers[b['solution']]))}.</font>",
                               S["petit"]))
     return bloc
 
@@ -1444,7 +1462,7 @@ def generer_pdf(donnees: dict, complet: bool = True, photos: dict | None = None)
         el = _entete_resultats(audit, res, S)
         if res["locaux"] or res["espaces"]:
             el += _synthese(res, S, "Statuts par solution", saut=False)
-            el += [CondPageBreak(60 * mm)] + _alertes(res, S, "Alertes", saut=False) + [Spacer(1, 4 * mm)]
+            el += [CondPageBreak(60 * mm)] + _alertes(res, S, "Alertes", saut=False, d=donnees) + [Spacer(1, 4 * mm)]
             el += _donnees_manquantes(res, S, "Données manquantes")
         else:
             el.append(Paragraph("Aucun local ni espace extérieur n'a été saisi.", S["base"]))
@@ -1472,7 +1490,7 @@ def generer_pdf(donnees: dict, complet: bool = True, photos: dict | None = None)
     if entites:
         el += _synthese(res, S, titre_a("Statuts par local et par espace"))
         el += _plan_action(res, donnees, S, titre_a("Plan d'action détaillé"))
-        el += _alertes(res, S, titre_a("Alertes"))
+        el += _alertes(res, S, titre_a("Alertes"), d=donnees)
         el += [PageBreak()] + _donnees_manquantes(res, S, titre_a("Données manquantes"))
     if usagers:
         el += _usagers_detail(donnees, S, titre_a("Questionnaire usagers : résultats détaillés"))

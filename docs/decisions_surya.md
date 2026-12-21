@@ -28,8 +28,8 @@ sont détaillés dans la version à jour de ce document.
 - **Restent ouverts** : A3 et A4 (partie ouverte), C1, E1, E3, G1, G3, G4, H1, H2 ; B10 et C6 sont traités comme
   des questions d'outil (partie 5).
 - **Questionnaire usagers** : nous retenons le principe de votre note du 20/12/2026 : **les réponses ne modifient
-  aucun statut** ; pas de nombre minimal de réponses ; résultats en effectifs. La matrice de la note sera intégrée
-  dans une prochaine version de l'outil.
+  aucun statut** ; pas de nombre minimal de réponses ; résultats en effectifs. La matrice de la note est intégrée dans l'outil (version 0.7.0) ;
+  nous vous demandons de valider les choix d'interprétation listés en partie 6.
 
 ## 1. Vos réponses du 20/12/2026 : points tranchés
 
@@ -161,7 +161,7 @@ et « Diagnostic complet »).
 |---|---|
 | Saisie | Parcours guidé, mode pas à pas ou fiches à onglets, modifiable à tout moment. Avertir sans bloquer ; étape Vérification avant les documents. Ordre : Bâtiment, Locaux, Espaces extérieurs, puis Façades. |
 | Réglages | Seuils, import et export dans un menu « Réglages » discret. |
-| Questionnaire usagers | Questionnaire en ligne ou import d'un fichier au même format ; synthèse pour tout l'établissement (pas de rattachement aux locaux) ; matrice de correspondance proposée par l'outil (E1 : les réponses ne changent aucun statut ; la matrice de la note V1.0 du 20/12/2026 reste à intégrer). |
+| Questionnaire usagers | Questionnaire en ligne ou import d'un fichier au même format ; synthèse pour tout l'établissement (pas de rattachement aux locaux) ; matrice de correspondance proposée par l'outil (E1 : les réponses ne changent aucun statut ; matrice M-01 à M-22 de la note V1.0 du 20/12/2026, intégrée en 0.7.0 ; voir partie 6). |
 | Compte rendu | Orienté décision : synthèse en une page, présentation du bâtiment, rapprochement usagers / visite, détail en annexe. |
 | Base de données et comptes | Supabase, hébergée à Paris, offre gratuite pour la phase de test ; sans compte, rien n'est enregistré ; inscriptions ouvertes à tous. |
 | Conservation | Audits et photos : 3 ans après la dernière modification (ouvrir un audit le conserve 3 ans de plus, rappel un mois avant). Questionnaire ouvert 90 jours ; réponses brutes conservées 12 mois. Comptes supprimés après 3 ans sans connexion. Purge hebdomadaire. |
@@ -180,6 +180,29 @@ et « Diagnostic complet »).
   les onglets de la cour, ajout de plusieurs photos à la fois, import de plan, vue aérienne, périmètre des
   monuments historiques). Nous y répondrons dans l'outil.
 - **Questionnaire usagers V1.0 et matrice de correspondance** : principe retenu (aucun effet sur les statuts) ; la
-  proposition par local du 10/12/2026 n'est pas retenue sous cette forme. Intégration dans l'outil à venir, avec
-  Q1-bis et l'affichage en effectifs. E1 est tranché sur le principe ; F8 devient sans objet.
+  proposition par local du 10/12/2026 n'est pas retenue sous cette forme. Intégré en 0.7.0, avec
+  Q1-bis et l'affichage en effectifs (choix d'interprétation en partie 6). E1 est tranché sur le principe ; F8 devient sans objet.
 - **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, B9, C3, F6, F10, G2, G5.
+
+## 6. Questionnaire usagers : choix d'interprétation de la note du 20/12/2026
+
+La note donne, pour chaque ligne, les questions, les préconisations et l'effet attendu, mais pas toujours le seuil
+qui fait compter un répondant. Voici ce que l'outil applique ; **merci de nous dire si un choix ne vous convient
+pas**.
+
+| Sujet | Choix de l'outil |
+|---|---|
+| Répondant « gêné » (M-01, M-02) | Q9 « Assez gênant » ou plus. |
+| M-03 (stores peu utilisés) | Q12 « Jamais » ou « Rarement », ou « Je n'y pense pas ». |
+| M-07 (surchauffe en fin de journée) | Q10 « Souvent » ou plus, ou Q22 « fin d'après-midi ». |
+| M-16 (après-midi) | Q22 ou Q3 « après-midi ». |
+| M-18 (dernier niveau) | Répondant au dernier niveau (L-09) qui déclare une gêne. |
+| M-19 (restauration, bureau) | Salle de restauration ou bureau (Q1) avec un inconfort déclaré. |
+| M-22 (inconfort global) | Q4 « Chaude » ou plus, Q5 « Inconfortable » ou plus, Q7 « Peu tolérable » ou plus, Q21 « Souvent » ou plus, ou Q23 « Assez gênant » ou plus. |
+| M-01 (exposition) | Le moment de Q3 est rapproché des murs de l'audit : matin → E, SE, NE ; midi → S, SE, SO ; après-midi → O, SO, NO. |
+| M-14 | Rapproché de la procédure d'ouverture nocturne (B-29). |
+| M-17 (partie plus chaude) | Partie dont la sensation moyenne (Q4) dépasse celle de l'établissement, s'il y a au moins deux parties ; rapprochement par niveau (L-09). |
+| Solution « préconisée » | Recommandé, À optimiser ou Sous réserve, sauf « Sous réserve » faute de données (alors « Non évaluable »). |
+| Lignes sans résultat de cohérence | Une ligne qui n'a qu'un levier, un point à vérifier ou une information affiche « — » et n'entre pas dans l'indicateur. |
+| Anciennes réponses | Les réponses Q1, Q2 (étages) et Q3 (orientations) de l'ancien format sont retirées à la lecture ; l'option « Autre équipement » de Q20 aussi. |
+

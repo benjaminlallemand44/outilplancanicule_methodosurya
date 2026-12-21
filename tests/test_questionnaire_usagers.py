@@ -1,5 +1,6 @@
-"""Partie F — questionnaire usagers : import CSV, aller-retour, questions conditionnelles, synthèse,
-matrice de correspondance (docs/points_a_trancher.md § E1) et partie « Ressenti des usagers » du PDF."""
+"""Questionnaire usagers V1.0 (20/12/2026) : import CSV, aller-retour, questions conditionnelles, synthèse en
+effectifs, matrice de correspondance M-01 à M-22 de la note de SURYA du 20/12/2026 et partie « Ressenti des usagers »
+du PDF. Le questionnaire ne modifie aucun statut."""
 from __future__ import annotations
 
 import copy
@@ -12,6 +13,7 @@ import pytest
 
 import sorties
 from cas_base import RACINE, moteur
+from surya.moteur import REFERENTIEL
 from surya import questionnaire as QU
 from surya.rapport import generer_pdf
 
@@ -36,10 +38,10 @@ def _csv(lignes, sep=";", entetes=None):
     return out.getvalue()
 
 
-R1 = {"Q1": "Classe 2", "Q4": "Chaude", "Q5": "Inconfortable", "Q11": "Stores intérieurs ; Rideaux", "Q12": "Rarement",
+R1 = {"Q1": "Classe", "Q4": "Chaude", "Q5": "Inconfortable", "Q11": "Stores intérieurs ; Rideaux", "Q12": "Rarement",
       "Q13": "Elles gênent la ventilation ou l'aération (claquent, bloquent l'ouverture des fenêtres) ; Je n'y pense pas",
       "Q24": "Trop chaud l'après-midi ; « vraiment »"}
-ATTENDU_R1 = {"Q1": "Classe 2", "Q4": "Chaude", "Q5": "Inconfortable", "Q11": ["Stores intérieurs", "Rideaux"],
+ATTENDU_R1 = {"Q1": "Classe", "Q4": "Chaude", "Q5": "Inconfortable", "Q11": ["Stores intérieurs", "Rideaux"],
               "Q12": "Rarement",
               "Q13": ["Elles gênent la ventilation ou l'aération (claquent, bloquent l'ouverture des fenêtres)",
                       "Je n'y pense pas"], "Q24": "Trop chaud l'après-midi ; « vraiment »"}
@@ -90,7 +92,7 @@ def test_accents_apostrophes_casse():
 
 def test_reponses_hors_liste_signalees():
     r, av = QU.lire_csv("Q4;Q11;Q20\nBrûlante;\"Rideaux ; Parasol\";Oui, un ventilateur d'appoint mobile\n")
-    assert r == [{"Q11": ["Rideaux"], "Q20": ["Ventilateur d'appoint mobile"]}]  # ancienne réponse convertie (E5)
+    assert r == [{"Q11": ["Rideaux"], "Q20": ["Oui, un ventilateur d'appoint mobile"]}]
     assert len(av) == 2 and "Brûlante" in av[0] and "Parasol" in av[1]
 
 
@@ -160,8 +162,6 @@ def test_export_reimport_synthese_identique():
     reps = QU.lire_csv(MODELE)[0]
     reps2 = QU.lire_csv(QU.vers_csv(reps).encode("utf-8-sig"))[0]
     assert QU.synthese(reps2) == QU.synthese(reps)
-    res = moteur.calculer(EXEMPLE)
-    assert QU.matrice(reps2, res) == QU.matrice(reps, res)
 
 
 # ------------------------------------------------------------------ questions conditionnelles
@@ -170,10 +170,10 @@ def test_export_reimport_synthese_identique():
     ({"Q11": ["Aucune"]}, {"Q12": False, "Q14": False, "Q15": False}),
     ({"Q11": ["Je ne sais pas"]}, {"Q12": False}),
     ({"Q11": ["Aucune", "Je ne sais pas"]}, {"Q12": False}),
-    ({"Q11": ["Rideaux"]}, {"Q12": True, "Q13": False, "Q14": True, "Q15": True}),
-    ({"Q11": ["Rideaux"], "Q12": "Rarement"}, {"Q13": True}),
-    ({"Q11": ["Rideaux"], "Q12": "Jamais"}, {"Q13": True}),
-    ({"Q11": ["Rideaux"], "Q12": "Parfois"}, {"Q13": False}),
+    ({"Q11": ["Rideaux"]}, {"Q12": True, "Q13": True, "Q14": True, "Q15": True}),
+    ({"Q11": ["Rideaux"], "Q12": "Souvent"}, {"Q13": True}),  # V1.0 : Q13 posée à tous ceux qui ont des protections
+    ({}, {"Q9": False}), ({"Q8": "Jamais"}, {"Q9": False}), ({"Q8": "Rarement"}, {"Q9": True}),
+    ({}, {"Q17b": True, "Q1-bis": True}),
     ({"Q16": ["Jamais"]}, {"Q17": True}),
     ({"Q16": ["Avant les cours"]}, {"Q17": True}),
     ({"Q16": ["Avant les cours", "Pendant les cours"]}, {"Q17": False}),
@@ -191,63 +191,93 @@ def test_reponse_masquee_ni_conservee_ni_comptee():
 def test_reponse_masquee_non_comptee_dans_la_synthese():
     """La synthèse ne compte pas les réponses à des questions masquées (correctif ANO-19)."""
     reps = [{"Q11": ["Aucune"], "Q12": "Jamais"}] * 3
-    assert QU.synthese(reps)["indicateurs"]["protections_peu_utilisees"]["sur"] == 0
+    assert QU.synthese(reps)["repartition"]["Q12"]["repondants"] == 0
 
 
-# ------------------------------------------------------------------ synthèse (jeu construit à la main)
+# ------------------------------------------------------------------ questionnaire V1.0
+def test_v1_questions_et_listes():
+    """Questions de la V1.0 : Q1 et Q2 reprennent L-02 et L-09, Q3 le moment d'ensoleillement, Q1-bis et Q17b."""
+    assert QU.COLONNES[:4] == ["Q1", "Q1-bis", "Q2", "Q3"] and "Q17b" in QU.COLONNES and len(QU.QUESTIONS) == 26
+    assert "Bureau, salle des maîtres, salle de réunion" in OPT["Q1"]
+    niveaux = next(q["options"] for t in REFERENTIEL["locaux"] for q in t["questions"] if q.get("code") == "L-09")
+    assert OPT["Q2"] == niveaux
+    assert OPT["Q3"] == ["Le matin", "Vers midi", "L'après-midi", "Jamais", "Je ne sais pas"]
+    assert "Aucune difficulté" in OPT["Q13"] and OPT["Q20"][0] == "Non"
+    assert "ni nom ni salle précise" in QU.PAR_CODE["Q24"]["libelle"]
+
+
+def test_q1bis_seulement_avec_plusieurs_batiments():
+    assert not QU.visible_batiments([]) and not QU.visible_batiments(["Bâtiment A"])
+    assert QU.visible_batiments(["Bâtiment A", "Extension"])
+    assert QU.options_q1bis(["A", " ", "B"]) == ["A", "B", "Je ne sais pas"]
+
+
+def test_csv_entetes_v1():
+    r, av = QU.lire_csv("Q1-bis;Q17b;Q2\nExtension;Oui;Dernier niveau\n")
+    assert r == [{"Q1-bis": "Extension", "Q17b": "Oui", "Q2": "Dernier niveau"}] and not av
+    r, av = QU.lire_csv("Q1 bis - Dans quel bâtiment;Q17b - Certaines fenêtres\nA;Non\n")
+    assert r == [{"Q1-bis": "A", "Q17b": "Non"}] and not av
+
+
+def test_anciennes_reponses_converties_ou_retirees():
+    """Réponses enregistrées avant la V1.0 : Q20 convertie ; Q1 (texte libre), Q2 (étages), Q3 (orientation) retirées
+    si elles ne figurent pas dans les nouvelles listes ; anciens en-têtes Q11.a à Q11.d lus comme Q12 à Q15."""
+    assert QU.normaliser({"Q20": ["Climatiseur mobile", "Aucun"]})["Q20"] == ["Oui, un climatiseur mobile"]
+    assert QU.normaliser({"Q20": ["Autre équipement"]}).get("Q20") is None
+    r = QU.normaliser({"Q1": "Salle de classe 2", "Q2": "1er étage", "Q3": "Sud", "Q4": "Chaude"})
+    assert r == {"Q4": "Chaude"}
+    assert QU.normaliser({"Q2": "RDC"}) == {"Q2": "RDC"}
+    assert QU.lire_csv("Q11;Q11.a;Q11.d\nRideaux;Jamais;Peu efficaces\n")[0] == \
+        [{"Q11": ["Rideaux"], "Q12": "Jamais", "Q15": "Peu efficaces"}]
+    assert QU.code_affiche("Q12") == "Q12"
+
+
+# ------------------------------------------------------------------ synthèse en effectifs
 JEU = [
-    {"Q4": "Très chaude", "Q5": "Inconfortable", "Q6": "Plus froide", "Q7": "Peu tolérable", "Q8": "Souvent",
-     "Q9": "Assez gênant", "Q10": "Souvent", "Q18": "Oui", "Q21": "Très souvent", "Q22": ["Toute la journée"],
-     "Q23": "Très gênant", "Q11": ["Stores intérieurs"], "Q12": "Jamais", "Q15": "Peu efficaces", "Q20": "Non"},
-    {"Q4": "Chaude", "Q5": "Légèrement inconfortable", "Q6": "Légèrement plus froide", "Q8": "Très souvent",
+    {"Q2": "Dernier niveau", "Q4": "Très chaude", "Q5": "Inconfortable", "Q6": "Plus froide", "Q7": "Peu tolérable",
+     "Q8": "Souvent", "Q9": "Assez gênant", "Q10": "Souvent", "Q18": "Oui", "Q21": "Très souvent",
+     "Q22": ["Toute la journée"], "Q23": "Très gênant", "Q11": ["Stores intérieurs"], "Q12": "Jamais",
+     "Q15": "Peu efficaces", "Q20": ["Non"]},
+    {"Q2": "RDC", "Q4": "Chaude", "Q5": "Légèrement inconfortable", "Q6": "Légèrement plus froide", "Q8": "Très souvent",
      "Q9": "Légèrement gênant", "Q10": "Parfois", "Q18": "Non, les fenêtres ne le permettent pas", "Q21": "Souvent",
      "Q22": ["En début d'après-midi"], "Q11": ["Stores intérieurs"], "Q12": "Souvent", "Q15": "Très efficaces"},
-    {"Q4": "Ni chaude ni froide", "Q5": "Confortable", "Q6": "Inchangée", "Q8": "Jamais", "Q10": "Jamais",
+    {"Q2": "RDC", "Q4": "Ni chaude ni froide", "Q5": "Confortable", "Q6": "Inchangée", "Q8": "Jamais", "Q10": "Jamais",
      "Q18": "Je ne sais pas", "Q21": "Rarement", "Q22": ["Dès l'arrivée le matin"], "Q11": ["Aucune"]},
     {"Q4": "Légèrement chaude", "Q5": "Très inconfortable", "Q8": "Parfois", "Q9": "Extrêmement gênant",
      "Q10": "Très souvent", "Q18": "Non, pour des raisons de sécurité (intrusion, nuisibles, pluie…)", "Q21": "Parfois",
      "Q22": ["En fin de matinée", "En fin d'après-midi"], "Q11": ["Rideaux"], "Q12": "Rarement",
-     "Q15": "Je ne sais pas / je ne les utilise pas", "Q20": "Oui, un climatiseur mobile"},
+     "Q15": "Je ne sais pas / je ne les utilise pas", "Q20": ["Oui, un climatiseur mobile"]},
     {"Q4": "Très froide", "Q6": "Beaucoup plus chaude", "Q8": "Très souvent", "Q9": "Très gênant", "Q21": "Jamais",
      "Q24": "RAS"},
-    {"Q1": "Bureau"},
+    {"Q1": "Bureau, salle des maîtres, salle de réunion"},
 ]
 
 
 def test_synthese_recalculee_a_la_main():
     s = QU.synthese(JEU)
-    i = s["indicateurs"]
     assert s["repondants"] == 6
-    assert i["sensation_moyenne"] == pytest.approx((3 + 2 + 0 + 1 - 3) / 5)          # 0,6
-    assert i["preference_moyenne"] == pytest.approx((-2 - 1 + 0 + 3) / 4)           # 0
-    assert (i["inconfort"]["nb"], i["inconfort"]["sur"]) == (2, 4)                  # Inconfortable, Très inconf.
-    assert (i["peu_tolerable"]["nb"], i["peu_tolerable"]["sur"]) == (1, 1)
-    assert (i["trop_chaud_souvent"]["nb"], i["trop_chaud_souvent"]["sur"]) == (2, 5)
-    assert (i["soleil_gene"]["nb"], i["soleil_gene"]["sur"]) == (2, 5)              # R1 et R5 (R2 : légèrement)
-    assert (i["air_lourd"]["nb"], i["air_lourd"]["sur"]) == (2, 4)
-    assert (i["protections_peu_utilisees"]["nb"], i["protections_peu_utilisees"]["sur"]) == (2, 3)
-    assert (i["protections_peu_efficaces"]["nb"], i["protections_peu_efficaces"]["sur"]) == (1, 2)  # « je ne sais pas » exclu
-    assert (i["fenetres_fermees_nuit"]["nb"], i["fenetres_fermees_nuit"]["sur"]) == (2, 4)
-    assert (i["chaleur_matin"]["nb"], i["chaleur_matin"]["sur"]) == (2, 4)
-    assert (i["chaleur_apres_midi"]["nb"], i["chaleur_apres_midi"]["sur"]) == (3, 4)
-    assert (i["gene_travail"]["nb"], i["gene_travail"]["sur"]) == (1, 1)
+    assert s["reference"]["Q4"] == {"moyenne": pytest.approx((3 + 2 + 0 + 1 - 3) / 5), "sur": 5}
+    assert s["reference"]["Q6"] == {"moyenne": pytest.approx((-2 - 1 + 0 + 3) / 4), "sur": 4}
     assert s["repartition"]["Q22"]["repondants"] == 4 and s["repartition"]["Q22"]["comptes"]["Toute la journée"] == 1
     assert s["remarques"] == ["RAS"]
+    reps = [QU.nettoyer(r) for r in JEU]
+    assert QU.effectif(reps, "M-01") == {"nb": 3, "sur": 5}   # Q9 au moins assez gênant parmi les répondants à Q8
+    assert QU.effectif(reps, "M-10") == {"nb": 2, "sur": 4}
+    assert QU.effectif(reps, "M-22") == {"nb": 3, "sur": 5}   # R1, R2 (chaude), R4 (très inconfortable)
+    assert QU.en_clair({"nb": 3, "sur": 5}) == "3 répondants sur 5" and QU.en_clair({"nb": 1, "sur": 1}) == "1 répondant sur 1"
 
 
-def test_synthese_dans_le_pdf_identique():
+def test_pdf_en_effectifs_sans_pourcentage():
     d = dict(copy.deepcopy(EXEMPLE), questionnaires=JEU)
     t = " ".join(sorties.texte(generer_pdf(d)).split())
-    s = QU.synthese(JEU)["indicateurs"]
-    assert "+0.6" in t or "+0,6" in t
-    for cle, lib in QU.LIBELLES_INDICATEURS.items():
-        v = s[cle]
-        if v["part"] is not None:
-            assert f"{v['part']:.0%}" in t and re.search(rf"\b{v['nb']} ?/ ?{v['sur']}\b", t), cle
-    assert "6 répondant(s)" in t
+    assert "ne modifie aucun statut" in t and "6 répondant(s)" in t
+    assert "3 répondants sur 5" in t
+    assert "Indicateur de cohérence" in t and "constat" in t
+    partie = t[t.index("Ressenti des usagers"):t.index("Pistes d'action")]
+    assert not re.search(r"\d+ ?%", partie)  # effectifs, jamais de pourcentage
 
 
-# ------------------------------------------------------------------ matrice de correspondance (§ E1)
+# ------------------------------------------------------------------ matrice de correspondance (note SURYA)
 def _res(locaux_statuts, etats=None):
     """Résultat d'audit construit : une liste de {solution: statut} par local."""
     noms = [s["solution"] for s in moteur.calculer({"locaux": [{}]})["locaux"][0]["solutions"]]
@@ -258,189 +288,167 @@ def _res(locaux_statuts, etats=None):
     return {"locaux": loc, "espaces": []}
 
 
-PROTEGE_R = {"Protections verticales": moteur.RECOMMANDE}
-PROTEGE_NR = {"Protections verticales": moteur.NON_RECOMMANDE, "Films solaires": moteur.EN_PLACE}
-
-
-def _reps(n_oui, n_non, oui, non):
-    return [dict(oui) for _ in range(n_oui)] + [dict(non) for _ in range(n_non)]
-
-
 def _ligne(m, ident):
     return next(l for l in m["lignes"] if l["id"] == ident)
 
 
-SOLEIL = ({"Q8": "Souvent", "Q9": "Assez gênant"}, {"Q8": "Jamais"})
-AIR = ({"Q10": "Souvent"}, {"Q10": "Rarement"})
-MATIN = ({"Q22": ["Dès l'arrivée le matin"]}, {"Q22": ["En fin de matinée"]})
-APM = ({"Q22": ["En fin d'après-midi"]}, {"Q22": ["En fin de matinée"]})
-INCONF = ({"Q5": "Inconfortable"}, {"Q5": "Confortable"})
-NOCT_R = {"Par ventilation naturelle nocturne": moteur.RECOMMANDE}
-NOCT_NR = {"Par ventilation naturelle nocturne": moteur.NON_RECOMMANDE,
-           "Par ventilation mécanique nocturne": moteur.EN_PLACE,
-           "Mise en place de brasseurs d'air plafonniers": moteur.NON_RECOMMANDE}
-TOUT_EP = {n: moteur.EN_PLACE for n in ("Protections verticales", "Occupation", "Éclairage")}
-
-MATRICE = [
-    # (croisement, réponses (oui, non), nb oui/non, audit, résultat attendu)
-    ("M1", SOLEIL, (3, 7), [PROTEGE_R], QU.COHERENT),
-    ("M1", SOLEIL, (3, 7), [PROTEGE_NR], QU.A_VERIFIER),
-    ("M1", SOLEIL, (2, 8), [PROTEGE_R], QU.NON_CORROBORE),
-    ("M1", SOLEIL, (2, 8), [PROTEGE_NR], QU.COHERENT),
-    ("M1", SOLEIL, (3, 0), [PROTEGE_R], QU.COHERENT),          # exactement 3 réponses
-    ("M1", SOLEIL, (2, 0), [PROTEGE_R], QU.NON_EVALUABLE),     # 2 réponses
-    ("M1", SOLEIL, (3, 7), [{}], QU.NON_EVALUABLE),            # aucun local concerné (tout « Non concerné »)
-    ("M1", SOLEIL, (3, 7), [], QU.NON_EVALUABLE),              # aucun local
-    ("M2", AIR, (3, 7), [NOCT_R], QU.COHERENT),
-    ("M2", AIR, (3, 7), [NOCT_NR], QU.A_VERIFIER),
-    ("M2", AIR, (1, 9), [NOCT_R], QU.NON_CORROBORE),
-    ("M2", AIR, (1, 9), [NOCT_NR], QU.COHERENT),
-    ("M3", MATIN, (5, 5), [NOCT_R], QU.COHERENT),
-    ("M3", MATIN, (5, 5), [NOCT_NR], QU.A_VERIFIER),
-    ("M3", MATIN, (0, 5), [NOCT_R], QU.NON_CORROBORE),
-    ("M3", MATIN, (0, 5), [NOCT_NR], QU.COHERENT),
-    ("M4", APM, (4, 6), [{"Toiture": moteur.SOUS_RESERVE}], QU.COHERENT),
-    ("M4", APM, (4, 6), [PROTEGE_NR], QU.A_VERIFIER),
-    ("M4", APM, (2, 8), [PROTEGE_R], QU.NON_CORROBORE),
-    ("M4", APM, (2, 8), [PROTEGE_NR], QU.COHERENT),
-    ("M5", INCONF, (3, 7), [PROTEGE_R], QU.COHERENT),
-    ("M5", INCONF, (3, 7), [TOUT_EP], QU.A_VERIFIER),
-    ("M5", INCONF, (2, 8), [PROTEGE_R], QU.NON_CORROBORE),
-    ("M5", INCONF, (2, 8), [TOUT_EP], QU.COHERENT),
-]
+PV_R = {"Protections verticales": moteur.RECOMMANDE}
+PV_EP = {"Protections verticales": moteur.EN_PLACE}
+PV_NR = {"Protections verticales": moteur.NON_RECOMMANDE, "Films solaires": moteur.NON_RECOMMANDE}
+FILMS_SEULS = {"Protections verticales": moteur.NON_RECOMMANDE, "Films solaires": moteur.RECOMMANDE}
+GENE = {"Q8": "Souvent", "Q9": "Assez gênant"}
+PAS_GENE = {"Q8": "Jamais"}
+VN_R = {"Par ventilation naturelle nocturne": moteur.RECOMMANDE}
+VN_NR = {"Par ventilation naturelle nocturne": moteur.NON_RECOMMANDE,
+         "Par ventilation mécanique nocturne": moteur.NON_RECOMMANDE,
+         "Mise en place de brasseurs d'air plafonniers": moteur.NON_RECOMMANDE}
+FERMEES = {"Q18": "Non, pour des raisons de sécurité (intrusion, nuisibles, pluie…)"}
 
 
-@pytest.mark.parametrize("ident,reps,n,audit,attendu", MATRICE,
-                         ids=[f"{m[0]}-{m[2][0]}sur{sum(m[2])}-{m[4]}-{k}" for k, m in enumerate(MATRICE)])
-def test_matrice_m1_m5(ident, reps, n, audit, attendu):
-    m = QU.matrice(_reps(n[0], n[1], *reps), _res(audit))
-    assert _ligne(m, ident)["resultat"] == attendu
-
-
-def test_seuil_30_pourcent_pile():
-    m = QU.matrice(_reps(3, 7, *SOLEIL), _res([PROTEGE_NR]))
-    assert _ligne(m, "M1")["usagers"].startswith("30%") and _ligne(m, "M1")["resultat"] == QU.A_VERIFIER
-    m = QU.matrice(_reps(29, 71, *SOLEIL), _res([PROTEGE_NR]))
-    assert _ligne(m, "M1")["resultat"] == QU.COHERENT
-
-
-PEU_UTIL = {"Q11": ["Stores intérieurs"], "Q12": "Rarement", "Q13": ["Je n'y pense pas"]}
-BIEN_UTIL = {"Q11": ["Stores intérieurs"], "Q12": "Souvent", "Q15": "Très efficaces"}
-EN_PLACE_P = {"Films solaires": moteur.EN_PLACE}
+def test_matrice_22_lignes_dans_l_ordre():
+    m = QU.matrice([GENE], _res([PV_R]))
+    assert [l["id"] for l in m["lignes"]] == [f"M-{k:02d}" for k in range(1, 23)]
+    assert {l["resultat"] for l in m["lignes"]} <= {QU.CONFIRME, QU.ECART, QU.NON_PERCU, QU.NON_EVALUABLE, QU.RIEN}
+    assert all(set(l["effets"]) <= set(QU.EFFETS) for l in m["lignes"])
 
 
 @pytest.mark.parametrize("reps,audit,attendu", [
-    (_reps(3, 7, PEU_UTIL, BIEN_UTIL), [EN_PLACE_P], QU.A_VERIFIER),
-    (_reps(2, 8, PEU_UTIL, BIEN_UTIL), [EN_PLACE_P], QU.COHERENT),
-    (_reps(3, 7, PEU_UTIL, BIEN_UTIL), [PROTEGE_R], QU.NON_EVALUABLE),     # aucune protection « En place »
-    (_reps(2, 0, PEU_UTIL, BIEN_UTIL), [EN_PLACE_P], QU.NON_EVALUABLE),
-], ids=["30% rares", "20% rares", "pas en place", "2 réponses"])
-def test_matrice_m6(reps, audit, attendu):
-    assert _ligne(QU.matrice(reps, _res(audit)), "M6")["resultat"] == attendu
-
-
-def test_matrice_m6_minimum_par_indicateur():
-    reps = [dict(BIEN_UTIL) for _ in range(9)]
-    for r in reps:
-        r.pop("Q15")
-    reps.append({"Q11": ["Stores intérieurs"], "Q12": "Souvent", "Q15": "Peu efficaces"})
-    assert _ligne(QU.matrice(reps, _res([EN_PLACE_P])), "M6")["resultat"] != QU.A_VERIFIER
-
-
-FERMEES = ({"Q18": "Non, pour des raisons de sécurité (intrusion, nuisibles, pluie…)"}, {"Q18": "Oui"})
-
-
-@pytest.mark.parametrize("n,audit,attendu", [
-    ((3, 7), [NOCT_R], QU.A_VERIFIER), ((2, 8), [NOCT_R], QU.COHERENT), ((3, 7), [NOCT_NR], QU.COHERENT),
-    ((2, 0), [NOCT_R], QU.NON_EVALUABLE), ((3, 0), [], QU.NON_EVALUABLE)])
-def test_matrice_m7(n, audit, attendu):
-    assert _ligne(QU.matrice(_reps(*n, *FERMEES), _res(audit)), "M7")["resultat"] == attendu
-
-
-CLIM = ({"Q20": "Oui, un climatiseur mobile"}, {"Q20": "Non"})
-
-
-@pytest.mark.parametrize("n,etats,attendu", [
-    ((3, 7), {"BA-02": "Présent et fonctionnel"}, QU.COHERENT),
-    ((3, 7), {"BA-02": "Aucun"}, QU.A_VERIFIER),
-    ((0, 5), {}, QU.COHERENT),
-    ((0, 2), {}, QU.NON_EVALUABLE),
+    ([GENE], [PV_R], QU.CONFIRME),                    # une seule réponse suffit : pas de nombre minimal
+    ([GENE, PAS_GENE, PAS_GENE], [PV_NR], QU.ECART),  # ressenti sans préconisation : alerte
+    ([PAS_GENE], [PV_R], QU.NON_PERCU),               # préconisation sans ressenti : pas une incohérence
+    ([PAS_GENE], [PV_NR], QU.RIEN),
+    ([{"Q4": "Chaude"}], [PV_R], QU.NON_EVALUABLE),   # pas de réponse sur la question
+    ([GENE], [{}], QU.NON_EVALUABLE),                 # aucune solution évaluée
+    ([GENE], [], QU.NON_EVALUABLE),
 ])
-def test_matrice_m8(n, etats, attendu):
-    assert _ligne(QU.matrice(_reps(*n, *CLIM), _res([PROTEGE_R], etats)), "M8")["resultat"] == attendu
+def test_m01(reps, audit, attendu):
+    l = _ligne(QU.matrice(reps, _res(audit)), "M-01")
+    assert l["resultat"] == attendu
+    assert (QU.CONFIRMATION in l["effets"]) == (attendu == QU.CONFIRME)
+    assert (QU.ALERTE in l["effets"]) == (attendu == QU.ECART)
 
 
-def test_matrice_m8_minimum_trois_reponses():
-    assert _ligne(QU.matrice(_reps(1, 0, *CLIM), _res([PROTEGE_R])), "M8")["resultat"] == QU.NON_EVALUABLE
+def test_m01_exposition_q3():
+    """Confirmation sur l'exposition concernée : soleil l'après-midi -> locaux ayant un mur à l'ouest."""
+    res = _res([PV_R, PV_NR])
+    d = {"locaux": [{"murs": [{"orientation": "E"}]}, {"murs": [{"orientation": "O"}]}]}
+    l = _ligne(QU.matrice([dict(GENE, Q3=["L'après-midi"])], res, d), "M-01")
+    assert l["resultat"] == QU.ECART and "après-midi" in l["audit"]
+    l = _ligne(QU.matrice([dict(GENE, Q3=["Le matin"])], res, d), "M-01")
+    assert l["resultat"] == QU.CONFIRME
 
 
-def test_matrice_m8_sans_local():
-    assert _ligne(QU.matrice(_reps(5, 5, *CLIM), _res([])), "M8")["resultat"] == QU.NON_EVALUABLE
+def test_m02_films_seuls():
+    assert _ligne(QU.matrice([GENE], _res([FILMS_SEULS])), "M-02")["resultat"] == QU.ECART
+    assert _ligne(QU.matrice([GENE], _res([PV_R])), "M-02")["resultat"] == QU.CONFIRME
 
 
-def test_matrice_m8_ignore_le_seuil_de_30_pourcent():
-    """QM-08 : un seul usager sur 20 déclarant un équipement non relevé suffit à « À vérifier »."""
-    reps = _reps(1, 19, *CLIM)
-    assert _ligne(QU.matrice(reps, _res([PROTEGE_R])), "M8")["resultat"] == QU.A_VERIFIER
+def test_m03_levier_et_alerte_si_en_place():
+    peu = {"Q11": ["Stores intérieurs"], "Q12": "Rarement"}
+    l = _ligne(QU.matrice([peu], _res([PV_EP])), "M-03")
+    assert l["resultat"] == QU.ECART and set(l["effets"]) == {QU.LEVIER, QU.ALERTE}
+    l = _ligne(QU.matrice([peu], _res([PV_R])), "M-03")
+    assert l["resultat"] == QU.RIEN and l["effets"] == [QU.LEVIER]
 
 
-def test_indicateur_de_coherence():
-    reps = _reps(3, 7, {**SOLEIL[0], **AIR[0]}, {**SOLEIL[1], **AIR[1]})
-    m = QU.matrice(reps, _res([dict(PROTEGE_NR, **NOCT_R)]))
-    ev = [l for l in m["lignes"] if l["resultat"] != QU.NON_EVALUABLE]
-    av = [l for l in ev if l["resultat"] == QU.A_VERIFIER]
-    assert m["evalues"] == len(ev) and m["a_verifier"] == len(av)
-    assert m["indicateur"] == pytest.approx((len(ev) - len(av)) / len(ev))
-    assert QU.matrice([], _res([PROTEGE_R]))["indicateur"] is None
+def test_m04_m11_points_a_verifier():
+    m = QU.matrice([{"Q11": ["Stores ou volets extérieurs"], "Q13": ["Elles sont en panne ou cassées"],
+                     "Q17b": "Oui"}], _res([PV_EP]))
+    assert _ligne(m, "M-04")["effets"] == [QU.POINT_A_VERIFIER] and _ligne(m, "M-11")["effets"] == [QU.POINT_A_VERIFIER]
+    assert _ligne(m, "M-04")["resultat"] == QU.RIEN  # le statut reste donné par la grille, sur constat de l'auditeur
 
 
-def test_exemple_documente_e1():
-    """§ E1 : sur l'exemple (14 réponses), 7 croisements évalués, 1 « À vérifier » (M7), indicateur 86 %."""
-    m = QU.matrice(QU.lire_csv(MODELE)[0], moteur.calculer(EXEMPLE))
-    assert (m["evalues"], m["a_verifier"], round(m["indicateur"] * 100)) == (7, 1, 86)
-    assert [l["id"] for l in m["lignes"] if l["resultat"] == QU.A_VERIFIER] == ["M7"]
+def test_m10_condition_prealable():
+    assert _ligne(QU.matrice([FERMEES], _res([VN_R])), "M-10")["resultat"] == QU.ECART
+    assert _ligne(QU.matrice([FERMEES], _res([VN_NR])), "M-10")["resultat"] == QU.RIEN
 
 
-def test_f7_audit_vide_non_evaluable():
-    """F7 (appliqué le 15/12/2026, ancien QM-07) : un audit sans donnée n'est plus jugé « Cohérent » à 100 %."""
+def test_m14_information_procedure():
+    l = _ligne(QU.matrice([{"Q16": ["Le soir en partant"]}], _res([VN_R]), {"batiment": {"B-29": "Non"}}), "M-14")
+    assert l["effets"] == [QU.INFORMATION] and "formaliser" in l["commentaire"]
+
+
+def test_m21_climatiseur_mobile_alerte_sobriete():
+    l = _ligne(QU.matrice([{"Q20": ["Oui, un climatiseur mobile"]}], _res([PV_R])), "M-21")
+    assert set(l["effets"]) == {QU.POINT_A_VERIFIER, QU.ALERTE} and "sobriété" in l["commentaire"]
+    l = _ligne(QU.matrice([{"Q20": ["Oui, un climatiseur fixe"]}], _res([PV_R])), "M-21")
+    assert l["effets"] == [QU.POINT_A_VERIFIER]
+
+
+def test_m22_alerte_si_aucune_solution_a_engager():
+    inconfort = {"Q5": "Très inconfortable"}
+    assert _ligne(QU.matrice([inconfort], _res([PV_EP])), "M-22")["resultat"] == QU.ECART
+    assert _ligne(QU.matrice([inconfort], _res([PV_R])), "M-22")["resultat"] == QU.CONFIRME
+
+
+def test_m17_par_partie_de_batiment():
+    chaud = {"Q2": "Dernier niveau", "Q4": "Très chaude", "Q5": "Très inconfortable"}
+    frais = {"Q2": "RDC", "Q4": "Ni chaude ni froide", "Q5": "Confortable"}
+    d = {"locaux": [{"L-09": "Dernier niveau"}, {"L-09": "RDC"}]}
+    l = _ligne(QU.matrice([chaud, frais], _res([{"Toiture": moteur.RECOMMANDE}, {}]), d), "M-17")
+    assert l["resultat"] == QU.CONFIRME and "Dernier niveau" in l["audit"]
+    l = _ligne(QU.matrice([chaud, frais], _res([{}, PV_R]), d), "M-17")
+    assert l["resultat"] == QU.ECART
+    assert _ligne(QU.matrice([chaud], _res([PV_R]), d), "M-17")["resultat"] == QU.NON_EVALUABLE
+
+
+def test_sous_reserve_faute_de_donnees_non_comptes():
+    """« Non évaluable » si l'audit est trop incomplet : les « Sous réserve » faute de données ne comptent pas."""
     res = moteur.calculer({"locaux": [{}]})
-    reps = _reps(10, 0, {**SOLEIL[0], **AIR[0], **INCONF[0], "Q22": ["Toute la journée"]}, {})
-    m = QU.matrice(reps, res)
-    assert m["audit_incomplet"] and m["indicateur"] is None
-    assert all(l["resultat"] == QU.NON_EVALUABLE for l in m["lignes"])
-    assert "audit incomplet" in QU.texte_indicateur(m) and "seuil provisoire" in QU.texte_indicateur(m)
-
-
-def test_f7_sous_reserve_faute_de_donnees_non_comptes_et_x_sur_y():
-    m = QU.matrice(QU.lire_csv(MODELE)[0], moteur.calculer(EXEMPLE))
-    assert not m["audit_incomplet"]
-    assert f"évalué(s) sur {m['total']}" in QU.texte_indicateur(m) and m["total"] == len(m["lignes"])
-    for x in moteur.calculer(EXEMPLE)["locaux"]:
+    for x in res["locaux"]:
         for s in x["solutions"]:
             if QU.faute_de_donnees(x, s):
                 assert s["statut"] == moteur.SOUS_RESERVE
+    assert _ligne(QU.matrice([GENE], res), "M-01")["resultat"] == QU.NON_EVALUABLE
 
 
-def test_e4_codes_affiches_q11a_a_q11d_et_csv_compatible():
-    assert [QU.code_affiche(c) for c in ("Q11", "Q12", "Q13", "Q14", "Q15", "Q16")] == \
-        ["Q11", "Q11.a", "Q11.b", "Q11.c", "Q11.d", "Q16"]
-    entete = QU.modele_csv().splitlines()[0]
-    assert "Q11.a" in entete and ";Q12;" not in entete
-    nouveau = QU.lire_csv("Q11;Q11.a;Q11.d\nRideaux;Jamais;Peu efficaces\n")[0]
-    ancien = QU.lire_csv("Q11;Q12;Q15\nRideaux;Jamais;Peu efficaces\n")[0]
-    assert nouveau == ancien == [{"Q11": ["Rideaux"], "Q12": "Jamais", "Q15": "Peu efficaces"}]
+def test_aucun_statut_modifie():
+    res = moteur.calculer(EXEMPLE)
+    avant = copy.deepcopy(res)
+    QU.matrice(QU.lire_csv(MODELE)[0], res, EXEMPLE)
+    assert res == avant
 
 
-def test_e5_q20_choix_multiple_et_anciennes_reponses():
-    assert QU.PAR_CODE["Q20"]["type"] == "multi"
-    assert QU.normaliser({"Q20": "Oui, un climatiseur mobile"})["Q20"] == ["Climatiseur mobile"]
-    assert QU.normaliser({"Q20": "Non"})["Q20"] == ["Aucun"]
-    assert QU.normaliser({"Q20": ["Aucun", "Climatiseur fixe"]})["Q20"] == ["Climatiseur fixe"]
-    syn = QU.synthese([{"Q20": "Oui, un climatiseur mobile"}, {"Q20": ["Climatiseur mobile", "Ventilateur d'appoint mobile"]}])
-    assert syn["repartition"]["Q20"]["comptes"]["Climatiseur mobile"] == 2
+def test_indicateur_en_clair():
+    m = QU.matrice(QU.lire_csv(MODELE)[0], moteur.calculer(EXEMPLE), EXEMPLE)
+    assert m["evalues"] == m["confirmes"] + m["ecarts"] + m["non_percus"]
+    t = QU.texte_indicateur(m)
+    assert t.startswith(f"Indicateur de cohérence : {m['confirmes']} constat") and f"sur {m['evalues']}" in t
+    assert "écart" in t and "non perçu" in t and "%" not in t
+    assert QU.texte_indicateur(QU.matrice([], _res([PV_R]))) == "Indicateur de cohérence : aucun constat évalué."
 
 
-def test_libelle_seuil_coherent_avec_le_calcul():
-    """Le PDF annonce « signalé au-delà de 30 % » ; le calcul retient « au moins 30 % » (≥), comme § E1."""
-    t = " ".join(sorties.texte(generer_pdf(dict(copy.deepcopy(EXEMPLE), questionnaires=JEU))).split())
-    assert "à partir de 30%" in t and "au-delà de 30%" not in t  # correctif ANO-24 (≥, comme § E1)
+def test_confirmations_par_solution():
+    m = QU.matrice([GENE], _res([PV_R]))
+    c = QU.confirmations_par_solution(m)
+    assert c["Protections verticales"][0].startswith("gêne liée à l'ensoleillement direct (1 répondant sur 1)")
+
+
+def test_preparation_visite():
+    reps = [{"Q11": ["Stores ou volets extérieurs"], "Q13": ["Elles sont en panne ou cassées"], "Q17b": "Oui",
+             "Q18": "Non, les fenêtres ne le permettent pas", "Q20": ["Oui, un ventilateur d'appoint mobile"]},
+            {"Q17b": "Non", "Q20": ["Non"]}]
+    sujets = {p["sujet"]: p["texte"] for p in QU.preparation_visite(reps)}
+    assert sujets["Protections solaires déclarées en panne ou difficiles à manœuvrer"] == "1 répondant sur 1"
+    assert sujets["Fenêtres impossibles à ouvrir ou bloquées"] == "1 répondant sur 2"
+    assert "Fenêtres qui ne peuvent pas rester ouvertes la nuit ou le week-end" in sujets
+    assert sujets["Équipements de rafraîchissement d'appoint ou fixes déclarés"] == "1 répondant sur 2"
+    assert QU.preparation_visite([]) == []
+
+
+def test_export_statistique_anonyme():
+    d = dict(copy.deepcopy(EXEMPLE))
+    d["audit"] = dict(d.get("audit") or {}, jours_chauds=12)
+    reps = [{"Q1-bis": "Extension", "Q2": "RDC", "Q3": ["Vers midi"], "Q4": "Très chaude", "Q24": "Salle de M. X"}]
+    texte = QU.export_statistique(reps, d)
+    lignes = list(csv.reader(io.StringIO(texte), delimiter=";"))
+    assert lignes[0][:5] == ["periode_construction", "type_toiture", "jours_chauds_ete", "niveau_Q2", "exposition_Q3"]
+    assert lignes[1][2:6] == ["12", "RDC", "Vers midi", "3"]
+    assert "Extension" not in texte and "M. X" not in texte
+
+
+def test_export_reimport_matrice_identique():
+    reps = QU.lire_csv(MODELE)[0]
+    reps2 = QU.lire_csv(QU.vers_csv(reps).encode("utf-8-sig"))[0]
+    res = moteur.calculer(EXEMPLE)
+    assert QU.matrice(reps2, res, EXEMPLE) == QU.matrice(reps, res, EXEMPLE)

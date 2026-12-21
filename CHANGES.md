@@ -3,6 +3,30 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.7.0 — 21 décembre 2026
+
+**Questionnaire usagers V1.0 et matrice M-01 à M-22 de la note de SURYA du 20/12/2026** (« Questionnaire confort
+estival : exploitation des réponses et lien avec les préconisations de l'audit », version 1.0). L'ancienne matrice
+(M1 à M8, minimum de 3 réponses, seuil de 30 %, indicateur « cohérent / à vérifier / non corroboré ») est retirée.
+
+- **Principe** : les réponses **ne modifient aucun statut** ; pas de nombre minimal de réponses ; résultats en
+  effectifs (« 5 répondants sur 7 »), sans pourcentage.
+- **Questionnaire V1.0** (26 questions) : Q1 type de salle (liste L-02), **Q1-bis** bâtiment (affichée si l'école en
+  compte au moins deux ; liste transmise par le lien, `&batiments=A|B`), Q2 niveau (liste L-09), Q3 moment
+  d'ensoleillement, Q12 à Q15 (ex-Q11.a à Q11.d), Q17b, « Aucune difficulté » en Q13, nouvelles options de Q20.
+  Les anciens fichiers CSV restent lisibles (anciens en-têtes et libellés convertis ; réponses Q1, Q2 et Q3 de
+  l'ancien format retirées).
+- **Matrice** : les 22 lignes de la note, avec leurs cinq effets (confirmation, point à vérifier, alerte, levier
+  d'usage, information) et leurs quatre résultats (confirmé, écart à expliquer, non perçu, non évaluable).
+  Indicateur en clair (« 3 constats confirmés sur 6, 2 écarts à expliquer, 1 non perçu »).
+- **Interface** : liste des bâtiments et nombre de jours chauds de l'été dans l'étape Questionnaires ; synthèse
+  avec les points à regarder sur place, l'état de référence (Q4 à Q7), l'avis par partie, la matrice et l'export
+  anonyme pour la base statistique.
+- **Compte rendu** : partie « Ressenti des usagers » réécrite ; « Confirmé par les usagers » sur les préconisations
+  concernées ; alertes M-xx dans le tableau des alertes ; leviers d'usage avec les préconisations « usages et
+  sobriété ».
+- Choix d'interprétation là où la note ne précise pas le seuil par répondant : `docs/decisions_surya.md`.
+
 ## 0.6.0 — 21 décembre 2026
 
 **Règles de faisabilité V3 de SURYA (version 0.3 du 19/12/2026, modifiée le 20/12/2026) et points tranchés par

@@ -1460,10 +1460,9 @@ def etape_verification():
                 ligne(f"{cle_liste}:{x['_id']}", nom_entite(x, i, cle_liste), n, detail, action)
     n = len(D["questionnaires"])
     c1, c2, c3 = st.columns([3, 4, 1.3], vertical_alignment="center")
-    c1.markdown(f"{'✅' if n >= QU.MIN_REPONDANTS else 'ℹ️'} **Questionnaires usagers**")
-    c2.markdown(f"{n} réponse(s)" + ("" if n >= QU.MIN_REPONDANTS else
-                                       f" — facultatif ; la synthèse demande au moins {QU.MIN_REPONDANTS} réponses"))
-    if n < QU.MIN_REPONDANTS and c3.button("Ajouter", key="verif:quest", width="stretch"):
+    c1.markdown(f"{'✅' if n else 'ℹ️'} **Questionnaires usagers**")
+    c2.markdown(f"{n} réponse(s)" + ("" if n else " — facultatif ; pas de nombre minimal de réponses"))
+    if not n and c3.button("Ajouter", key="verif:quest", width="stretch"):
         aller("Questionnaires usagers")
     bilan = PH.bilan_attendues(D)
     a_rattacher = len(PH.de_la_cible(D, ""))
@@ -1492,11 +1491,12 @@ def code_audit() -> str:
     return a["code"]
 
 
-def formulaire_usager(r: dict, prefixe: str):
-    """Les questions du questionnaire confort estival, avec leurs conditions. Remplit ``r``."""
+def formulaire_usager(r: dict, prefixe: str, batiments: list[str] | None = None):
+    """Les questions du questionnaire confort estival (V1.0), avec leurs conditions. Remplit ``r``.
+    ``batiments`` : liste saisie par l'auditeur ; Q1-bis n'est posée que s'il y en a au moins deux."""
     theme = None
     for q in QU.QUESTIONS:
-        if not QU.visible(q["code"], r):
+        if not QU.visible(q["code"], r) or (q.get("batiments") and not QU.visible_batiments(batiments)):
             r.pop(q["code"], None)
             continue
         if q["theme"] != theme:
@@ -1504,7 +1504,10 @@ def formulaire_usager(r: dict, prefixe: str):
             st.markdown(f"## {QU.THEMES[theme]}")  # niveau 2 sous le titre (accessibilité : pas de niveau sauté)
         k = f"{prefixe}:{q['code']}"
         lib = f"**{QU.numero(q['code'])}.** {q['libelle']}"
-        if q["type"] == "texte":
+        if q.get("batiments"):
+            opts = QU.options_q1bis(batiments)
+            v = st.radio(lib, opts, index=opts.index(r[q["code"]]) if r.get(q["code"]) in opts else None, key=k)
+        elif q["type"] == "texte":
             v = (st.text_area if q["code"] == "Q24" else st.text_input)(lib, value=r.get(q["code"], ""), key=k).strip()
         elif q["type"] == "choix":
             v = st.radio(lib, q["options"], index=q["options"].index(r[q["code"]]) if r.get(q["code"]) in q["options"] else None,
@@ -1519,7 +1522,7 @@ def formulaire_usager(r: dict, prefixe: str):
                 if i_aucun is None or not st.session_state.get(cles[n]):
                     return
                 for m_, cle in enumerate(cles):
-                    if m_ != n and (n == i_aucun or m_ == i_aucun) and "Je ne sais pas" not in (opts[m_], opts[n]):
+                    if m_ != n and (n == i_aucun or m_ == i_aucun) and QU.JE_NE_SAIS_PAS not in (opts[m_], opts[n]):
                         st.session_state[cle] = False
             v = [o for n, o in enumerate(q["options"])
                  if st.checkbox(o, value=o in (r.get(q["code"]) or []), key=cles[n], on_change=_exclusif, args=(n,))]
@@ -1529,13 +1532,20 @@ def formulaire_usager(r: dict, prefixe: str):
             r.pop(q["code"], None)
 
 
+def batiments_du_lien() -> list[str]:
+    """Bâtiments de l'école transmis dans le lien du questionnaire (paramètre « batiments », séparés par « | »)."""
+    brut = st.query_params.get("batiments") or ""
+    return [b.strip()[:60] for b in brut.split("|") if b.strip()][:20]
+
+
 def page_usager(code: str):
     """Questionnaire en ligne, tel qu'un usager le voit (lien ?questionnaire=<code>)."""
     logo()
     st.title("Questionnaire confort estival")
     st.markdown("Ce questionnaire, anonyme, prend 5 minutes. Il porte sur la **période estivale** (mai, juin et "
-                "septembre) et sur le **local que vous occupez principalement**. Vos réponses aideront à choisir les "
-                "solutions pour limiter la chaleur dans l'école.")
+                "septembre) et sur la **salle que vous occupez principalement**. Vos réponses aideront à choisir les "
+                "solutions pour limiter la chaleur dans l'école. Elles ne modifient aucun résultat de l'audit : "
+                "elles apportent à l'auditeur ce qu'une visite ne peut pas voir.")
     if not SB_CONF:
         st.info("Maquette : vos réponses ne sont pas encore envoyées automatiquement. À la fin, téléchargez le fichier "
                 "de votre réponse et transmettez-le à la personne qui réalise l'audit.", icon="ℹ️")
@@ -1563,7 +1573,7 @@ def page_usager(code: str):
             st.rerun()
         return
     r = ss.setdefault("usager_r", {})
-    formulaire_usager(r, f"usager:{ss.get('usager_n', 0)}")
+    formulaire_usager(r, f"usager:{ss.get('usager_n', 0)}", batiments_du_lien())
     if st.button("Envoyer mes réponses", type="primary"):
         if not any(k.startswith("Q") for k in r):
             st.error("Le questionnaire est vide.")
@@ -1590,8 +1600,10 @@ TUTO_QUESTIONNAIRE = """
 4. **Récupérez les réponses** : revenez à cette étape et cliquez sur « Récupérer les réponses en ligne », autant de
    fois que nécessaire. Elles entrent dans la synthèse et le compte rendu.
 
-**Bon à savoir :** le lien reste ouvert 90 jours ; la synthèse demande au moins 3 réponses. Sans connexion
-internet sur place, faites remplir le questionnaire sur papier et saisissez-le dans l'onglet « Saisir un
+**Bon à savoir :** le lien reste ouvert 90 jours. Il n'y a pas de nombre minimal de réponses : c'est vous qui jugez
+si elles sont pertinentes (nombre de répondants, cohérence entre eux et avec ce que vous avez vu). Si possible,
+diffusez le questionnaire deux à trois semaines avant la visite : vous recevrez les points à regarder sur place.
+Sans connexion internet sur place, faites remplir le questionnaire sur papier et saisissez-le dans l'onglet « Saisir un
 questionnaire papier ».
 """
 
@@ -1602,7 +1614,7 @@ questionnaire sur la chaleur ressentie dans les locaux (5 minutes, anonyme) :
 
 {lien}
 
-Il porte sur la période estivale (mai, juin et septembre) et sur le local que vous occupez principalement.
+Il porte sur la période estivale (mai, juin et septembre) et sur la salle que vous occupez principalement.
 Vos réponses aideront à choisir les solutions pour limiter la chaleur dans l'école.
 
 Merci pour votre participation."""
@@ -1610,18 +1622,38 @@ Merci pour votre participation."""
 
 def etape_questionnaires():
     st.header("Questionnaires usagers")
-    st.markdown(f"Le questionnaire confort estival ({len(QU.QUESTIONS)} questions, 5 minutes) recueille le ressenti des occupants : "
-                "ressenti thermique, gênes, pratiques d'adaptation, moments d'inconfort. Ses résultats sont "
-                "**indicatifs** (enquête déclarative) et servent à vérifier la cohérence des préconisations. "
-                "La synthèse est faite pour tout l'établissement. Cette étape est facultative.")
+    st.markdown(f"Le questionnaire confort estival ({len(QU.QUESTIONS)} questions, 5 minutes, version 1.0) recueille "
+                "le ressenti des adultes de l'établissement : ressenti thermique, gênes, pratiques, moments "
+                "d'inconfort. **Il ne modifie aucun statut** : il apporte des informations qu'une visite ne peut pas "
+                "fournir (confirmations, points à vérifier, alertes, leviers d'usage). Pas de nombre minimal de "
+                "réponses : vous jugez de leur pertinence. Cette étape est facultative.")
     depot = DepotMemoire(D["questionnaires"])
     code = code_audit()
+    with st.expander("Bâtiments de l'école (question 1-bis) et été de l'enquête",
+                     expanded=bool(D["audit"].get("batiments_questionnaire"))):
+        st.caption("Si l'école compte plusieurs bâtiments, indiquez leurs noms d'usage (un par ligne : Bâtiment A, "
+                   "Extension…). Les répondants diront dans lequel se trouve leur salle. Avec un seul bâtiment, la "
+                   "question n'est pas posée. Modifier la liste change le lien à envoyer.")
+        texte = st.text_area("Noms des bâtiments", value="\n".join(D["audit"].get("batiments_questionnaire") or []),
+                             key=cle("quest", "batiments"), height=90)
+        D["audit"]["batiments_questionnaire"] = [b.strip()[:60] for b in texte.splitlines() if b.strip()][:20]
+        jc = st.number_input("Nombre de jours chauds de l'été de l'enquête (facultatif)", min_value=0, max_value=200,
+                             value=D["audit"].get("jours_chauds"), step=1, key=cle("quest", "jours_chauds"),
+                             help="Pour comparer avant / après travaux sans attribuer aux travaux l'effet d'un été plus "
+                                  "frais (note SURYA).")
+        if jc is None:
+            D["audit"].pop("jours_chauds", None)
+        else:
+            D["audit"]["jours_chauds"] = int(jc)
+    batiments = D["audit"].get("batiments_questionnaire") or []
     t1, t2, t3 = st.tabs(["Questionnaire en ligne", "Importer des réponses (CSV)", "Saisir un questionnaire papier"])
     with t1:
         with st.expander("Comment envoyer le questionnaire ? (mode d'emploi)", expanded=not D["questionnaires"]):
             st.markdown(TUTO_QUESTIONNAIRE)
         base = (getattr(st.context, "url", None) or "<adresse de l'application>").split("?")[0].rstrip("/")
-        lien = f"{base}/?questionnaire={code}"
+        suffixe = ("&batiments=" + __import__("urllib.parse").parse.quote("|".join(batiments))
+                   if QU.visible_batiments(batiments) else "")
+        lien = f"{base}/?questionnaire={code}{suffixe}"
         if SB_CONF and not connecte():
             # Sans compte, l'audit n'est pas enregistré : un lien serait refusé à l'envoi des réponses.
             st.warning("**Connectez-vous pour obtenir le lien du questionnaire.** Le lien ne fonctionne que pour un "
@@ -1638,7 +1670,7 @@ def etape_questionnaires():
         elif connecte():
             st.markdown("**Lien à envoyer** aux enseignants et au personnel (le même lien pour tout l'établissement) :")
             st.code(lien, language=None)
-            st.link_button("Tester le questionnaire tel que le voient les répondants", f"?questionnaire={code}")
+            st.link_button("Tester le questionnaire tel que le voient les répondants", f"?questionnaire={code}{suffixe}")
             with st.expander("Modèle de message à envoyer"):
                 st.code(MESSAGE_QUESTIONNAIRE.format(etablissement=D["audit"].get("etablissement") or "l'école",
                                                      lien=lien), language=None)
@@ -1658,13 +1690,13 @@ def etape_questionnaires():
         else:
             st.markdown("Lien à diffuser aux enseignants et au personnel :")
             st.code(lien, language=None)
-            st.link_button("Ouvrir le questionnaire tel que le voient les usagers", f"?questionnaire={code}")
+            st.link_button("Ouvrir le questionnaire tel que le voient les usagers", f"?questionnaire={code}{suffixe}")
             st.caption("Maquette : les réponses données par ce lien ne sont pas enregistrées sur un serveur. "
                        "Chaque usager peut télécharger sa réponse (CSV) et vous l'envoyer ; vous l'importez dans "
                        "l'onglet suivant.")
     with t2:
         st.markdown("Fichier CSV au format du questionnaire en ligne : une ligne par répondant, une colonne par "
-                    "question (`Q1` à `Q24`), réponses multiples séparées par « ; ». Les exports de formulaires "
+                    "question (`Q1`, `Q1-bis`, `Q2`… `Q17b`… `Q24`), réponses multiples séparées par « ; ». Les exports de formulaires "
                     "dont les en-têtes commencent par le numéro de question (« Q4 - … ») sont aussi acceptés.")
         st.download_button("Télécharger le modèle de fichier", QU.modele_csv().encode("utf-8-sig"),
                            file_name="modele_questionnaire_confort.csv", mime="text/csv")
@@ -1686,7 +1718,7 @@ def etape_questionnaires():
         n = ss.get("papier_n", 0)
         r = ss.setdefault("papier_r", {})
         with st.container(border=True):
-            formulaire_usager(r, cle("papier", n))
+            formulaire_usager(r, cle("papier", n), batiments)
         if st.button("Ajouter ce questionnaire", type="primary"):
             if any(k.startswith("Q") for k in r):
                 depot.ajouter(code, dict(r, source="papier"))
@@ -1704,7 +1736,8 @@ def etape_questionnaires():
     st.subheader(f"Réponses recueillies : {len(reponses)}")
     if reponses:
         lignes = [{"N°": k + 1, "Source": r.get("source", ""), "Reçue le": r.get("horodatage", ""),
-                   "Local (Q1)": r.get("Q1", ""), "Ressenti (Q4)": r.get("Q4", ""), "Ambiance (Q5)": r.get("Q5", "")}
+                   "Salle (Q1)": r.get("Q1", ""), "Niveau (Q2)": r.get("Q2", ""), "Ressenti (Q4)": r.get("Q4", ""),
+                   "Ambiance (Q5)": r.get("Q5", "")}
                   for k, r in enumerate(reponses)]
         st.dataframe(lignes, hide_index=True, width="stretch")
         c1, c2, c3 = st.columns([1.2, 1, 1.3], vertical_alignment="bottom")
@@ -1724,23 +1757,48 @@ def etape_questionnaires():
 
 
 def afficher_synthese_usagers(reponses):
-    m = QU.matrice(reponses, moteur.calculer(D))
+    """Exploitation des réponses selon la note de SURYA du 20/12/2026 : effectifs, préparation de la visite,
+    matrice de correspondance M-01 à M-22 et indicateur en clair. Aucun statut n'est modifié."""
+    m = QU.matrice(reponses, moteur.calculer(D), D)
     syn = m["synthese"]
-    st.subheader("Synthèse (tout l'établissement)")
-    if syn["repondants"] < QU.MIN_REPONDANTS:
-        st.info(f"Au moins {QU.MIN_REPONDANTS} réponses sont nécessaires pour une synthèse interprétable.")
-    i = syn["indicateurs"]
+    st.subheader("Points à regarder sur place")
+    st.caption("Préparation de la visite : ce que signalent les usagers. Vérifiez et saisissez ce que vous constatez "
+               "dans la grille : c'est la règle de la grille qui donne le statut.")
+    points = QU.preparation_visite(reponses)
+    if points:
+        st.dataframe([{"Point à regarder": p["sujet"], "Usagers": p["texte"], "Détail": p["detail"]} for p in points],
+                     hide_index=True, width="stretch")
+    else:
+        st.markdown("Aucun point signalé par les usagers.")
+    st.subheader("Ressenti : état de référence")
+    ref = syn["reference"]
     c = st.columns(4)
-    s = i["sensation_moyenne"]
-    c[0].metric("Sensation moyenne (Q4)", "—" if s is None else f"{s:+.1f}", help="Échelle de −3 (très froide) à +3 (très chaude).")
-    for col, cle_i in zip(c[1:], ("inconfort", "trop_chaud_souvent", "soleil_gene")):
-        v = i[cle_i]["part"]
-        col.metric(QU.LIBELLES_INDICATEURS[cle_i].split(" (")[0], "—" if v is None else f"{v:.0%}")
-    st.markdown("**Matrice de correspondance ressenti / préconisations** :gray[(proposition, à valider)]")
-    st.dataframe([{"Croisement": f"{l['id']} — {l['ressenti']}", "Usagers": l["usagers"], "Audit": l["audit"],
-                   "Résultat": l["resultat"], "Commentaire": l["commentaire"]} for l in m["lignes"]],
-                 hide_index=True, width="stretch")
-    (st.warning if m["audit_incomplet"] else st.markdown)(f"**{QU.texte_indicateur(m)}**")
+    for col, (code_q, lib, aide) in zip(c, (("Q4", "Perception (Q4)", "De −3 (très froide) à +3 (très chaude)."),
+                                            ("Q5", "Évaluation (Q5)", "De 0 (confortable) à 4 (extrêmement inconfortable)."),
+                                            ("Q6", "Préférence (Q6)", "De −3 (beaucoup plus froide) à +3 (beaucoup plus chaude)."),
+                                            ("Q7", "Tolérance (Q7)", "De 0 (tolérable) à 4 (impossible à tolérer)."))):
+        v = ref[code_q]["moyenne"]
+        col.metric(lib, "—" if v is None else f"{v:+.1f}" if code_q in ("Q4", "Q6") else f"{v:.1f}",
+                   help=f"{aide} Moyenne sur {ref[code_q]['sur']} répondant(s).")
+    if len(syn["parties"]) > 1:
+        st.markdown("**Avis par partie de bâtiment** (bâtiment et niveau déclarés)")
+        st.dataframe([{"Partie": p["partie"], "Répondants": p["repondants"], "Inconfort déclaré": p["inconfort"],
+                       "Sensation moyenne (Q4)": "—" if p["sensation"] is None else f"{p['sensation']:+.1f}"}
+                      for p in syn["parties"]], hide_index=True, width="stretch")
+    st.subheader("Matrice de correspondance")
+    st.caption("Note de SURYA du 20/12/2026. Confirmé : le ressenti recoupe la préconisation. Écart à expliquer : "
+               "ressenti marqué sans préconisation, ou condition de réussite contredite par les pratiques. Non perçu : "
+               "préconisation sans ressenti (pas une incohérence : l'audit anticipe les canicules). Non évaluable : "
+               "pas de réponse, ou audit trop incomplet.")
+    st.dataframe([{"Ligne": f"{l['id']} — {l['ressenti']}", "Usagers": l["usagers"], "Audit": l["audit"],
+                   "Résultat": l["resultat"], "Effets": ", ".join(l["effets"]) or "—", "Commentaire": l["commentaire"]}
+                  for l in m["lignes"]], hide_index=True, width="stretch")
+    st.markdown(f"**{QU.texte_indicateur(m)}**")
+    st.download_button("Exporter pour la base statistique du plan (CSV anonyme)",
+                       QU.export_statistique(reponses, D).encode("utf-8-sig"),
+                       file_name="base_statistique_questionnaire.csv", mime="text/csv",
+                       help="Codage normé (Q4 de −3 à +3…) et caractéristiques non identifiantes : période de "
+                            "construction, type de toiture, niveau, exposition.")
 
 
 # --- résultats / documents -------------------------------------------------------------------

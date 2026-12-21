@@ -313,10 +313,16 @@ def test_donnees_manquantes_et_alertes(sortie, jeu):
                     att[a].append(nom)
         for a in res.get("alertes_batiment", []):  # V3 : alerte générale du bâtiment (AM-AL)
             att[a] = ["tout le bâtiment"]
+        if d.get("questionnaires"):  # alertes du questionnaire (note SURYA du 20/12/2026)
+            for l in QU.par_effet(QU.matrice(d["questionnaires"], res, d)).get(QU.ALERTE, []):
+                att[l["id"]] = ["tout l'établissement"]
         assert lues == {a: _norm(", ".join(n)) for a, n in att.items()}
         for l in al:
             assert l[2] and len(l[2]) > 15, l  # chaque code a son libellé
-            assert TYPES_ALERTE[l[1]] in ("AL", "VA", "INFO")
+            if l[0] == "Questionnaire usagers":  # alertes M-xx du questionnaire, hors typage des règles
+                assert l[1].startswith("M-"), l
+            else:
+                assert TYPES_ALERTE[l[1]] in ("AL", "VA", "INFO")
 
 
 @pytest.mark.parametrize("jeu", list(JEUX))
@@ -423,7 +429,7 @@ def test_partie_usagers_et_numerotation(sortie):
     _, _, _, avec = sortie("exemple + usagers")
     _, _, _, sans = sortie("exemple Excel")
     ta, ts = sorties.texte(avec), sorties.texte(sans)
-    assert "3. Ressenti des usagers et résultats de la visite" in ta and "4. Pistes d'action, dans l'ordre de mise en œuvre" in ta
+    assert "3. Ressenti des usagers" in ta and "4. Pistes d'action, dans l'ordre de mise en œuvre" in ta
     assert "5. Avant de consulter" in ta and "Annexe F — Questionnaire usagers" in ta
     assert "Ressenti des usagers" not in ts and "3. Pistes d'action, dans l'ordre de mise en œuvre" in ts
     assert "4. Avant de consulter" in ts and "Questionnaire usagers : résultats" not in ts

@@ -100,9 +100,9 @@ def test_questionnaire_csv_et_matrice():
     entete = "Q4 - Ressenti ? ,Q11. Protections,Q99\nChaude,Rideaux ; Inconnu,x\n"
     r, av = QU.lire_csv(entete)
     assert r == [{"Q4": "Chaude", "Q11": ["Rideaux"]}] and av
-    m = QU.matrice(reps, moteur.calculer(EXEMPLE))
-    assert {l["resultat"] for l in m["lignes"]} <= {QU.COHERENT, QU.A_VERIFIER, QU.NON_CORROBORE, QU.NON_EVALUABLE}
-    assert 0 <= m["indicateur"] <= 1
-    assert QU.matrice([], moteur.calculer(EXEMPLE))["indicateur"] is None
+    m = QU.matrice(reps, moteur.calculer(EXEMPLE), EXEMPLE)
+    assert {l["resultat"] for l in m["lignes"]} <= {QU.CONFIRME, QU.ECART, QU.NON_PERCU, QU.NON_EVALUABLE, QU.RIEN}
+    assert m["evalues"] == m["confirmes"] + m["ecarts"] + m["non_percus"] and len(m["lignes"]) == 22
+    assert QU.matrice([], moteur.calculer(EXEMPLE))["evalues"] == 0
     d = dict(EXEMPLE, questionnaires=reps)
     assert len(generer_pdf(d)) > len(generer_pdf(EXEMPLE))
