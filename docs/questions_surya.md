@@ -16,7 +16,7 @@ Les choix que l'équipe ACTEE a faits seule, sans effet sur la méthode, sont li
 |---|---|---|---|
 | A4 | Seuil d'ombre de la cour (EX-AL) | 0,8 m² par enfant | Garder 0,8 m² ou passer à 1 m² |
 | I1 | Ventilation nocturne d'un local mono-orienté (VN-10) | « Non recommandé » (V3) | Confirmer, et préciser la hauteur MEX-41 |
-| I2 | Films solaires au nord (FS) | Films rarement « Recommandé » au nord | Dire si une règle est à ajouter |
+| I2 | Films solaires au nord (FS) | Store extérieur recommandé, jamais de films | A, B ou C |
 | I7 | Ordre de lecture des règles | Ordre de la colonne « N° » | Confirmer ou corriger trois cas |
 | E1-1 | Un seul répondant suffit-il ? | Oui | Garder, ou fixer un seuil |
 | E1-2 | Seuil de gêne | À partir de « Assez gênant » | Inclure ou non « Légèrement gênant » |
@@ -29,14 +29,17 @@ Les choix que l'équipe ACTEE a faits seule, sans effet sur la méthode, sont li
 
 ### A4. Seuil d'ombre de la cour (relance du 08/12/2026)
 
-**Contexte.** L'alerte EX-AL signale une cour où l'ombre disponible est insuffisante : moins de 0,8 m² d'ombre
-par enfant.
+**Contexte.** L'alerte EX-AL signale un préau insuffisant au regard des effectifs. Pour une cour d'**élémentaire**,
+elle compare la **surface d'ombrage hors végétaux** (préau, voiles, pergolas, auvents : E-14) à l'**effectif
+maximal présent simultanément** dans la cour (E-06) : alerte sous **0,8 m² par enfant**. Pour une maternelle, le
+seuil est global (100 m² jusqu'à 5 classes, 150 m² au-delà) et n'est pas concerné ici. L'alerte ne change aucun
+statut.
 
 **Le cas ouvert.** L'équipe ACTEE estime qu'à ce stade (pré-faisabilité), une précision de 0,8 m² n'apporte rien,
 et propose d'arrondir à 1 m² par enfant. C'est un seuil de la méthode : nous ne le changeons pas sans vous.
 
-**Exemple.** Cour de 150 enfants avec 135 m² d'ombre : 0,9 m² par enfant. Pas d'alerte avec 0,8 m² ; alerte
-avec 1 m².
+**Exemple.** Cour d'élémentaire avec 150 enfants présents en même temps et un préau de 135 m² : 0,9 m² par
+enfant. Pas d'alerte avec 0,8 m² ; alerte avec 1 m².
 
 **L'outil aujourd'hui** : 0,8 m² (réglable dans les Réglages de l'outil).
 
@@ -63,19 +66,31 @@ MEX-41.
 
 ### I2. Films solaires au nord
 
-**Contexte.** Vous indiquez que les films sont pertinents au nord (soleil du matin et du soir en été).
+**Contexte.** Dans votre réponse à F12, vous indiquez que les films sont pertinents au nord (soleil bas du matin
+et du soir en été). Mais la méthode ne recommande les films qu'**en dernier recours** : FS-3 (« Recommandé »)
+exige que les protections verticales (PV) **et** horizontales (PH) soient toutes deux « Non recommandé » ; sinon,
+FS-5 donne « Non recommandé ».
 
-**Le cas ouvert.** La règle des films (FS-3) ne les recommande que si les protections verticales et horizontales
-sont « Non recommandé ». Pour un local qui n'a que des baies au nord, les protections extérieures ne sont presque
-jamais « Non recommandé » : les films ne ressortent donc presque jamais « Recommandé » au nord. La règle ne
-traduit pas votre intention.
+**Le cas ouvert.** Pour un local dont les baies sont toutes au nord :
 
-**Correctif technique déjà fait.** Pour un local qui n'a que des baies au nord, PV-10 (« toutes les baies exposées
-E, SE, S, SO, O ont un store extérieur ») était vraie sans aucune baie exposée et donnait « En place ». L'outil
-exige au moins une baie exposée.
+- PH est « Non recommandé » (PH-3 : aucune baie au sud) ;
+- PV est « Recommandé » : aucune règle PV ne traite le nord, et le local tombe sur la règle par défaut PV-8.
 
-**Décision attendue** : **A** les films au nord restent un cas rare (pas de changement) ; **B** ajouter une règle
-FS propre au nord (laquelle ?).
+Les deux conditions de FS-3 ne sont donc jamais réunies : **au nord, la méthode recommande un store extérieur et
+jamais de films.** Cela contredit votre remarque, sauf si elle visait seulement le cas où un store extérieur est
+impossible au nord.
+
+**Exemple.** Classe au nord, deux fenêtres au nu intérieur, aucune protection : PV-8 « Recommandé », PH-3 « Non
+recommandé », films FS-5 « Non recommandé ».
+
+**Correctif technique déjà fait.** Pour ce même local, PV-10 (« toutes les baies exposées E, SE, S, SO, O ont un
+store extérieur ») était vraie faute de baie exposée et donnait « En place ». L'outil exige au moins une baie
+exposée.
+
+**Décision attendue** : **A** au nord, store extérieur d'abord, films seulement s'il est impossible (pas de
+changement) ; **B** au nord, proposer les films à égalité avec le store (règle FS à ajouter, par exemple
+« Recommandé » quand toutes les baies sont au nord, NE ou NO) ; **C** au nord, ni store ni films (PV « Non
+concerné » au nord).
 
 ### I7. Ordre de lecture des règles
 
