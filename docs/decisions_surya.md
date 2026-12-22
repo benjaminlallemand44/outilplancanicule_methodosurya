@@ -189,7 +189,7 @@ et « Diagnostic complet »).
 - **Questionnaire usagers V1.0 et matrice de correspondance** : principe retenu (aucun effet sur les statuts) ; la
   proposition par local du 10/12/2026 n'est pas retenue sous cette forme. Intégré en 0.7.0, avec
   Q1-bis et l'affichage en effectifs (choix d'interprétation en partie 6). E1 est tranché sur le principe ; F8 devient sans objet.
-- **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, C3, F6, G2, G5 (B9 et F10 : voir
+- **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, F6, G2, G5 (B9, C3 et F10 : voir
   partie 5 bis).
 
 ## 5 bis. Pour information : choix de l'outil pour appliquer la V3
@@ -206,6 +206,7 @@ sauf si l'un d'eux ne vous convient pas.
 | I8 — Changements de la V3 | Changements non annoncés dans le suivi des avis. | Tous appliqués. |
 | B9 — Locaux en sous-sol | Les règles d'accès en hauteur traitent le sous-sol comme un étage. | Règles inchangées ; aide ajoutée : un rez-de-jardin se saisit « RDC », comme vous l'avez précisé. |
 | F10 — Brasseurs, limites de l'équation 1 | — | Tranché par la V3 (limites exclues) ; appliqué. |
+| C3 — Libellé de CO-1 | La condition cite quatre types de bureau ; la liste L-02 n'en propose qu'un (« Bureau, salle des maîtres, salle de réunion »), les trois autres sont des restes d'anciennes versions. | L'outil ne teste que l'intitulé de la liste (aucun effet sur les résultats). Merci de nettoyer la condition de CO-1 dans le tableau. |
 
 ## 6. Questionnaire usagers : comment l'outil applique votre note du 20/12/2026
 

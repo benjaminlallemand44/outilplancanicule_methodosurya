@@ -1,6 +1,6 @@
 # Points à réexpliquer — diagnostic
 
-**Note interne à l'équipe ACTEE, 22/12/2026.** Six points du document « Points à trancher » n'ont pas été
+**Note interne à l'équipe ACTEE, 22/12/2026.** Cinq points du document « Points à trancher » n'ont pas été
 compris lors de la première relecture. Ils n'ont donc pas été envoyés à SURYA. Cette note les réexplique un par
 un, en tenant compte des règles V3 du 20/12/2026, que l'outil applique depuis la version 0.6.0.
 
@@ -11,7 +11,6 @@ et **ce qu'on vous demande**.
 |---|---|---|---|
 | B7 | Une réponse manquante bloque la lecture des règles | Inchangé | Valider : on garde « Sous réserve » |
 | B8 | Fenêtre à fleur de façade sous un balcon | **Réduit** : la V3 a changé la règle voisine | Valider : il ne reste qu'un libellé à corriger |
-| C3 | Libellé de la règle CO-1 | Inchangé | Valider : simple correction de texte |
 | F6 | Alerte « structure » sur les atriums et puits de lumière | Inchangé | Choisir entre deux options |
 | G2 | Nombre de solutions citées en page 1 | Propre à l'outil | Valider le nombre (7 + 3) |
 | G5 | Chiffres de la page 1 qui ne s'additionnent pas | Propre à l'outil | Valider la mention « dans au moins un lieu » |
@@ -79,24 +78,6 @@ store dessous, donc c'est plus favorable que sans débord. **Il ne reste qu'un p
 
 **Ce que fait l'outil :** « Recommandé » (PV-8), comme la V3. **Ce qu'on vous demande :** choisir. Avec la V3,
 nous proposons l'option 1 : il n'y aurait plus rien à trancher sur le fond.
-
-## C3. Libellé de la règle CO-1
-
-**En une phrase.** La règle sur les bureaux trop occupés cite quatre types de local, dont trois n'existent plus
-dans la liste : c'est un reste d'anciennes versions, sans effet sur les résultats.
-
-**Le détail.** CO-1 met « À optimiser » un bureau occupé en continu qui offre moins de 6 m² par personne. Sa
-condition dit : type de local = « Bureaux », « Bureau », « Bureau, salle des maîtres, salle de réunion » ou
-« Bureau, salle des professeurs, salle de réunion ». La liste des types de local (L-02) ne propose que
-« Bureau, salle des maîtres, salle de réunion ».
-
-**Quel impact ?** Aucun sur les résultats : l'outil reconnaît l'intitulé qui existe. Le texte est seulement
-trompeur pour qui relit la méthode.
-
-**Avec la V3.** Inchangé : la condition cite toujours les quatre intitulés.
-
-**Ce qu'on vous demande :** valider qu'on demande à SURYA de ne citer que l'intitulé de la liste. C'est une
-correction de texte.
 
 ## F6. Alerte « structure » sur les atriums et puits de lumière
 

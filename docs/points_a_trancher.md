@@ -11,7 +11,7 @@ Ce document contient :
 - les points **sans réponse** de SURYA : A3 et A4 (partie ouverte), G1, G4, H1, H2 ;
 - les points **à moitié tranchés** : E1, E3, G3 (C1 tranché le 21/12/2026) (réponse de SURYA reportée en tête de chaque point) ;
 - les points que SURYA renvoyait à l'outil (« question d'outil ») : B10 et C6, tranchés le 21/12/2026 ;
-- les points **à réexpliquer en interne** avant d'être soumis : B7, B8, C3, F6, G2, G5 (B9 et F10 tranchés le 22/12/2026) (à relire au
+- les points **à réexpliquer en interne** avant d'être soumis : B7, B8, F6, G2, G5 (B9, C3 et F10 tranchés le 22/12/2026) (à relire au
   regard des règles V3) ;
 - **nouveau, partie I** : les choix d'interprétation faits pour appliquer les règles V3 dans l'outil et les points à
   signaler à SURYA.
@@ -81,7 +81,7 @@ ils divergent, c'est à trancher en réunion :
 |---|---|---|---|---|
 | A | A3, A4 (partie ouverte) | — | — | — |
 | B | — | — | — (B10 tranché) | B7, B8 (B9 tranché) |
-| C | — | — (C1 tranché) | — (C6 tranché) | C3 |
+| C | — | — (C1 tranché) | — (C6 tranché) | — (C3 : pour information à SURYA) |
 | E | — | E1, E3 | — | — |
 | F | — | — | — | F6 (F10 tranché, F8 sans objet) |
 | G | — (G1, G3 tranchés ; G4 sans objet pour le compte rendu) | — | — | G2, G5 |
@@ -361,6 +361,9 @@ salle de réunion » ». Or la liste des types de local (L-02) ne propose qu'un 
 « Bureau, salle des maîtres, salle de réunion ». Les trois autres sont des restes d'anciennes versions de la
 liste. **Effet : aucun sur les résultats** (l'outil, comme l'Excel, reconnaît l'intitulé qui existe), mais la
 condition est trompeuse pour qui relit la méthode. **Proposition :** ne citer que l'intitulé de la liste.
+
+**Décision de l'équipe ACTEE (22/12/2026) :** point pour SURYA seulement (nettoyage du tableau) ; l'outil ne teste
+déjà que l'intitulé de la liste. Signalé pour information dans le résumé des décisions (partie 5 bis).
 
 ---
 
