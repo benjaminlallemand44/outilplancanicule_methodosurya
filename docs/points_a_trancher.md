@@ -744,8 +744,10 @@ nord reste entière : FS-3 n'est « Recommandé » que si PV et PH sont « Non r
 ### I3. Films « en dernier recours » : les « Sous réserve » ne sont pas repris (F12)
 
 La V3 ne retient comme « protection extérieure impossible » que PV et PH « Non recommandé ». Les cas « Sous réserve »
-(patrimoine, accès, isolation par l'extérieur), proposés dans F12, ne sont pas repris. L'outil suit la V3. À
-confirmer.
+(patrimoine, accès, isolation par l'extérieur), proposés dans F12, ne sont pas repris. L'outil suit la V3.
+
+**Décision de l'équipe ACTEE (22/12/2026) :** on applique la V3 ; F12 est considéré comme tranché par SURYA. Rien à
+lui demander.
 
 ### I4. Toitures multiples : ordre « le plus défavorable » (B3)
 
