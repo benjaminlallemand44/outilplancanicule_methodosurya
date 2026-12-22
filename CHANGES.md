@@ -3,6 +3,14 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.8.2 — 22 décembre 2026
+
+- **B9 — Locaux en sous-sol** : aide ajoutée à la question « Niveau du local » (L-09) : un rez-de-jardin ou un
+  local de plain-pied côté jardin se saisit « RDC » ; « Sous-sol » est réservé aux locaux enterrés ou semi-enterrés.
+  Règles inchangées.
+- Documents de décision : B9, F10, I3, I5 et I6 tranchés par l'équipe ACTEE ; choix d'application de la V3
+  présentés pour information à SURYA (résumé des décisions, partie 5 bis).
+
 ## 0.8.1 — 21 décembre 2026
 
 - **G1 — Pas d'ordre de priorité dans le compte rendu** (décision ACTEE du 21/12/2026, suivant Claire et Amaury) :

@@ -122,6 +122,10 @@ AIDES = {
             "ouvrages exécutés ou auprès du service technique).",
     "B-34": "Repérage amiante avant travaux ou dossier technique amiante (DTA) consulté. Sans confirmation, l'alerte "
             "générale amiante (AM-AL) s'applique à toutes les solutions du bâtiment.",
+    # B9 (décision ACTEE du 22/12/2026) : les règles d'accès en hauteur (PV-5, PH-6, PH-8) traitent tout
+    # niveau autre que le RDC comme un étage ; un rez-de-jardin se saisit donc « RDC » (précision de SURYA).
+    "L-09": "Un rez-de-jardin ou un local de plain-pied côté jardin (école en pente) se saisit « RDC ». « Sous-sol » est "
+            "réservé aux locaux enterrés ou semi-enterrés : ils sont traités comme un étage pour l'accès en façade.",
     "MEX-05": "16 cm n'est pas une valeur de dimensionnement : c'est la profondeur de tableau qui permet d'envisager "
               "une protection solaire parallèle au vitrage posée en tableau.",
     "MEX-32": "La pose de films solaires est la dernière solution à envisager, du fait de sa faible efficacité.",
@@ -1232,7 +1236,7 @@ def creer_plusieurs(i: int):
         q = QUESTIONS["locaux"]
         orient = REFERENTIEL["orientations"]
         config = {"Type": st.column_config.SelectboxColumn(options=q["L-02"]["options"]),
-                  "Niveau": st.column_config.SelectboxColumn(options=q["L-09"]["options"]),
+                  "Niveau": st.column_config.SelectboxColumn(options=q["L-09"]["options"], help=AIDES["L-09"]),
                   "Surface (m²)": st.column_config.NumberColumn(min_value=0.0, step=1.0),
                   "Effectif": st.column_config.NumberColumn(min_value=0, step=1),
                   **{c: st.column_config.SelectboxColumn(options=orient) for c in LOC.colonnes_murs(modele)}}

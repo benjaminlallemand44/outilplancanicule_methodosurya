@@ -22,9 +22,9 @@ sont détaillés dans la version à jour de ce document.
 
 - **Merci pour vos réponses du 20/12/2026.** Les points B1, B3, B4, B11, B12, C5, D1, D2, D4, E6, E7, F7, F9, F12 et
   F13 sont tranchés ; l'outil applique les règles V3 depuis la version 0.6.0 (partie 1).
-- **Nous vous demandons de valider** les choix faits pour appliquer la V3 là où le tableau laisse un cas ouvert
-  (« Points à trancher », partie I) : films au nord, ventilation d'un local mono-orienté, ancienneté de l'isolant
-  inconnue, ordre de lecture des règles, recoupements des alertes amiante.
+- **Nous vous demandons de trancher** trois points nés de la V3 (« Points à trancher », partie I) : ventilation
+  d'un local mono-orienté (I1), films au nord (I2), ordre de lecture des règles (I7). Les autres choix
+  d'application de la V3 sont faits par l'équipe ACTEE et décrits pour information en partie 5 bis.
 - **Restent ouverts** : A3 et A4 (partie ouverte), E1 ; H1 et H2 (passage en travaux) sont mis de côté pour
   l'instant. B10, C6 (questions d'outil), G1 et G3 sont
   tranchés par l'équipe ACTEE (partie 5) ; G4 est sans objet pour le compte rendu ; E3 est réglé par le
@@ -189,7 +189,23 @@ et « Diagnostic complet »).
 - **Questionnaire usagers V1.0 et matrice de correspondance** : principe retenu (aucun effet sur les statuts) ; la
   proposition par local du 10/12/2026 n'est pas retenue sous cette forme. Intégré en 0.7.0, avec
   Q1-bis et l'affichage en effectifs (choix d'interprétation en partie 6). E1 est tranché sur le principe ; F8 devient sans objet.
-- **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, B9, C3, F6, F10, G2, G5.
+- **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, C3, F6, G2, G5 (B9 et F10 : voir
+  partie 5 bis).
+
+## 5 bis. Pour information : choix de l'outil pour appliquer la V3
+
+Là où le tableau V3 laisse un cas ouvert, l'équipe ACTEE a fait les choix suivants. Ils ne demandent pas de réponse,
+sauf si l'un d'eux ne vous convient pas.
+
+| Point | Cas laissé ouvert | Choix de l'outil |
+|---|---|---|
+| I3 — Films en dernier recours | La V3 ne retient que PV et PH « Non recommandé » comme protection extérieure impossible. | Appliqué tel quel ; notre proposition F12 (inclure les « Sous réserve ») est abandonnée. |
+| I4 — Toitures multiples | L'ordre « le plus défavorable » ne cite pas « Non recommandé » ni « Non concerné ». | Sans effet : les blocs de toiture ne produisent pas ces statuts. |
+| I5 — Amiante | AM-AL recoupe PR-AL3, TT-4 et CP-6. | AM-AL est affichée une fois, comme alerte du bâtiment ; les trois autres règles restent pour leurs cas précis. |
+| I6 — Ancienneté de l'isolant « Non connue » (B-31, B-33) | Le tableau ne dit pas quoi faire de « Non connue ». | Traitée comme une donnée manquante : la toiture passe « Sous réserve faute de données » et le compte rendu dit quoi compléter. Nous ne supposons pas un isolant de plus de 10 ans (règle du doute). |
+| I8 — Changements de la V3 | Changements non annoncés dans le suivi des avis. | Tous appliqués. |
+| B9 — Locaux en sous-sol | Les règles d'accès en hauteur traitent le sous-sol comme un étage. | Règles inchangées ; aide ajoutée : un rez-de-jardin se saisit « RDC », comme vous l'avez précisé. |
+| F10 — Brasseurs, limites de l'équation 1 | — | Tranché par la V3 (limites exclues) ; appliqué. |
 
 ## 6. Questionnaire usagers : comment l'outil applique votre note du 20/12/2026
 

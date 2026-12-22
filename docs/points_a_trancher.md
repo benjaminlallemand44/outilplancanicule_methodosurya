@@ -11,7 +11,7 @@ Ce document contient :
 - les points **sans réponse** de SURYA : A3 et A4 (partie ouverte), G1, G4, H1, H2 ;
 - les points **à moitié tranchés** : E1, E3, G3 (C1 tranché le 21/12/2026) (réponse de SURYA reportée en tête de chaque point) ;
 - les points que SURYA renvoyait à l'outil (« question d'outil ») : B10 et C6, tranchés le 21/12/2026 ;
-- les points **à réexpliquer en interne** avant d'être soumis : B7, B8, B9, C3, F6, F10, G2, G5 (à relire au
+- les points **à réexpliquer en interne** avant d'être soumis : B7, B8, C3, F6, G2, G5 (B9 et F10 tranchés le 22/12/2026) (à relire au
   regard des règles V3) ;
 - **nouveau, partie I** : les choix d'interprétation faits pour appliquer les règles V3 dans l'outil et les points à
   signaler à SURYA.
@@ -80,10 +80,10 @@ ils divergent, c'est à trancher en réunion :
 | Catégorie | Sans réponse de SURYA | Réponse partielle de SURYA | Renvoyés à l'outil | À réexpliquer en interne |
 |---|---|---|---|---|
 | A | A3, A4 (partie ouverte) | — | — | — |
-| B | — | — | — (B10 tranché) | B7, B8, B9 |
+| B | — | — | — (B10 tranché) | B7, B8 (B9 tranché) |
 | C | — | — (C1 tranché) | — (C6 tranché) | C3 |
 | E | — | E1, E3 | — | — |
-| F | — | — | — | F6, F10 (F8 sans objet) |
+| F | — | — | — | F6 (F10 tranché, F8 sans objet) |
 | G | — (G1, G3 tranchés ; G4 sans objet pour le compte rendu) | — | — | G2, G5 |
 | H | H1, H2 | — | — | — |
 | I | 8 points nés de la V3 (partie I) | — | — | — |
@@ -275,6 +275,8 @@ vérifier ».
 *Précision en réponse, autrement dit.* Une fenêtre « au nu extérieur » est posée au ras du mur côté rue : il n'y a pas de renfoncement pour y loger un store. Si, en plus, rien ne dépasse au-dessus (ni balcon, ni casquette), on ne sait pas où fixer un store extérieur : « Non recommandé ». Le cas en question est le même type de fenêtre **mais avec un balcon ou une casquette juste au-dessus** : on pourrait peut-être fixer le store dessous. Aucune règle ne prévoit ce cas, et l'outil répond « Recommandé » par défaut. La question est : faut-il plutôt « Sous réserve » (fixation à vérifier) ?
 
 ### B9. Locaux en sous-sol
+
+**Décision de l'équipe ACTEE (22/12/2026) :** règles inchangées (comme la V3). Aide ajoutée à la question L-09 : un rez-de-jardin ou un local de plain-pied côté jardin se saisit « RDC » (précision de SURYA du 20/12/2026) ; « Sous-sol » est réservé aux locaux enterrés ou semi-enterrés. **Fait.** Point clos, non renvoyé à l'équipe.
 
 **Bilan des retours : à trancher.** Vincent demandait une nouvelle explication (faite) ; Claire propose de décrire les façades en rez-de-jardin et en sous-sol à partir du niveau -1. Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
@@ -523,6 +525,8 @@ d'information, sans les compter comme une incohérence.
 
 ### F10. Brasseurs existants : taille adaptée à la pièce, bornes incluses ou non ?
 
+**Décision de l'équipe ACTEE (22/12/2026) :** clos, tranché par la V3 : BP-4 écrit « 0,2 < … < 0,4 » (limites exclues, pile sur la limite = « À optimiser ») et ajoute deux vérifications de distance (mur, entraxe). L'outil applique la V3.
+
 **Bilan des retours : à trancher.** Point non compris par Claire et Amaury, malgré la réécriture ; Amaury met en garde contre les ratios « brasseurs par m² ». Non envoyé à SURYA : point non compris par Vincent et Claire, à réexpliquer en interne d'abord.
 
 **Contexte.** Quand des brasseurs d'air sont déjà installés, la règle BP-4 vérifie qu'ils sont bien
@@ -764,10 +768,16 @@ est affichée une fois, comme alerte du bâtiment (étape Vérification, documen
 bâtiment »), et non recopiée sur chaque solution. TT-4 utilise l'âge du bâtiment, pas celui de la couverture
 (remarque ouverte dans le tableau). Faut-il garder les quatre ?
 
+**Décision de l'équipe ACTEE (22/12/2026) :** on garde tel quel (AM-AL affichée une fois pour le bâtiment, les trois
+autres règles pour les cas précis). Rien à demander à SURYA.
+
 ### I6. Ancienneté de l'isolant « Non connue » (B-31, B-33)
 
 « Non connue » est traitée comme une donnée manquante : la toiture passe « Sous réserve » faute de donnée. Le
-tableau ne le précise pas. À confirmer.
+tableau ne le précise pas.
+
+**Décision de l'équipe ACTEE (22/12/2026) :** on garde (règle du doute : on ne suppose pas un isolant de plus de
+10 ans) ; SURYA en est informée dans le résumé des décisions.
 
 ### I7. Ordre de lecture : colonne « N° » et numéros des codes
 

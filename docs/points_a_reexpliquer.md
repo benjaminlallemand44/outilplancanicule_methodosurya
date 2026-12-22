@@ -1,6 +1,6 @@
 # Points à réexpliquer — diagnostic
 
-**Note interne à l'équipe ACTEE, 21/12/2026 (mise à jour après les décisions du jour).** Huit points du document « Points à trancher » n'ont pas été
+**Note interne à l'équipe ACTEE, 22/12/2026.** Six points du document « Points à trancher » n'ont pas été
 compris lors de la première relecture. Ils n'ont donc pas été envoyés à SURYA. Cette note les réexplique un par
 un, en tenant compte des règles V3 du 20/12/2026, que l'outil applique depuis la version 0.6.0.
 
@@ -11,10 +11,8 @@ et **ce qu'on vous demande**.
 |---|---|---|---|
 | B7 | Une réponse manquante bloque la lecture des règles | Inchangé | Valider : on garde « Sous réserve » |
 | B8 | Fenêtre à fleur de façade sous un balcon | **Réduit** : la V3 a changé la règle voisine | Valider : il ne reste qu'un libellé à corriger |
-| B9 | Locaux en sous-sol traités comme des étages | Inchangé | Choisir entre deux options |
 | C3 | Libellé de la règle CO-1 | Inchangé | Valider : simple correction de texte |
 | F6 | Alerte « structure » sur les atriums et puits de lumière | Inchangé | Choisir entre deux options |
-| F10 | Brasseurs : rapport pile sur 0,2 ou 0,4 | **Tranché par la V3** | Rien : pour information |
 | G2 | Nombre de solutions citées en page 1 | Propre à l'outil | Valider le nombre (7 + 3) |
 | G5 | Chiffres de la page 1 qui ne s'additionnent pas | Propre à l'outil | Valider la mention « dans au moins un lieu » |
 
@@ -82,37 +80,6 @@ store dessous, donc c'est plus favorable que sans débord. **Il ne reste qu'un p
 **Ce que fait l'outil :** « Recommandé » (PV-8), comme la V3. **Ce qu'on vous demande :** choisir. Avec la V3,
 nous proposons l'option 1 : il n'y aurait plus rien à trancher sur le fond.
 
-## B9. Locaux en sous-sol traités comme des étages
-
-**En une phrase.** Pour l'accès à la façade, l'outil traite un local en sous-sol comme un local en étage, alors
-que ses fenêtres sont à hauteur du sol.
-
-**Pourquoi c'est important.** Poser un store extérieur en étage demande une nacelle ou un échafaudage. Trois
-règles mettent donc « Sous réserve » les locaux **hors rez-de-chaussée** quand la façade n'est pas accessible
-à une nacelle (PV-5, PH-8) ou donne directement sur la rue (PH-6). Pour ces règles, tout ce qui n'est pas
-« RDC » compte comme un étage, **y compris le sous-sol**.
-
-**Exemple.** Une école sur un terrain en pente. La salle de motricité, côté jardin, est au niveau inférieur :
-l'auditeur la saisit « Sous-sol ». Ses fenêtres donnent de plain-pied sur le jardin. Si la façade jardin est
-notée « sans accès pour une nacelle », ses protections solaires ressortent « Sous réserve » pour un problème
-d'accès en hauteur qui n'existe pas.
-
-**Avec la V3.** Les règles sont inchangées (et la nouvelle règle PV-12 suit la même logique). Dans le suivi des
-avis, SURYA a décrit les niveaux ainsi : « sous-sol ou étage semi-enterré / RDC ou rez-de-jardin hors
-plain-pied / … ». Un **rez-de-jardin** se saisit donc « RDC », ce qui règle l'exemple ci-dessus. Il reste le
-**vrai sous-sol** ou l'**étage semi-enterré**, dont les fenêtres sont aussi à hauteur du sol.
-
-**Options.**
-
-1. Traiter le sous-sol comme le rez-de-chaussée pour ces règles d'accès.
-2. Garder, et préciser dans l'aide de la question : « un rez-de-jardin se saisit RDC ».
-
-Claire proposait d'aller plus loin : pour un local en sous-sol, décrire combien de façades sont en
-rez-de-jardin et combien sont enterrées.
-
-**Ce que fait l'outil :** comme la V3 (le sous-sol compte comme un étage). **Ce qu'on vous demande :**
-choisir. Nous proposons l'option 2 tout de suite, puis l'option 1 si SURYA est d'accord.
-
 ## C3. Libellé de la règle CO-1
 
 **En une phrase.** La règle sur les bureaux trop occupés cite quatre types de local, dont trois n'existent plus
@@ -159,27 +126,6 @@ vitrées traitées par le bloc, mais l'alerte reste « si véranda ou verrière 
 
 **Ce que fait l'outil :** comme la V3. **Ce qu'on vous demande :** choisir. Nous proposons l'option 1, au moins
 pour les atriums, où l'enjeu est réel.
-
-## F10. Brasseurs : rapport pile sur 0,2 ou 0,4 — tranché par la V3
-
-**En une phrase.** Pour des brasseurs déjà installés, l'outil vérifie que leur taille convient à la pièce ; la
-question était de savoir si un résultat pile sur la limite était acceptable.
-
-**Le calcul.** On divise le diamètre des pales par (racine carrée de la surface de la pièce ÷ nombre de
-brasseurs), qui donne la taille de la zone couverte par chaque brasseur. Ce rapport
-doit être entre 0,2 et 0,4. En dessous, les brasseurs sont trop petits ; au-dessus, trop grands pour la zone.
-Ce n'est pas un ratio « nombre de brasseurs par m² » (Amaury mettait en garde contre ces ratios) : on vérifie la
-taille de chaque brasseur pour la zone qu'il couvre.
-
-**Exemple.** 2 brasseurs de 1,20 m dans une classe de 36 m² : 1,20 ÷ (6 ÷ 2) = 0,4, pile sur la limite.
-
-**Avec la V3, c'est tranché.** La V3 écrit l'équation avec des inégalités strictes (« 0,2 < … < 0,4 ») : un
-résultat pile sur la limite n'est **pas** conforme, et les brasseurs sont « À optimiser ». La V3 ajoute aussi
-deux vérifications : distance au mur supérieure au diamètre, et distance entre deux brasseurs supérieure à
-2,5 fois le diamètre.
-
-**Ce que fait l'outil :** applique la V3 (limites exclues, deux vérifications de distance). **Ce qu'on vous
-demande :** rien. Le point est à clore.
 
 ## G2. Nombre de solutions citées en page 1
 
