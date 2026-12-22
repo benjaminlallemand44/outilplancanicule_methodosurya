@@ -3,6 +3,16 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.8.3 — 22 décembre 2026
+
+- Compte rendu : les alertes du questionnaire deviennent « Alertes usagers », pour les distinguer des alertes
+  maîtrise d'œuvre ; la liste des écarts usagers des points de vigilance se termine par « et N autre(s) écart(s)
+  (partie 3) » au lieu de « … ».
+- Questionnaire : les correspondances moment / orientation (M-01, M-16) et la définition d'une salle « plus chaude »
+  (M-17) sont des choix de l'équipe ACTEE, présentés pour information à SURYA ; six questions restent posées (E1).
+- Nouveaux documents : « Questions à SURYA » (`docs/questions_surya.md`, 10 décisions de méthode) et
+  « Modifications prises en compte » (`docs/modifications_prises_en_compte.md`, trace des changements).
+
 ## 0.8.2 — 22 décembre 2026
 
 - **B9 — Locaux en sous-sol** : aide ajoutée à la question « Niveau du local » (L-09) : un rez-de-jardin ou un

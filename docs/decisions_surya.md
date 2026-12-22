@@ -1,6 +1,6 @@
 # Résumé des décisions — outil de la méthode SURYA
 
-Document pour SURYA Ingénierie, 21/12/2026. Outil en ligne : version 0.6.0
+Document pour SURYA Ingénierie, 22/12/2026. Outil en ligne : version 0.8.3
 (https://outilplancanicule.streamlit.app/).
 
 Ce document fait le point sur ce qui a été décidé depuis l'envoi des « Points à trancher » du 08/12/2026 :
@@ -208,6 +208,8 @@ sauf si l'un d'eux ne vous convient pas.
 | I8 — Changements de la V3 | Changements non annoncés dans le suivi des avis. | Tous appliqués. |
 | B9 — Locaux en sous-sol | Les règles d'accès en hauteur traitent le sous-sol comme un étage. | Règles inchangées ; aide ajoutée : un rez-de-jardin se saisit « RDC », comme vous l'avez précisé. |
 | F10 — Brasseurs, limites de l'équation 1 | — | Tranché par la V3 (limites exclues) ; appliqué. |
+| Questionnaire — moment et orientation (M-01, M-16) | La note ne dit pas quelles orientations correspondent au matin, à midi et à l'après-midi. | Matin → E, SE, NE ; midi → S, SE, SO ; après-midi → O, SO, NO (course du soleil en été). |
+| Questionnaire — salle « plus chaude » (M-17) | La note ne définit pas « plus chaude que les autres ». | Sensation moyenne (Q4) des répondants d'une partie de l'école au-dessus de la moyenne de l'école. |
 | C3 — Libellé de CO-1 | La condition cite quatre types de bureau ; la liste L-02 n'en propose qu'un (« Bureau, salle des maîtres, salle de réunion »), les trois autres sont des restes d'anciennes versions. | L'outil ne teste que l'intitulé de la liste (aucun effet sur les résultats). Merci de nettoyer la condition de CO-1 dans le tableau. |
 
 ## 6. Questionnaire usagers : comment l'outil applique votre note du 20/12/2026
@@ -319,10 +321,6 @@ compte les lignes confirmées, en écart ou non perçues).
 3. **Fréquence** (M-07, M-08, M-22) : à partir de « Souvent » ; faut-il inclure « Parfois » ?
 4. **M-02** : Q9 mélange chaleur, éblouissement et lisibilité. Faut-il une question distincte sur l'éblouissement,
    ou M-02 reste-t-elle calculée sur Q9 ?
-5. **Moment ↔ orientation** (M-01, M-16) : la correspondance matin → E, SE, NE ; midi → S, SE, SO ; après-midi →
-   O, SO, NO vous convient-elle ?
-6. **M-17** : « plus chaude » = sensation moyenne (Q4) au-dessus de celle de l'école. Préférez-vous un autre
-   critère (par exemple, la part de répondants en inconfort) ?
-7. **« Préconisé »** : « Sous réserve » compte comme préconisé (sauf s'il vient d'une donnée manquante), sauf pour
+5. **« Préconisé »** : « Sous réserve » compte comme préconisé (sauf s'il vient d'une donnée manquante), sauf pour
    M-22. Est-ce correct ?
-8. **M-06 et M-03** : l'alerte vise une protection « En place ». Faut-il l'étendre à « À optimiser » ?
+6. **M-06 et M-03** : l'alerte vise une protection « En place ». Faut-il l'étendre à « À optimiser » ?

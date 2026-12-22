@@ -565,7 +565,7 @@ def parties_plus_chaudes(reponses: list[dict]) -> list[dict]:
 # RIEN : ligne sans résultat de cohérence (aucun ressenti exprimé, ou effet d'usage, d'information ou point à
 # vérifier seul) ; elle n'entre pas dans l'indicateur.
 CONFIRME, ECART, NON_PERCU, NON_EVALUABLE, RIEN = "Confirmé", "Écart à expliquer", "Non perçu", "Non évaluable", "—"
-CONFIRMATION, POINT_A_VERIFIER, ALERTE, LEVIER, INFORMATION = ("Confirmation", "Point à vérifier", "Alerte",
+CONFIRMATION, POINT_A_VERIFIER, ALERTE, LEVIER, INFORMATION = ("Confirmation", "Point à vérifier", "Alerte usagers",
                                                                "Levier d'usage, sensibilisation", "Information")
 EFFETS = {
     CONFIRMATION: ("Le ressenti des usagers recoupe un constat ou une préconisation de l'audit.",

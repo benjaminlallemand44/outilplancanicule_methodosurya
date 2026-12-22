@@ -704,7 +704,7 @@ def _usagers(d, res, S, num):
             style.append(("BACKGROUND", (3, len(data) - 1), (3, len(data) - 1), colors.HexColor(couleurs[l["resultat"]])))
     el.append(_tableau(data, [44 * mm, 26 * mm, 50 * mm, 24 * mm, 36 * mm], style))
     el.append(Paragraph(f"<b>{_t(QU.texte_indicateur(m))}</b>", S["base"]))
-    for effet, titre in ((QU.ALERTE, "Alertes issues du questionnaire"), (QU.POINT_A_VERIFIER, "Points à vérifier"),
+    for effet, titre in ((QU.ALERTE, "Alertes usagers (issues du questionnaire, distinctes des alertes maîtrise d'œuvre)"), (QU.POINT_A_VERIFIER, "Points à vérifier"),
                          (QU.LEVIER, "Leviers d'usage et sensibilisation (usages et sobriété)"),
                          (QU.INFORMATION, "Informations")):
         if effets.get(effet):
@@ -1240,7 +1240,8 @@ def _synthese_decision(d, res, S):
         if ecarts:
             puces.append("Écarts à expliquer entre le ressenti des usagers et la visite : "
                          + " ; ".join(f"{_t(l['ressenti'][0].lower() + l['ressenti'][1:])} ({_t(l['usagers'])})"
-                                      for l in ecarts[:3]) + (" ; …" if len(ecarts) > 3 else "") + ", voir partie 3.")
+                                      for l in ecarts[:3])
+                         + (f" et {len(ecarts) - 3} autre(s) écart(s)" if len(ecarts) > 3 else "") + " (partie 3).")
     if not puces:
         puces.append("Aucune alerte de maîtrise d'œuvre ni donnée manquante.")
     el += [Paragraph(p, S["puce"], bulletText="n") for p in puces[:5]]
