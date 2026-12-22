@@ -11,7 +11,7 @@ Ce document contient :
 - les points **sans réponse** de SURYA : A3 et A4 (partie ouverte), G1, G4, H1, H2 ;
 - les points **à moitié tranchés** : E1, E3, G3 (C1 tranché le 21/12/2026) (réponse de SURYA reportée en tête de chaque point) ;
 - les points que SURYA renvoyait à l'outil (« question d'outil ») : B10 et C6, tranchés le 21/12/2026 ;
-- les points **à réexpliquer en interne** avant d'être soumis : B7, B8, F6, G2, G5 (B9, C3 et F10 tranchés le 22/12/2026) (à relire au
+- les points **à réexpliquer en interne** avant d'être soumis : B7, F6, G2 (B8, B9, C3, F10 et G5 tranchés le 22/12/2026) (à relire au
   regard des règles V3) ;
 - **nouveau, partie I** : les choix d'interprétation faits pour appliquer les règles V3 dans l'outil et les points à
   signaler à SURYA.
@@ -80,11 +80,11 @@ ils divergent, c'est à trancher en réunion :
 | Catégorie | Sans réponse de SURYA | Réponse partielle de SURYA | Renvoyés à l'outil | À réexpliquer en interne |
 |---|---|---|---|---|
 | A | A3, A4 (partie ouverte) | — | — | — |
-| B | — | — | — (B10 tranché) | B7, B8 (B9 tranché) |
+| B | — | — | — (B10 tranché) | B7 (B8, B9 tranchés) |
 | C | — | — (C1 tranché) | — (C6 tranché) | — (C3 : pour information à SURYA) |
 | E | — | E1, E3 | — | — |
 | F | — | — | — | F6 (F10 tranché, F8 sans objet) |
-| G | — (G1, G3 tranchés ; G4 sans objet pour le compte rendu) | — | — | G2, G5 |
+| G | — (G1, G3 tranchés ; G4 sans objet pour le compte rendu) | — | — | G2 (G5 tranché) |
 | H | H1, H2 | — | — | — |
 | I | 8 points nés de la V3 (partie I) | — | — | — |
 
@@ -232,6 +232,8 @@ signale déjà les réponses manquantes.
 **Amaury (complément au retour de Vincent, 02/12/2026) :** si j'ai bien compris, plutôt garder (option 1), pour éviter les cas particuliers.
 
 ### B8. Protections verticales : fenêtres à fleur de façade sous un balcon
+
+**Décision de l'équipe ACTEE (22/12/2026) :** on laisse la V3 telle quelle, sans changement dans l'outil (la baie au nu extérieur sous un débord reste sur PV-8). Point clos.
 
 **Bilan des retours : à trancher.** Exemple jugé peu clair par Vincent et Amaury (réécrit) ; Claire : option 2, fixation à vérifier. Non envoyé à SURYA : point non compris par Vincent, à réexpliquer en interne d'abord.
 
@@ -666,6 +668,8 @@ dans le pré-programme.
 **Claire (retour du 02/12/2026) :** option 1 ; mais le compte rendu donne les informations sans aucun phasage, et le pré-programme non plus si possible.
 
 ### G5. Chiffres de la synthèse (campagne n° 2)
+
+**Décision de l'équipe ACTEE (22/12/2026) :** option 1 (« dans au moins un lieu »), déjà appliquée par l'outil.
 
 **Bilan des retours : à trancher.** Vincent : pas d'avis ; Claire : point non compris. Non envoyé à SURYA : point non compris par Claire, à réexpliquer en interne d'abord.
 

@@ -1,6 +1,6 @@
 # Points à réexpliquer — diagnostic
 
-**Note interne à l'équipe ACTEE, 22/12/2026.** Cinq points du document « Points à trancher » n'ont pas été
+**Note interne à l'équipe ACTEE, 22/12/2026.** Trois points du document « Points à trancher » n'ont pas été
 compris lors de la première relecture. Ils n'ont donc pas été envoyés à SURYA. Cette note les réexplique un par
 un, en tenant compte des règles V3 du 20/12/2026, que l'outil applique depuis la version 0.6.0.
 
@@ -10,10 +10,8 @@ et **ce qu'on vous demande**.
 | Point | Sujet | Où en est-on avec la V3 | Ce qu'on vous demande |
 |---|---|---|---|
 | B7 | Une réponse manquante bloque la lecture des règles | Inchangé | Valider : on garde « Sous réserve » |
-| B8 | Fenêtre à fleur de façade sous un balcon | **Réduit** : la V3 a changé la règle voisine | Valider : il ne reste qu'un libellé à corriger |
 | F6 | Alerte « structure » sur les atriums et puits de lumière | Inchangé | Choisir entre deux options |
 | G2 | Nombre de solutions citées en page 1 | Propre à l'outil | Valider le nombre (7 + 3) |
-| G5 | Chiffres de la page 1 qui ne s'additionnent pas | Propre à l'outil | Valider la mention « dans au moins un lieu » |
 
 ## B7. Une réponse manquante bloque la lecture des règles
 
@@ -48,36 +46,6 @@ compte rendu affiche « Sous réserve faute de données » et dit quoi compléte
    réponse manquante. Le statut peut alors changer ensuite (« En place » si le débord du mur 1 est important).
 
 **Ce que fait l'outil :** option 1. **Ce qu'on vous demande :** valider l'option 1 (Amaury y est favorable).
-
-## B8. Fenêtre à fleur de façade sous un balcon
-
-**En une phrase.** Une fenêtre posée au ras du mur, avec un balcon juste au-dessus, n'a pas de règle à elle et
-reçoit « Recommandé » par défaut.
-
-**Vocabulaire.**
-
-- Une fenêtre **en tunnel** ou **au nu intérieur** est en retrait : côté rue, il reste un renfoncement
-  (le « tableau ») où loger un store.
-- Une fenêtre **au nu extérieur** est posée au ras du mur côté rue : pas de renfoncement. C'est fréquent sur
-  les bâtiments récents et les façades isolées par l'extérieur.
-- Le **débord** est ce qui avance au-dessus de la fenêtre : balcon, coursive, casquette, débord de toiture.
-
-**Exemple.** Une classe d'un bâtiment des années 2000 a des fenêtres au ras du mur, sous la coursive de
-l'étage. Le store ne peut pas se loger dans un renfoncement, mais il pourrait se fixer sous la coursive.
-
-**Avec la V3.** SURYA a changé la règle voisine. Une fenêtre au ras du mur **sans** débord passe de « Non
-recommandé » à « **Sous réserve** » (PV-1). Une fenêtre au ras du mur **avec** débord reste sans règle propre
-et tombe sur la règle par défaut PV-8, « Recommandé ». La logique se tient : avec un débord, on peut fixer le
-store dessous, donc c'est plus favorable que sans débord. **Il ne reste qu'un problème de libellé** : PV-8 dit
-« tunnel ou nu intérieur, distance ≥ 16 cm », ce qui ne décrit pas ce cas.
-
-**Options.**
-
-1. Garder « Recommandé » et demander à SURYA d'élargir le libellé de PV-8 (« Aucun cas précédent »).
-2. Créer une règle « Sous réserve : fixation sous le débord à vérifier », comme le proposait Claire.
-
-**Ce que fait l'outil :** « Recommandé » (PV-8), comme la V3. **Ce qu'on vous demande :** choisir. Avec la V3,
-nous proposons l'option 1 : il n'y aurait plus rien à trancher sur le fond.
 
 ## F6. Alerte « structure » sur les atriums et puits de lumière
 
@@ -130,19 +98,3 @@ page avec la description du bâtiment et les points de vigilance.
 plus cohérente avec G1 : citer **toutes** les solutions à engager, regroupées par type d'action, avec seulement le
 nombre de lieux ; le choix « celles qui concernent le plus de personnes » disparaît alors.
 
-## G5. Chiffres de la page 1 qui ne s'additionnent pas
-
-**En une phrase.** Une même solution peut être « à engager » dans un local et « à valider » dans un autre ; les
-deux chiffres de la page 1 ne doivent donc pas s'additionner.
-
-**Exemple.** Sur l'école type du Sud, la page 1 annonçait « 7 solutions à engager » et « 8 solutions à
-valider ». Un lecteur additionne et pense à 15 solutions. Il n'y en a que 12 : trois solutions sont à engager
-dans un local et à valider dans un autre.
-
-**Options.**
-
-1. Écrire « 7 solutions à engager, dans au moins un lieu » et « 8 à valider, dans au moins un lieu ».
-2. Compter des couples « solution × local » (par exemple « 20 interventions à engager ») : additionnables, mais des
-   nombres plus grands et moins parlants.
-
-**Ce que fait l'outil :** option 1. **Ce qu'on vous demande :** valider.

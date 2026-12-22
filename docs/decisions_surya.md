@@ -189,8 +189,8 @@ et « Diagnostic complet »).
 - **Questionnaire usagers V1.0 et matrice de correspondance** : principe retenu (aucun effet sur les statuts) ; la
   proposition par local du 10/12/2026 n'est pas retenue sous cette forme. Intégré en 0.7.0, avec
   Q1-bis et l'affichage en effectifs (choix d'interprétation en partie 6). E1 est tranché sur le principe ; F8 devient sans objet.
-- **Points à réexpliquer en interne** avant de vous être soumis : B7, B8, F6, G2, G5 (B9, C3 et F10 : voir
-  partie 5 bis).
+- **Points à réexpliquer en interne** avant de vous être soumis : B7, F6, G2 (B9, C3 et F10 : voir partie 5 bis ;
+  B8 : V3 conservée ; G5 : « dans au moins un lieu », déjà appliqué).
 
 ## 5 bis. Pour information : choix de l'outil pour appliquer la V3
 
