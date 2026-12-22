@@ -1,6 +1,6 @@
 # Points à trancher — outil méthode SURYA
 
-**Points restant à trancher, mise à jour du 21/12/2026**, après les réponses de SURYA (suivi des avis du
+**Points restant à trancher, mise à jour du 22/12/2026**, après les réponses de SURYA (suivi des avis du
 20/12/2026) et le passage de l'outil aux règles V3 (version 0.6.0). Les points tranchés, par l'équipe ACTEE puis par
 SURYA, sont dans `docs/decisions_surya.md` (document « Résumé des décisions », pour SURYA). La version envoyée à SURYA
 le 08/12/2026 (complétée de F13 le 10/12) est `docs/points_a_trancher_surya.md` ; elle reste en l'état. La version du
@@ -8,8 +8,9 @@ le 08/12/2026 (complétée de F13 le 10/12) est `docs/points_a_trancher_surya.md
 
 Ce document contient :
 
-- les points **sans réponse** de SURYA : A3 et A4 (partie ouverte), G1, G4, H1, H2 ;
-- les points **à moitié tranchés** : E1, E3, G3 (C1 tranché le 21/12/2026) (réponse de SURYA reportée en tête de chaque point) ;
+- les points **sans réponse** de SURYA : A3 (repris en interne avec Claire, Vincent et Amaury) et A4 (seuil d'ombre,
+  à relancer) ; H1 et H2 (passage en travaux) sont **mis de côté** ; G1 tranché, G4 sans objet pour le compte rendu ;
+- les points **à moitié tranchés** : E1 (E3 réglé par le questionnaire V1.0 ; C1 et G3 tranchés le 21/12/2026) ;
 - les points que SURYA renvoyait à l'outil (« question d'outil ») : B10 et C6, tranchés le 21/12/2026 ;
 - les points **à réexpliquer en interne** avant d'être soumis : B7, F6, G2 (B8, B9, C3, F10 et G5 tranchés le 22/12/2026) (à relire au
   regard des règles V3) ;
@@ -75,22 +76,24 @@ ils divergent, c'est à trancher en réunion :
 | F10 | — | — | Attention aux ratios brasseurs / m² |
 | G3 | — | — | Risque de requalification en mission de maîtrise d'œuvre (réexpliqué) |
 
-### Où en sont les points (21/12/2026)
+### Où en sont les points (22/12/2026)
 
 | Catégorie | Sans réponse de SURYA | Réponse partielle de SURYA | Renvoyés à l'outil | À réexpliquer en interne |
 |---|---|---|---|---|
-| A | A3, A4 (partie ouverte) | — | — | — |
+| A | A3 (repris en interne), A4 (seuil d'ombre) | — | — | — |
 | B | — | — | — (B10 tranché) | B7 (B8, B9 tranchés) |
 | C | — | — (C1 tranché) | — (C6 tranché) | — (C3 : pour information à SURYA) |
-| E | — | E1, E3 | — | — |
+| E | — | E1 (E3 réglé par le questionnaire V1.0) | — | — |
 | F | — | — | — | F6 (F10 tranché, F8 sans objet) |
 | G | — (G1, G3 tranchés ; G4 sans objet pour le compte rendu) | — | — | G2 (G5 tranché) |
-| H | H1, H2 | — | — | — |
-| I | 8 points nés de la V3 (partie I) | — | — | — |
+| H | H1, H2 (mis de côté : passage en travaux) | — | — | — |
+| I | I1, I2, I7 (à demander à SURYA) ; I3 à I6 et I8 tranchés, pour information | — | — | — |
 
 Tranchés par l'équipe ACTEE (16/12/2026) : A1, A2, B2, B5, B6, B13, C2, C4, C7, D3, D5, E2, E4, E5, F1, F2, F3, F4,
 F5, F11. Tranchés par SURYA (20/12/2026) : B1, B3, B4, B11, B12, C5, D1, D2, D4, E6, E7, F7, F9, F12 (en partie, voir
-I2 et I3), F13 (traité dans la V3). Détail : `docs/decisions_surya.md`.
+I2 et I3), F13 (traité dans la V3). Tranchés par l'équipe ACTEE (21-22/12/2026) : B8 (V3 conservée), B9, B10,
+C1, C3 (pour information à SURYA), C6, F10, G1, G3, G5, I3, I4, I5, I6, I8 ; G4 sans objet pour le compte rendu.
+Détail : `docs/decisions_surya.md`.
 
 ### Rappels sur le fonctionnement des règles
 

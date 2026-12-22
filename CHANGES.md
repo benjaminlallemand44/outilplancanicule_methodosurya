@@ -8,8 +8,9 @@ dates sont celles de la mise à disposition sur `main`.
 - **B9 — Locaux en sous-sol** : aide ajoutée à la question « Niveau du local » (L-09) : un rez-de-jardin ou un
   local de plain-pied côté jardin se saisit « RDC » ; « Sous-sol » est réservé aux locaux enterrés ou semi-enterrés.
   Règles inchangées.
-- Documents de décision : B9, F10, I3, I5 et I6 tranchés par l'équipe ACTEE ; choix d'application de la V3
-  présentés pour information à SURYA (résumé des décisions, partie 5 bis).
+- Documents de décision : B8 (V3 conservée), B9, C3, F10, G5, I3, I5 et I6 tranchés par l'équipe ACTEE ; choix
+  d'application de la V3 présentés pour information à SURYA (résumé des décisions, partie 5 bis) ; seuls I1, I2
+  et I7 lui sont demandés. Note interne « Points à réexpliquer » réduite à B7, F6 et G2.
 
 ## 0.8.1 — 21 décembre 2026
 

@@ -173,12 +173,14 @@ et « Diagnostic complet »).
 
 ## 5. Ce qui reste ouvert
 
-- Le détail des points ouverts est dans le document « Points à trancher » à jour (21/12/2026).
-- **Sans réponse de votre part** : A3 et A4 (partie ouverte), G1, G4, H1, H2.
-- **Réponses partielles** : E1, E3, G3.
+- Le détail des points ouverts est dans le document « Points à trancher » à jour (22/12/2026).
+- **Sans réponse de votre part** : A3 (nous le reprenons en interne avant de revenir vers vous), A4 (seuil d'ombre
+  de la cour : 0,8 m² par enfant ou 1 m², relance). H1 et H2 (passage en travaux) sont mis de côté pour l'instant.
+- **Réponse partielle** : E1. E3 est réglé par le questionnaire V1.0 ; G3 est tranché (ci-dessous).
 - **C1 — Pièce refuge** : suivant votre proposition, l'outil la signale dans la synthèse du compte rendu et en tête du
   pré-programme quand B-07 vaut « Oui » (version 0.7.1) ; rien si « Non » ; aucun effet sur les statuts.
-- **Nouveau : choix d'application de la V3** à valider (partie I du document « Points à trancher »).
+- **Nouveau : trois points nés de la V3** à trancher (I1, I2, I7) ; les autres choix d'application sont décrits pour
+  information en partie 5 bis.
 - **Questions d'outil** (renvoyées par vous) : B10 et C6 sont tranchés (version 0.8.0) : façades non
   obligatoires, avec un avertissement qui chiffre les réserves dues à une façade non décrite ; 8 murs au plus par
   local. Le plan simplifié (G3) est gardé comme aide de lecture sans valeur de plan, calculé à partir des données
