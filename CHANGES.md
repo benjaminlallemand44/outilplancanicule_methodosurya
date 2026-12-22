@@ -10,6 +10,11 @@ dates sont celles de la mise à disposition sur `main`.
   (partie 3) » au lieu de « … ».
 - Questionnaire : les correspondances moment / orientation (M-01, M-16) et la définition d'une salle « plus chaude »
   (M-17) sont des choix de l'équipe ACTEE, présentés pour information à SURYA ; six questions restent posées (E1).
+- **Grands établissements** : le plan simplifié est découpé par niveau dans le PDF (« RDC (suite) » quand un
+  niveau continue sur la page suivante). Au-delà d'une cinquantaine de locaux, le plan dépassait la page et le
+  compte rendu ne se générait pas ; il n'y a plus non plus de page à moitié vide avant le plan. Dans le tableau
+  des alertes, la liste des lieux concernés est abrégée au-delà de 40 (« et N autre(s) »). Vérifié jusqu'à
+  200 locaux.
 - Nouveaux documents : « Questions à SURYA » (`docs/questions_surya.md`, 10 décisions de méthode) et
   « Modifications prises en compte » (`docs/modifications_prises_en_compte.md`, trace des changements).
 

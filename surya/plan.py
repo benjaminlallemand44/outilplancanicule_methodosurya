@@ -137,14 +137,16 @@ def _boites(donnees: dict, res: dict) -> list[tuple[str, list[dict]]]:
     return out
 
 
-def dessin(donnees: dict, res: dict, largeur: float = 180 * mm, legende: bool = True) -> Drawing | None:
-    """Schéma de principe ; None s'il n'y a ni local ni espace."""
-    _polices()
+MARGE_G, H_BOITE, ECART, MIN_L, PAS = 31 * mm, 17 * mm, 2.2 * mm, 24 * mm, 17 * mm + 4.5 * mm
+H_LEGENDE = 20 * mm
+
+
+def _rangees(donnees: dict, res: dict, largeur: float):
+    """Rangées de boîtes (libellé, boîtes) et échelle commune ; None s'il n'y a ni local ni espace."""
     lignes = _boites(donnees, res)
     if not lignes:
         return None
-    marge_g, h_boite, ecart, min_l = 31 * mm, 17 * mm, 2.2 * mm, 24 * mm
-    utile = largeur - marge_g
+    utile, ecart, min_l = largeur - MARGE_G, ECART, MIN_L
     # découpage des lignes trop chargées en sous-lignes
     rangees = []
     toutes = [b["surface"] for _, bs in lignes for b in bs if b["surface"]]
@@ -162,14 +164,58 @@ def dessin(donnees: dict, res: dict, largeur: float = 180 * mm, legende: bool = 
     # une même échelle pour tous les niveaux : un niveau peu occupé reste court
     interieures = [bs for lib, bs in rangees if not any(b.get("exterieur") for b in bs)]
     echelle = min(((utile - ecart * (len(bs) - 1)) / sum(b["poids"] for b in bs) for bs in interieures), default=1.0)
-    h_legende = 20 * mm if legende else 0
-    hauteur = len(rangees) * (h_boite + 4.5 * mm) + h_legende + 2 * mm
+    return rangees, echelle
+
+
+def dessin(donnees: dict, res: dict, largeur: float = 180 * mm, legende: bool = True) -> Drawing | None:
+    """Schéma de principe en un seul dessin (écran) ; None s'il n'y a ni local ni espace."""
+    _polices()
+    r = _rangees(donnees, res, largeur)
+    return None if r is None else _dessiner(r[0], r[1], largeur, legende)
+
+
+def morceaux(donnees: dict, res: dict, largeur: float = 180 * mm, h_max: float = 120 * mm) -> list[Drawing]:
+    """Schéma découpé pour le PDF : un dessin par niveau (coupé en « (suite) » au-delà de ``h_max``), puis la
+    légende. Un plan de nombreux locaux s'enchaîne ainsi d'une page à l'autre au lieu de dépasser la page."""
+    _polices()
+    r = _rangees(donnees, res, largeur)
+    if r is None:
+        return []
+    rangees, echelle = r
+    groupes, cour = [], []
+    for lib, bs in rangees:
+        if lib and cour:
+            groupes.append(cour)
+            cour = []
+        cour.append((lib, bs))
+    groupes.append(cour)
+    par_morceau = max(1, int(h_max // PAS))
+    out = []
+    for g in groupes:
+        for i in range(0, len(g), par_morceau):
+            part = list(g[i:i + par_morceau])
+            if i:
+                part[0] = (f"{g[0][0]} (suite)", part[0][1])
+            out.append(_dessiner(part, echelle, largeur, False))
+    leg = Drawing(largeur, H_LEGENDE)
+    _legende(leg, 0, 4 * mm, largeur)
+    return out + [leg]
+
+
+def _dessiner(rangees, echelle: float, largeur: float, legende: bool) -> Drawing:
+    marge_g, h_boite, ecart, min_l = MARGE_G, H_BOITE, ECART, MIN_L
+    utile = largeur - marge_g
+    h_legende = H_LEGENDE if legende else 0
+    hauteur = len(rangees) * PAS + h_legende + 2 * mm
     d = Drawing(largeur, hauteur)
     y = hauteur - h_boite - 1 * mm
     for lib, boites in rangees:
         if lib:
-            d.add(String(0, y + h_boite / 2 + 1, lib if lib != "Extérieur" else "Extérieur",
+            suite = lib.endswith(" (suite)")
+            d.add(String(0, y + h_boite / 2 + 1, lib[:-8] if suite else lib,
                          fontName=POLICE_GRAS, fontSize=7.5, fillColor=NOIR))
+            if suite:
+                d.add(String(0, y + h_boite / 2 - 9, "(suite)", fontName=POLICE, fontSize=6.5, fillColor=NOIR))
             d.add(Line(0, y + h_boite / 2 - 2.5, marge_g - 3 * mm, y + h_boite / 2 - 2.5, strokeColor=NOIR, strokeWidth=1.6))
         dispo = utile - ecart * (len(boites) - 1)
         if any(b.get("exterieur") for b in boites):  # sans surface : largeur fixe

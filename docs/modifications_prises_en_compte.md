@@ -58,7 +58,7 @@ Les points encore ouverts sont dans le document « Questions à SURYA ». Le dé
 
 - **C1** — Pièce refuge signalée dans la synthèse et le pré-programme quand B-07 = « Oui ». *(ACTEE, SURYA)*
 - **G1** — **Pas d'ordre de priorité** : solutions regroupées par type d'action, sans étapes ni « dès maintenant » ; le choix et le calendrier reviennent au maître d'ouvrage. *(ACTEE)*
-- **G3** — Plan simplifié enrichi (protections extérieures, baies fixes, VMC), présenté comme « aide de lecture, sans valeur de plan ». *(ACTEE)*
+- **G3** — Plan simplifié enrichi (protections extérieures, baies fixes, VMC), présenté comme « aide de lecture, sans valeur de plan » ; découpé par niveau pour les grands établissements. *(ACTEE)*
 - **G5** — Chiffres de la page 1 « dans au moins un lieu ». *(ACTEE)*
 - **Lecture** — « Alertes usagers » distinguées des alertes maîtrise d'œuvre ; écarts usagers cités dans les points de vigilance ; EX-AL et PR-AL4 regroupées ; justifications jamais tronquées. *(ACTEE)*
 

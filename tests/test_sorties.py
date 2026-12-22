@@ -586,3 +586,17 @@ def test_plan_enrichi_et_facades_b10():
     assert any(i["solutions"] > 0 for i in eff.values())
     assert "Façades à décrire" in sorties.texte(rapport.generer_pdf(d2))
     assert moteur.facades_a_completer(d) == {} or all(not i["non_decrite"] for i in moteur.facades_a_completer(d).values())
+
+
+def test_plan_et_compte_rendu_avec_de_nombreux_locaux():
+    """Un plan de nombreux locaux est découpé par niveau (aucun morceau plus haut que la page) et le compte rendu
+    se génère : avant, au-delà d'une cinquantaine de locaux, le plan dépassait la page et le PDF échouait."""
+    from surya import plan
+    d = json.loads((RACINE / "surya" / "exemple_ecole_sud.json").read_text(encoding="utf-8"))
+    base = d["locaux"]
+    d["locaux"] = [dict(copy.deepcopy(base[i % len(base)]), **{"L-01": f"Salle {i + 1}"}) for i in range(120)]
+    res = moteur.calculer(d)
+    morceaux = plan.morceaux(d, res)
+    assert len(morceaux) > 3 and max(m.height for m in morceaux) < 200 * 72 / 25.4
+    texte = sorties.texte(generer_pdf(d))
+    assert "(suite)" in texte and "Salle 120" in texte

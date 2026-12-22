@@ -578,7 +578,7 @@ def _alertes(res, S, titre="4. Alertes et points de vigilance", saut=True, d=Non
     for a in sorted(concernes, key=lambda c: (ordre[TYPES_ALERTE.get(c, "INFO")], c)):
         typ = TYPES_ALERTE.get(a, "INFO")
         data.append([Paragraph(f"<b>{_t(LIBELLES_TYPE[typ])}</b>", S["cellule"]), Paragraph(a, S["cellule"]),
-                     Paragraph(_t(REGLES[a]["regle"]), S["cellule"]), Paragraph(_t(", ".join(concernes[a])), S["cellule"])])
+                     Paragraph(_t(REGLES[a]["regle"]), S["cellule"]), Paragraph(_t(_lieux([{"nom": n_} for n_ in concernes[a]], 40)), S["cellule"])])  # au-delà : la case dépasserait la page
     for l in usagers:
         data.append([Paragraph("<b>Questionnaire usagers</b>", S["cellule"]), Paragraph(l["id"], S["cellule"]),
                      Paragraph(_t(f"{l['ressenti']} ({l['usagers']}). {l['commentaire'] or l['effet_attendu']}"), S["cellule"]),
@@ -1295,9 +1295,10 @@ def _presentation(d, res, S):
     facades = [o for o, f in (d.get("facades") or {}).items() if f.get("F-01")]
     if facades:
         el.append(Paragraph(f"Façades décrites : {', '.join(facades)}.", S["base"]))
-    schema = plan.dessin(d, res)
-    if schema is not None:
-        el += [Paragraph("Plan simplifié — aide de lecture, sans valeur de plan", S["h2"]), schema]
+    schema = plan.morceaux(d, res)  # découpé par niveau : un plan de nombreux locaux tient sur plusieurs pages
+    if schema:
+        el += [KeepTogether([Paragraph("Plan simplifié — aide de lecture, sans valeur de plan", S["h2"]), schema[0]])]
+        el += schema[1:]
     locaux = d.get("locaux") or []
     if res["locaux"]:
         el.append(Paragraph(f"Locaux visités ({per['nb_locaux']} local(aux)"
