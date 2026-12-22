@@ -17,7 +17,7 @@ Les choix que l'équipe ACTEE a faits seule, sans effet sur la méthode, sont li
 | A4 | Seuil d'ombre de la cour (EX-AL) | 0,8 m² par enfant | Garder 0,8 m² ou passer à 1 m² |
 | I1 | Ventilation nocturne d'un local mono-orienté (VN-10) | « Non recommandé » (V3) | Confirmer, et préciser la hauteur MEX-41 |
 | I2 | Films solaires au nord (FS) | Store extérieur recommandé, jamais de films | A, B ou C |
-| I7 | Ordre de lecture des règles | Ordre de la colonne « N° » | Confirmer ou corriger trois cas |
+| I7 | Ordre de lecture : TT-4 et VM-9 jamais atteintes | Ordre de la colonne « N° » | Garder l'ordre ou remonter la règle |
 | E1-1 | Un seul répondant suffit-il ? | Oui | Garder, ou fixer un seuil |
 | E1-2 | Seuil de gêne | À partir de « Assez gênant » | Inclure ou non « Légèrement gênant » |
 | E1-3 | Seuil de fréquence | À partir de « Souvent » | Inclure ou non « Parfois » |
@@ -92,23 +92,28 @@ changement) ; **B** au nord, proposer les films à égalité avec le store (règ
 « Recommandé » quand toutes les baies sont au nord, NE ou NO) ; **C** au nord, ni store ni films (PV « Non
 concerné » au nord).
 
-### I7. Ordre de lecture des règles
+### I7. Ordre de lecture des règles : deux règles jamais atteintes
 
-**Contexte.** Les règles sont lues dans l'ordre de la colonne « N° » ; la première vraie donne le statut. Cet
-ordre diffère souvent des numéros des codes.
+**Contexte.** Pour chaque solution, l'outil lit les règles dans l'ordre de la colonne « N° » et **s'arrête à la
+première vraie**. Une règle placée trop bas peut donc être masquée par une règle placée plus haut.
 
-**Le cas ouvert.** Trois conséquences nous semblent non voulues :
+**Cas 1 — Toiture et amiante (TT-2 avant TT-4).** TT-2 (« En place » : 30 cm d'isolant récent en bon état) est
+lue avant TT-4 (« Sous réserve » : couverture en fibrociment d'avant 1997 ou amiante suspecté).
 
-- une toiture « En place » (TT-2) n'est jamais signalée pour l'amiante, car TT-4 est lue après ;
-- une ventilation mécanique au débit inconnu est « Sous réserve » par VM-7 avant d'arriver à VM-9 ;
-- la colonne « Questions » de VM-7 ne cite pas B-09, B-15, B-11 ni BA-15, alors que l'affichage de ses questions
-  en dépend.
+*Exemple.* Toiture en fibrociment de 1985, isolée de 30 cm il y a 5 ans : TT-2 est vraie, la lecture s'arrête,
+la toiture est « En place ». TT-4 n'est jamais lue et le risque amiante n'est pas signalé sur la toiture (seule
+l'alerte générale AM-AL du bâtiment le rappelle).
 
-S'y ajoute un reste de numérotation (« 12.13. ») dans le bloc PV du PDF de la méthode v02.
+**Cas 2 — Ventilation mécanique au débit inconnu (VM-7 avant VM-9).** VM-7 (« En place ») est lue en premier et
+exige un débit d'au moins 2 vol/h. Quand le débit est inconnu, l'outil ne peut pas dire si VM-7 est vraie et
+s'arrête : « Sous réserve, donnée manquante : compléter BA-18 ». VM-9 (« Sous réserve : débit maximal de
+l'installation inconnu »), prévue pour ce cas, n'est jamais atteinte. Le statut est le même ; le message à
+l'auditeur diffère.
 
 **L'outil aujourd'hui** : suit l'ordre de la colonne « N° ».
 
-**Décision attendue** : pour chacun des trois cas, confirmer l'ordre ou indiquer l'ordre voulu.
+**Décision attendue** : pour chaque cas, **A** l'ordre est voulu ; **B** remonter la règle masquée (TT-4 avant
+TT-2 ; VM-9 avant VM-7).
 
 ## B. Questionnaire usagers (E1)
 

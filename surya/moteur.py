@@ -45,6 +45,10 @@ NB_MURS_MAX = 8  # C6 (décision ACTEE du 21/12/2026) : 8 murs, pour les grands 
 REFERENTIEL = json.loads((Path(__file__).parent / "referentiel.json").read_text(encoding="utf-8"))
 REGLES = REFERENTIEL["regles"]
 PARAMETRES_DEFAUT = {p["nom"]: p["valeur"] for p in REFERENTIEL["parametres"]}
+# I7 (décision ACTEE du 22/12/2026) : la colonne « Questions » de VM-7 ne cite pas les questions dont dépend
+# l'affichage de B-16 et B-12 (B-09, BA-15, B-15, B-11). Complétée ici, pour que « Questions à compléter »
+# cite d'abord les questions réellement posées à l'auditeur. Le tableau SURYA n'est pas modifié.
+REGLES["VM-7"] = {**REGLES["VM-7"], "questions": "B-09, BA-15, B-15, B-11, " + REGLES["VM-7"]["questions"]}
 
 # Décisions des points à trancher appliquées au moteur en plus des règles SURYA (accords du 08/12/2026). B1
 # (deux orientations différentes pour VN-7) et F1 (débit inconnu) sont repris par les règles V3 elles-mêmes.

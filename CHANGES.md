@@ -15,6 +15,8 @@ dates sont celles de la mise à disposition sur `main`.
   compte rendu ne se générait pas ; il n'y a plus non plus de page à moitié vide avant le plan. Dans le tableau
   des alertes, la liste des lieux concernés est abrégée au-delà de 40 (« et N autre(s) »). Vérifié jusqu'à
   200 locaux.
+- **VM-7** : la liste « Questions à compléter » cite aussi les questions dont dépend l'affichage de B-16 et B-12
+  (B-09, BA-15, B-15, B-11), oubliées dans la colonne « Questions » du tableau V3.
 - Nouveaux documents : « Questions à SURYA » (`docs/questions_surya.md`, 10 décisions de méthode) et
   « Modifications prises en compte » (`docs/modifications_prises_en_compte.md`, trace des changements).
 
