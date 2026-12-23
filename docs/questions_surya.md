@@ -134,24 +134,42 @@ avec une alerte usagers, pour **1 répondant sur 4**.
 **Décision attendue** : **A** garder (un répondant, l'auditeur juge) ; **B** fixer un seuil, par exemple un quart
 des répondants (une ligne sous le seuil serait « Non évaluable »).
 
-### E1-2. Seuil de gêne (M-01, M-02, M-22)
+### E1-2. Seuil de gêne : à partir de quand un usager est-il « gêné » ?
 
-**Le cas ouvert.** Les questions de gêne ont une échelle (« Pas du tout gênant », « Légèrement gênant », « Assez
-gênant », « Très gênant », « Extrêmement gênant »). La note ne dit pas à partir de quel niveau un répondant est « gêné ».
+**La question posée aux usagers** (Q9) : « Lorsque le soleil entre dans la salle, à quel point est-ce gênant ? »,
+avec cinq réponses : « Pas du tout gênant », « Légèrement gênant », « Assez gênant », « Très gênant », « Extrêmement
+gênant ».
 
-**L'outil aujourd'hui** : à partir de « Assez gênant ».
+**Le cas ouvert.** Pour remplir la ligne M-01 (« Gêne liée à l'ensoleillement direct »), l'outil compte les
+répondants « gênés ». La note ne dit pas où placer la limite.
 
-**Décision attendue** : **A** garder ; **B** inclure « Légèrement gênant » (plus de lignes confirmées, mais une
-gêne légère compte autant qu'une forte).
+**L'outil aujourd'hui** : à partir de « Assez gênant » ; « Légèrement gênant » ne compte pas. La même limite sert
+pour M-02 (éblouissement) et M-22 (inconfort global, Q23).
 
-### E1-3. Seuil de fréquence (M-07, M-08, M-22)
+**Exemple.** 14 répondants : 2 « Pas du tout », 5 « Légèrement », 4 « Assez », 3 « Très ». Avec la limite
+actuelle : **7 gênés sur 14**. En incluant « Légèrement » : **12 gênés sur 14**.
 
-**Le cas ouvert.** Même question pour les fréquences (« Jamais », « Rarement », « Parfois », « Souvent »,
-« Très souvent »).
+**L'enjeu.** Avec « Légèrement », presque tous les répondants comptent et la ligne est « Confirmé » dans presque
+toutes les écoles : elle ne distingue plus rien. Sans « Légèrement », on ne retient que les gênes nettes.
 
-**L'outil aujourd'hui** : à partir de « Souvent ».
+**Décision attendue** : **A** garder (à partir de « Assez gênant ») ; **B** inclure « Légèrement gênant ».
 
-**Décision attendue** : **A** garder ; **B** inclure « Parfois ».
+### E1-3. Seuil de fréquence : à partir de quand est-ce « fréquent » ?
+
+**La question posée aux usagers**, par exemple Q10 : « À quelle fréquence l'air de la salle vous semble-t-il lourd,
+stagnant ou confiné ? », avec cinq réponses : « Jamais », « Rarement », « Parfois », « Souvent », « Très souvent ».
+
+**Le cas ouvert.** Même question que E1-2 : à partir de quelle réponse un répondant compte-t-il ?
+
+**L'outil aujourd'hui** : à partir de « Souvent » ; « Parfois » ne compte pas. La même limite sert pour M-07 (air
+stagnant) et M-22 (Q21).
+
+**Exemple.** M-08 (« Air confiné malgré une ventilation existante ») : 3 « Souvent » et 6 « Parfois » sur 14. Avec
+la limite actuelle : **3 sur 14** ; en incluant « Parfois » : **9 sur 14**. Si l'école a une VMC « En place », la
+ligne est un « Écart à expliquer », avec une alerte usagers « vérifier les débits ». C'est le cas dès qu'un
+répondant répond « Souvent » (voir E1-1) ; l'auditeur voit l'effectif et juge.
+
+**Décision attendue** : **A** garder (à partir de « Souvent ») ; **B** inclure « Parfois ».
 
 ### E1-4. Éblouissement (M-02)
 
@@ -178,12 +196,25 @@ soleil : M-01 est « Confirmé ».
 
 **Décision attendue** : confirmer, ou ne compter que « Recommandé » et « À optimiser ».
 
-### E1-6. Alertes M-03 et M-06 : seulement « En place » ?
+### E1-6. Alertes M-03 et M-06 : seulement quand la protection est « En place » ?
 
-**Le cas ouvert.** M-03 (stores existants non utilisés) et M-06 (protections jugées peu efficaces) déclenchent
-une alerte quand la protection est « En place ». Une protection « À optimiser » (déjà présente mais défaillante)
-n'est pas visée.
+**Les deux lignes.** **M-03** : les usagers disent qu'ils n'utilisent jamais ou rarement les stores existants, ou
+« je n'y pense pas » (Q12, Q13). **M-06** : les usagers jugent les protections existantes peu efficaces (Q15).
 
-**L'outil aujourd'hui** : « En place » seulement. Pour « À optimiser », la grille signale déjà le défaut.
+**L'outil aujourd'hui.** L'alerte usagers se déclenche seulement si la visite a jugé la protection **« En
+place »** (présente et satisfaisante). C'est là qu'il y a contradiction : l'auditeur dit que le store est bon, les
+usagers disent qu'ils ne s'en servent pas ou qu'il ne sert à rien. Comme la solution est « En place », le compte
+rendu n'en dirait rien, alors que le problème est réel : l'alerte le signale.
 
-**Décision attendue** : **A** garder ; **B** étendre l'alerte à « À optimiser ».
+**Le cas ouvert : la protection est « À optimiser »** (présente mais défaillante : store en mauvais état, commande
+cassée…).
+
+**Exemple.** Store extérieur abîmé (« À optimiser ») et 4 répondants sur 11 le jugent peu efficace. Aujourd'hui,
+pas d'alerte : M-06 ressort « Confirmé », car les usagers disent la même chose que l'auditeur (le store ne marche
+pas bien), et le compte rendu propose déjà de le remettre en état.
+
+**Notre avis** : garder (A). Avec « À optimiser », l'auditeur et les usagers sont d'accord : il n'y a pas de
+contradiction à signaler.
+
+**Décision attendue** : **A** garder (« En place » seulement) ; **B** déclencher aussi l'alerte quand la protection
+est « À optimiser ».
