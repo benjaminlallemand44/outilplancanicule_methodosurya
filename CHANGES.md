@@ -3,6 +3,32 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.8.4 — 23 décembre 2026
+
+Corrections issues d'un audit de robustesse de l'application.
+
+- **Pertes de saisie** : connecté, l'audit en cours est enregistré avant d'être remplacé (exemple, import d'un
+  fichier, ouverture d'un autre audit, « Nouvel audit »). Si cet enregistrement échoue, la saisie reste à l'écran
+  avec un message, au lieu d'être effacée. Ouvrir un audit ne le réécrit plus : seule sa date de dernière
+  modification est mise à jour (conservation prolongée), les données en base restent telles quelles.
+- **Plus de 1 000 audits ou réponses** : les listes sont lues par pages ; au-delà de 1 000 lignes, les plus
+  anciennes manquaient. La récupération des réponses en ligne s'arrête avant que l'audit dépasse la taille maximale
+  (2 Mo) et indique combien de réponses restent dans la base.
+- **Photos** : seuls les vrais JPEG, PNG et WebP sont acceptés (format lu dans le fichier, pas dans l'extension) ;
+  une image de plus de 60 mégapixels est refusée avant d'être décodée (un PNG de quelques ko pouvait mobiliser
+  2 Go de mémoire). À l'import d'un ZIP, les photos non importées (absentes ou de plus de 20 Mo) sont signalées.
+  Pillow passe en version 13.0.0.
+- **Fichiers malformés** : un fichier de saisie dont la structure est abîmée (façades, murs, baies, questionnaires)
+  est lu en ignorant les parties illisibles, avec un message, au lieu de faire planter l'application ; les valeurs
+  NaN et Infinity sont refusées ; une réponse anonyme de type inattendu est ignorée.
+- **Exports CSV** : une cellule qui commence par =, +, -, @ est précédée d'une apostrophe, pour qu'un tableur ne
+  l'exécute pas comme une formule ; l'import du questionnaire retire cette apostrophe.
+- Le code du questionnaire en ligne passe de 10 à 32 caractères (les liens déjà diffusés restent valides). Les
+  documents générés ne restent plus que 10 minutes en mémoire.
+- **Préparé, non déployé** : limite de réponses par questionnaire rendue exacte en cas de dépôts simultanés
+  (`supabase/migrations/20261223000000_quotas_atomiques.sql`) et purge de conservation lue par pages
+  (`supabase/functions/purge-conservation`).
+
 ## 0.8.3 — 22 décembre 2026
 
 - Compte rendu : les alertes du questionnaire deviennent « Alertes usagers », pour les distinguer des alertes

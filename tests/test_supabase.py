@@ -10,6 +10,7 @@ from PIL import Image
 from streamlit.testing.v1 import AppTest
 
 from cas_base import RACINE
+import faux_supabase
 from faux_supabase import CLE, FauxSupabase
 from surya import photos as PH
 from surya import supabase as SB
@@ -338,3 +339,41 @@ def test_lien_inactif_signale_des_l_ouverture(serveur):
     assert not usager.exception
     assert any("pas actif" in e.value for e in usager.error)
     assert not any(b.label == "Envoyer mes réponses" for b in usager.button)
+
+
+def test_app_sauvegarde_refusee_ne_vide_pas_la_saisie(serveur):
+    """Audit de robustesse du 23/12/2026 : si l'enregistrement de l'audit en cours échoue (réseau, base saturée),
+    « Nouvel audit » et le chargement d'un exemple ne doivent pas remplacer la saisie."""
+    at = app_connectee(serveur)
+    next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    nb_locaux = len(at.session_state["donnees"]["locaux"])
+    assert nb_locaux
+    origine = serveur._audits
+    serveur._audits = lambda *a, **k: faux_supabase.Reponse(503, {"message": "indisponible"})
+    try:
+        next(b for b in at.button if b.key == "nouveau:entete").click().run()
+    finally:
+        serveur._audits = origine
+    assert not at.exception, [e.value for e in at.exception]
+    assert len(at.session_state["donnees"]["locaux"]) == nb_locaux
+    assert any("n'a pas pu être enregistré" in e.value for e in at.error)
+
+
+def test_app_ouvrir_un_audit_ne_reecrit_pas_ses_donnees(serveur):
+    """Ouvrir un audit prolonge sa conservation (date de modification) sans réécrire les données : un champ qu'une
+    version plus récente de l'outil aurait ajouté est conservé."""
+    at = app_connectee(serveur)
+    next(b for b in at.button if b.key == "depart:ecole_sud").click().run()
+    next(b for b in at.button if b.label == "Commencer la pré-faisabilité").click().run()
+    next(b for b in at.button if b.label.startswith("Suivant :")).click().run()
+    assert len(serveur.audits) == 1
+    serveur.audits[0]["donnees"]["champ_futur"] = {"x": 1}
+    avant = "2025-01-01T00:00:00+00:00"  # format ISO, comme le reste du faux serveur
+    serveur.audits[0]["modifie_le"] = avant
+    at2 = app_connectee(serveur)
+    next(b for b in at2.button if b.key == f"ouvrir:{serveur.audits[0]['id']}").click().run()
+    assert not at2.exception, [e.value for e in at2.exception]
+    assert serveur.audits[0]["donnees"]["champ_futur"] == {"x": 1}
+    assert serveur.audits[0]["modifie_le"] > avant

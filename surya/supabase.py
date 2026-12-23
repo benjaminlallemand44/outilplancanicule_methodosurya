@@ -120,6 +120,18 @@ class Supabase:
         except ValueError:
             return None
 
+    def _lister(self, chemin: str, params: dict, page: int = 1000) -> list:
+        """Lecture paginée : PostgREST plafonne une réponse (1 000 lignes par défaut) ; on lit page par page
+        (``limit`` et ``offset`` ; un ``offset`` au-delà de la fin renvoie une liste vide, là où l'en-tête ``Range``
+        renverrait une erreur 416) jusqu'à une page incomplète (audit de robustesse du 23/12/2026)."""
+        lignes, debut = [], 0
+        while True:
+            r = self._requete("GET", chemin, params={**params, "limit": page, "offset": debut}) or []
+            lignes += r
+            if len(r) < page:
+                return lignes
+            debut += page
+
     @staticmethod
     def _message(rep) -> str:
         try:
@@ -142,7 +154,7 @@ class DepotAudits:
         self.sb = sb
 
     def lister(self) -> list[dict]:
-        return self.sb._requete("GET", "/rest/v1/audits", params={"select": self.CHAMPS, "order": "modifie_le.desc"})
+        return self.sb._lister("/rest/v1/audits", {"select": self.CHAMPS, "order": "modifie_le.desc,id"})
 
     def ouvrir(self, id_audit: str) -> dict:
         r = self.sb._requete("GET", "/rest/v1/audits", params={"select": "id,code,nom,donnees", "id": f"eq.{id_audit}"})
@@ -165,6 +177,10 @@ class DepotAudits:
         if not r:
             raise ErreurSupabase("Enregistrement refusé.", 403)
         return r[0]
+
+    def prolonger(self, id_audit: str, nom: str) -> None:
+        """Met à jour la date de dernière modification sans réécrire les données (déclencheur ``maj_modifie_le``)."""
+        self.sb._requete("PATCH", "/rest/v1/audits", params={"id": f"eq.{id_audit}"}, json={"nom": nom})
 
     def supprimer(self, id_audit: str):
         self.sb._requete("DELETE", "/rest/v1/audits", params={"id": f"eq.{id_audit}"})
@@ -193,9 +209,9 @@ class DepotReponsesSupabase:
         return self.sb._requete("POST", "/rest/v1/rpc/questionnaire_actif", json={"p_code": code_audit}) is True
 
     def lister(self, code_audit: str) -> list[dict]:
-        lignes = self.sb._requete("GET", "/rest/v1/reponses_usagers",
-                                  params={"select": "id,reponses,recue_le", "audit_code": f"eq.{code_audit}",
-                                          "order": "recue_le.asc"}) or []
+        lignes = self.sb._lister("/rest/v1/reponses_usagers",
+                                 {"select": "id,reponses,recue_le", "audit_code": f"eq.{code_audit}",
+                                  "order": "recue_le.asc,id"})
         from . import questionnaire as QU  # anciennes réponses à Q20 converties (E5)
         return [dict(QU.normaliser(l["reponses"]), _id=l["id"], source=l["reponses"].get("source", "en ligne"),
                      horodatage=(l.get("recue_le") or "")[:16].replace("T", " ")) for l in lignes]

@@ -44,25 +44,40 @@ Deno.serve(async (req) => {
     }
 
     // 2. Audits à supprimer : non modifiés depuis 3 ans, ou appartenant à un compte inactif
+    // Lectures paginées (audit de robustesse du 23/12/2026) : PostgREST plafonne une réponse à 1 000 lignes.
     const ids = new Set<string>();
-    const anciens = await sb.from("audits").select("id").lt("modifie_le", limite3ans);
-    if (anciens.error) throw anciens.error;
-    anciens.data.forEach((a) => ids.add(a.id));
-    if (inactifs.length) {
-      const deComptes = await sb.from("audits").select("id").in("proprietaire", inactifs);
-      if (deComptes.error) throw deComptes.error;
-      deComptes.data.forEach((a) => ids.add(a.id));
+    const PAGE = 1000;
+    for (let debut = 0; ; debut += PAGE) {
+      const { data, error } = await sb.from("audits").select("id").lt("modifie_le", limite3ans)
+        .order("id").range(debut, debut + PAGE - 1);
+      if (error) throw error;
+      data.forEach((a) => ids.add(a.id));
+      if (data.length < PAGE) break;
+    }
+    for (let i = 0; i < inactifs.length; i += 100) {  // par lots : l'URL de la requête reste courte
+      const lot = inactifs.slice(i, i + 100);
+      for (let debut = 0; ; debut += PAGE) {
+        const { data, error } = await sb.from("audits").select("id").in("proprietaire", lot)
+          .order("id").range(debut, debut + PAGE - 1);
+        if (error) throw error;
+        data.forEach((a) => ids.add(a.id));
+        if (data.length < PAGE) break;
+      }
     }
 
     // 3. Leurs photos (fichiers du stockage), puis les audits (les réponses suivent, en cascade)
     for (const id of ids) {
-      const { data: fichiers, error } = await sb.storage.from("photos").list(id, { limit: 1000 });
-      if (error) throw error;
-      const chemins = (fichiers ?? []).map((f) => `${id}/${f.name}`);
-      if (chemins.length) {
+      // Toutes les photos, par pages, AVANT de supprimer l'audit : sinon des fichiers resteraient orphelins.
+      // On relit toujours la première page, puisque chaque page lue est supprimée.
+      for (;;) {
+        const { data: fichiers, error } = await sb.storage.from("photos").list(id, { limit: PAGE });
+        if (error) throw error;
+        const chemins = (fichiers ?? []).map((f) => `${id}/${f.name}`);
+        if (!chemins.length) break;
         const { error: e2 } = await sb.storage.from("photos").remove(chemins);
         if (e2) throw e2;
         bilan.photos += chemins.length;
+        if (chemins.length < PAGE) break;
       }
       const { error: e3 } = await sb.from("audits").delete().eq("id", id);
       if (e3) throw e3;

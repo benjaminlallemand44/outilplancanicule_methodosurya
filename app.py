@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import re
+import secrets
 import base64
 import html
 import io
@@ -281,7 +282,22 @@ def ouvrir_audit(id_audit: str):
         st.toast(f"{manquantes} photo(s) n'ont pas pu être téléchargées : elles restent enregistrées, rouvrez l'audit "
                  "plus tard pour les afficher.", icon="⚠️")
     ss.audit_id = id_audit
-    enregistrer(silencieux=True)  # ouvrir un audit le conserve 3 ans de plus (date de dernière modification)
+    # Ouvrir un audit le conserve 3 ans de plus : seule la date de dernière modification est mise à jour. L'audit
+    # n'est plus réécrit à l'ouverture (audit de robustesse du 23/12/2026) : un champ qu'une version plus récente de
+    # l'outil aurait ajouté resterait sinon supprimé en base dès l'ouverture.
+    try:
+        SB.DepotAudits(ss.sb).prolonger(id_audit, ligne.get("nom") or nom_audit())
+    except SB.ErreurSupabase:
+        pass  # la conservation sera prolongée au prochain enregistrement
+
+
+def proteger_saisie() -> bool:
+    """Avant de remplacer la saisie (exemple, import, ouverture d'un autre audit, nouvel audit) : connecté, l'audit en
+    cours est d'abord enregistré. Renvoie False si cet enregistrement échoue : la saisie ne doit alors pas être
+    remplacée (audit de robustesse du 23/12/2026, pertes de données)."""
+    if not (connecte() and saisie_commencee()):
+        return True
+    return enregistrer(silencieux=False)
 
 
 def saisie_commencee() -> bool:
@@ -297,14 +313,18 @@ def nom_audit() -> str:
 
 
 def nouvel_audit():
-    """Repart d'un audit vide. Connecté : l'audit en cours est d'abord enregistré, il reste dans la liste."""
-    if connecte() and saisie_commencee():
-        enregistrer(silencieux=True)
+    """Repart d'un audit vide. Connecté : l'audit en cours est d'abord enregistré, il reste dans la liste. Renvoie False
+    (et ne vide rien) si cet enregistrement échoue."""
+    if not proteger_saisie():
+        st.error("L'audit en cours n'a pas pu être enregistré : il est conservé à l'écran. Réessayez, ou exportez-le "
+                 "(Réglages, Données) avant de commencer un nouvel audit.")
+        return False
     charger(donnees_vides())
     ss.mode, ss.vue, ss.etape, ss.etape_max = None, "parcours", 0, 0
     ss.confirmer_nouveau = None
     if connecte():
         ss.message = "Nouvel audit : choisissez ci-dessous ce que vous voulez produire."
+    return True
 
 
 def bouton_nouvel_audit(cle_bouton: str):
@@ -313,16 +333,17 @@ def bouton_nouvel_audit(cle_bouton: str):
                  help="L'audit en cours reste enregistré dans « Vos audits enregistrés »." if connecte()
                  else "Sans compte, la saisie en cours n'est pas enregistrée : exportez-la d'abord."):
         if connecte() or not saisie_commencee():
-            nouvel_audit()
-            st.rerun()
-        ss.confirmer_nouveau = cle_bouton
+            if nouvel_audit():
+                st.rerun()
+        else:
+            ss.confirmer_nouveau = cle_bouton
     if ss.get("confirmer_nouveau") == cle_bouton:
         st.warning("Sans compte, la saisie en cours sera perdue. Exportez-la d'abord (Réglages, Données) si "
                    "vous voulez la garder.")
         o1, o2 = st.columns(2)
         if o1.button("Effacer et commencer", key=f"{cle_bouton}:oui", type="primary", width="stretch"):
-            nouvel_audit()
-            st.rerun()
+            if nouvel_audit():
+                st.rerun()
         if o2.button("Annuler", key=f"{cle_bouton}:non", width="stretch"):
             ss.confirmer_nouveau = None
             st.rerun()
@@ -654,6 +675,10 @@ def bloc_compte():
                 l1.warning(f"Cet audit sera supprimé le {fin} (3 ans sans modification). Ouvrez-le pour le "
                            "conserver 3 ans de plus, ou exportez-le.", icon="🕑")
             if l2.button("Ouvrir", key=f"ouvrir:{a['id']}", width="stretch"):
+                if a["id"] != ss.get("audit_id") and not proteger_saisie():
+                    st.error("L'audit en cours n'a pas pu être enregistré : il reste ouvert. Réessayez avant d'en "
+                             "ouvrir un autre.")
+                    st.stop()
                 try:
                     ouvrir_audit(a["id"])
                     ss.message = f"Audit « {a['nom']} » ouvert."
@@ -708,6 +733,9 @@ def bloc_donnees(prefixe: str):
             (c2, "exemple_ecole_sud.json", "ecole_sud", "Charger l'école type du Sud",
              "École type du Sud chargée (fictive, ≈ 1 000 m²) : 6 locaux, 1 espace extérieur")):
         if col.button(libelle, width="stretch", key=f"{prefixe}:{cle_ex}"):
+            if not proteger_saisie():
+                st.error("L'audit en cours n'a pas pu être enregistré : l'exemple n'a pas été chargé.")
+                st.stop()
             exemple = json.loads((RACINE / "surya" / fichier_ex).read_text(encoding="utf-8"))
             exemple["questionnaires"] = [dict(r, source="exemple (fictif)") for r in
                                          QU.lire_csv((RACINE / "surya" / "exemple_questionnaires.csv").read_bytes())[0]]
@@ -739,9 +767,16 @@ def bloc_donnees(prefixe: str):
             st.error("Import impossible : fichier illisible. Utilisez un fichier exporté par l'outil (.json) ou "
                      "l'Excel de la méthode SURYA (.xlsx).")
         else:
+            if not proteger_saisie():
+                st.error("L'audit en cours n'a pas pu être enregistré : le fichier n'a pas été importé.")
+                st.stop()
+            sans_image = [ph for ph in d.get("photos") or [] if ph.get("id") not in contenus]
             charger(d, contenus)
             ss.message = (f"Fichier importé : {len(D['locaux'])} local(aux), {len(D['espaces'])} espace(s) extérieur(s)"
                           + (f", {len(D['photos'])} photo(s)." if D["photos"] else "."))
+            if sans_image and fichier.name.lower().endswith(".zip"):  # image absente de l'archive ou trop lourde
+                ss.message += (f" {len(sans_image)} photo(s) décrite(s) dans la saisie n'ont pas été importées (image "
+                               "absente de l'archive, ou de plus de 20 Mo).")
             ss.notes_import = notes
             ss.etape_max = len(etapes()) - 1 if ss.mode else 0
             st.rerun()
@@ -1491,10 +1526,13 @@ def etape_verification():
 
 
 # --- questionnaires usagers ---------------------------------------------------------------------
+TAILLE_MAX_AUDIT = 1_900_000  # octets ; la base refuse un audit de 2 000 000 octets ou plus (marge pour l'enveloppe)
+
+
 def code_audit() -> str:
     a = ss.donnees["audit"]
     if not a.get("code"):
-        a["code"] = uuid.uuid4().hex[:10]
+        a["code"] = secrets.token_hex(16)  # 128 bits (audit de robustesse du 23/12/2026 : 40 bits avant)
     return a["code"]
 
 
@@ -1689,8 +1727,21 @@ def etape_questionnaires():
                     distantes = SB.DepotReponsesSupabase(ss.sb).lister(code)
                     connues = {r.get("_id") for r in D["questionnaires"]}
                     nouvelles = [r for r in distantes if r["_id"] not in connues]
-                    D["questionnaires"].extend(nouvelles)
-                    ss.message = f"{len(nouvelles)} nouvelle(s) réponse(s) en ligne."
+                    # L'audit est enregistré d'un bloc et la base le limite à 2 Mo : on n'ajoute que ce qui tient
+                    # (audit de robustesse du 23/12/2026), pour que les enregistrements suivants restent possibles.
+                    taille = len(json.dumps(D, ensure_ascii=False).encode("utf-8"))
+                    gardees = []
+                    for r in nouvelles:
+                        t = len(json.dumps(r, ensure_ascii=False).encode("utf-8")) + 2
+                        if taille + t > TAILLE_MAX_AUDIT:
+                            break
+                        gardees.append(r)
+                        taille += t
+                    D["questionnaires"].extend(gardees)
+                    ss.message = f"{len(gardees)} nouvelle(s) réponse(s) en ligne."
+                    if len(gardees) < len(nouvelles):
+                        ss.message += (f" {len(nouvelles) - len(gardees)} réponse(s) n'ont pas été ajoutées : l'audit "
+                                       "atteindrait la taille maximale (2 Mo). Elles restent dans la base.")
                     st.rerun()
                 except SB.ErreurSupabase as e:
                     st.error(str(e))
@@ -1871,13 +1922,15 @@ def _export_csv(res) -> str:
     for typ, cle_, defaut in (("Local", "locaux", "Local"), ("Espace extérieur", "espaces", "Espace")):
         for i, x in enumerate(res[cle_]):
             for s in x["solutions"]:
-                w.writerow([typ, x["nom"] or f"{defaut} {i + 1}", s["groupe"], s["solution"], s["statut"],
-                            ", ".join(x["blocs"][b]["regle"] or "(aucune)" for b in s["blocs"]),
-                            "oui" if _manquante(x, s) else "non", ", ".join(s["alertes"])])
+                w.writerow([QU.sans_formule(c) for c in (
+                    typ, x["nom"] or f"{defaut} {i + 1}", s["groupe"], s["solution"], s["statut"],
+                    ", ".join(x["blocs"][b]["regle"] or "(aucune)" for b in s["blocs"]),
+                    "oui" if _manquante(x, s) else "non", ", ".join(s["alertes"]))])
     return out.getvalue()
 
 
-@st.cache_data(max_entries=20, show_spinner="Préparation du document…")
+# Documents en cache 10 minutes au plus (audit du 23/12/2026) : le cache est partagé entre sessions.
+@st.cache_data(ttl=600, max_entries=20, show_spinner="Préparation du document…")
 def _pdf(donnees_json: str, complet: bool, photos: tuple = ()) -> bytes:
     return generer_pdf(json.loads(donnees_json), complet=complet, photos=dict(photos))
 
@@ -1949,22 +2002,22 @@ def etape_documents():
 COULEURS_NIVEAU = {"A": "#5bba50", "B": "#ffc300", "C": "#ff5400"}
 
 
-@st.cache_data(max_entries=20, show_spinner="Préparation du plan d'action…")
+@st.cache_data(ttl=600, max_entries=20, show_spinner="Préparation du plan d'action…")
 def _pdf_travaux(donnees_json: str) -> bytes:
     return rapport_travaux.generer_pdf(json.loads(donnees_json))
 
 
-@st.cache_data(max_entries=20, show_spinner="Préparation des CCTP…")
+@st.cache_data(ttl=600, max_entries=20, show_spinner="Préparation des CCTP…")
 def _zip_cctp(donnees_json: str) -> bytes:
     return CC.dossier(json.loads(donnees_json))
 
 
-@st.cache_data(max_entries=20, show_spinner="Préparation du pré-programme…")
+@st.cache_data(ttl=600, max_entries=20, show_spinner="Préparation du pré-programme…")
 def _pdf_preprogramme(donnees_json: str) -> bytes:
     return rapport_preprogramme.generer_pdf(json.loads(donnees_json))
 
 
-@st.cache_data(max_entries=40, show_spinner="Préparation du CCTP…")
+@st.cache_data(ttl=600, max_entries=40, show_spinner="Préparation du CCTP…")
 def _docx_piece(donnees_json: str, n) -> bytes:
     d = json.loads(donnees_json)
     e = travaux.etat(d)

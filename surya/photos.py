@@ -34,6 +34,9 @@ ATTENDUES = {
     "espaces": ["Vue d'ensemble", "Ombrages existants"],
 }
 COTE_MAX = 1600       # px : côté le plus long après réduction
+# Formats acceptés (format réel de l'image) ; les JPEG multi-images (MPO) passent par le lecteur JPEG.
+FORMATS_PIL = ("JPEG", "PNG", "WEBP")
+PIXELS_MAX = 60_000_000  # 60 Mpx : au-delà des photos d'un smartphone courant (12 à 50 Mpx), en deçà du risque mémoire
 COTE_DETECTION = 4096  # px : les visages sont cherchés avant réduction, jusqu'à cette taille (C2-12)
 ZIP_MAX_PHOTOS = 300  # garde-fous de l'import d'une archive (campagne n° 2)
 ZIP_MAX_OCTETS = 300 * 1024 * 1024
@@ -99,13 +102,23 @@ def preparer(contenu: bytes, flouter_visages: bool = True) -> tuple[bytes, dict]
     """
     from PIL import Image, ImageOps, UnidentifiedImageError
 
+    import warnings
+    illisible = "Ce fichier n'est pas une image lisible (formats acceptés : JPEG, PNG, WebP)."
+    trop_grande = (f"Cette image est trop grande (plus de {PIXELS_MAX // 1_000_000} mégapixels) : réduisez-la avant "
+                   "de l'ajouter.")
     try:
-        img = Image.open(io.BytesIO(contenu))
-        img.load()
-    except Image.DecompressionBombError as e:  # C2-02 : plus de 179 mégapixels
-        raise ValueError("Cette image est trop grande (plus de 179 mégapixels) : réduisez-la avant de l'ajouter.") from e
-    except (UnidentifiedImageError, OSError) as e:
-        raise ValueError("Ce fichier n'est pas une image lisible (formats acceptés : JPEG, PNG, WebP).") from e
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            img = Image.open(io.BytesIO(contenu), formats=FORMATS_PIL)  # format réel, pas l'extension du fichier
+            # Audit de robustesse du 23/12/2026 : taille lue dans l'en-tête, AVANT le décodage. Un PNG de 30 ko peut
+            # représenter 90 Mpx et mobiliser près de 2 Go de mémoire une fois décodé.
+            if img.width * img.height > PIXELS_MAX:
+                raise ValueError(trop_grande)
+            img.load()
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning) as e:  # C2-02
+        raise ValueError(trop_grande) from e
+    except (UnidentifiedImageError, OSError, SyntaxError) as e:
+        raise ValueError(illisible) from e
     prise_le = _date_exif(img)
     img = ImageOps.exif_transpose(img).convert("RGB")
     zones = []

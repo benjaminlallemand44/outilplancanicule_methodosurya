@@ -18,7 +18,7 @@ CLE = "sb_publishable_test"
 class Reponse:
     def __init__(self, statut: int, corps=None, brut: bytes | None = None):
         self.status_code = statut
-        self.content = brut if brut is not None else (b"" if corps is None else json.dumps(corps).encode())
+        self.content = brut if brut is not None else (b"" if corps is None else json.dumps(corps, default=str).encode())
 
     def json(self):
         return json.loads(self.content)
@@ -35,7 +35,18 @@ class FauxSupabase:
         self.appels = []
 
     # ------------------------------------------------------------ « requests.Session »
+    plafond = 1000  # PostgREST : nombre maximal de lignes par réponse (max-rows)
+
     def request(self, methode, url, params=None, json=None, data=None, headers=None, timeout=None):
+        rep = self._request(methode, url, params, json, data, headers)
+        # Comme PostgREST : une lecture est plafonnée à ``plafond`` lignes ; limit et offset choisissent la tranche.
+        if methode == "GET" and rep.status_code == 200 and rep.content[:1] == b"[":
+            debut = int((params or {}).get("offset", 0))
+            n = min(int((params or {}).get("limit", self.plafond)), self.plafond)
+            rep = Reponse(200, rep.json()[debut:debut + n])
+        return rep
+
+    def _request(self, methode, url, params, json, data, headers):
         chemin = urlparse(url).path
         params = params or {}
         self.appels.append((methode, chemin))

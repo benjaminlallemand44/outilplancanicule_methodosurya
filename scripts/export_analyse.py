@@ -30,6 +30,7 @@ sys.path.insert(0, str(RACINE))
 
 from surya import moteur  # noqa: E402
 from surya.validation import valider  # noqa: E402
+from surya.questionnaire import sans_formule  # noqa: E402
 
 CHAMPS_AUDIT = ["etablissement", "commune", "moa", "date_visite"]
 CHAMPS_BATIMENT = {"B-01": "periode_construction", "B-03": "structure", "B-04": "isolation_murs",
@@ -93,7 +94,7 @@ def ecrire(tables: dict[str, list[dict]], dossier: Path) -> list[Path]:
         with chemin.open("w", newline="", encoding="utf-8-sig") as f:
             w = csv.DictWriter(f, fieldnames=colonnes, delimiter=";")
             w.writeheader()
-            w.writerows(rangs)
+            w.writerows({k: sans_formule(v) for k, v in r.items()} for r in rangs)  # injection de formules
         fichiers.append(chemin)
     return fichiers
 

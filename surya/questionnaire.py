@@ -205,16 +205,20 @@ def options_q1bis(batiments: list[str] | None) -> list[str]:
 def normaliser(r: dict) -> dict:
     """Réponse ramenée au format V1.0 : anciens libellés convertis, réponses hors liste retirées, réponse exclusive
     (« Aucune », « Non », « Aucune difficulté ») retirée si d'autres réponses sont cochées."""
-    r = dict(r)
+    r = dict(r) if isinstance(r, dict) else {}
     for code, q in PAR_CODE.items():
         v = r.get(code)
-        if v in (None, "", []):
+        # Audit de robustesse du 23/12/2026 : une réponse anonyme de type inattendu ({"Q11": 1}) est retirée
+        # au lieu de faire planter la lecture chez l'auditeur.
+        if v in (None, "", []) or not isinstance(v, (str, list)):
             r.pop(code, None)
             continue
         if q["type"] == "texte":
+            if not isinstance(v, str):
+                r.pop(code)
             continue
         if q["type"] == "multi":
-            vals = [x for x in re.split(r"\s*;\s*", v) if x] if isinstance(v, str) else list(v)
+            vals = [x for x in re.split(r"\s*;\s*", v) if x] if isinstance(v, str) else [x for x in v if isinstance(x, str)]
             vals = [ANCIENNES.get(code, {}).get(x, x) for x in vals]
             vals = [o for o in q["options"] if o in vals]
             aucun = AUCUN.get(code)
@@ -225,7 +229,7 @@ def normaliser(r: dict) -> dict:
             else:
                 r.pop(code)
         else:
-            v = ANCIENNES.get(code, {}).get(v, v)
+            v = ANCIENNES.get(code, {}).get(v, v) if isinstance(v, str) else None
             if v in q["options"]:
                 r[code] = v
             else:
@@ -240,6 +244,15 @@ def nettoyer(r: dict) -> dict:
 
 
 # ------------------------------------------------------------------ format CSV
+DEBUTS_FORMULE = ("=", "+", "-", "@", "\t", "\r")
+
+
+def sans_formule(v):
+    """Cellule de CSV neutralisée : un texte qui commence par =, +, -, @ serait exécuté comme une formule par un
+    tableur (injection de formules, audit de robustesse du 23/12/2026). Une apostrophe le force en texte."""
+    return "'" + v if isinstance(v, str) and v.startswith(DEBUTS_FORMULE) else v
+
+
 def vers_csv(reponses: list[dict]) -> str:
     """Réponses -> CSV (séparateur « ; », UTF-8). Une ligne par répondant."""
     out = io.StringIO()
@@ -249,7 +262,7 @@ def vers_csv(reponses: list[dict]) -> str:
         ligne = [r.get("horodatage", "")]
         for c in COLONNES:
             v = r.get(c)
-            ligne.append(SEP_MULTI.join(v) if isinstance(v, list) else (v or ""))
+            ligne.append(sans_formule(SEP_MULTI.join(v) if isinstance(v, list) else (v or "")))
         w.writerow(ligne)
     return out.getvalue()
 
@@ -332,7 +345,7 @@ def lire_csv(contenu: bytes | str) -> tuple[list[dict], list[str]]:
                 continue
             q = PAR_CODE[code]
             if q["type"] == "texte":
-                r[code] = brut
+                r[code] = brut[1:] if brut.startswith("'") and brut[1:].startswith(DEBUTS_FORMULE) else brut
             elif q["type"] == "choix":
                 v = _normaliser(ANCIENNES.get(code, {}).get(brut, brut), q["options"])
                 if v:
@@ -1030,7 +1043,7 @@ def export_statistique(reponses: list[dict], d: dict) -> str:
         def code(c):
             q = PAR_CODE[c]
             return q["echelle"][q["options"].index(r[c])] if r.get(c) in q["options"] else ""
-        w.writerow([b.get("B-01", ""), b.get("B-18", ""), audit.get("jours_chauds", ""), r.get("Q2", ""),
-                    SEP_MULTI.join(r.get("Q3") or []), code("Q4"), code("Q5"), code("Q6"), code("Q7"), code("Q21"),
-                    code("Q23")])
+        w.writerow([sans_formule(x) for x in (b.get("B-01", ""), b.get("B-18", ""), audit.get("jours_chauds", ""),
+                    r.get("Q2", ""), SEP_MULTI.join(r.get("Q3") or []), code("Q4"), code("Q5"), code("Q6"), code("Q7"),
+                    code("Q21"), code("Q23"))])
     return out.getvalue()

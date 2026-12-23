@@ -11,6 +11,7 @@ Un fichier retouché à la main ou un Excel saisi hors des listes peut contenir 
 from __future__ import annotations
 
 import copy
+import math
 import re
 import unicodedata
 
@@ -40,10 +41,12 @@ def nombre(v):
     if isinstance(v, bool):
         return None
     if isinstance(v, (int, float)):
-        return v
+        return v if math.isfinite(v) else None  # NaN, Infinity : JSON non conforme (audit du 23/12/2026)
     try:
         x = float(str(v).strip().replace(" ", "").replace(" ", "").replace(",", "."))
     except ValueError:
+        return None
+    if not math.isfinite(x):
         return None
     return int(x) if x.is_integer() and re.fullmatch(r"\s*-?\d+\s*", str(v)) else x
 
@@ -130,10 +133,16 @@ def _murs(murs, ou: str, notes: list[str]):
     q_baies = MUR["MEX-08"]["options"]
     for i, m in enumerate(murs[:NB_MURS_MAX], start=1):
         m2 = {}
-        for k, v in (m or {}).items():
+        if not isinstance(m, dict):  # structure abîmée : mur ignoré plutôt qu'un plantage
+            notes.append(f"{ou}, mur {i} illisible : ignoré.")
+            continue
+        for k, v in m.items():
             if k == "baies":
                 baies = {}
-                for t, n in (v or {}).items():
+                if not isinstance(v, dict):
+                    notes.append(f"{ou}, mur {i} : baies illisibles, ignorées.")
+                    v = {}
+                for t, n in v.items():
                     t2 = _option(t, q_baies)
                     if t2 is None:
                         notes.append(f"{ou}, mur {i} : type de baie « {t} » inconnu, ignoré.")
@@ -159,7 +168,11 @@ def _murs(murs, ou: str, notes: list[str]):
 
 def valider(donnees: dict) -> tuple[dict, list[str]]:
     """Saisie normalisée et liste des corrections apportées."""
-    d, notes = migrer(copy.deepcopy(donnees or {})), []
+    notes = []
+    if not isinstance(donnees, dict):  # fichier qui n'est pas une saisie : rien d'exploitable
+        notes.append("Saisie illisible : ignorée.")
+        donnees = {}
+    d = migrer(copy.deepcopy(donnees))
     a = d.get("audit")  # C2-03 : identification de l'audit, textes courts seulement
     if a is not None and not isinstance(a, dict):
         notes.append("Bloc « audit » (identification) illisible : ignoré.")
@@ -174,7 +187,7 @@ def valider(donnees: dict) -> tuple[dict, list[str]]:
     jc = a.get("jours_chauds")
     if isinstance(jc, (int, float)) and not isinstance(jc, bool) and 0 <= jc <= 366:
         out["audit"]["jours_chauds"] = int(jc)
-    b = d.get("batiment") or {}
+    b = d.get("batiment") if isinstance(d.get("batiment"), dict) else {}
     out["batiment"] = _entite({k: v for k, v in b.items() if k != "toitures_sup"}, QUESTIONS["batiment"], "Bâtiment",
                               notes, garder=())
     q_toit = {k: q for k, q in QUESTIONS["batiment"].items() if k in CODES_TOITURE}
@@ -187,9 +200,12 @@ def valider(donnees: dict) -> tuple[dict, list[str]]:
         notes.append("Bloc « toitures_sup » (toitures supplémentaires) illisible : ignoré.")
     facades = {}
     q_fac = {q["code"]: q for q in REFERENTIEL["facades"][1:]}
-    for o, f in (d.get("facades") or {}).items():
+    for o, f in (d.get("facades") if isinstance(d.get("facades"), dict) else {}).items():
         if o not in ORIENTATIONS:
             notes.append(f"Façade « {o} » inconnue, ignorée.")
+            continue
+        if not isinstance(f, dict):
+            notes.append(f"Façade {o} illisible : ignorée.")
             continue
         f2 = {"F-01": True} if (f or {}).get("F-01") else {}
         for k, v in (f or {}).items():
@@ -216,7 +232,7 @@ def valider(donnees: dict) -> tuple[dict, list[str]]:
             liste.append(x2)
         out[cle] = liste
     params = {}
-    for k, v in (d.get("parametres") or {}).items():
+    for k, v in (d.get("parametres") if isinstance(d.get("parametres"), dict) else {}).items():
         x = nombre(v)
         if k not in parametres(None):
             notes.append(f"Seuil « {k} » inconnu, ignoré.")
@@ -226,8 +242,12 @@ def valider(donnees: dict) -> tuple[dict, list[str]]:
             params[k] = x
     out["parametres"] = params
     reps = []
-    for i, r in enumerate(d.get("questionnaires") or [], start=1):
-        r2 = {k: v for k, v in r.items() if k in ("_id", "source", "horodatage")}
+    brut = d.get("questionnaires") if isinstance(d.get("questionnaires"), list) else []
+    for i, r in enumerate(brut, start=1):
+        if not isinstance(r, dict):
+            notes.append(f"Questionnaire {i} illisible : ignoré.")
+            continue
+        r2 = {k: v for k, v in r.items() if k in ("_id", "source", "horodatage") and isinstance(v, str)}
         for k, v in QU.normaliser(r).items():  # réponses antérieures au questionnaire V1.0 converties
             if k in QU.PAR_CODE:
                 v2 = _valeur(QU.PAR_CODE[k], v, f"Questionnaire {i}", notes)

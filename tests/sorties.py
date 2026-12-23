@@ -18,6 +18,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
+from surya import questionnaire as QU  # noqa: E402
 from surya.rapport import donnee_manquante  # noqa: E402
 
 
@@ -33,7 +34,7 @@ def fonction_de_app(nom: str, **globales):
 
 
 def export_csv(res) -> list[dict]:
-    f = fonction_de_app("_export_csv", csv=csv, io=io, _manquante=donnee_manquante)
+    f = fonction_de_app("_export_csv", csv=csv, io=io, QU=QU, _manquante=donnee_manquante)
     contenu = f(res)
     return list(csv.DictReader(io.StringIO(contenu), delimiter=";"))
 

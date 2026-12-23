@@ -23,7 +23,8 @@ enregistré avec l'audit.
 
 - La saisie (bâtiment, locaux, espaces, questionnaires usagers, photos) reste **en mémoire pendant votre
   session** sur le serveur de l'application. Elle n'est écrite ni sur disque ni en base de données et
-  disparaît quand l'onglet est fermé ou la session expire.
+  disparaît quand l'onglet est fermé ou la session expire. Les documents générés (PDF, Word, ZIP) restent en mémoire
+  10 minutes au plus, pour ne pas les recalculer à chaque téléchargement, puis sont effacés.
 - Pour la conserver : **Réglages → Exporter la saisie** (fichier JSON, ou ZIP si vous avez ajouté des
   photos), puis réimportez-la plus tard.
 - Si la base de données est activée et que vous êtes connecté, l'audit est enregistré dans votre espace
