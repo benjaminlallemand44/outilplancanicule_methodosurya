@@ -1,8 +1,9 @@
 # Modifications prises en compte — outil de la méthode SURYA
 
-Document pour l'équipe ACTEE et SURYA Ingénierie, 22/12/2026. Outil en ligne : version 0.8.3.
+Document pour l'équipe ACTEE et SURYA Ingénierie, 23/12/2026. Outil en ligne : version 0.8.3.
 
-Ce document liste ce qui a changé dans l'outil à la suite des points à trancher, **qu'ils aient été tranchés par
+Ce document liste ce qui a changé dans l'outil, par rapport à sa version initiale (règles de l'Excel du
+27/10/2026), à la suite des points à trancher, **qu'ils aient été tranchés par
 SURYA (réponses du 20/12/2026) ou par l'équipe ACTEE** (décisions des 16, 21 et 22/12/2026). Tout est en ligne.
 Les points encore ouverts sont dans le document « Questions à SURYA ». Le détail de chaque point est dans « Points
 à trancher » et dans le « Résumé des décisions ».

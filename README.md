@@ -185,6 +185,8 @@ formule de l'Excel compte les murs sans comparer leurs orientations. Le moteur f
 
 - Persistance (Supabase) : comptes, liste des audits, enregistrement du dictionnaire de saisie.
 - Points de méthode à trancher : voir `docs/points_a_trancher.md`.
+- Questions encore posées à SURYA : `docs/questions_surya.md` ; décisions et réponses : `docs/decisions_surya.md`.
+- Modifications appliquées à la suite des retours de l'équipe ACTEE et de SURYA : `docs/modifications_prises_en_compte.md`.
 - Retours des testeurs et modifications envisagées (non appliquées) : voir `docs/pistes_d_evolution.md`.
 - Lecture des rapports par IA, cadrage RGPD avant ouverture : voir `docs/cadrage_rgpd_lecture_ia.md`.
 - Accessibilité (campagne du 02/12/2026) : voir `docs/rapport_accessibilite.md`.

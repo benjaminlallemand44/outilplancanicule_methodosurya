@@ -20,6 +20,9 @@ sont détaillés dans la version à jour de ce document.
 
 ## En bref
 
+- **Deux documents accompagnent celui-ci** : « Questions à SURYA » (les 10 décisions qui restent à prendre,
+  avec contexte et exemple) et « Modifications prises en compte » (tout ce qui a changé dans l'outil, en 3 pages).
+
 - **Merci pour vos réponses du 20/12/2026.** Les points B1, B3, B4, B11, B12, C5, D1, D2, D4, E6, E7, F7, F9, F12 et
   F13 sont tranchés ; l'outil applique les règles V3 depuis la version 0.6.0 (partie 1).
 - **Nous vous demandons de trancher** trois points nés de la V3 (« Points à trancher », partie I) : ventilation
@@ -314,6 +317,9 @@ compte les lignes confirmées, en écart ou non perçues).
   aux nouvelles listes et sont retirées ; l'option « Autre équipement » de Q20 aussi.
 
 ### 6.5 Questions à SURYA
+
+Ces questions sont détaillées, avec un exemple chacune, dans le document « Questions à SURYA » (E1-1 à E1-6).
+
 
 1. **Un seul répondant suffit-il** pour qu'une ligne soit « Confirmé » ou « Écart à expliquer », l'auditeur jugeant
    à partir des effectifs ? Ou souhaitez-vous un seuil (par exemple, un quart des répondants) ?

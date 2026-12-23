@@ -6,7 +6,8 @@ SURYA, sont dans `docs/decisions_surya.md` (document « Résumé des décisions 
 le 08/12/2026 (complétée de F13 le 10/12) est `docs/points_a_trancher_surya.md` ; elle reste en l'état. La version du
 16/12/2026, avec le détail des points tranchés depuis, est dans l'historique du dépôt (commit `2e4ed70`).
 
-Ce document contient :
+Ce document contient (les questions encore posées à SURYA sont regroupées dans `docs/questions_surya.md` ; les
+modifications appliquées, dans `docs/modifications_prises_en_compte.md`) :
 
 - les points **sans réponse** de SURYA : A3 (repris en interne avec Claire, Vincent et Amaury) et A4 (seuil d'ombre,
   à relancer) ; H1 et H2 (passage en travaux) sont **mis de côté** ; G1 tranché, G4 sans objet pour le compte rendu ;
@@ -375,6 +376,11 @@ déjà que l'intitulé de la liste. Signalé pour information dans le résumé d
 ## E. Questionnaire usagers
 
 ### E1. Matrice de correspondance et indicateur de cohérence (proposition)
+
+**État au 22/12/2026 :** principe tranché par SURYA (aucun effet sur les statuts, matrice M-01 à M-22, intégrée en
+0.7.0). Six choix d'interprétation sont demandés à SURYA (document « Questions à SURYA », E1-1 à E1-6) ; la
+correspondance moment / orientation (M-01, M-16) et la définition d'une salle « plus chaude » (M-17) sont des choix de
+l'équipe ACTEE, présentés pour information.
 
 **Proposition complémentaire reçue le 10/12/2026 (Adam, ACTEE) :** une matrice **par local**, qui peut changer le
 statut d'une solution dans des cas précis (effet borné : En place → À optimiser, Recommandé → Sous réserve ou À
@@ -796,7 +802,10 @@ TT-4 après TT-2, CP-4 avant CP-2, FT-5 avant FT-2, OC-4 avant OC-2…). Conséq
 (TT-2) n'est jamais signalée pour l'amiante par TT-4 ; une ventilation mécanique au débit inconnu est « Sous réserve »
 par VM-7 avant VM-9. Par ailleurs, la colonne « Questions » de VM-7 ne cite pas B-09, B-15, B-11 ni BA-15, dont dépend
 l'affichage de ses questions. Le PDF de la méthode v02 garde des restes de numérotation (« 12.13. ») dans le bloc PV.
-À vérifier par SURYA.
+
+**Décision de l'équipe ACTEE (22/12/2026) :** l'outil complète lui-même la liste des questions de VM-7 (« Questions à
+compléter » cite B-09, BA-15, B-15, B-11) ; la coquille du PDF n'est pas signalée. **Demandés à SURYA** (document
+« Questions à SURYA ») : TT-4 après TT-2 et VM-9 après VM-7, ordre voulu ou à corriger.
 
 ### I8. Changements de la V3 non annoncés dans le suivi des avis
 
