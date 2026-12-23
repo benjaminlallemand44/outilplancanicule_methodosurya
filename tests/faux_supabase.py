@@ -150,7 +150,7 @@ class FauxSupabase:
             return False
         recentes = [r for r in self.reponses if r["audit_code"] == code
                     and r["recue_le"] > dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=10)]
-        return len(recentes) < 60 and len([r for r in self.reponses if r["audit_code"] == code]) < 2000
+        return len(recentes) < 60 and len([r for r in self.reponses if r["audit_code"] == code]) < 600
 
     def _reponses(self, methode, params, corps, uid):
         codes = {a["code"] for a in self.audits if a["proprietaire"] == uid}

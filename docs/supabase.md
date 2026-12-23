@@ -25,7 +25,7 @@ d'accès (`tests/faux_supabase.py`).
 - Un auditeur ne voit, ne modifie et ne supprime **que ses audits**, leurs réponses et leurs photos.
 - Un usager anonyme peut **seulement déposer** une réponse, et seulement si le code correspond à un
   audit existant dont le questionnaire est **ouvert** et **non expiré** (90 jours après la création).
-- **Limite de débit** : 60 réponses par 10 minutes et 2 000 réponses au plus par audit.
+- **Limite de débit** : 60 réponses par 10 minutes et 600 réponses au plus par audit (limite exacte même en cas de dépôts simultanés).
 - Taille bornée : 20 Ko par réponse, 2 Mo par saisie, 5 Mo par photo (JPEG uniquement).
 - La clé utilisée par l'application est la **clé publique** (« publishable ») : ce sont les règles RLS qui
   protègent les données. Aucune clé secrète (`service_role`) n'est nécessaire ni ne doit être configurée.

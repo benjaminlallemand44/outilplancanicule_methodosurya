@@ -479,7 +479,7 @@ s'adresse-t-il seulement aux adultes (enseignants, personnel) ? Une version él�
 
 La collecte en ligne fonctionne : réponses anonymes, questionnaire ouvert 90 jours, réponses brutes conservées
 12 mois (décision du 26/11/2026). **Reste à décider avant un usage réel :** registre de traitement et mention
-d'information (RGPD), limitation du nombre de réponses par lien (aujourd'hui : 60 par 10 minutes et 2 000 par
+d'information (RGPD), limitation du nombre de réponses par lien (aujourd'hui : 60 par 10 minutes et 600 par
 audit). Voir `docs/supabase.md`.
 
 **Vincent (retour du 27/11/2026) :** pas d'avis.

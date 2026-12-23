@@ -128,7 +128,7 @@ Le sens de chaque code de question (B-xx, L-xx, MEX-xx, E-xx…) est dans `surya
 | `recue_le` | timestamptz | date de réception |
 
 Dépôt anonyme accepté seulement si le questionnaire est ouvert et non expiré, dans la limite de 60 réponses
-par 10 minutes et de 2 000 réponses par audit (`prive.questionnaire_accepte`).
+par 10 minutes et de 600 réponses par audit (`prive.questionnaire_accepte`).
 
 ### Stockage `photos`
 
