@@ -1,6 +1,6 @@
 # Résumé des décisions — outil de la méthode SURYA
 
-Document pour SURYA Ingénierie, 22/12/2026. Outil en ligne : version 0.8.3
+Document pour SURYA Ingénierie, 22/12/2026. Outil en ligne : version 0.8.4
 (https://outilplancanicule.streamlit.app/).
 
 Ce document fait le point sur ce qui a été décidé depuis l'envoi des « Points à trancher » du 08/12/2026 :

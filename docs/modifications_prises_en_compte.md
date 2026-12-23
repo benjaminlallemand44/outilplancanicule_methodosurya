@@ -1,6 +1,6 @@
 # Modifications prises en compte — outil de la méthode SURYA
 
-Document pour l'équipe ACTEE et SURYA Ingénierie, 23/12/2026. Outil en ligne : version 0.8.3.
+Document pour l'équipe ACTEE et SURYA Ingénierie, 23/12/2026. Outil en ligne : version 0.8.4.
 
 Ce document liste ce qui a changé dans l'outil, par rapport à sa version initiale (règles de l'Excel du
 27/10/2026), à la suite des points à trancher, **qu'ils aient été tranchés par
@@ -69,6 +69,7 @@ Les points encore ouverts sont dans le document « Questions à SURYA ». Le dé
 - **E2, E4, E5** — Question libre Q24 ; questions conditionnelles ; Q20 en choix multiple. *(ACTEE)*
 - **E3** — Niveaux et orientations repris du questionnaire V1.0 ; Q1-bis (bâtiment) si plusieurs bâtiments. *(SURYA)*
 - **E6** — Questionnaire réservé aux adultes. *(SURYA)*
+- **Questionnaire en ligne** — Au plus 600 réponses par école (au lieu de 2 000) et 60 par 10 minutes, limites exactes même si des personnes répondent en même temps. *(ACTEE)*
 - **Affichage** — État de référence ISO 10551 (Q4 à Q7), avis par partie de l'école, « Confirmé par les usagers » sur les solutions, base statistique anonyme. *(SURYA, ACTEE)*
 
 ## 7. Décidé sans changement dans l'outil
