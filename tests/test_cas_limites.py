@@ -39,18 +39,20 @@ BORNES = [
     b("pale 0,155", "BP", ("BP-5", EP), local=dict(BP, **{"BA-12": 269})),
     b("pale 0,150 (2,45 m ; 221 cm ; Ø 160)", "BP", ("BP-3", AO), marks=FLOTTANT,
       local=dict(BP, **{"PL-03": 2.45, "BA-12": 221, "BA-09": 160, "BA-13": 300})),
-    # Équation 1 : 0,2 < (Ø/100) / (√S / n) < 0,4 (III.a.i-4), S = 36 m², n = 1
+    # Équation 1 : 0,2 < (Ø/100) / √(S / n) < 0,4 (III.a.i-4), S = 36 m², n = 1
     *[b(f"équation 1, Ø {d}", "BP", attendu, local=dict(BP, **{"L-03": 36, "BA-09": d, "BA-13": 400}))
       for d, attendu in ((119, ("BP-4", AO)), (120, ("BP-4", AO)), (121, ("BP-5", EP)), (239, ("BP-5", EP)),
                          (241, ("BP-4", AO)))],
     b("équation 1 = 0,4 (Ø 240, 36 m²)", "BP", ("BP-4", AO), marks=FLOTTANT,
       local=dict(BP, **{"L-03": 36, "BA-09": 240, "BA-13": 400})),
-    b("équation 1 = 0,4 (2 brasseurs Ø 140, 49 m²)", "BP", ("BP-4", AO), marks=FLOTTANT,
+    b("équation 1 = 0,4 (2 brasseurs Ø 240, 72 m²)", "BP", ("BP-4", AO), marks=FLOTTANT,
+      local=dict(BP, **{"L-03": 72, "BA-06": 2, "BA-09": 240, "BA-13": 400, "BA-14": 700})),
+    b("équation 1 = 0,28 (2 brasseurs Ø 140, 49 m²)", "BP", ("BP-5", EP),
       local=dict(BP, **{"L-03": 49, "BA-06": 2, "BA-09": 140, "BA-13": 400, "BA-14": 600})),
     # Assertion 1 : distance au mur > diamètre ; assertion 2 : entraxe > 2,5 × diamètre
     *[b(f"mur {m} cm / Ø 200", "BP", attendu, local=dict(BP, **{"BA-13": m}))
       for m, attendu in ((199, ("BP-4", AO)), (200, ("BP-4", AO)), (201, ("BP-5", EP)))],
-    *[b(f"entraxe {e} cm / Ø 200", "BP", attendu, local=dict(BP, **{"BA-06": 2, "L-03": 240, "BA-14": e}))
+    *[b(f"entraxe {e} cm / Ø 200", "BP", attendu, local=dict(BP, **{"BA-06": 2, "L-03": 120, "BA-14": e}))
       for e, attendu in ((499, ("BP-4", AO)), (500, ("BP-4", AO)), (501, ("BP-5", EP)))],
     # Distance vitrage-façade (III.c.i-2 « inférieure à 16 cm »)
     *[b(f"tableau {x} cm", "PV", attendu, local={"murs": [mur(MEX_05=x)]})

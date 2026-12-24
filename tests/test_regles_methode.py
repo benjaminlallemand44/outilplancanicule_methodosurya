@@ -42,9 +42,9 @@ CAS = [
     c("BP-4 équation 1", "BP", "BP-4", AO, local=dict(BP, **{"BA-09": 100, "BA-13": 250})),  # 1/√60 = 0,13
     c("BP-4 assertion 1 (mur)", "BP", "BP-4", AO, local=dict(BP, **{"BA-13": 150})),
     c("BP-4 assertion 2 (entraxe)", "BP", "BP-4", AO,
-      local=dict(BP, **{"BA-06": 2, "L-03": 240, "BA-14": 400})),  # 400 ≤ 2,5 × 200
+      local=dict(BP, **{"BA-06": 2, "L-03": 120, "BA-14": 400})),  # 400 ≤ 2,5 × 200
     c("BP-5 défaut", "BP", "BP-5", EP, local=BP),
-    c("BP-5 deux brasseurs bien placés", "BP", "BP-5", EP, local=dict(BP, **{"BA-06": 2, "L-03": 240, "BA-14": 600})),
+    c("BP-5 deux brasseurs bien placés", "BP", "BP-5", EP, local=dict(BP, **{"BA-06": 2, "L-03": 120, "BA-14": 600})),
     # --- III.a.ii Brasseurs à créer (BS) -----------------------------------------------------------
     c("BS-1 HSP < 2,40", "BS", "BS-1", NR, local={"PL-03": 2.3}),
     c("BS-2 baffles", "BS", "BS-2", SR, local={"BA-19": ["Baffles acoustiques"]}),

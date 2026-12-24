@@ -1,9 +1,12 @@
 # Questions à SURYA — outil de la méthode SURYA
 
-Document pour SURYA Ingénierie, 22/12/2026. Outil en ligne : version 0.8.3.
+Document pour SURYA Ingénierie, 24/12/2026. Outil en ligne : version 0.9.0.
 
-L'outil applique les règles V3 (version 0.3 du 19/12/2026, modifiée le 20/12/2026) et votre note sur le
-questionnaire usagers V1.0 du 20/12/2026. Il reste **10 décisions de méthode** que seule SURYA peut prendre. Pour
+L'outil applique les règles V3 (version 0.3 du 19/12/2026, modifiée le 20/12/2026), mises à jour selon votre
+**méthode V2.1 du 24/12/2026**, et votre note sur le questionnaire usagers V1.0 du 20/12/2026.
+
+La V2.1 garde les règles visées par A4, I1, I2 et I7 telles quelles, sans répondre à ces questions. Si c'est un
+choix, il suffit de nous l'écrire. La partie C signale des écarts entre vos documents. Il reste **10 décisions de méthode** que seule SURYA peut prendre. Pour
 chacune : le contexte, le cas ouvert, ce que fait l'outil en attendant, et la décision attendue. **Une réponse
 courte suffit** (« d'accord », « option B », un seuil).
 
@@ -218,3 +221,19 @@ contradiction à signaler.
 
 **Décision attendue** : **A** garder (« En place » seulement) ; **B** déclencher aussi l'alerte quand la protection
 est « À optimiser ».
+
+## C. Méthode V2.1 : points à aligner dans vos documents
+
+Pour information : l'outil suit le document de méthode, plus récent que le tableau.
+
+- **Équation 1 des brasseurs (BP-4).** Le tableau V3 calcule diamètre ÷ (√surface ÷ nombre) ; la méthode, depuis la V02,
+  diamètre ÷ √(surface ÷ nombre). *Exemple* : 4 brasseurs de 1,20 m dans 60 m² donnent 0,62 (« À optimiser ») avec le
+  tableau et 0,31 (conforme) avec la méthode. L'outil suivait le tableau ; il suit maintenant la méthode. **Tableau à
+  corriger.**
+- **PV-15** (état des protections non évalué) : supprimée de la méthode, encore présente dans le tableau. L'outil l'a
+  retirée. **Tableau à corriger.** Conséquence : des volets dont l'état n'est pas évalué passent de « Sous réserve » à
+  « À optimiser » (PV-13).
+- **Alerte sur l'absence de ventilation mécanique** : sans code ni type dans la méthode. L'outil la nomme VM-AL et la
+  classe en point d'attention (INFO).
+- **Définitions** : l'encadré des combles aménagés (p. 23) porte le titre « Combles perdus » ; celui des films (p. 19) dit
+  « côté extérieur », alors que la règle 3 admet un film « intérieur ou extérieur ».

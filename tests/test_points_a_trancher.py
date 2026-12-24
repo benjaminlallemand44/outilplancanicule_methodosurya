@@ -96,7 +96,7 @@ def test_b13_br_al_si_brasseurs_envisages_et_d1_types():
     x = moteur.calculer(donnees())["locaux"][0]
     s = solution(x, "Mise en place de brasseurs d'air plafonniers")
     assert s["statut"] in (R, SR, AO) and s["alertes"] == ["BR-AL"]
-    assert TYPES_ALERTE == {"BR-AL": "VA", "VN-AL1": "VA", "VN-AL2": "INFO", "VN-AL3": "INFO", "AM-AL": "AL", "VV-AL": "AL",
+    assert TYPES_ALERTE == {"BR-AL": "VA", "VN-AL1": "VA", "VN-AL2": "INFO", "VN-AL3": "INFO", "VM-AL": "INFO", "AM-AL": "AL", "VV-AL": "AL",
                             "EX-AL": "INFO", "OA-AL1": "INFO", "OA-AL2": "AL", "OA-AL3": "AL", "PR-AL1": "AL",
                             "PR-AL2": "AL", "PR-AL3": "AL", "PR-AL4": "INFO"}
 

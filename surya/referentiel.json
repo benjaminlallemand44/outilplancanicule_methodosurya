@@ -1,5 +1,5 @@
 {
- "version": "Règles de faisabilité (version 0.3 du 19/12/2026, modifiée le 20/12/2026)",
+ "version": "Règles de faisabilité (tableau V3 du 20/12/2026, mis à jour selon la méthode V2.1 du 24/12/2026)",
  "batiment": [
   {
    "titre": "Identification et données de préparation",
@@ -1478,7 +1478,7 @@
    "nom": "P_DIAM_MIN",
    "valeur": 0.2,
    "unite": "",
-   "signification": "Borne basse du rapport diamètre / (√surface / nombre de brasseurs)",
+   "signification": "Borne basse du rapport diamètre / √(surface / nombre de brasseurs)",
    "regles": "BP-4"
   },
   {
@@ -1636,8 +1636,8 @@
   "BP-4": {
    "statut": "À optimiser",
    "alerte": false,
-   "regle": "Brasseurs installés et l'équation 1 n'est pas vérifiée, ou l'assertion 1 n'est pas vérifiée, ou l'assertion 2 n'est pas vérifiée. Équation 1 : 0,2 < diamètre / (√surface de la pièce / nombre de brasseurs) < 0,4. Assertion 1 : distance entre le centre du brasseur et les murs > diamètre. Assertion 2 : distance entre les centres de deux brasseurs adjacents > 2,5 × diamètre.",
-   "condition": "non [0,2 < (BA-09 / 100) / (√L-03 / BA-06) < 0,4] ou BA-13 ≤ BA-09 ou BA-14 ≤ 2,5 × BA-09",
+   "regle": "Brasseurs installés et l'équation 1 n'est pas vérifiée, ou l'assertion 1 n'est pas vérifiée, ou l'assertion 2 n'est pas vérifiée. Équation 1 : 0,2 < diamètre / √(surface de la pièce / nombre de brasseurs) < 0,4. Assertion 1 : distance entre le centre du brasseur et les murs > diamètre. Assertion 2 : distance entre les centres de deux brasseurs adjacents > 2,5 × diamètre.",
+   "condition": "non [0,2 < (BA-09 / 100) / √(L-03 / BA-06) < 0,4] ou BA-13 ≤ BA-09 ou BA-14 ≤ 2,5 × BA-09",
    "questions": "BA-09, L-03, BA-06, BA-13, BA-14",
    "ordre": 4
   },
@@ -1917,6 +1917,13 @@
    "questions": "",
    "ordre": 11
   },
+  "VM-AL": {
+   "statut": null,
+   "alerte": true,
+   "regle": "En l'absence de ventilation mécanique, il peut être pertinent d'étudier l'installation d'un tel système afin d'améliorer la qualité de l'air. Celui-ci pourrait alors également contribuer à la décharge thermique nocturne, sous réserve d'un dimensionnement adapté",
+   "condition": "VM-1 vérifiée (B-09 = Non ou BA-15 = Non)",
+   "questions": "B-09, BA-15"
+  },
   "VVE-1": {
    "statut": "Non concerné",
    "alerte": false,
@@ -2037,21 +2044,13 @@
    "questions": "F-05, MEX-01",
    "ordre": 11
   },
-  "PV-15": {
-   "statut": "Sous réserve",
-   "alerte": false,
-   "regle": "Au moins une baie exposée a une protection extérieure parallèle au vitrage dont l'état n'a pas été évalué, et aucune n'est hors service ou dégradée",
-   "condition": "Pour au moins un MEX-01 parmi E, SE, S, SO, O : MEX-38 ≠ Aucune et MEX-40 = Non évalué ; et aucun MEX-01 parmi E, SE, S, SO, O avec MEX-40 = Hors service ou dégradée",
-   "questions": "MEX-01, MEX-38, MEX-40",
-   "ordre": 12
-  },
   "PV-13": {
    "statut": "À optimiser",
    "alerte": false,
    "regle": "Les baies exposées ne sont équipées que de volets roulants ou de volets pleins",
    "condition": "Pour les MEX-01 parmi E, SE, S, SO, O : MEX-38 ne contient que Volet roulant et/ou Volet plein",
    "questions": "MEX-01, MEX-38",
-   "ordre": 13
+   "ordre": 12
   },
   "PV-14": {
    "statut": "À optimiser",
@@ -2059,7 +2058,7 @@
    "regle": "Au moins une baie a une protection extérieure parallèle au vitrage hors service ou dégradée, ou seule une partie des baies exposées en est équipée (y compris une orientation exposée sans protection alors qu'une autre en a une)",
    "condition": "Pour au moins un MEX-01 parmi E, SE, S, SO, O : MEX-40 = Hors service ou dégradée, ou MEX-39 = Non, ou (MEX-38 = Aucune et au moins un autre MEX-01 parmi E, SE, S, SO, O a MEX-38 ≠ Aucune)",
    "questions": "MEX-01, MEX-38, MEX-39, MEX-40",
-   "ordre": 14
+   "ordre": 13
   },
   "PV-8": {
    "statut": "Recommandé",
@@ -2067,7 +2066,7 @@
    "regle": "Aucun cas précédent (tunnel ou nu intérieur, distance ≥ 16 cm)",
    "condition": "Défaut",
    "questions": "",
-   "ordre": 15
+   "ordre": 14
   },
   "PH-12": {
    "statut": "Non concerné",
@@ -2799,7 +2798,7 @@
   "OC-5": {
    "statut": "Sous réserve",
    "alerte": false,
-   "regle": "La cour sert de voie d'accès des secours ou de livraison",
+   "regle": "La cour sert de voie d'accès des secours ou de livraison [AL - sécurité incendie / gestionnaire]",
    "condition": "E-31 = Oui",
    "questions": "E-31",
    "ordre": 5

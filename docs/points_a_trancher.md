@@ -1,6 +1,6 @@
 # Points à trancher — outil méthode SURYA
 
-**Points restant à trancher, mise à jour du 22/12/2026**, après les réponses de SURYA (suivi des avis du
+**Points restant à trancher, mise à jour du 24/12/2026** (méthode V2.1 de SURYA, version 0.9.0), après les réponses de SURYA (suivi des avis du
 20/12/2026) et le passage de l'outil aux règles V3 (version 0.6.0). Les points tranchés, par l'équipe ACTEE puis par
 SURYA, sont dans `docs/decisions_surya.md` (document « Résumé des décisions », pour SURYA). La version envoyée à SURYA
 le 08/12/2026 (complétée de F13 le 10/12) est `docs/points_a_trancher_surya.md` ; elle reste en l'état. La version du
@@ -27,7 +27,8 @@ Points relevés en portant dans l'outil :
   déposée) ;
 - le « Questionnaire confort estival » (version 01 du 11/11/2026) ;
 - depuis le 21/12/2026 : les règles V3 (`reference/entrants_et_regles_V3_2026-12-20.xlsx`), la méthode v02
-  (`reference/methode_audit_SURYA_v02_2026-12-19.pdf`) et le questionnaire usagers V1.0
+  (`reference/methode_audit_SURYA_v02_2026-12-19.pdf`), remplacée par la V2.1 du 24/12/2026
+  (`reference/methode_audit_SURYA_v2-1_2026-12-24.pdf`), et le questionnaire usagers V1.0
   (`reference/questionnaire_usagers_V1-0_2026-12-20.xlsx`).
 
 Avis reportés tels quels : Vincent (27/11), Claire (02/12), Amaury (02/12, en complément de Vincent). Chaque point a
@@ -541,6 +542,10 @@ d'information, sans les compter comme une incohérence.
 
 **Décision de l'équipe ACTEE (22/12/2026) :** clos, tranché par la V3 : BP-4 écrit « 0,2 < … < 0,4 » (limites exclues, pile sur la limite = « À optimiser ») et ajoute deux vérifications de distance (mur, entraxe). L'outil applique la V3.
 
+**Correction du 24/12/2026 (version 0.9.0) :** la formule ci-dessous est celle du tableau. La méthode de SURYA (V02 et
+V2.1) écrit diamètre ÷ **√(surface ÷ nombre)** ; l'outil applique maintenant cette formule. Dans l'exemple, le rapport
+devient 1,20 ÷ √18 = 0,28 : conforme.
+
 **Bilan des retours : à trancher.** Point non compris par Claire et Amaury, malgré la réécriture ; Amaury met en garde contre les ratios « brasseurs par m² ». Non envoyé à SURYA : point non compris par Vincent et Claire, à réexpliquer en interne d'abord.
 
 **Contexte.** Quand des brasseurs d'air sont déjà installés, la règle BP-4 vérifie qu'ils sont bien
@@ -744,7 +749,8 @@ avant toute diffusion.
 
 L'outil applique depuis la version 0.6.0 le tableau « Entrants et règles » V3 (version 0.3 du 19/12/2026, modifiée
 le 20/12/2026 ; 154 règles) et la méthode v02. Là où le tableau laisse un cas ouvert, l'outil a fait un choix,
-signalé ci-dessous. **À envoyer à SURYA** pour validation.
+signalé ci-dessous. **À envoyer à SURYA** pour validation. Depuis la version 0.9.0, la méthode V2.1 du 24/12/2026
+prévaut sur le tableau (BP-4, PV-15 supprimée, alerte VM-AL, OC-5) ; elle ne répond pas aux questions I1, I2 et I7.
 
 ### I1. Ventilation naturelle d'un local mono-orienté (VN-10)
 

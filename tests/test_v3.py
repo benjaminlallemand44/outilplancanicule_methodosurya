@@ -93,10 +93,39 @@ def test_mex41_seuil_un_metre_cinquante():
     assert evaluer(donnees(local={"murs": [mur(MEX_41=None)]}), "VN")[1] == SR  # hauteur à mesurer
 
 
-def test_pv15_etat_non_evalue_donnee_manquante():
+def test_etat_des_protections_non_evalue():
+    """Méthode V2.1 : PV-15 est supprimée ; le doute reste traité par la règle générale (donnée inconnue : sous réserve)."""
+    assert "PV-15" not in moteur.REGLES
     m = mur(MEX_38=["Brise-soleil orientable"], MEX_39="Oui", MEX_40="Non évalué")
-    regle, statut, manquante, _ = evaluer(donnees(local={"murs": [m]}), "PV")
-    assert (regle, statut, manquante) == ("PV-15", SR, True)
+    assert evaluer(donnees(local={"murs": [m]}), "PV")[:3] == ("PV-14", SR, True)
+    volets = mur(MEX_38=["Volet roulant"], MEX_39="Oui", MEX_40="Non évalué")  # à optimiser quel que soit leur état
+    assert evaluer(donnees(local={"murs": [volets]}), "PV")[:3] == ("PV-13", AO, False)
+
+
+def test_vm_al_absence_de_ventilation_mecanique():
+    """Méthode V2.1 : alerte d'information quand le local n'a pas de ventilation mécanique ; statut inchangé."""
+    def vm(**kw):
+        return solution(moteur.calculer(donnees(**kw))["locaux"][0], "Par ventilation mécanique nocturne")
+    s = vm(bat={"B-09": "Non"})
+    assert s["statut"] == NR and s["alertes"] == ["VM-AL"]
+    assert vm(bat={"B-09": "Oui"}, local={"BA-15": "Non"})["alertes"] == ["VM-AL"]
+    assert vm(bat={"B-09": "Oui"}, local={"BA-15": "Oui"})["alertes"] == []
+
+
+def test_equation_1_plusieurs_brasseurs():
+    """Équation 1 du document de méthode : diamètre / √(surface / nombre), et non diamètre / (√surface / nombre)."""
+    bp = {"BA-05": "Présent et fonctionnel", "BA-06": 4, "BA-09": 120, "BA-11": "Oui", "BA-12": 250, "BA-13": 200,
+          "BA-14": 350, "L-03": 60}
+    assert evaluer(donnees(local=bp), "BP")[:2] == ("BP-5", EP)  # 1,2 / √15 = 0,31
+    assert evaluer(donnees(local=dict(bp, **{"BA-06": 1, "BA-09": 150})), "BP")[:2] == ("BP-4", AO)  # 1,5 / √60 = 0,19
+
+
+def test_definitions_de_toutes_les_solutions():
+    from surya.definitions import DEFINITIONS
+    d = donnees()
+    d["espaces"] = d.get("espaces") or [{}]
+    res = moteur.calculer(d)
+    assert {b for x in res["locaux"] + res["espaces"] for b in x["blocs"]} <= set(DEFINITIONS) | {"TO"}  # TO : local hors dernier niveau
 
 
 def test_films_au_nord_choix_d_interpretation():

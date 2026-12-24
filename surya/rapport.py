@@ -90,6 +90,7 @@ TYPES_ALERTE = {
     "VN-AL1": "VA",   # sûreté
     "VN-AL2": "INFO",
     "VN-AL3": "INFO",   # procédure d'ouverture à créer (V3)
+    "VM-AL": "INFO",    # étudier l'installation d'une ventilation mécanique (méthode V2.1)
     "AM-AL": "AL",    # matériaux dangereux (V3 : alerte générale du bâtiment)
     "VV-AL": "AL",    # structure
     "EX-AL": "INFO",

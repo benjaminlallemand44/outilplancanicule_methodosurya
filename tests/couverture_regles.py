@@ -17,7 +17,7 @@ import test_regles_methode as M  # noqa: E402
 
 ALERTES = {
     "BR-AL": "BR-AL toujours ; même si non recommandé", "VN-AL1": "VN-AL1 sans grilles / aucun / pas si VN NR / ventelles",
-    "VN-AL2": "VN-AL2 si VN recommandé", "FT-AL": "FT-AL ouvrante / fixe", "VV-AL": "VV-AL véranda / verrière",
+    "VN-AL2": "VN-AL2 si VN recommandé", "VM-AL": "test_vm_al_absence_de_ventilation_mecanique", "FT-AL": "FT-AL ouvrante / fixe", "VV-AL": "VV-AL véranda / verrière",
     "EX-AL": "13 bornes EX-AL + 3 cas pile 0,8 (ANO-01)", "OA-AL1": "test_oa_al1_mutualisation (5 cas)",
     "OA-AL2": "OA recommandé / sous réserve / à optimiser / NR", "OA-AL3": "idem OA-AL2",
     "PR-AL1": "PR-AL1 patrimoine", "PR-AL2": "PR-AL2 préau à optimiser",

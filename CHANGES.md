@@ -3,6 +3,26 @@
 Le numéro de version est dans le fichier `VERSION` ; l'application l'affiche en pied de page avec le commit. Les
 dates sont celles de la mise à disposition sur `main`.
 
+## 0.9.0 — 24 décembre 2026
+
+Méthode SURYA **V2.1 du 24/12/2026** (`reference/methode_audit_SURYA_v2-1_2026-12-24.pdf`). Le tableau « Entrants et
+règles » V3 n'a pas été réédité : là où il diffère du document de méthode, plus récent, le document prévaut
+(`outils/maj_referentiel_v2_1.py`).
+
+- **BP-4, équation 1 corrigée** : le rapport est diamètre ÷ √(surface ÷ nombre de brasseurs), et non
+  diamètre ÷ (√surface ÷ nombre). SURYA avait corrigé l'équation dans la méthode V02 mais pas dans le tableau V3, que
+  l'outil suivait. Même résultat avec un seul brasseur ; à partir de deux, des brasseurs bien dimensionnés
+  ressortaient « À optimiser », et des brasseurs trop petits pouvaient ressortir « En place ». **Le statut de
+  locaux déjà audités peut changer.**
+- **PV-15 supprimée** : l'état non évalué d'une protection extérieure n'a plus de règle propre. Des volets seuls sont
+  « À optimiser » (PV-13), de même qu'un équipement partiel (PV-14) ; sinon la solution reste « Sous réserve »,
+  donnée manquante.
+- **Nouvelle alerte VM-AL** (point d'attention) : sans ventilation mécanique, étudier l'installation d'un système
+  pour la qualité de l'air et la décharge nocturne. Le statut ne change pas.
+- **OC-5** : la règle cite le domaine « sécurité incendie / gestionnaire ».
+- **Définitions** : à l'étape Vérification, le détail de chaque solution commence par la définition de la méthode
+  (`surya/definitions.py`).
+
 ## 0.8.4 — 23 décembre 2026
 
 Corrections issues d'un audit de robustesse de l'application.

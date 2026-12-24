@@ -67,6 +67,11 @@ générale amiante, nouvelle solution « Ventilation des vérandas et verrières
 d'Excel de calcul : la comparaison ci-dessous porte sur l'Excel des règles du 27/10/2026, avec le moteur de la
 version 0.5.0 conservé à cet effet (`archives/moteur_0_5_0/`).
 
+Depuis la version 0.9.0, ces règles sont mises à jour selon la **méthode V2.1 du 24/12/2026** : équation de
+dimensionnement des brasseurs corrigée (BP-4), règle PV-15 supprimée, alerte VM-AL pour les locaux sans ventilation
+mécanique. Le résultat d'un audit plus ancien est recalculé à son ouverture et peut changer, surtout pour les locaux
+équipés d'au moins deux brasseurs.
+
 Les saisies faites avant la 0.6.0 sont converties à l'ouverture : les volets et stores (ancienne question MEX-29)
 sont reportés sur chaque mur, à vérifier ; les nouvelles questions restent à renseigner, sinon les solutions
 concernées passent « Sous réserve ».

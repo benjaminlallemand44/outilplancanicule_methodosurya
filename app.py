@@ -98,14 +98,15 @@ SAISIES = {
 # Statuts aux couleurs de la charte ACTEE (contrastes de la charte : texte noir sur couleurs claires,
 # texte blanc sur brun). Même ordre et mêmes couleurs que dans les PDF (surya/rapport.py).
 from surya.rapport import COULEURS  # noqa: E402
-# Aides à la saisie tirées du document de méthode (SURYA, version 01 du 27/10/2026)
+from surya.definitions import DEFINITIONS  # noqa: E402
+# Aides à la saisie tirées du document de méthode (SURYA, version 2.1 du 24/12/2026)
 AIDES = {
     "MEX-07": "Débord : élément horizontal plein au-dessus de la baie (balcon, coursive, avancée de toiture, auvent, "
               "casquette), pas les éléments ajourés. On estime à l'œil ou sur photo l'avancée et la hauteur D (du bas "
               "de la baie au-dessous du débord). Aucun : pas de débord. Faible : avancée inférieure à D. Important : "
               "avancée au moins égale à D ; ramené à « Faible » si D dépasse 1,5 fois la hauteur de la baie, ou si, "
               "pour une baie plus haute que large, le débord ne dépasse pas de chaque côté d'au moins la moitié de "
-              "son avancée (méthode V02).",
+              "son avancée (méthode SURYA).",
     "MEX-38": "Protections posées devant le vitrage, côté extérieur, sur les baies de ce mur. Casquette, débord de "
               "toiture et balcon sont décrits par la question du débord. Un store extérieur ou un brise-soleil "
               "orientable en bon état sur toutes les baies exposées donne « En place ».",
@@ -1893,6 +1894,9 @@ def _detail(x, s):
             st.caption("La solution ne concerne pas cet espace (ce n'est pas une cour de récréation).")
         else:
             st.info(f"Cas non déterminé faute de données. À renseigner : {QUESTIONS_DU_CAS.get(s['solution'], '')}.", icon="❓")
+    if s["blocs"] and s["blocs"][0] in DEFINITIONS:
+        titre, texte = DEFINITIONS[s["blocs"][0]]
+        st.caption(f"**Définition — {titre}.** {texte}")
     for b in s["blocs"]:
         bl = x["blocs"][b]
         code = bl["regle"]

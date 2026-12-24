@@ -236,7 +236,7 @@ SEUILS_CAS = [
     ("P_PALE_PLAFOND", 0.3, {"local": {"BA-05": "Présent et fonctionnel", "BA-06": 1, "BA-09": 200, "BA-11": "Oui",
                                         "BA-12": 250, "BA-13": 250}}, "BP", ("BP-5", "BP-3")),
     ("P_ENTRAXE", 1.5, {"local": {"BA-05": "Présent et fonctionnel", "BA-06": 2, "BA-09": 200, "BA-11": "Oui", "BA-12": 250,
-                                   "BA-13": 250, "L-03": 240, "BA-14": 450}}, "BP", ("BP-4", "BP-5")),
+                                   "BA-13": 250, "L-03": 120, "BA-14": 450}}, "BP", ("BP-4", "BP-5")),
     ("P_DIAM_MIN", 0.3, {"local": {"BA-05": "Présent et fonctionnel", "BA-06": 1, "BA-09": 200, "BA-11": "Oui",
                                     "BA-12": 250, "BA-13": 250}}, "BP", ("BP-5", "BP-4")),
     ("P_DIAM_MAX", 0.25, {"local": {"BA-05": "Présent et fonctionnel", "BA-06": 1, "BA-09": 200, "BA-11": "Oui",

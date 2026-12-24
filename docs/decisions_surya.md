@@ -1,6 +1,6 @@
 # Résumé des décisions — outil de la méthode SURYA
 
-Document pour SURYA Ingénierie, 22/12/2026. Outil en ligne : version 0.8.4
+Document pour SURYA Ingénierie, 24/12/2026. Outil en ligne : version 0.9.0
 (https://outilplancanicule.streamlit.app/).
 
 Ce document fait le point sur ce qui a été décidé depuis l'envoi des « Points à trancher » du 08/12/2026 :
@@ -20,6 +20,10 @@ sont détaillés dans la version à jour de ce document.
 
 ## En bref
 
+- **Méthode V2.1 du 24/12/2026 : appliquée** (version 0.9.0). PV-15 est supprimée ; l'alerte sur l'absence de ventilation
+  mécanique est ajoutée (code VM-AL dans l'outil) ; OC-5 vise aussi le gestionnaire ; les définitions sont affichées
+  dans l'outil. L'équation 1 des brasseurs suit maintenant votre document, et non plus le tableau V3. Les points à
+  aligner entre vos documents sont dans « Questions à SURYA », partie C.
 - **Deux documents accompagnent celui-ci** : « Questions à SURYA » (les 10 décisions qui restent à prendre,
   avec contexte et exemple) et « Modifications prises en compte » (tout ce qui a changé dans l'outil, en 3 pages).
 
@@ -54,7 +58,7 @@ sont détaillés dans la version à jour de ce document.
 | F7 — Garde-fous de la matrice usagers | D'accord. | Inchangé (seuil provisoire maintenu en attendant la nouvelle matrice). |
 | F9 — Amiante | Alerte générale AM-AL, avec la question B-34 (repérage réalisé). | Fait : AM-AL affichée une fois pour le bâtiment (voir I5). |
 | F12 — Films solaires | Bloc FS complété (FS-5) ; seuls PV et PH « Non recommandé » ouvrent les films ; films pertinents au nord. | Fait. Le cas du nord reste à préciser (voir I2 et I3). |
-| F13 — Protections par façade | Traité par MEX-38 à MEX-40 et les règles PV-9 à PV-15. | Fait : protections décrites mur par mur. |
+| F13 — Protections par façade | Traité par MEX-38 à MEX-40 et les règles PV-9 à PV-15. | Fait : protections décrites mur par mur (PV-15 supprimée depuis, méthode V2.1). |
 
 **Autres apports de la V3 appliqués** : procédure d'ouverture nocturne (B-29, VN-11) et alerte VN-AL3 ; bloc VVE
 « Ventilation des vérandas et verrières » ; hauteur du plus grand ouvrant (MEX-41) ; définition des débords (méthode
@@ -176,7 +180,7 @@ et « Diagnostic complet »).
 
 ## 5. Ce qui reste ouvert
 
-- Le détail des points ouverts est dans le document « Points à trancher » à jour (22/12/2026).
+- Le détail des points ouverts est dans le document « Points à trancher » à jour (24/12/2026).
 - **Sans réponse de votre part** : A3 (nous le reprenons en interne avant de revenir vers vous), A4 (seuil d'ombre
   de la cour : 0,8 m² par enfant ou 1 m², relance). H1 et H2 (passage en travaux) sont mis de côté pour l'instant.
 - **Réponse partielle** : E1. E3 est réglé par le questionnaire V1.0 ; G3 est tranché (ci-dessous).

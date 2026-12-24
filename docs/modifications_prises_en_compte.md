@@ -1,6 +1,6 @@
 # Modifications prises en compte — outil de la méthode SURYA
 
-Document pour l'équipe ACTEE et SURYA Ingénierie, 23/12/2026. Outil en ligne : version 0.8.4.
+Document pour l'équipe ACTEE et SURYA Ingénierie, 24/12/2026. Outil en ligne : version 0.9.0.
 
 Ce document liste ce qui a changé dans l'outil, par rapport à sa version initiale (règles de l'Excel du
 27/10/2026), à la suite des points à trancher, **qu'ils aient été tranchés par
@@ -12,7 +12,7 @@ Les points encore ouverts sont dans le document « Questions à SURYA ». Le dé
 
 ## 1. Référentiel appliqué
 
-- Règles « Entrants et règles » **V3** (154 règles, version du 20/12/2026) et méthode v02, lues dans l'ordre de la colonne « N° ». Les audits déjà enregistrés sont convertis à leur ouverture. *(SURYA)*
+- Règles « Entrants et règles » **V3** (version du 20/12/2026), mises à jour selon la **méthode V2.1** du 24/12/2026 (154 règles et alertes), lues dans l'ordre de la colonne « N° ». Les audits déjà enregistrés sont convertis à leur ouverture. *(SURYA)*
 - Questionnaire usagers **V1.0** et matrice de correspondance **M-01 à M-22** de la note du 20/12/2026. *(SURYA)*
 - L'Excel de calcul V1-2 ne sert plus qu'aux tests de non-régression. *(SURYA (D1))*
 
@@ -33,13 +33,16 @@ Les points encore ouverts sont dans le document « Questions à SURYA ». Le dé
 - **F2** — Règles « aucune baie » appliquées. *(ACTEE)*
 - **F9, F11, I5** — Alerte générale amiante (AM-AL) dès que le bâtiment n'est pas d'après 1997 sans repérage confirmé (B-34) ; affichée une fois pour le bâtiment. *(SURYA, ACTEE)*
 - **F12, I3** — Films solaires : seuls PV et PH « Non recommandé » ouvrent les films (FS-5). *(SURYA)*
-- **F13** — Protections solaires décrites mur par mur (MEX-38 à MEX-40, PV-9 à PV-15). *(SURYA)*
+- **F13** — Protections solaires décrites mur par mur (MEX-38 à MEX-40, PV-9 à PV-14). *(SURYA)*
+- **V2.1, PV-15** — Règle supprimée : une protection dont l'état n'est pas évalué suit PV-13 et PV-14 (volets seuls : « À optimiser » ; sinon « Sous réserve », donnée manquante). *(SURYA)*
+- **V2.1, BP-4** — Équation des brasseurs existants corrigée : diamètre ÷ √(surface ÷ nombre). Le tableau V3 donnait un résultat faux à partir de deux brasseurs. *(SURYA)*
 - **F10** — Brasseurs existants : limites de l'équation exclues, distances au mur et entre brasseurs vérifiées. *(SURYA)*
 - **I2** — Local aux seules baies nord : PV-10 n'est plus « En place » par défaut. *(ACTEE)*
 - **Autres V3** — Procédure d'ouverture nocturne (B-29, VN-11, VN-AL3) ; bloc VVE ; définition des débords ; bac acier et fibrociment séparés ; suppression de FT-7, FT-AL, VV-4, VV-8. *(SURYA)*
 
 ## 3. Alertes
 
+- **V2.1** — Alerte VM-AL : sans ventilation mécanique, étudier l'installation d'un système. OC-5 vise aussi le gestionnaire. *(SURYA)*
 - **B13** — Toutes les alertes sont restituées et typées (AL maîtrise d'œuvre, VA validation ponctuelle) ; BR-AL seulement si les brasseurs sont envisagés. *(ACTEE)*
 - **F4** — OA-AL2 et OA-AL3 aussi quand la réserve vient d'une donnée manquante. *(ACTEE)*
 - **F5** — EX-AL « à vérifier » quand l'effectif ou la surface d'ombre manque. *(ACTEE)*
@@ -61,6 +64,7 @@ Les points encore ouverts sont dans le document « Questions à SURYA ». Le dé
 - **G1** — **Pas d'ordre de priorité** : solutions regroupées par type d'action, sans étapes ni « dès maintenant » ; le choix et le calendrier reviennent au maître d'ouvrage. *(ACTEE)*
 - **G3** — Plan simplifié enrichi (protections extérieures, baies fixes, VMC), présenté comme « aide de lecture, sans valeur de plan » ; découpé par niveau pour les grands établissements. *(ACTEE)*
 - **G5** — Chiffres de la page 1 « dans au moins un lieu ». *(ACTEE)*
+- **V2.1** — Définition de chaque solution affichée à l'étape Vérification. *(SURYA)*
 - **Lecture** — « Alertes usagers » distinguées des alertes maîtrise d'œuvre ; écarts usagers cités dans les points de vigilance ; EX-AL et PR-AL4 regroupées ; justifications jamais tronquées. *(ACTEE)*
 
 ## 6. Questionnaire usagers

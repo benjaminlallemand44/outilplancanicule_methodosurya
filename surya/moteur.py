@@ -1,7 +1,8 @@
 """Moteur de calcul de la méthode SURYA (audit de faisabilité d'actions d'adaptation).
 
 Reprise en Python des règles de la méthode SURYA (Excel « entrants et règles », version 0.3 du 19/12/2026
-modifiée le 20/12/2026, et document de méthode V02 du 19/12/2026, copies dans ``reference/``) :
+modifiée le 20/12/2026, et document de méthode V2.1 du 24/12/2026, copies dans ``reference/`` ; le document,
+plus récent, prévaut là où les deux diffèrent) :
 
 * fonctions ``etats_*``  : état de chaque réponse ;
 * fonctions ``regles_*`` : règles de chaque solution, lues dans l'ordre de la colonne « N° » de l'Excel ;
@@ -19,7 +20,7 @@ Logique à trois valeurs, comme dans l'Excel :
 
 Dans chaque bloc, la première règle (dans l'ordre de lecture « N° ») dont la condition est > 0
 est retenue ; si sa condition vaut 0.5, le statut devient « Sous réserve » (motif « investigation » de la
-méthode V02 : donnée manquante).
+méthode : donnée manquante).
 
 Ce module ne dépend d'aucune interface : il prend des dictionnaires et en renvoie.
 """
@@ -87,7 +88,7 @@ BAIES_FIXES = ("Vitrage fixe", "Façade vitrée continue (mur-rideau)")
 BAIES_OSC = ("Fenêtre oscillo-battante", "Imposte en soufflet")
 ITE_MEX26 = ("Ossature légère avec bardage ou vêture", "Isolation par l'extérieur (enduit sur isolant, bardage ventilé)")
 ITE_B04 = "ITE (isolation par l'extérieur)"
-EXPOSEES = ("E", "SE", "S", "SO", "O")  # baies « exposées » des protections parallèles au vitrage (PV-10 à PV-15)
+EXPOSEES = ("E", "SE", "S", "SO", "O")  # baies « exposées » des protections parallèles au vitrage (PV-10 à PV-14)
 STORES_EXT = ("Store extérieur (toile, store vénitien, store banne)", "Brise-soleil orientable")
 VOLETS = ("Volet roulant", "Volet plein (battant, persienne pleine)")
 OUVRANTS_HAUTS = ("Fenêtre à la française", "Fenêtre oscillo-battante", "Baie coulissante", "Porte extérieure")  # MEX-41
@@ -178,8 +179,8 @@ def parametres(valeurs: dict | None) -> dict:
 
 
 # Règles dont l'objet même est une donnée inconnue : leur « Sous réserve » vient d'une donnée manquante
-# (motif « investigation » de la méthode V02)
-REGLES_DONNEE_INCONNUE = {"VM-9", "PV-15"}  # débit maximal inconnu (BA-18), état des protections non évalué (MEX-40)
+# (motif « investigation » de la méthode)
+REGLES_DONNEE_INCONNUE = {"VM-9"}  # débit maximal inconnu (BA-18)
 
 
 def ordre(code: str) -> int:
@@ -392,8 +393,8 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
         ("BP-1", t3(c["BA-05"], c["BA-05"] == "Présent, hors service")),
         ("BP-2", t3(c["BA-11"], c["BA-11"] == "Non")),
         ("BP-3", calcul(lambda h, pale, d: _r((h * 100 - pale) / d) <= p["P_PALE_PLAFOND"], c["PL-03"], c["BA-12"], c["BA-09"])),
-        ("BP-4", max(
-            calcul(lambda d, s, n: not (p["P_DIAM_MIN"] < _r((d / 100) / (math.sqrt(s) / n)) < p["P_DIAM_MAX"]),
+        ("BP-4", max(  # équation 1 : racine sur (surface / nombre), selon la méthode V02 et V2.1 (l'Excel V3 diffère)
+            calcul(lambda d, s, n: not (p["P_DIAM_MIN"] < _r((d / 100) / math.sqrt(s / n)) < p["P_DIAM_MAX"]),
                    c["BA-09"], c["L-03"], c["BA-06"]),
             calcul(lambda mur, d: mur <= d, c["BA-13"], c["BA-09"]),
             calcul(lambda e, d: e <= p["P_ENTRAXE"] * d, c["BA-14"], c["BA-09"]))),
@@ -461,11 +462,12 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
     # --- Ventilation mécanique nocturne (V3 : VM-7 « en place » lue en premier, défaut « à optimiser ») -----------
     double_flux = t3(cb["B-10"], cb["B-10"] == "Double flux")
     debit = lambda test: calcul(lambda q, s, h: test(_r(q / (s * h))), c["BA-18"], c["L-03"], c["PL-03"])  # noqa: E731
+    absente = max(t3(cb["B-09"], cb["B-09"] == "Non"), t3(c["BA-15"], c["BA-15"] == "Non"))
     R["VM"] = bloc([
         ("VM-7", min(t3(cb["B-16"], cb["B-16"] == "Oui"),
                      max(t3(cb["B-10"], cb["B-10"] != "Double flux", si_so=1), t3(cb["B-12"], cb["B-12"] == "Oui")),
                      debit(lambda v: v >= p["P_VOL_H"]))),
-        ("VM-1", max(t3(cb["B-09"], cb["B-09"] == "Non"), t3(c["BA-15"], c["BA-15"] == "Non"))),
+        ("VM-1", absente),
         ("VM-2", min(t3(cb["B-10"], cb["B-10"] == "Simple flux"), t3(cb["B-14"], cb["B-14"] == "Non"))),
         ("VM-8", min(double_flux, t3(cb["B-11"], cb["B-11"] == "Non"))),
         ("VM-9", 1 if c["BA-18"] == INC else 0),
@@ -476,7 +478,8 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
         ("VM-6", min(t3(cb["B-15"], cb["B-15"] == "Oui"), t3(cb["B-16"], cb["B-16"] == "Non"))),
         ("VM-11", 1),
     ])
-    S.append(_solution("Décharge thermique nocturne", "Par ventilation mécanique nocturne", R["VM"]["statut"], ["VM"]))
+    S.append(_solution("Décharge thermique nocturne", "Par ventilation mécanique nocturne", R["VM"]["statut"], ["VM"],
+                       [("VM-AL", absente)]))  # méthode V2.1 : étudier l'installation d'une ventilation mécanique
 
     # --- Ventilation des vérandas et verrières (V3 : nouveau bloc VVE) -----------------------------------------------
     pas_de_plafond = t3(c["MEX-14"], c["MEX-14"] == "Non")
@@ -510,12 +513,9 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
         return 0.5 if c["MURS_INC"] else max([f(m) for m in exposes], default=0)
 
     # PV-10 : une protection dont l'état ou l'équipement de toutes les baies n'est pas connu n'est pas « en place »
-    # (PV-15, plus loin, traite l'état non évalué)
+    # (la règle PV-15, état non évalué, a été supprimée par la méthode V2.1 : PV-13 et PV-14 s'appliquent)
     pv10 = tous_exposes(lambda m: min(t3(m["MEX-38"], a(m["MEX-38_sel"], *STORES_EXT)),
                                       1 if m["MEX-39"] == "Oui" else 0, 1 if m["MEX-40"] == "Bon état" else 0))
-    hs = un_expose(lambda m: t3(m["MEX-40"], m["MEX-40"] == "Hors service ou dégradée", si_so=0))
-    pv15 = min(un_expose(lambda m: min(t3(m["MEX-38"], not a(m["MEX-38_sel"], "Aucune")), 1 if m["MEX-40"] == INC else 0)),
-               1 - hs if hs != 0.5 else 0.5)
     pv13 = tous_exposes(lambda m: t3(m["MEX-38"], bool(m["MEX-38_sel"]) and set(m["MEX-38_sel"]) <= set(VOLETS)))
     proteges = [m for m in exposes if m["MEX-38"] not in (INC, SO) and not set(m["MEX-38_sel"]) <= {"Aucune"}]
     pv14 = un_expose(lambda m: max(t3(m["MEX-40"], m["MEX-40"] == "Hors service ou dégradée", si_so=0),
@@ -534,7 +534,6 @@ def regles_local(l: dict, c: dict, cb: dict, b: dict, p: dict, decisions=DECISIO
         ("PV-5", sans_acces),
         ("PV-6", obstacle),
         ("PV-7", desordre),
-        ("PV-15", pv15),
         ("PV-13", pv13),
         ("PV-14", pv14),
         ("PV-8", 1),
