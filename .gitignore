@@ -5,6 +5,4 @@ __pycache__/
 .streamlit/secrets.toml
 
 # Notebook d'analyse : clés et données hors du dépôt
-notebooks/.env
-notebooks/sorties/
 .ipynb_checkpoints/

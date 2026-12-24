@@ -25,6 +25,8 @@ Corrections issues d'un audit de robustesse de l'application.
   l'exécute pas comme une formule ; l'import du questionnaire retire cette apostrophe.
 - Le code du questionnaire en ligne passe de 10 à 32 caractères (les liens déjà diffusés restent valides). Les
   documents générés ne restent plus que 10 minutes en mémoire.
+- **Notebook d'analyse retiré du dépôt** (`notebooks/`) : l'export `scripts/export_analyse.py` et les vues
+  `analytique.*` couvrent l'analyse des données.
 - **Base de données (déployé le 23/12/2026)** : le plafond de réponses par questionnaire passe de 2 000 à 600
   (décision de l'équipe ACTEE) ; ce plafond et la limite de 60 réponses par 10 minutes sont exacts même en cas de
   dépôts simultanés (`supabase/migrations/20261223000000_quotas_atomiques.sql`). La purge de conservation lit les
