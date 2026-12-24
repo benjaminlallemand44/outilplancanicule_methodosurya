@@ -1,6 +1,6 @@
 # Base de données de la maquette (Supabase)
 
-Mise à jour du 27/11/2026. Projet Supabase « outil-plan-canicule », hébergé à Paris (AWS eu-west-3), offre
+Mise à jour du 24/12/2026. Projet Supabase « outil-plan-canicule », hébergé à Paris (AWS eu-west-3), offre
 gratuite. Compléments : `docs/supabase.md` (mise en place, conservation, décisions), migrations dans
 `supabase/migrations/`, fonction de purge dans `supabase/functions/purge-conservation/`.
 
@@ -77,7 +77,7 @@ erDiagram
   AUDIT ||--|| BATIMENT : "batiment"
   AUDIT ||--o{ FACADE : "facades (par orientation)"
   AUDIT ||--o{ LOCAL : "locaux"
-  LOCAL ||--o{ MUR : "murs (4 au plus)"
+  LOCAL ||--o{ MUR : "murs (8 au plus)"
   AUDIT ||--o{ ESPACE_EXTERIEUR : "espaces"
   AUDIT ||--o{ QUESTIONNAIRE : "questionnaires (récupérés ou saisis)"
   AUDIT ||--o{ PHOTO : "photos"
@@ -101,7 +101,8 @@ erDiagram
 ```
 
 Le sens de chaque code de question (B-xx, L-xx, MEX-xx, E-xx…) est dans `surya/referentiel.json`
-(grille de la méthode SURYA, version du 27/10/2026), qui fait office de dictionnaire des questions.
+(grille de la méthode SURYA : règles V3 du 20/12/2026, mises à jour selon la méthode V2.1 du
+24/12/2026), qui fait office de dictionnaire des questions.
 
 ## 3. Dictionnaire des données
 
