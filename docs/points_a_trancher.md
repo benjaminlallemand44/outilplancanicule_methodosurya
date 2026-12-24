@@ -9,11 +9,10 @@ le 08/12/2026 (complétée de F13 le 10/12) est `docs/points_a_trancher_surya.md
 Ce document contient (les questions encore posées à SURYA sont regroupées dans `docs/questions_surya.md` ; les
 modifications appliquées, dans `docs/modifications_prises_en_compte.md`) :
 
-- les points **sans réponse** de SURYA : A3 (repris en interne avec Claire, Vincent et Amaury) et A4 (seuil d'ombre,
-  à relancer) ; H1 et H2 (passage en travaux) sont **mis de côté** ; G1 tranché, G4 sans objet pour le compte rendu ;
+- le point **sans réponse** de SURYA : A4 (seuil d'ombre, à relancer) ; A3 et B7 sont tranchés le 24/12/2026 ; H1 et H2 (passage en travaux) sont **mis de côté** ; G1 tranché, G4 sans objet pour le compte rendu ;
 - les points **à moitié tranchés** : E1 (E3 réglé par le questionnaire V1.0 ; C1 et G3 tranchés le 21/12/2026) ;
 - les points que SURYA renvoyait à l'outil (« question d'outil ») : B10 et C6, tranchés le 21/12/2026 ;
-- les points **à réexpliquer en interne** avant d'être soumis : B7, F6, G2 (B8, B9, C3, F10 et G5 tranchés le 22/12/2026) (à relire au
+- les points **à réexpliquer en interne** avant d'être soumis : F6, G2 (B7 tranché le 24/12/2026 ; B8, B9, C3, F10 et G5 tranchés le 22/12/2026) (à relire au
   regard des règles V3) ;
 - **nouveau, partie I** : les choix d'interprétation faits pour appliquer les règles V3 dans l'outil et les points à
   signaler à SURYA.
@@ -82,8 +81,8 @@ ils divergent, c'est à trancher en réunion :
 
 | Catégorie | Sans réponse de SURYA | Réponse partielle de SURYA | Renvoyés à l'outil | À réexpliquer en interne |
 |---|---|---|---|---|
-| A | A3 (repris en interne), A4 (seuil d'ombre) | — | — | — |
-| B | — | — | — (B10 tranché) | B7 (B8, B9 tranchés) |
+| A | A4 (seuil d'ombre) (A3 tranché) | — | — | — |
+| B | — | — | — (B10 tranché) | — (B7, B8, B9 tranchés) |
 | C | — | — (C1 tranché) | — (C6 tranché) | — (C3 : pour information à SURYA) |
 | E | — | E1 (E3 réglé par le questionnaire V1.0) | — | — |
 | F | — | — | — | F6 (F10 tranché, F8 sans objet) |
@@ -127,6 +126,10 @@ accepter que l'outil s'écarte de l'Excel actuel sur ces points, et demander à 
 pour que les deux donnent les mêmes résultats.
 
 ### A3. Le débit de la ventilation mécanique n'a pas de question (BA-18)
+
+**Décision de l'équipe ACTEE (24/12/2026) :** on suit SURYA. La méthode V2.1 garde « Non recommandé » sans ventilation
+mécanique et ajoute une alerte qui propose d'étudier son installation (VM-AL, appliquée en 0.9.0). La suggestion
+« Recommandé » n'est pas reprise. Point clos.
 
 **Bilan des retours : accord partiel.** Acquis : Ajouter la question BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. Reste à trancher : Suggestion de Claire, qui change la méthode : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas (aujourd'hui « Non recommandé » ou « Sous réserve »).
 
@@ -195,6 +198,9 @@ calculé) ne disent pas la même chose, ou un cas n'est pas prévu. **Ce sont le
 statuts.**
 
 ### B7. Une donnée manquante peut cacher une conclusion déjà certaine
+
+**Décision de l'équipe ACTEE (24/12/2026) :** option 1, dans le sens de l'avis d'Amaury : on garde « Sous réserve » tant
+qu'une réponse manque. Déjà appliqué dans l'outil. Point clos.
 
 **Bilan des retours : à trancher.** Vincent n'a pas compris (point réécrit) ; Claire ne comprend pas non plus (« quel est l'impact ? ») ; Amaury : « si j'ai bien compris », garder (option 1). Non envoyé à SURYA : point non compris par Vincent et Claire, à réexpliquer en interne d'abord.
 

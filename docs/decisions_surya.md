@@ -32,7 +32,7 @@ sont détaillés dans la version à jour de ce document.
 - **Nous vous demandons de trancher** trois points nés de la V3 (« Points à trancher », partie I) : ventilation
   d'un local mono-orienté (I1), films au nord (I2), ordre de lecture des règles (I7). Les autres choix
   d'application de la V3 sont faits par l'équipe ACTEE et décrits pour information en partie 5 bis.
-- **Restent ouverts** : A3 et A4 (partie ouverte), E1 ; H1 et H2 (passage en travaux) sont mis de côté pour
+- **Restent ouverts** : A4 (partie ouverte), E1 ; H1 et H2 (passage en travaux) sont mis de côté pour
   l'instant. B10, C6 (questions d'outil), G1 et G3 sont
   tranchés par l'équipe ACTEE (partie 5) ; G4 est sans objet pour le compte rendu ; E3 est réglé par le
   questionnaire V1.0.
@@ -126,7 +126,7 @@ B1, B4, E6 et F7 sont désormais tranchés (partie 1).
 
 | Point | Acquis | Dans l'outil | Reste ouvert |
 |---|---|---|---|
-| A3 — Débit de ventilation (BA-18) sans question | Ajouter BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. | Fait. | Suggestion : « Recommandé » sans VMC, avec une VMC simple flux ou un débit trop bas. La V3 garde « Non recommandé » (VM-1, VM-2) et « Sous réserve » (VM-10) ; l'outil suit la V3. Point repris en interne avant de revenir vers vous. |
+| A3 — Débit de ventilation (BA-18) sans question | Ajouter BA-18 (débit en m³/h) ; « Sous réserve » quand le débit n'est pas renseigné. | Fait. | Tranché le 24/12/2026 : nous suivons votre V2.1 (« Non recommandé » gardé, alerte sur l'absence de ventilation mécanique ajoutée). |
 | A4 — Valeurs pile sur un seuil, valeurs nulles | Arrondir avant comparaison ; une valeur nulle est une donnée invalide (« Sous réserve » avec un message). | Fait. | Seuil d'ombre de la cour : 0,8 m² par enfant ou 1 m². |
 
 ## 3. Changements issus d'un premier diagnostic sur le terrain
@@ -181,7 +181,7 @@ et « Diagnostic complet »).
 ## 5. Ce qui reste ouvert
 
 - Le détail des points ouverts est dans le document « Points à trancher » à jour (24/12/2026).
-- **Sans réponse de votre part** : A3 (nous le reprenons en interne avant de revenir vers vous), A4 (seuil d'ombre
+- **Sans réponse de votre part** : A4 (seuil d'ombre
   de la cour : 0,8 m² par enfant ou 1 m², relance). H1 et H2 (passage en travaux) sont mis de côté pour l'instant.
 - **Réponse partielle** : E1. E3 est réglé par le questionnaire V1.0 ; G3 est tranché (ci-dessous).
 - **C1 — Pièce refuge** : suivant votre proposition, l'outil la signale dans la synthèse du compte rendu et en tête du
@@ -198,7 +198,7 @@ et « Diagnostic complet »).
 - **Questionnaire usagers V1.0 et matrice de correspondance** : principe retenu (aucun effet sur les statuts) ; la
   proposition par local du 10/12/2026 n'est pas retenue sous cette forme. Intégré en 0.7.0, avec
   Q1-bis et l'affichage en effectifs (choix d'interprétation en partie 6). E1 est tranché sur le principe ; F8 devient sans objet.
-- **Points à réexpliquer en interne** avant de vous être soumis : B7, F6, G2 (B9, C3 et F10 : voir partie 5 bis ;
+- **Points à réexpliquer en interne** avant de vous être soumis : F6, G2 (B7 : une réponse manquante donne « Sous réserve », principe gardé ; B9, C3 et F10 : voir partie 5 bis ;
   B8 : V3 conservée ; G5 : « dans au moins un lieu », déjà appliqué).
 
 ## 5 bis. Pour information : choix de l'outil pour appliquer la V3

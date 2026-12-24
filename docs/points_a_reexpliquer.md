@@ -1,51 +1,16 @@
 # Points à réexpliquer — diagnostic
 
-**Note interne à l'équipe ACTEE, 22/12/2026.** Trois points du document « Points à trancher » n'ont pas été
+**Note interne à l'équipe ACTEE, 24/12/2026.** Deux points du document « Points à trancher » n'ont pas été
 compris lors de la première relecture. Ils n'ont donc pas été envoyés à SURYA. Cette note les réexplique un par
-un, en tenant compte des règles V3 du 20/12/2026, que l'outil applique depuis la version 0.6.0.
+un, en tenant compte des règles V3 du 20/12/2026, que l'outil applique depuis la version 0.6.0. (B7 est tranché : on garde « Sous réserve » tant qu'une réponse manque.)
 
 Pour chaque point : **en une phrase**, **un exemple**, **ce qui change avec la V3**, **ce que fait l'outil**
 et **ce qu'on vous demande**.
 
 | Point | Sujet | Où en est-on avec la V3 | Ce qu'on vous demande |
 |---|---|---|---|
-| B7 | Une réponse manquante bloque la lecture des règles | Inchangé | Valider : on garde « Sous réserve » |
 | F6 | Alerte « structure » sur les atriums et puits de lumière | Inchangé | Choisir entre deux options |
 | G2 | Nombre de solutions citées en page 1 | Propre à l'outil | Valider le nombre (7 + 3) |
-
-## B7. Une réponse manquante bloque la lecture des règles
-
-**En une phrase.** Quand une réponse manque, l'outil met « Sous réserve » même si une autre réponse, déjà
-saisie, permettrait de conclure.
-
-**Comment l'outil lit les règles.** Pour chaque solution, il lit les règles dans l'ordre fixé par SURYA, comme
-une liste de contrôle, et s'arrête à la première qui s'applique. Si la réponse dont une règle a besoin manque,
-il ne sait pas si cette règle s'applique. Il s'arrête donc et met « Sous réserve » sans lire la suite.
-
-**Exemple.** Une classe a deux murs au sud.
-
-- Mur 1 : l'auditeur a oublié de noter le débord au-dessus des fenêtres.
-- Mur 2 : il a noté un débord « faible ».
-
-Pour les protections horizontales (casquettes, avancées), la première règle est PH-1 : « débord **important**
-au sud → En place ». Le mur 1 est inconnu : peut-être important. L'outil s'arrête et affiche « Sous réserve,
-compléter le débord du mur 1 ». Plus loin, la règle PH-2 (« débord **faible** au sud → À optimiser »)
-s'applique pourtant à coup sûr au mur 2, mais elle n'est pas lue.
-
-**Quel impact ?** Seulement quand la saisie est incomplète. Dès que le débord du mur 1 est saisi, le bon statut
-apparaît. Sur une saisie complète, il n'y a jamais d'erreur.
-
-**Avec la V3.** Rien ne change sur le fond. Les règles ont été renumérotées (PH-2 est lue en 11ᵉ position), et
-l'outil distingue désormais deux sortes de « Sous réserve » : « à vérifier » et « faute de données ». Ici, le
-compte rendu affiche « Sous réserve faute de données » et dit quoi compléter.
-
-**Options.**
-
-1. **Garder** : on ne conclut jamais tant qu'une réponse manque (c'est la règle du doute de la méthode).
-2. **Sauter** la règle incertaine et afficher le premier statut certain (« À optimiser »), en signalant la
-   réponse manquante. Le statut peut alors changer ensuite (« En place » si le débord du mur 1 est important).
-
-**Ce que fait l'outil :** option 1. **Ce qu'on vous demande :** valider l'option 1 (Amaury y est favorable).
 
 ## F6. Alerte « structure » sur les atriums et puits de lumière
 

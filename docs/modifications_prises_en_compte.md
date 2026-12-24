@@ -78,7 +78,8 @@ Les points encore ouverts sont dans le document « Questions à SURYA ». Le dé
 
 ## 7. Décidé sans changement dans l'outil
 
-- **A3** : « Non recommandé » sans VMC ou VMC simple flux gardé (V3) ; à revoir en interne.
+- **A3** : « Non recommandé » sans VMC gardé, comme dans la V2.1, qui ajoute l'alerte VM-AL.
+- **B7** : une réponse manquante donne « Sous réserve », sans lire les règles suivantes.
 - **B8** : baie au nu extérieur sous un débord : la V3 est gardée.
 - **C3** : l'outil teste déjà le seul intitulé de bureau de la liste ; SURYA nettoiera la condition de CO-1.
 - **C7** : « Non évalué » réservé à F-05.
